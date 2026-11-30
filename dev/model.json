@@ -1,7 +1,7 @@
 {
   "source" : {
     "repository" : "https://github.com/tlaplus/model-checker-hardening",
-    "commit" : "1397e7b533b2a521ed26d8d6ad957519716682dc"
+    "commit" : "5fa0cd08cbdbfff326ce56abcc3f50a468c81d6e"
   },
   "decisions" : [ {
     "number" : "0001",
