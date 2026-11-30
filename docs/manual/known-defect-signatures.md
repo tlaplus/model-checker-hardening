@@ -359,7 +359,7 @@ their findings are fixed: `tlc-double-negation-under-temporal`
 ([`tlc-016`](../../findings/TLC/tlc-016.md)) and `community-anti-function`
 ([`tlc-017`](../../findings/TLC/tlc-017.md)).
 `tlc-partial-operator-under-eventuality` stays open: `tlc-008` is fixed, but
-`tlc-009` and `tlc-010` are not. Use it *instead of* `known-defects.toml`;
+`tlc-009`, `tlc-010` and `tlc-025` are not. Use it *instead of* `known-defects.toml`;
 listing both defines every shipped id twice, which is an error:
 
 ```toml
