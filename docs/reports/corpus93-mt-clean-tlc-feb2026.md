@@ -354,6 +354,11 @@ among them the 5 above. It is not a sound oracle: it
 also passes `(SeqFlatten(<<>>))[1][1] ~> FALSE` (`91a1ed55`), whose operand
 every state needs.
 
+No upstream issue reports 3a. tlaplus/tlaplus
+[#614](https://github.com/tlaplus/tlaplus/issues/614) is its state-level counterpart:
+TLC evaluates the consequent of `~>` in states that the antecedent rules out. It
+still reproduces on `40a7882`.
+
 ## 4. PBT, adoption and mutants
 
 An entry has one of three origins:
