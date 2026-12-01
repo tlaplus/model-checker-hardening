@@ -1,6 +1,6 @@
 # `GeneratedInputPreparation`
 
-`io.github.tlaplus.hardening.workflow.spec` · class · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/7e44d704b869259c00f81d11e8a92217cba2ad60/src/main/java/io/github/tlaplus/hardening/workflow/spec/GeneratedInputPreparation.java#L16) · module [workflow](../modules/workflow.md)
+`io.github.tlaplus.hardening.workflow.spec` · class · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/669da5c0f31d08965ab1d43b476bd54aa9111c81/src/main/java/io/github/tlaplus/hardening/workflow/spec/GeneratedInputPreparation.java#L16) · module [workflow](../modules/workflow.md)
 
 Regenerates and renders one tool input while preserving generator-crash artifacts.
 

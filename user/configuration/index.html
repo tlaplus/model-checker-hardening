@@ -615,10 +615,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#workflowparser-workflowtlc-workflowtlcn-workflowapalache" class="md-nav__link">
+  <a href="#workflowparser-workflowtlc-workflowtlcn-workflowapalache-workflowgeneric" class="md-nav__link">
     <span class="md-ellipsis">
       
-        [workflow.parser], [workflow.tlc], [workflow.tlcn], [workflow.apalache]
+        [workflow.parser], [workflow.tlc], [workflow.tlcn], [workflow.apalache], [workflow.generic]
       
     </span>
   </a>
@@ -1470,10 +1470,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#workflowparser-workflowtlc-workflowtlcn-workflowapalache" class="md-nav__link">
+  <a href="#workflowparser-workflowtlc-workflowtlcn-workflowapalache-workflowgeneric" class="md-nav__link">
     <span class="md-ellipsis">
       
-        [workflow.parser], [workflow.tlc], [workflow.tlcn], [workflow.apalache]
+        [workflow.parser], [workflow.tlc], [workflow.tlcn], [workflow.apalache], [workflow.generic]
       
     </span>
   </a>
@@ -1780,7 +1780,7 @@ as <code>"Module!Operator"</code>.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="workflowparser-workflowtlc-workflowtlcn-workflowapalache"><code>[workflow.parser]</code>, <code>[workflow.tlc]</code>, <code>[workflow.tlcn]</code>, <code>[workflow.apalache]</code><a class="headerlink" href="#workflowparser-workflowtlc-workflowtlcn-workflowapalache" title="Permanent link">&para;</a></h3>
+<h3 id="workflowparser-workflowtlc-workflowtlcn-workflowapalache-workflowgeneric"><code>[workflow.parser]</code>, <code>[workflow.tlc]</code>, <code>[workflow.tlcn]</code>, <code>[workflow.apalache]</code>, <code>[workflow.generic]</code><a class="headerlink" href="#workflowparser-workflowtlc-workflowtlcn-workflowapalache-workflowgeneric" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>
@@ -1803,12 +1803,12 @@ as <code>"Module!Operator"</code>.</p>
 <tr>
 <td><code>max_heap_mb</code></td>
 <td><code>512</code>, Apalache <code>1024</code></td>
-<td>Heap of each checker JVM. Not for the parser.</td>
+<td>Heap of each checker JVM. For the generic checker, the memory limit of each process, <code>0</code> for none (<a href="../generic-checker/#2-initializing-a-corpus">Other model checkers</a>). Not for the parser.</td>
 </tr>
 <tr>
 <td><code>workers</code></td>
-<td>TLC <code>1</code>, TLC-n <code>4</code>, Apalache half the processors</td>
-<td>For TLC and TLC-n: TLC worker threads per input. For Apalache: concurrent Apalache processes. Must not exceed <code>--max-cpus</code>.</td>
+<td>TLC <code>1</code>, TLC-n <code>4</code>, Apalache and generic half the processors</td>
+<td>For TLC and TLC-n: TLC worker threads per input. For Apalache and the generic checker: concurrent processes. Must not exceed <code>--max-cpus</code>.</td>
 </tr>
 </tbody>
 </table>

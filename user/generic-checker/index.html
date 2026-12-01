@@ -1483,8 +1483,18 @@ JARs, and writes the table into <code>config.toml</code> with the copied path. W
 
 <span class="k">[workflow.generic]</span>
 <span class="n">timeout_sec</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">30</span>
+<span class="n">max_heap_mb</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2048</span><span class="w">   </span><span class="c1"># memory limit of each invocation; 0 for none</span>
 <span class="n">workers</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="w">          </span><span class="c1"># concurrent invocations</span>
 </code></pre></div>
+<p><code>max_heap_mb</code> limits the memory of each invocation of the checker, which runs in a
+systemd user scope with that <code>memory.max</code> and no swap. A checker that exceeds it is
+killed and its result is a crash: <code>Manyan exited with status 137: status 137 is SIGKILL,
+which the memory limit of 2048 MB sends to a process that exceeds it</code>. The scope needs no
+root, only the systemd user manager that every login session on a systemd distribution
+runs. Where none runs, such as on CI runners, in most containers and on macOS,
+<code>fuzztla run</code> stops at startup and says so. Set <code>max_heap_mb = 0</code> there to run the
+checker without a limit, at the risk of an input that exhausts the host's memory
+(<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/docs/decisions/0033-generic-checker.md">ADR 0033</a> §9).</p>
 <p>Listing <code>generic</code> without a <code>[generic]</code> table is an error, as is listing it in a corpus
 that links a library through <code>INSTANCE</code>.</p>
 <p>FuzzTLA writes the module, the configuration file, and the <code>Apalache</code> and <code>Variants</code>

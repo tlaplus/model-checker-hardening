@@ -1,7 +1,7 @@
 {
   "source" : {
     "repository" : "https://github.com/tlaplus/model-checker-hardening",
-    "commit" : "7e44d704b869259c00f81d11e8a92217cba2ad60"
+    "commit" : "669da5c0f31d08965ab1d43b476bd54aa9111c81"
   },
   "decisions" : [ {
     "number" : "0001",
@@ -3755,7 +3755,7 @@
     "key" : true,
     "summary" : "Runs the generic checker of ADR 0033 as one native process per input, the lifecycle `ToolBackend` describes for TLC, but without a JVM.",
     "path" : "src/main/java/io/github/tlaplus/hardening/workflow/generic/GenericCheckerBackend.java",
-    "line" : 40,
+    "line" : 45,
     "adrs" : [ "0033" ]
   }, {
     "name" : "io.github.tlaplus.hardening.workflow.generic.GenericConvention",
@@ -4427,6 +4427,16 @@
     "path" : "src/main/java/io/github/tlaplus/hardening/workflow/worker/JavaLaunch.java",
     "line" : 8,
     "adrs" : [ ]
+  }, {
+    "name" : "io.github.tlaplus.hardening.workflow.worker.MemoryScope",
+    "packageName" : "io.github.tlaplus.hardening.workflow.worker",
+    "kind" : "RECORD",
+    "role" : null,
+    "key" : false,
+    "summary" : "Bounds the memory of a native child process: the process runs in a transient systemd user scope whose `memory.max` is the limit and whose swap limit is zero (ADR 0033 §9).",
+    "path" : "src/main/java/io/github/tlaplus/hardening/workflow/worker/MemoryScope.java",
+    "line" : 27,
+    "adrs" : [ "0033" ]
   }, {
     "name" : "io.github.tlaplus.hardening.workflow.worker.OneShotTool",
     "packageName" : "io.github.tlaplus.hardening.workflow.worker",
@@ -6113,6 +6123,10 @@
   }, {
     "from" : "io.github.tlaplus.hardening.config.SeedConfig",
     "to" : "io.github.tlaplus.hardening.common.Preconditions",
+    "kind" : "DEPENDS"
+  }, {
+    "from" : "io.github.tlaplus.hardening.config.TomlConfig",
+    "to" : "io.github.tlaplus.hardening.config.CheckerProfile",
     "kind" : "DEPENDS"
   }, {
     "from" : "io.github.tlaplus.hardening.config.TomlConfig",
@@ -10900,6 +10914,14 @@
     "kind" : "DEPENDS"
   }, {
     "from" : "io.github.tlaplus.hardening.workflow.CheckerBackends",
+    "to" : "io.github.tlaplus.hardening.config.WorkflowConfig",
+    "kind" : "DEPENDS"
+  }, {
+    "from" : "io.github.tlaplus.hardening.workflow.CheckerBackends",
+    "to" : "io.github.tlaplus.hardening.corpus.CheckerSet",
+    "kind" : "DEPENDS"
+  }, {
+    "from" : "io.github.tlaplus.hardening.workflow.CheckerBackends",
     "to" : "io.github.tlaplus.hardening.corpus.CorpusStage",
     "kind" : "USES"
   }, {
@@ -10909,6 +10931,10 @@
   }, {
     "from" : "io.github.tlaplus.hardening.workflow.CheckerBackends",
     "to" : "io.github.tlaplus.hardening.workflow.CorpusTools",
+    "kind" : "DEPENDS"
+  }, {
+    "from" : "io.github.tlaplus.hardening.workflow.CheckerBackends",
+    "to" : "io.github.tlaplus.hardening.workflow.WorkflowException",
     "kind" : "DEPENDS"
   }, {
     "from" : "io.github.tlaplus.hardening.workflow.CheckerBackends",
@@ -11704,6 +11730,10 @@
     "kind" : "DEPENDS"
   }, {
     "from" : "io.github.tlaplus.hardening.workflow.WorkflowRunner",
+    "to" : "io.github.tlaplus.hardening.workflow.CheckerBackends",
+    "kind" : "DEPENDS"
+  }, {
+    "from" : "io.github.tlaplus.hardening.workflow.WorkflowRunner",
     "to" : "io.github.tlaplus.hardening.workflow.CorpusEntryCounts",
     "kind" : "DEPENDS"
   }, {
@@ -12350,6 +12380,10 @@
     "from" : "io.github.tlaplus.hardening.workflow.generic.GenericCheckerBackend",
     "to" : "io.github.tlaplus.hardening.workflow.worker.CheckRequest",
     "kind" : "DEPENDS"
+  }, {
+    "from" : "io.github.tlaplus.hardening.workflow.generic.GenericCheckerBackend",
+    "to" : "io.github.tlaplus.hardening.workflow.worker.MemoryScope",
+    "kind" : "HAS"
   }, {
     "from" : "io.github.tlaplus.hardening.workflow.generic.GenericCheckerBackend",
     "to" : "io.github.tlaplus.hardening.workflow.worker.OneShotTool",
@@ -14343,6 +14377,18 @@
     "to" : "io.github.tlaplus.hardening.workflow.worker.WorkerSpec",
     "kind" : "USES"
   }, {
+    "from" : "io.github.tlaplus.hardening.workflow.worker.MemoryScope",
+    "to" : "io.github.tlaplus.hardening.common.Preconditions",
+    "kind" : "DEPENDS"
+  }, {
+    "from" : "io.github.tlaplus.hardening.workflow.worker.MemoryScope",
+    "to" : "io.github.tlaplus.hardening.workflow.WorkflowException",
+    "kind" : "DEPENDS"
+  }, {
+    "from" : "io.github.tlaplus.hardening.workflow.worker.MemoryScope",
+    "to" : "io.github.tlaplus.hardening.workflow.worker.OneShotTool",
+    "kind" : "DEPENDS"
+  }, {
     "from" : "io.github.tlaplus.hardening.workflow.worker.OneShotTool",
     "to" : "io.github.tlaplus.hardening.workflow.WorkflowException",
     "kind" : "DEPENDS"
@@ -14690,7 +14736,7 @@
   }, {
     "from" : "workflow",
     "to" : "common",
-    "typePairs" : 78,
+    "typePairs" : 79,
     "allowed" : true,
     "implied" : true,
     "exampleFrom" : "io.github.tlaplus.hardening.workflow.AdoptableBase",
@@ -14730,7 +14776,7 @@
   }, {
     "from" : "workflow",
     "to" : "corpus",
-    "typePairs" : 192,
+    "typePairs" : 193,
     "allowed" : true,
     "implied" : true,
     "exampleFrom" : "io.github.tlaplus.hardening.workflow.AdoptableBase",
@@ -14738,7 +14784,7 @@
   }, {
     "from" : "workflow",
     "to" : "config",
-    "typePairs" : 90,
+    "typePairs" : 91,
     "allowed" : true,
     "implied" : false,
     "exampleFrom" : "io.github.tlaplus.hardening.workflow.AdoptableBase",
