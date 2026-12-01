@@ -1,10 +1,10 @@
 # `StageRecord`
 
-`io.github.tlaplus.hardening.corpus` · record · model · key · [source](https://github.com/tlaplus/model-checker-hardening/blob/5fa0cd08cbdbfff326ce56abcc3f50a468c81d6e/src/main/java/io/github/tlaplus/hardening/corpus/StageRecord.java#L22) · module [corpus](../modules/corpus.md)
+`io.github.tlaplus.hardening.corpus` · record · model · key · [source](https://github.com/tlaplus/model-checker-hardening/blob/eac7b85cba7aa26d05fd5ea03ec2ee78ee3745b7/src/main/java/io/github/tlaplus/hardening/corpus/StageRecord.java#L22) · module [corpus](../modules/corpus.md)
 
 What a stage records about one input: its verdict, when it worked on the input, its failure classification when it classifies failures, what it explored when it measures exploration, and the counterexample's trace when the run replays them (ADR 0034 §5).
 
-**Decisions:** [ADR 0034: Replaying counterexamples as corpus inputs](https://github.com/tlaplus/model-checker-hardening/blob/5fa0cd08cbdbfff326ce56abcc3f50a468c81d6e/docs/decisions/0034-counterexample-replay.md)
+**Decisions:** [ADR 0034: Replaying counterexamples as corpus inputs](https://github.com/tlaplus/model-checker-hardening/blob/eac7b85cba7aa26d05fd5ea03ec2ee78ee3745b7/docs/decisions/0034-counterexample-replay.md)
 
 ```mermaid
 classDiagram

@@ -2133,7 +2133,7 @@ their findings are fixed: <code>tlc-double-negation-under-temporal</code>
 (<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/TLC/tlc-016.md"><code>tlc-016</code></a>) and <code>community-anti-function</code>
 (<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/TLC/tlc-017.md"><code>tlc-017</code></a>).
 <code>tlc-partial-operator-under-eventuality</code> stays open: <code>tlc-008</code> is fixed, but
-<code>tlc-009</code> and <code>tlc-010</code> are not. Use it <em>instead of</em> <code>known-defects.toml</code>;
+<code>tlc-009</code>, <code>tlc-010</code> and <code>tlc-025</code> are not. Use it <em>instead of</em> <code>known-defects.toml</code>;
 listing both defines every shipped id twice, which is an error:</p>
 <div class="highlight"><pre><span></span><code><span class="k">[workflow.inputs]</span>
 <span class="n">known_defects</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"../signatures/all-defects.toml"</span><span class="p">]</span>
