@@ -17,6 +17,7 @@ import io.github.tlaplus.hardening.workflow.spec.SpecText;
 import io.github.tlaplus.hardening.workflow.tool.PropertyRunsVerdict;
 import io.github.tlaplus.hardening.workflow.tool.ToolBackend;
 import io.github.tlaplus.hardening.workflow.tool.ToolWorker;
+import io.github.tlaplus.hardening.workflow.worker.MemoryScope;
 import io.github.tlaplus.hardening.workflow.worker.OneShotTool;
 import io.github.tlaplus.hardening.workflow.worker.StageOutcome;
 import io.github.tlaplus.hardening.workflow.worker.StandardModuleResources;
@@ -28,6 +29,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.function.Function;
 
 /**
@@ -36,6 +38,9 @@ import java.util.function.Function;
  * with the module, its configuration file, and the bundled modules every generated module extends;
  * the directory is removed afterwards. A metamorphic module whose properties are checked apart takes
  * up to three invocations, which {@link PropertyRunsVerdict} folds into one result.
+ *
+ * <p>Unless {@code max_heap_mb} is 0, each invocation runs in a {@link MemoryScope} of that many
+ * megabytes, so a tool that exhausts memory crashes alone instead of starving the host (ADR 0033 §9).
  */
 @ArchRole(Role.ADAPTER)
 @Key
@@ -55,6 +60,7 @@ public final class GenericCheckerBackend implements ToolBackend {
     private final GenericConvention convention;
     private final GenericConvention.Classifier classifier;
     private final Path scratchDirectory;
+    private final Optional<MemoryScope> memory;
 
     public GenericCheckerBackend(
             CorpusStage stage, CheckerStageConfig config, GenericCheckerConfig checker, Path scratchDirectory) {
@@ -65,6 +71,19 @@ public final class GenericCheckerBackend implements ToolBackend {
         this.convention = GenericConvention.of(checker.compatibility());
         this.classifier = convention.classifier(checker.capabilities().errors());
         this.scratchDirectory = Objects.requireNonNull(scratchDirectory, "scratchDirectory");
+        this.memory = MemoryScope.of(config.maximumHeapMegabytes());
+    }
+
+    /**
+     * Fails unless the memory limit of {@code config} can be applied on this host, so a run that
+     * cannot bound the tool stops before it starts rather than misreading every invocation.
+     */
+    public static void requireMemoryLimit(CheckerStageConfig config, Path directory) throws WorkflowException {
+        var scope = MemoryScope.of(Objects.requireNonNull(config, "config").maximumHeapMegabytes());
+        if (scope.isPresent()) {
+            scope.get().requireAvailable(directory,
+                    "Set [workflow.generic] max_heap_mb = 0 to run the generic checker without a memory limit.");
+        }
     }
 
     @Override
@@ -118,16 +137,20 @@ public final class GenericCheckerBackend implements ToolBackend {
             directory = Files.createTempDirectory(scratchDirectory, "generic-");
             var invocation = new GenericInvocation(directory, source.request());
             write(invocation, source);
+            var arguments = invocation.command(checker);
             var command = new OneShotTool.Invocation(
-                    invocation.command(checker), directory, config.timeout(), checker.name());
+                    memory.map(scope -> scope.wrap(arguments)).orElse(arguments),
+                    directory, config.timeout(), checker.name());
             var attempt = OneShotTool.attempt(command);
             if (attempt.timedOut()) {
                 return new ToolResult(StageOutcome.CRASH,
                         Diagnostics.append(OneShotTool.timeoutMessage(command), attempt.diagnostics()));
             }
             var status = attempt.exitCode().getAsInt();
+            var exit = checker.name() + " exited with status " + status
+                    + memory.flatMap(scope -> scope.explain(status)).map(reason -> ": " + reason).orElse("");
             return convention.metrics().apply(classifier.classify(status,
-                    Diagnostics.append(checker.name() + " exited with status " + status, attempt.diagnostics())));
+                    Diagnostics.append(exit, attempt.diagnostics())));
         } catch (IOException exception) {
             return ToolResult.crash(exception, checker.name() + " could not be run");
         } finally {

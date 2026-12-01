@@ -139,6 +139,7 @@ public final class WorkflowRunner {
         var invocation = new StageGraph.Invocation(corpus, technique, setup.config().seeds().generator(), maximumCpus,
                 CorpusTools.apalache(setup.config()));
         requireAdoptableBase();
+        CheckerBackends.requireRunnable(setup.config());
 
         try (var corpusLock = corpus.acquireExclusiveLock()) {
             requireRunnable(corpus, mode);

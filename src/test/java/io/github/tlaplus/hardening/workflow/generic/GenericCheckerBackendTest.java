@@ -2,6 +2,7 @@ package io.github.tlaplus.hardening.workflow.generic;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
 import io.github.tlaplus.hardening.checker.CheckerFailureCode;
 import io.github.tlaplus.hardening.checker.ExplorationCount;
@@ -13,6 +14,7 @@ import io.github.tlaplus.hardening.config.GenericCompatibility;
 import io.github.tlaplus.hardening.config.GenericErrors;
 import io.github.tlaplus.hardening.corpus.CorpusStage;
 import io.github.tlaplus.hardening.workflow.worker.CheckRequest;
+import io.github.tlaplus.hardening.workflow.worker.MemoryScopeTest;
 import io.github.tlaplus.hardening.workflow.worker.StageOutcome;
 import io.github.tlaplus.hardening.workflow.worker.ToolInput;
 import io.github.tlaplus.hardening.workflow.worker.ToolResult;
@@ -24,9 +26,14 @@ import java.util.OptionalLong;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
-/** Runs the backend with shell scripts that stand in for a compatible checker. */
+/**
+ * Runs the backend with shell scripts that stand in for a compatible checker. The scripts run without
+ * a memory limit, as on hosts without a systemd user manager, except where a test needs one.
+ */
 class GenericCheckerBackendTest {
     private static final ToolInput INPUT = new ToolInput("---- MODULE FuzzInput ----\n====\n", CheckRequest.invariant(1));
+    /** {@code max_heap_mb = 0}: no memory scope (ADR 0033 §9). */
+    private static final int UNLIMITED = 0;
 
     @TempDir Path directory;
 
@@ -88,7 +95,7 @@ class GenericCheckerBackendTest {
         var checker = new GenericCheckerConfig("Stub", GenericCompatibility.TLC, script, List.of("{module}", "{config}"),
                 new GenericCapabilities(GenericErrors.EXACT, true, false));
         var backend = new GenericCheckerBackend(CorpusStage.GENERIC,
-                new CheckerStageConfig(CheckerStageConfig.DEFAULT_MAXIMUM_ENTRIES, 10, 512, 1), checker,
+                new CheckerStageConfig(CheckerStageConfig.DEFAULT_MAXIMUM_ENTRIES, 10, UNLIMITED, 1), checker,
                 directory.resolve("scratch"));
 
         var result = backend.startWorker().check(INPUT);
@@ -102,10 +109,27 @@ class GenericCheckerBackendTest {
         var checker = new GenericCheckerConfig("Stub", GenericCompatibility.TLC, stub("exit 1"),
                 List.of("{module}", "{config}"), new GenericCapabilities(GenericErrors.NONZERO, true, true));
         var backend = new GenericCheckerBackend(CorpusStage.GENERIC,
-                new CheckerStageConfig(CheckerStageConfig.DEFAULT_MAXIMUM_ENTRIES, 10, 512, 1), checker,
+                new CheckerStageConfig(CheckerStageConfig.DEFAULT_MAXIMUM_ENTRIES, 10, UNLIMITED, 1), checker,
                 directory.resolve("scratch"));
 
         assertEquals(StageOutcome.FAIL, backend.startWorker().check(INPUT).outcome());
+    }
+
+    /** A tool over its memory limit is killed, and the diagnostic names the limit (ADR 0033 §9). */
+    @Test
+    void reportsAToolOverItsMemoryLimitAsACrash() throws Exception {
+        assumeTrue(MemoryScopeTest.available(directory), "no systemd user manager");
+        var checker = new GenericCheckerConfig("Stub", GenericCompatibility.TLC,
+                stub(MemoryScopeTest.ALLOCATE_512_MB), List.of("{module}", "{config}"));
+        var backend = new GenericCheckerBackend(CorpusStage.GENERIC,
+                new CheckerStageConfig(CheckerStageConfig.DEFAULT_MAXIMUM_ENTRIES, 30, 64, 1), checker,
+                directory.resolve("scratch"));
+
+        var result = backend.startWorker().check(INPUT);
+
+        assertEquals(StageOutcome.CRASH, result.outcome(), result.diagnostic());
+        assertTrue(result.diagnostic().startsWith("Stub exited with status 137: status 137 is SIGKILL, which the"
+                + " memory limit of 64 MB sends"), result.diagnostic());
     }
 
     @Test
@@ -132,7 +156,7 @@ class GenericCheckerBackendTest {
         var checker = new GenericCheckerConfig("Stub", GenericCompatibility.TLC, executable,
                 List.of("{module}", "{config}"));
         return new GenericCheckerBackend(CorpusStage.GENERIC,
-                new CheckerStageConfig(CheckerStageConfig.DEFAULT_MAXIMUM_ENTRIES, timeoutSeconds, 512, 1), checker,
+                new CheckerStageConfig(CheckerStageConfig.DEFAULT_MAXIMUM_ENTRIES, timeoutSeconds, UNLIMITED, 1), checker,
                 directory.resolve("scratch"));
     }
 

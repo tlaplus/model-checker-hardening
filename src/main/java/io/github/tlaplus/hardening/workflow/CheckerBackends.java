@@ -87,6 +87,18 @@ final class CheckerBackends {
 
     private CheckerBackends() {}
 
+    /**
+     * Fails unless this host can run the enabled checkers as configured: the generic checker's
+     * memory limit needs a systemd user manager (ADR 0033 §9). Callers check before they recover or
+     * lock a corpus, so a host that cannot run them fails in seconds.
+     */
+    static void requireRunnable(FuzzTlaConfig config) throws WorkflowException {
+        var workflow = config.workflow();
+        if (workflow.enabledCheckers().contains(CorpusStage.GENERIC)) {
+            GenericCheckerBackend.requireMemoryLimit(workflow.checker(CorpusStage.GENERIC), Path.of("").toAbsolutePath());
+        }
+    }
+
     /** Returns the backend of one checker stage, configured for this invocation. */
     static ToolBackend create(CorpusStage stage, CheckerStageConfig config, Resources resources) {
         var factory = FACTORIES.get(Objects.requireNonNull(stage, "stage"));
