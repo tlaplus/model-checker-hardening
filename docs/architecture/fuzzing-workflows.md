@@ -142,7 +142,8 @@ Manyan. Unlike every other branch, its tool comes from the corpus's `[generic]`
 table rather than from the build: an executable, a command line with placeholders,
 and a compatibility that selects the configuration file FuzzTLA writes (TLC's, or
 `INIT`/`NEXT` with Apalache's invariants and `Liveness`) and how its exit status
-becomes a verdict. It runs one native process per input. A `tlc`-compatible tool
+becomes a verdict. It runs one native process per input, in a systemd user scope
+whose `memory.max` is `[workflow.generic] max_heap_mb` (ADR 0033 §9). A `tlc`-compatible tool
 records the distinct-state count of a passing search, read from TLC's statistics
 line in its output, so the state-count agreement of [ADR 0019][adr-0019] compares it
 with TLC's. It records no other exploration metrics.

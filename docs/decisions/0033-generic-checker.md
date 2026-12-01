@@ -19,6 +19,11 @@ entries and differed on one, a `spec_eval` failure of Manyan where TLC passes.
 The first instance is [Manyan](https://github.com/soasme/manyan), `v0.17.0`
 (`a9ca4f38`).
 
+**Revision: a memory limit per invocation (2026-12-01).** Section 1 had the generic
+checker ignore `max_heap_mb`, so a native tool could take all of the host's memory.
+Section 9 now runs each invocation in a systemd user scope whose `memory.max` is
+`max_heap_mb`, and `0` lifts the limit. Branch: `igor/generic-memory-cap`.
+
 ## Context
 
 FuzzTLA runs three checker branches: `tlc`, `tlcn` and `apalache`
@@ -48,8 +53,9 @@ such tool its own stage would repeat the stage, profile, paths and adapter every
 `CorpusStage.GENERIC` (`metadataName` `generic`) is a checker branch like the others.
 It owns `02gen-{inputs,pass,counterexample,fail,crash}` and `.work/generic-tmp`. A corpus
 runs it when `[workflow] checkers` lists `generic`, for example `["tlc", "generic"]`.
-`[workflow.generic]` takes the usual limits: `max_entries`, `timeout_sec` and
-`workers`. The generic checker ignores `max_heap_mb`.
+`[workflow.generic]` takes the usual limits: `max_entries`, `timeout_sec`,
+`max_heap_mb` and `workers`. For the native tool, `max_heap_mb` is the memory limit of
+each invocation (section 9).
 
 The tool is described by a new top-level table:
 
@@ -252,6 +258,47 @@ generation for the whole corpus while `generic` is in `checkers`:
 consumer of `generator()` sees it. A config rendered from it lists the added categories
 under `ignore`. `errors` (§7) and the two capabilities form `GenericCapabilities`.
 
+### 9. A memory limit per invocation
+
+A native tool has no heap flag, and an input whose state space grows geometrically
+makes it allocate until the host runs out of memory. In `corpus95-manyan`, Manyan grew
+past 14 GB on one entry within a minute under emulation, where TLC stopped at its 2 GB
+heap. On the amd64 host of that campaign, the run stopped twice while Manyan checked
+that entry, the second time right after the check reached its 300 s timeout.
+
+`GenericCheckerBackend` therefore runs every invocation through `MemoryScope`, which
+prefixes the command with
+
+```sh
+systemd-run --user --scope --quiet --collect \
+  -p MemoryMax=<max_heap_mb>M -p MemorySwapMax=0 -p OOMPolicy=continue --
+```
+
+- **No privileges.** The systemd user manager owns `user@UID.service` and has the
+  `memory` controller delegated to it, so it creates the scope for an unprivileged
+  user. FuzzTLA cannot write `memory.max` itself: it runs in the session scope, which
+  root owns.
+- **Same process.** `systemd-run --scope` registers the scope and then executes the
+  command, so `OneShotTool` still terminates the tool itself on timeout or shutdown.
+- **A kill is a crash.** The kernel kills a process that exceeds the limit with
+  `SIGKILL`, and the tool exits with status 137. That status is a crash under both
+  compatibilities and both `errors` modes, and the diagnostic reads
+  `<name> exited with status 137: status 137 is SIGKILL, which the memory limit of N MB
+  sends to a process that exceeds it`. `OOMPolicy=continue` keeps systemd from then
+  stopping the scope, which would send `SIGTERM` to a wrapper script around the tool
+  and turn 137 into 143. `MemorySwapMax=0` keeps the tool from paging instead of
+  failing. `--collect` removes the failed scope.
+- **Checked at startup.** Without a user manager, as on CI runners, in most containers
+  and on macOS, `systemd-run` exits 1 before the tool starts, which is
+  indistinguishable from the tool's own status 1. `fuzztla run` and `fuzztla shrink`
+  therefore start `true` in such a scope before they lock the corpus
+  (`CheckerBackends.requireRunnable`), and stop with a diagnostic that names the remedy,
+  `max_heap_mb = 0`.
+- **`0` lifts the limit.** `CheckerProfile.minimumHeapMegabytes` is 0 for the generic
+  checker and 1 for the JVM checkers, so only `[workflow.generic]` accepts `0`.
+
+The default stays 512 MB, as for TLC.
+
 ## Probe
 
 **Setup.**
@@ -383,6 +430,9 @@ a campaign. Otherwise the aggregator's failures are dominated by these two cause
 - **The database's `verdictPair` view gains `generic` columns,** which bumps the schema
   version. The campaign report and the triager learn the stage.
 - **Corpora become platform-specific** when they run a native tool.
+- **A memory limit needs a systemd user manager (§9).** A host without one runs the
+  generic checker only with `max_heap_mb = 0`, which risks the run on inputs that
+  exhaust memory.
 - **A missing capability (§8) weakens the corpus for every checker,** since TLC and
   Apalache no longer see fairness or the Apalache operators. A corpus that tests those
   needs a separate run without the generic checker.

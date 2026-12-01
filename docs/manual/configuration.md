@@ -96,14 +96,14 @@ as `"Module!Operator"`.
 | `known_defects` | the shipped database | [Known-defect signature](known-defect-signatures.md) files. Matching candidates are quarantined instead of checked. `[]` checks every candidate. |
 | `known_defect_samples` | `100` | Quarantined entries kept per signature. Further matches are only counted. |
 
-### `[workflow.parser]`, `[workflow.tlc]`, `[workflow.tlcn]`, `[workflow.apalache]`
+### `[workflow.parser]`, `[workflow.tlc]`, `[workflow.tlcn]`, `[workflow.apalache]`, `[workflow.generic]`
 
 | Key | Default | Meaning |
 |---|---|---|
 | `max_entries` | `workflow.max_entries` | Maximum entries in the stage's result directories. |
 | `timeout_sec` | `30` | Time limit per input. A slower run is a `crash` with a [timeout diagnostic](timeout-diagnostics.md). |
-| `max_heap_mb` | `512`, Apalache `1024` | Heap of each checker JVM. Not for the parser. |
-| `workers` | TLC `1`, TLC-n `4`, Apalache half the processors | For TLC and TLC-n: TLC worker threads per input. For Apalache: concurrent Apalache processes. Must not exceed `--max-cpus`. |
+| `max_heap_mb` | `512`, Apalache `1024` | Heap of each checker JVM. For the generic checker, the memory limit of each process, `0` for none ([Other model checkers](generic-checker.md#2-initializing-a-corpus)). Not for the parser. |
+| `workers` | TLC `1`, TLC-n `4`, Apalache and generic half the processors | For TLC and TLC-n: TLC worker threads per input. For Apalache and the generic checker: concurrent processes. Must not exceed `--max-cpus`. |
 
 ## `[pbt]`: random inputs
 
