@@ -613,6 +613,7 @@ references = [
   "../findings/TLC/tlc-008.md",
   "../findings/TLC/tlc-009.md",
   "../findings/TLC/tlc-010.md",
+  "../findings/TLC/tlc-025.md",
 ]
 description = "TLC exits with status 0 or error 1000 on an evaluation error inside <> or ~>."
 status = "open"
