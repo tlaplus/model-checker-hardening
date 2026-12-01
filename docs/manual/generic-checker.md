@@ -88,8 +88,19 @@ known_defects = ["../signatures/all-defects.toml", "../signatures/manyan-defects
 
 [workflow.generic]
 timeout_sec = 30
+max_heap_mb = 2048   # memory limit of each invocation; 0 for none
 workers = 4          # concurrent invocations
 ```
+
+`max_heap_mb` limits the memory of each invocation of the checker, which runs in a
+systemd user scope with that `memory.max` and no swap. A checker that exceeds it is
+killed and its result is a crash: `Manyan exited with status 137: status 137 is SIGKILL,
+which the memory limit of 2048 MB sends to a process that exceeds it`. The scope needs no
+root, only the systemd user manager that every login session on a systemd distribution
+runs. Where none runs, such as on CI runners, in most containers and on macOS,
+`fuzztla run` stops at startup and says so. Set `max_heap_mb = 0` there to run the
+checker without a limit, at the risk of an input that exhausts the host's memory
+([ADR 0033](../decisions/0033-generic-checker.md) §9).
 
 Listing `generic` without a `[generic]` table is an error, as is listing it in a corpus
 that links a library through `INSTANCE`.

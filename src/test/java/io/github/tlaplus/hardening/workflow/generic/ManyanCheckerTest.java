@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
 import io.github.tlaplus.hardening.checker.ExplorationCount;
 import io.github.tlaplus.hardening.config.CheckerProfile;
+import io.github.tlaplus.hardening.config.CheckerStageConfig;
 import io.github.tlaplus.hardening.config.TomlConfig;
 import io.github.tlaplus.hardening.corpus.CorpusStage;
 import io.github.tlaplus.hardening.workflow.worker.CheckRequest;
@@ -36,7 +37,10 @@ class ManyanCheckerTest {
     void reportsAPassWithItsStatesAndACounterexample(@TempDir Path directory) throws Exception {
         var checker = TomlConfig.readGeneric(Path.of("generic", "manyan.toml"));
         assumeTrue(Files.isExecutable(checker.executable()), "make manyan-build has not staged Manyan");
-        var backend = new GenericCheckerBackend(CorpusStage.GENERIC, CheckerProfile.GENERIC.defaults(), checker, directory);
+        var defaults = CheckerProfile.GENERIC.defaults();
+        // Uncapped, so the test runs where no systemd user manager does (ADR 0033 §9).
+        var config = new CheckerStageConfig(defaults.maximumEntries(), defaults.timeoutSeconds(), 0, defaults.workers());
+        var backend = new GenericCheckerBackend(CorpusStage.GENERIC, config, checker, directory);
 
         var pass = backend.startWorker().check(new ToolInput(MODULE.formatted(5), CheckRequest.invariant(3)));
         assertEquals(StageOutcome.PASS, pass.outcome());

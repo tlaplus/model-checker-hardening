@@ -226,10 +226,16 @@ public final class TomlConfig {
     private static CheckerStageConfig readChecker(
             CorpusStage stage, Map<String, TomlTable> tables) throws ConfigException {
         var keys = ConfigSchema.checker(stage);
+        var heap = keys.maximumHeapMegabytes().read(tables);
+        var minimum = CheckerProfile.of(stage).minimumHeapMegabytes();
+        if (heap < minimum) {
+            throw new ConfigException(keys.maximumHeapMegabytes().tablePath() + "."
+                    + keys.maximumHeapMegabytes().name() + " must be at least " + minimum);
+        }
         return new CheckerStageConfig(
                 keys.maximumEntries().read(tables),
                 keys.timeoutSeconds().read(tables),
-                keys.maximumHeapMegabytes().read(tables),
+                heap,
                 keys.workers().read(tables));
     }
 

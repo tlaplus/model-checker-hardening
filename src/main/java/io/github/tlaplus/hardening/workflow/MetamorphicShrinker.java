@@ -115,6 +115,7 @@ public final class MetamorphicShrinker {
             throw new WorkflowException("only a metamorphic corpus can be shrunk; this one runs "
                     + technique.encodedName());
         }
+        CheckerBackends.requireRunnable(config);
         var decoders = SpecDecoders.prepare(config, technique);
         try (var lock = corpus.acquireExclusiveLock(); var scratch = corpus.createScratch()) {
             var resources = new CheckerBackends.Resources(maximumCpus, scratch,

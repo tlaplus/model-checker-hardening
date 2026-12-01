@@ -133,7 +133,7 @@ workers = ${APALACHE_WORKERS}
 # max_entries = 1000
 # Wall-clock limit for checking one generated specification.
 timeout_sec = 30
-# Unused: the generic checker is a native process (ADR 0033).
+# Memory limit of each generic checker process, in a systemd user scope; 0 runs it without one (ADR 0033 §9).
 max_heap_mb = 512
 # Number of concurrent invocations of the generic checker, one process each.
 # Initialized to half the available processors, rounded down (at least one).
