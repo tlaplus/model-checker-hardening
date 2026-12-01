@@ -2306,6 +2306,13 @@ for them. <a href="https://github.com/tlaplus/model-checker-hardening/blob/main/
 <a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/manyan/manyan-014.md"><code>manyan-014</code></a> are performance defects.</p>
 <p>Manyan <code>v0.18.0</code> fixes <code>manyan-001</code> to <code>manyan-014</code>, so <code>manyan-literal-subscript</code> is
 closed: it no longer quarantines, and its inputs are checked again for regressions.</p>
+<p><a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/manyan/manyan-015.md"><code>manyan-015</code></a> to
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/manyan/manyan-019.md"><code>manyan-019</code></a>, found with Manyan <code>v0.19.1</code>, have no
+signature. <code>manyan-015</code>, a constant operator applied to a state-level operator argument on the
+left of <code>~&gt;</code>, and <code>manyan-018</code>, a primed tuple or record selection of a function, are shapes
+that no signature has been measured for yet. <code>manyan-016</code>, <code>manyan-017</code> and <code>manyan-019</code>
+depend on run-time values: an evaluation error in a property or in a function value of the
+next state.</p>
 <h2 id="background">Background<a class="headerlink" href="#background" title="Permanent link">&para;</a></h2>
 <p><a href="https://github.com/tlaplus/model-checker-hardening/blob/main/docs/decisions/0006-known-defect-signatures.md">ADR 0006</a> records the design and its
 rationale.</p>
