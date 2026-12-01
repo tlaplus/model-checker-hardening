@@ -61,6 +61,11 @@
 #   crashes of manyan-005 to manyan-008. manyan-010 and manyan-011 have shapes that no
 #   signature has been measured for yet. manyan-013 and manyan-014 are performance defects.
 #   Manyan v0.18.0 fixes all fourteen.
+# - manyan-015 to manyan-019: defects of Manyan v0.19.1 on inputs that SANY and TLC accept, so
+#   a corpus that does not run Manyan must keep them. manyan-015 and manyan-018 are shapes that
+#   no signature has been measured for yet. manyan-016, manyan-017 and manyan-019 depend on
+#   run-time values: an evaluation error in a property or in a function value of the next
+#   state.
 # - apalache-bmc-025: any sequence application with a non-literal index can reach an index past
 #   the end at run time; a signature for it would quarantine most generated modules.
 # - tlc-024: any partial term in a branch of the violating action cuts TLC's trace short, and

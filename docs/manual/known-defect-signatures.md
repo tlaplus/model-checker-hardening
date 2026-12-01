@@ -538,6 +538,14 @@ for them. [`manyan-013`](../../findings/manyan/manyan-013.md) and
 Manyan `v0.18.0` fixes `manyan-001` to `manyan-014`, so `manyan-literal-subscript` is
 closed: it no longer quarantines, and its inputs are checked again for regressions.
 
+[`manyan-015`](../../findings/manyan/manyan-015.md) to
+[`manyan-019`](../../findings/manyan/manyan-019.md), found with Manyan `v0.19.1`, have no
+signature. `manyan-015`, a constant operator applied to a state-level operator argument on the
+left of `~>`, and `manyan-018`, a primed tuple or record selection of a function, are shapes
+that no signature has been measured for yet. `manyan-016`, `manyan-017` and `manyan-019`
+depend on run-time values: an evaluation error in a property or in a function value of the
+next state.
+
 ## Background
 
 [ADR 0006](../decisions/0006-known-defect-signatures.md) records the design and its

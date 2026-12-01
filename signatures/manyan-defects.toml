@@ -18,6 +18,11 @@
 # defects. Manyan v0.18.0 fixes manyan-001 to manyan-014, so the signature is closed: it no
 # longer quarantines, and a corpus checks its inputs again for regressions.
 #
+# manyan-015 to manyan-019, found with Manyan v0.19.1, have no signature. manyan-015, a
+# constant operator applied to a state-level operator argument on the left of ~>, and
+# manyan-018, a primed tuple or record selection of a function, are shapes that no signature
+# has been measured for yet. manyan-016, manyan-017 and manyan-019 depend on run-time values.
+#
 # docs/manual/known-defect-signatures.md describes the format. References are relative to this
 # file.
 
