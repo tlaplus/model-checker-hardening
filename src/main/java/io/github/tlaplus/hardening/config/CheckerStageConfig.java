@@ -20,7 +20,8 @@ public record CheckerStageConfig(
     public CheckerStageConfig {
         Preconditions.requireNonnegative(maximumEntries, "maximumEntries");
         Preconditions.requirePositive(timeoutSeconds, "timeoutSeconds");
-        Preconditions.requirePositive(maximumHeapMegabytes, "maximumHeapMegabytes");
+        // Positive for a JVM checker; CheckerProfile#minimumHeapMegabytes says which checkers take 0.
+        Preconditions.requireNonnegative(maximumHeapMegabytes, "maximumHeapMegabytes");
         Preconditions.requirePositive(workers, "workers");
     }
 }

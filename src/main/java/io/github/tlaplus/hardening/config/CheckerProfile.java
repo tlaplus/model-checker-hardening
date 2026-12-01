@@ -46,10 +46,16 @@ public enum CheckerProfile {
             CorpusStage.GENERIC,
             512,
             Math.max(1, Runtime.getRuntime().availableProcessors() / 2),
-            "Unused: the generic checker is a native process (ADR 0033).",
+            "Memory limit of each generic checker process, in a systemd user scope; 0 runs it without one (ADR 0033 §9).",
             List.of(
                     "Number of concurrent invocations of the generic checker, one process each.",
-                    "Initialized to half the available processors, rounded down (at least one)."));
+                    "Initialized to half the available processors, rounded down (at least one).")) {
+        /** A native process needs no heap; 0 lifts the memory limit where no systemd user manager runs. */
+        @Override
+        public int minimumHeapMegabytes() {
+            return 0;
+        }
+    };
 
     private final CorpusStage stage;
     private final int maximumHeapMegabytes;
@@ -90,6 +96,11 @@ public enum CheckerProfile {
                 CheckerStageConfig.DEFAULT_TIMEOUT_SECONDS,
                 maximumHeapMegabytes,
                 workers);
+    }
+
+    /** Returns the least {@code max_heap_mb} this checker accepts; a JVM needs a positive heap. */
+    public int minimumHeapMegabytes() {
+        return 1;
     }
 
     String heapDocumentation() {

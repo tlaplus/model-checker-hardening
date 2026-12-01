@@ -204,6 +204,25 @@ class TomlConfigTest {
         assertTrue(both.getMessage().contains("{module} or as {ir}, not both"), both.getMessage());
     }
 
+    /** Only the generic checker, a native process, takes max_heap_mb = 0: no memory limit (ADR 0033 §9). */
+    @Test
+    void acceptsAZeroMemoryLimitForTheGenericCheckerAlone(@TempDir Path directory) throws Exception {
+        var defaults = TomlConfig.render(FuzzTlaConfig.defaults());
+        var unlimited = withHeap(defaults, CorpusStage.GENERIC, 0);
+        assertEquals(0, readConfig(directory, unlimited).workflow().checker(CorpusStage.GENERIC).maximumHeapMegabytes());
+
+        var tlc = assertInvalid(directory, withHeap(defaults, CorpusStage.TLC, 0));
+        assertEquals("workflow.tlc.max_heap_mb must be at least 1", tlc.getMessage());
+    }
+
+    /** Sets max_heap_mb in the table of one checker of a rendered configuration. */
+    private static String withHeap(String rendered, CorpusStage stage, int megabytes) {
+        var table = rendered.indexOf("[workflow." + stage.metadataName() + "]\n");
+        var key = rendered.indexOf("\nmax_heap_mb = ", table) + 1;
+        var end = rendered.indexOf('\n', key);
+        return rendered.substring(0, key) + "max_heap_mb = " + megabytes + rendered.substring(end);
+    }
+
     /**
      * errors is optional and "exact" when omitted; "nonzero" compares the exit status alone, which
      * the graph oracle cannot use (ADR 0033 §7).

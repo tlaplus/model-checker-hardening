@@ -45,10 +45,10 @@ class WorkflowConfigTest {
         assertThrows(IllegalArgumentException.class, () -> InputStageConfig.of(-1));
         assertThrows(IllegalArgumentException.class, () -> new ParserStageConfig(1, 0));
         assertThrows(IllegalArgumentException.class, () -> new CheckerStageConfig(1, 0, 512, 1));
-        assertThrows(IllegalArgumentException.class, () -> new CheckerStageConfig(1, 30, 0, 1));
+        assertThrows(IllegalArgumentException.class, () -> new CheckerStageConfig(1, 30, -1, 1));
         assertThrows(IllegalArgumentException.class, () -> new CheckerStageConfig(1, 30, 512, 0));
         assertThrows(IllegalArgumentException.class, () -> new CheckerStageConfig(1, 0, 512, 1));
-        assertThrows(IllegalArgumentException.class, () -> new CheckerStageConfig(1, 30, 0, 1));
+        assertThrows(IllegalArgumentException.class, () -> new CheckerStageConfig(1, 30, -1, 1));
         assertThrows(IllegalArgumentException.class, () -> new CheckerStageConfig(1, 30, 512, 0));
         assertThrows(
                 IllegalArgumentException.class,
