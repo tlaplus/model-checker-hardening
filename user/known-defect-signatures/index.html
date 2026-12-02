@@ -2313,6 +2313,12 @@ left of <code>~&gt;</code>, and <code>manyan-018</code>, a primed tuple or recor
 that no signature has been measured for yet. <code>manyan-016</code>, <code>manyan-017</code> and <code>manyan-019</code>
 depend on run-time values: an evaluation error in a property or in a function value of the
 next state.</p>
+<p><a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/manyan/manyan-020.md"><code>manyan-020</code></a> and
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/manyan/manyan-021.md"><code>manyan-021</code></a>, found with Manyan <code>v0.19.1</code> in
+corpus95-manyan, have no signature either. The function set of <code>manyan-020</code> has an infinite
+domain and a range that is empty only at run time, such as <code>S \ S</code>; a signature for
+<code>[STRING -&gt; T]</code> would also match the inputs that TLC rejects. <code>manyan-021</code> depends on the
+run-time value of a subscript of <code>[A]_v</code> under <code>&lt;&gt;[]</code>.</p>
 <h2 id="background">Background<a class="headerlink" href="#background" title="Permanent link">&para;</a></h2>
 <p><a href="https://github.com/tlaplus/model-checker-hardening/blob/main/docs/decisions/0006-known-defect-signatures.md">ADR 0006</a> records the design and its
 rationale.</p>
