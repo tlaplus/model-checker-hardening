@@ -1,6 +1,6 @@
 # `StageEntryCounts`
 
-`io.github.tlaplus.hardening.corpus` · record · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/669da5c0f31d08965ab1d43b476bd54aa9111c81/src/main/java/io/github/tlaplus/hardening/corpus/StageEntryCounts.java#L10) · module [corpus](../modules/corpus.md)
+`io.github.tlaplus.hardening.corpus` · record · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/e6228c6ef543f6a5b2305d0aaf8862ff3f79a819/src/main/java/io/github/tlaplus/hardening/corpus/StageEntryCounts.java#L10) · module [corpus](../modules/corpus.md)
 
 How many entries one stage has produced under each verdict.
 

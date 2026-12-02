@@ -1,6 +1,6 @@
 # `ParserRouting`
 
-`io.github.tlaplus.hardening.workflow.parser` · class · policy · key · [source](https://github.com/tlaplus/model-checker-hardening/blob/669da5c0f31d08965ab1d43b476bd54aa9111c81/src/main/java/io/github/tlaplus/hardening/workflow/parser/ParserRouting.java#L30) · module [workflow](../modules/workflow.md)
+`io.github.tlaplus.hardening.workflow.parser` · class · policy · key · [source](https://github.com/tlaplus/model-checker-hardening/blob/e6228c6ef543f6a5b2305d0aaf8862ff3f79a819/src/main/java/io/github/tlaplus/hardening/workflow/parser/ParserRouting.java#L30) · module [workflow](../modules/workflow.md)
 
 Routes parser results.
 
