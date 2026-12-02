@@ -1,10 +1,10 @@
 # `GenericPlaceholder`
 
-`io.github.tlaplus.hardening.config` · enum · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/5d81e3edd4fe0085f2c4db34809f1b73ae91d77c/src/main/java/io/github/tlaplus/hardening/config/GenericPlaceholder.java#L16) · module [config](../modules/config.md)
+`io.github.tlaplus.hardening.config` · enum · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/26cae06e7aed67cf4e7337b9b3cf15500fe6e75c/src/main/java/io/github/tlaplus/hardening/config/GenericPlaceholder.java#L16) · module [config](../modules/config.md)
 
 A placeholder in `[generic] arguments` (ADR 0033 §3), written `{name}`.
 
-**Decisions:** [ADR 0033: A generic checker for TLC- and Apalache-compatible tools](https://github.com/tlaplus/model-checker-hardening/blob/5d81e3edd4fe0085f2c4db34809f1b73ae91d77c/docs/decisions/0033-generic-checker.md)
+**Decisions:** [ADR 0033: A generic checker for TLC- and Apalache-compatible tools](https://github.com/tlaplus/model-checker-hardening/blob/26cae06e7aed67cf4e7337b9b3cf15500fe6e75c/docs/decisions/0033-generic-checker.md)
 
 ```mermaid
 classDiagram

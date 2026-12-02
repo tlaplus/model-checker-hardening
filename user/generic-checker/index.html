@@ -1382,7 +1382,7 @@ Apalache. FuzzTLA compares its verdicts with those of the other checkers in the 
 The checker is called <code>generic</code> in the checker list and the corpus, and it is described
 by the <code>[generic]</code> table of <code>config.toml</code>.</p>
 <h2 id="1-building-a-checker">1. Building a checker<a class="headerlink" href="#1-building-a-checker" title="Permanent link">&para;</a></h2>
-<p>The repository builds two checkers at pinned revisions:</p>
+<p>The repository builds three checkers at pinned revisions:</p>
 <table>
 <thead>
 <tr>
@@ -1405,13 +1405,18 @@ by the <code>[generic]</code> table of <code>config.toml</code>.</p>
 <td><code>TLA_RS_REV</code></td>
 <td>cargo</td>
 </tr>
+<tr>
+<td><a href="https://github.com/mattzcarey/everystate">everystate</a>, in Rust</td>
+<td><code>make everystate-build</code></td>
+<td><code>EVERYSTATE_REV</code></td>
+<td>cargo</td>
+</tr>
 </tbody>
 </table>
 <p>Each binary is staged as <code>target/checkers/&lt;checker&gt;-&lt;rev12&gt;</code>. To build another
 revision, pass the variable, as in <code>make manyan-build MANYAN_REV=&lt;sha-or-tag&gt;</code>.</p>
 <h2 id="2-initializing-a-corpus">2. Initializing a corpus<a class="headerlink" href="#2-initializing-a-corpus" title="Permanent link">&para;</a></h2>
-<p>A file with a <code>[generic]</code> table describes the checker. The repository ships two, for
-Manyan:</p>
+<p>A file with a <code>[generic]</code> table describes the checker. The repository ships these:</p>
 <table>
 <thead>
 <tr>
@@ -1431,6 +1436,10 @@ Manyan:</p>
 <tr>
 <td><code>generic/tla-rs.toml</code></td>
 <td>tla-rs with TLC, by exit status alone</td>
+</tr>
+<tr>
+<td><code>generic/everystate.toml</code></td>
+<td>everystate with TLC</td>
 </tr>
 </tbody>
 </table>
