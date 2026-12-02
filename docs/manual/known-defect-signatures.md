@@ -546,6 +546,13 @@ that no signature has been measured for yet. `manyan-016`, `manyan-017` and `man
 depend on run-time values: an evaluation error in a property or in a function value of the
 next state.
 
+[`manyan-020`](../../findings/manyan/manyan-020.md) and
+[`manyan-021`](../../findings/manyan/manyan-021.md), found with Manyan `v0.19.1` in
+corpus95-manyan, have no signature either. The function set of `manyan-020` has an infinite
+domain and a range that is empty only at run time, such as `S \ S`; a signature for
+`[STRING -> T]` would also match the inputs that TLC rejects. `manyan-021` depends on the
+run-time value of a subscript of `[A]_v` under `<>[]`.
+
 ## Background
 
 [ADR 0006](../decisions/0006-known-defect-signatures.md) records the design and its
