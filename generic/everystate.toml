@@ -1,0 +1,18 @@
+# everystate, compared with TLC as the generic checker (ADR 0033). Build it, then name this file
+# at init:
+#
+#   make everystate-build
+#   ./bin/fuzztla init --how=pbt --corpus corpus-everystate --generic generic/everystate.toml
+#
+# everystate follows TLC's command line, configuration file, exit statuses and statistics line,
+# and it parses the bundled Apalache.tla and Variants.tla, so the template keeps the defaults of
+# errors, fairness and apalache.
+#
+# init copies the executable into the corpus's tools/. The executable is relative to this file;
+# keep its revision in step with EVERYSTATE_REV in the Makefile.
+
+[generic]
+name = "everystate"
+compatibility = "tlc"
+executable = "../target/checkers/everystate-d29a5f40b0c0"
+arguments = ["-workers", "1", "-deadlock", "-config", "{config}", "{module}"]

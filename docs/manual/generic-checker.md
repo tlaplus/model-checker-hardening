@@ -11,26 +11,27 @@ by the `[generic]` table of `config.toml`.
 
 ## 1. Building a checker
 
-The repository builds two checkers at pinned revisions:
+The repository builds three checkers at pinned revisions:
 
 | checker | target | revision variable | needs |
 | --- | --- | --- | --- |
 | [Manyan](https://github.com/soasme/manyan), in C | `make manyan-build` | `MANYAN_REV` | a C11 compiler |
 | [tla-rs](https://github.com/fabracht/tla-rs), in Rust | `make tla-rs-build` | `TLA_RS_REV` | cargo |
+| [everystate](https://github.com/mattzcarey/everystate), in Rust | `make everystate-build` | `EVERYSTATE_REV` | cargo |
 
 Each binary is staged as `target/checkers/<checker>-<rev12>`. To build another
 revision, pass the variable, as in `make manyan-build MANYAN_REV=<sha-or-tag>`.
 
 ## 2. Initializing a corpus
 
-A file with a `[generic]` table describes the checker. The repository ships two, for
-Manyan:
+A file with a `[generic]` table describes the checker. The repository ships these:
 
 | file | compares |
 | --- | --- |
 | `generic/manyan.toml` | Manyan with TLC |
 | `generic/manyan-symbolic.toml` | Manyan's bounded mode with Apalache |
 | `generic/tla-rs.toml` | tla-rs with TLC, by exit status alone |
+| `generic/everystate.toml` | everystate with TLC |
 
 Name one at `init`:
 
