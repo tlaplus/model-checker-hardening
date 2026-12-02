@@ -22,6 +22,7 @@
 # constant operator applied to a state-level operator argument on the left of ~>, and
 # manyan-018, a primed tuple or record selection of a function, are shapes that no signature
 # has been measured for yet. manyan-016, manyan-017 and manyan-019 depend on run-time values.
+# Manyan v0.20.3 fixes manyan-015 to manyan-019.
 #
 # manyan-020 and manyan-021, found with Manyan v0.19.1 in corpus95-manyan, have no signature
 # either. manyan-020, a function set over an infinite domain, has an empty range only at run

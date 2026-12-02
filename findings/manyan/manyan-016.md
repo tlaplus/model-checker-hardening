@@ -1,5 +1,5 @@
 ---
-state: open
+state: closed
 labels: [manyan]
 ---
 
@@ -25,6 +25,9 @@ ran an x86-64 build of the same revision. It reproduces on soasme/manyan
 TLC `40a7882` (tlaplus/tlaplus `40a7882d69f4d99c29b431d53345417a17812625`, tla2tools
 2026-11-28) on OpenJDK 25.0.5.1. Apalache (`0.63.0`, `67b8ec69`) is not involved. FuzzTLA
 `eac7b85c`.
+
+Fixed in [Manyan v0.20.3](https://github.com/soasme/manyan/releases/tag/v0.20.3), by
+`f62184c`.
 
 ## Reproduction
 
@@ -117,3 +120,21 @@ error instead of TLC's invariant violation on 3 entries. In `64d8b482` the prope
 In `d2177f6c` and `d127c67c` it is `<>(FALSE /\ [](E))` and `<>(FALSE => <>[]<>(E))` with a
 failing `E`. Without the invariant, TLC and Manyan agree on all three. The defect turns a
 safety counterexample into an error, so a user loses the trace that explains the violation.
+
+## Resolution
+
+Manyan fixed this in
+[`f62184c`](https://github.com/soasme/manyan/commit/f62184c78dbecb42309ff33686c3a6c1f2c5d845),
+"Fix model-checker-hardening issues manyan-015 through manyan-019", released in
+[Manyan v0.20.3](https://github.com/soasme/manyan/releases/tag/v0.20.3) (soasme/manyan
+`928f503ae8beb2b25ea358d7ba9e70a8fcf62954`, 2026-12-02), which `main` pins. Its parent
+`8b29a2a` fails the reproduction and `f62184c` passes it; both were built with `make
+manyan-build`.
+
+Rechecked on 2026-12-02 with `v0.20.3` against TLC `40a7882`: the reproduction and every
+variant row give TLC's exit status. FuzzTLA `faacb462`.
+
+The corpus95-manyan report records a related check-order case that this fix does not
+change and that is not this defect: with `Prop == WF_x(1 \div x = 1) => b` and an invariant
+violated by the initial state, Manyan reports the `\div` error and TLC the invariant. Without
+the invariant both tools report the error.

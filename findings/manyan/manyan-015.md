@@ -1,5 +1,5 @@
 ---
-state: open
+state: closed
 labels: [manyan]
 ---
 
@@ -27,6 +27,9 @@ ran an x86-64 build of the same revision. It reproduces on soasme/manyan
 TLC `40a7882` (tlaplus/tlaplus `40a7882d69f4d99c29b431d53345417a17812625`, tla2tools
 2026-11-28) on OpenJDK 25.0.5.1. Apalache (`0.63.0`, `67b8ec69`) is not involved. FuzzTLA
 `eac7b85c`.
+
+Fixed in [Manyan v0.20.3](https://github.com/soasme/manyan/releases/tag/v0.20.3), by
+`f62184c`.
 
 ## Reproduction
 
@@ -105,3 +108,16 @@ evaluation error in the invariant for 2. The rejection hides the property check 
 of the run. Only the level of an application whose operator ignores an operator argument is
 affected; such operators are rare outside generated specifications, but a higher-order
 operator whose body does not use one of its arguments behaves alike.
+
+## Resolution
+
+Manyan fixed this in
+[`f62184c`](https://github.com/soasme/manyan/commit/f62184c78dbecb42309ff33686c3a6c1f2c5d845),
+"Fix model-checker-hardening issues manyan-015 through manyan-019", released in
+[Manyan v0.20.3](https://github.com/soasme/manyan/releases/tag/v0.20.3) (soasme/manyan
+`928f503ae8beb2b25ea358d7ba9e70a8fcf62954`, 2026-12-02), which `main` pins. Its parent
+`8b29a2a` fails the reproduction and `f62184c` passes it; both were built with `make
+manyan-build`.
+
+Rechecked on 2026-12-02 with `v0.20.3` against TLC `40a7882`: the reproduction and every
+variant row give TLC's exit status. FuzzTLA `faacb462`.

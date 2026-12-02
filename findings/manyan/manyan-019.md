@@ -1,5 +1,5 @@
 ---
-state: open
+state: closed
 labels: [manyan]
 ---
 
@@ -24,6 +24,9 @@ ran an x86-64 build of the same revision. It reproduces on soasme/manyan
 TLC `40a7882` (tlaplus/tlaplus `40a7882d69f4d99c29b431d53345417a17812625`, tla2tools
 2026-11-28) on OpenJDK 25.0.5.1. Apalache (`0.63.0`, `67b8ec69`) is not involved. FuzzTLA
 `eac7b85c`.
+
+Fixed in [Manyan v0.20.3](https://github.com/soasme/manyan/releases/tag/v0.20.3), by
+`f62184c`.
 
 ## Reproduction
 
@@ -96,3 +99,22 @@ crashed and TLC did not are this error, such as `3744e779` (`Tail`), `8d761890` 
 `fdfcba42` (an overflow of `7^343`). The function values come from the `Variants` module
 operators that the generator uses. The generic stage records these entries as Manyan
 crashes, so they look like new Manyan defects.
+
+## Resolution
+
+Manyan fixed this in
+[`f62184c`](https://github.com/soasme/manyan/commit/f62184c78dbecb42309ff33686c3a6c1f2c5d845),
+"Fix model-checker-hardening issues manyan-015 through manyan-019", released in
+[Manyan v0.20.3](https://github.com/soasme/manyan/releases/tag/v0.20.3) (soasme/manyan
+`928f503ae8beb2b25ea358d7ba9e70a8fcf62954`, 2026-12-02), which `main` pins. Its parent
+`8b29a2a` fails the reproduction and `f62184c` passes it; both were built with `make
+manyan-build`.
+
+Rechecked on 2026-12-02 with `v0.20.3` against TLC `40a7882`: the reproduction and every
+variant row give TLC's exit status. FuzzTLA `faacb462`.
+
+corpus95-manyan holds 5 entries that still exit 255 on `v0.20.3` where TLC exits 75 with the
+same error: 3 with "unable to fingerprint" (`059d5d80`, `dd870b5e`, `e0f99af1`) and 2 that
+exit 255 only when the configuration checks a `PROPERTY` (`707bee93`, `888ee826`). None
+reduced to a module of the shapes above, all of which `v0.20.3` passes; see
+[the corpus95-manyan report](../../docs/reports/corpus95-manyan-pbt.md), §1.2.
