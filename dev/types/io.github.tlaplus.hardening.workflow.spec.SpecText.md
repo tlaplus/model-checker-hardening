@@ -1,6 +1,6 @@
 # `SpecText`
 
-`io.github.tlaplus.hardening.workflow.spec` · class · codec · key · [source](https://github.com/tlaplus/model-checker-hardening/blob/faacb4627c72ec14ea8a6b022a6b62ac07e68e16/src/main/java/io/github/tlaplus/hardening/workflow/spec/SpecText.java#L18) · module [workflow](../modules/workflow.md)
+`io.github.tlaplus.hardening.workflow.spec` · class · codec · key · [source](https://github.com/tlaplus/model-checker-hardening/blob/5d81e3edd4fe0085f2c4db34809f1b73ae91d77c/src/main/java/io/github/tlaplus/hardening/workflow/spec/SpecText.java#L18) · module [workflow](../modules/workflow.md)
 
 Renders an assembled module as the TLA+ source that the parser and TLC consume.
 
