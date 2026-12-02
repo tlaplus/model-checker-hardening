@@ -9,6 +9,7 @@ HARDENING_REPO ?= https://github.com/tlaplus/model-checker-hardening
 APALACHE_REPO ?= https://github.com/apalache-mc/apalache
 MANYAN_REPO ?= https://github.com/soasme/manyan
 TLA_RS_REPO ?= https://github.com/fabracht/tla-rs
+EVERYSTATE_REPO ?= https://github.com/mattzcarey/everystate
 # Earlier checker JARs for `fuzztla init --tool` (ADR 0032); `make clean` removes them.
 CHECKERS_DIR ?= target/checkers
 # A release tag of the tlc-build workflow, tlc-YYYYMMDD-<sha12>.
@@ -19,9 +20,11 @@ APALACHE_VERSION ?=
 MANYAN_REV ?= 928f503ae8beb2b25ea358d7ba9e70a8fcf62954
 # The tla-rs revision that tla-rs-build builds (ADR 0033 §7): a commit or a tag. v0.24.11.
 TLA_RS_REV ?= 9438572f8278df75427460597ca48b0e0026684c
+# The everystate revision that everystate-build builds (ADR 0033): a commit or a tag. v0.4.6.
+EVERYSTATE_REV ?= d29a5f40b0c0f05a664d0fda877342ef8fb05564
 
 .PHONY: compile test package verify run clean proofs community-modules tlc-build apalache-release \
-	manyan-build tla-rs-build architecture user-manual
+	manyan-build tla-rs-build everystate-build architecture user-manual
 
 compile:
 	$(MVN) compile
@@ -139,3 +142,18 @@ tla-rs-build:
 	binary=$(CHECKERS_DIR)/tla-rs-$$(printf %.12s $$rev); \
 	cp $$src/target/release/tla $$binary; \
 	echo "tla-rs $$rev in $$binary"
+
+# Builds everystate at EVERYSTATE_REV from a clone in $(CHECKERS_DIR)/everystate-src, as
+# $(CHECKERS_DIR)/everystate-<rev12>, for the generic checker (ADR 0033). Needs git and cargo.
+everystate-build:
+	@set -eu; \
+	src=$(CHECKERS_DIR)/everystate-src; \
+	mkdir -p $(CHECKERS_DIR); \
+	test -d $$src/.git || git clone -q $(EVERYSTATE_REPO) $$src; \
+	git -C $$src fetch -q --tags origin; \
+	git -C $$src checkout -q --detach $(EVERYSTATE_REV); \
+	rev=$$(git -C $$src rev-parse HEAD); \
+	cargo build --release --locked --bin everystate --manifest-path $$src/Cargo.toml; \
+	binary=$(CHECKERS_DIR)/everystate-$$(printf %.12s $$rev); \
+	cp $$src/target/release/everystate $$binary; \
+	echo "everystate $$rev in $$binary"
