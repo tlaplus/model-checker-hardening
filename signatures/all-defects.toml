@@ -66,6 +66,10 @@
 #   no signature has been measured for yet. manyan-016, manyan-017 and manyan-019 depend on
 #   run-time values: an evaluation error in a property or in a function value of the next
 #   state.
+# - manyan-020 and manyan-021: defects of Manyan v0.19.1, kept by a corpus that does not run
+#   Manyan for the same reason. manyan-020, a function set with an empty range over an infinite
+#   domain, has an empty range only at run time in generated code. manyan-021 depends on the
+#   run-time value of a subscript under <>[].
 # - apalache-bmc-025: any sequence application with a non-literal index can reach an index past
 #   the end at run time; a signature for it would quarantine most generated modules.
 # - tlc-024: any partial term in a branch of the violating action cuts TLC's trace short, and
