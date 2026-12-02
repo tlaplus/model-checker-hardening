@@ -545,6 +545,7 @@ left of `~>`, and `manyan-018`, a primed tuple or record selection of a function
 that no signature has been measured for yet. `manyan-016`, `manyan-017` and `manyan-019`
 depend on run-time values: an evaluation error in a property or in a function value of the
 next state.
+Manyan `v0.20.3` fixes all five.
 
 [`manyan-020`](../../findings/manyan/manyan-020.md) and
 [`manyan-021`](../../findings/manyan/manyan-021.md), found with Manyan `v0.19.1` in

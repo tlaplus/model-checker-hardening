@@ -65,7 +65,7 @@
 #   a corpus that does not run Manyan must keep them. manyan-015 and manyan-018 are shapes that
 #   no signature has been measured for yet. manyan-016, manyan-017 and manyan-019 depend on
 #   run-time values: an evaluation error in a property or in a function value of the next
-#   state.
+#   state. Manyan v0.20.3 fixes all five.
 # - manyan-020 and manyan-021: defects of Manyan v0.19.1, kept by a corpus that does not run
 #   Manyan for the same reason. manyan-020, a function set with an empty range over an infinite
 #   domain, has an empty range only at run time in generated code. manyan-021 depends on the
