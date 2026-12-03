@@ -1,0 +1,112 @@
+---
+state: open
+labels: [warpspec]
+---
+
+# WarpSpec keeps the domain of a tuple or record from Init and stops when Next changes it
+
+## Summary
+
+Without a `TypeOK` conjunct of the form `x \in S`, WarpSpec infers the encoding of a variable
+from the values `Init` gives it, and reports the type as "inferred from Init and widened from
+Next". The widening adds the atoms that `Next` produces to the universes of the type, but the
+domain of a tuple or record stays the one of `Init`. When `Next` assigns a tuple of another
+length or a record with other fields, the successor does not fit the encoding, and WarpSpec
+stops with "Encoding overflow" and exit 75. TLC checks these specifications without error.
+Exit 75 is TLC's status for an evaluation error, so a caller that follows the TLC
+compatibility that WarpSpec claims reads a failure of the specification.
+
+The hint that WarpSpec prints names only integer ranges ("an integer outgrew its inferred
+range: bound it in TypeOK or rerun with a larger --int-bits"). `--int-bits 32` does not help.
+A `TypeOK` such as `x \in Seq(Nat)` does, and so does an empty tuple in `Init`, which WarpSpec
+types as a sequence. Next's values reach the inferred type through the `extra` universes of
+`compile` in `gen/src/main.rs`, which hold atoms, not shapes.
+
+Observed with WarpSpec `6ba9097` (praveenperera/warpspec
+`6ba9097e5be6f13ccf717d711c2acc7022a17bef`, 2026-12-03), built with cargo 1.99.1 by
+`make warpspec-build` on aarch64 Linux; corpus98-warpspec ran an x86-64 build of the same
+revision. It reproduces on praveenperera/warpspec `0fe8c526abf33be6f874c0d407ff142f2ca218fb`
+(2026-12-03, the head of the default branch), which names the action and prints the trace. The
+reference is TLC `faafd17` (tlaplus/tlaplus `faafd1753ce53f89ea378419a697cfd2c905f3b7`,
+tla2tools 2026-12-01) on OpenJDK 25.0.5.1. Apalache (`0.63.0`, `67b8ec69`) is not involved.
+FuzzTLA `96d57053`.
+
+## Reproduction
+
+`TupleLength.tla`:
+
+```tla
+---- MODULE TupleLength ----
+EXTENDS Integers, Sequences
+VARIABLE x
+Init == x = <<TRUE, FALSE>>
+Next == x' = <<TRUE, FALSE, FALSE>>
+Spec == Init /\ [][Next]_x
+Inv == TRUE
+====
+```
+
+`TupleLength.cfg`:
+
+```text
+SPECIFICATION Spec
+INVARIANT Inv
+```
+
+```sh
+warpspec check --cpu --threads 1 TupleLength.tla TupleLength.cfg
+```
+
+WarpSpec `0fe8c52` exits 75:
+
+```text
+warpspec: note: x: type inferred from Init and widened from Next ([2 keys -> BOOLEAN])
+warpspec 0.1.0: checking TupleLength.tla with TupleLength.cfg on the CPU (1 thread) with the Cranelift JIT
+Error: Encoding overflow computing a successor of state 1 with action Next.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+x = <<TRUE, FALSE>>
+hint: if TLC accepts the spec, an integer outgrew its inferred range: bound it in TypeOK or rerun with a larger --int-bits
+```
+
+WarpSpec `6ba9097` exits 75 with "Encoding overflow: a successor holds a value outside the
+state encoding, or evaluating an action failed." `java -cp tla2tools.jar tlc2.TLC -workers 1
+-deadlock -config TupleLength.cfg TupleLength` exits 0 with `Model checking completed. No
+error has been found.` after 2 distinct states.
+
+### Variants
+
+Each row replaces `Init`, `Next` and `Inv` in the module above. Both WarpSpec revisions give
+the same exit status on every row.
+
+| `Init` | `Next` | `Inv` | TLC | WarpSpec |
+| --- | --- | --- | --- | --- |
+| `x = <<1, 2>>` | `x' = <<1, 2, 3>>` | `TRUE` | exit 0 | exit 75 |
+| `x = <<1, 2>>` | `x' = <<1>>` | `TRUE` | exit 0 | exit 75 |
+| `x = <<1>>` | `x' = <<>>` | `TRUE` | exit 0 | exit 75 |
+| `x = [a \|-> 1]` | `x' = [a \|-> 1, b \|-> 2]` | `TRUE` | exit 0 | exit 75 |
+| `x = <<1, 2>>` | `x' = Append(x, 3)` | `Len(x) <= 3` | exit 12, `Inv` violated | exit 75 |
+| `x = <<1, 2>>` | `x' = <<3, 4>>` | `TRUE` | exit 0 | exit 0 |
+| `x = <<>>` | `x' = <<1>>` | `TRUE` | exit 0 | exit 0 |
+| `x = {1}` | `x' = {1, 2}` | `TRUE` | exit 0 | exit 0 |
+| `x = <<1, 2>>` | `x' = <<1, 2, 3>>` | `x \in Seq(Nat)` | exit 0 | exit 0 |
+
+In the `Append` row, TLC reports a violation that WarpSpec does not reach.
+
+## Expected behavior
+
+WarpSpec should widen the domain of a tuple or record by the values that `Next` assigns, as it
+widens the universes of atoms, or encode a tuple whose length changes as a sequence. Where it
+cannot, it should refuse the specification with its refusal status, exit 1, and name the
+variable, rather than exit 75 after the search has started.
+
+## Impact
+
+In corpus98-warpspec, a 100,000-entry pbt campaign of TLC against WarpSpec, WarpSpec failed
+on 429 entries that TLC passed and on 92 on which TLC reported a counterexample. A rerun of
+120 of the 429 and all 92 showed the encoding overflow on all but 3, which are a difference
+in check order. Of the 256 overflowing entries rerun with `--int-bits 32`, none passed. For
+30 of them, such as `7097f820` and `40da8d6b`, a `TypeOK` listing the values TLC reaches made
+WarpSpec pass with TLC's number of distinct states. On the 92 entries, WarpSpec hides a
+counterexample behind the overflow. The defect affects any specification without a `TypeOK`
+whose tuples or records change shape, a common pattern for queues and messages.

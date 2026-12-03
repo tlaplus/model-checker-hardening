@@ -564,6 +564,15 @@ been measured for. `everystate-002` and `everystate-003` depend on run-time valu
 evaluation error in the consequent of `[]P ~> Q` or in `A` of `<<A>>_v`. `everystate-004` is the
 exit status of every evaluation error.
 
+### 7.5. WarpSpec
+
+[`warpspec-001`](../../findings/warpspec/warpspec-001.md) and
+[`warpspec-002`](../../findings/warpspec/warpspec-002.md), found with WarpSpec `6ba9097` in
+corpus98-warpspec, have no signature, and no WarpSpec database exists yet. `warpspec-001`
+needs `Tail` or `SubSeq` of a constant sequence outside its domain, which generated code reaches
+only through values that are known at evaluation time. `warpspec-002` depends on the run-time
+shape of a variable's values: a tuple or record whose domain `Next` changes.
+
 ## Background
 
 [ADR 0006](../decisions/0006-known-defect-signatures.md) records the design and its

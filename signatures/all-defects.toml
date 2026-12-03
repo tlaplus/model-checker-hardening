@@ -76,6 +76,11 @@
 #   everystate-002 and everystate-003 depend on run-time values: an evaluation error in a
 #   property's consequent or in A of <<A>>_v. everystate-004 is the exit status of any
 #   evaluation error.
+# - warpspec-001 and warpspec-002: defects of WarpSpec 6ba9097 on inputs that SANY and TLC
+#   accept, so a corpus that does not run WarpSpec must keep them. warpspec-001, Tail or SubSeq
+#   of a constant sequence outside its domain, needs an empty or short sequence only at
+#   evaluation time in generated code. warpspec-002 depends on the run-time shape of a
+#   variable's values: a tuple or record whose domain Next changes.
 # - lazy-function-constructor: TLC and everystate defer different subexpressions; any function
 #   constructor or variant whose body fails at run time can trigger it.
 # - apalache-bmc-025: any sequence application with a non-literal index can reach an index past
