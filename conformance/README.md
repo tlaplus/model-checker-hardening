@@ -1658,6 +1658,31 @@ passes and everystate fails on an undefined subexpression, and 37 where TLC fail
 everystate passes, were not reduced. Defects of everystate are in
 [`findings/everystate`](../findings/everystate/).
 
+## WarpSpec
+
+[WarpSpec](https://github.com/praveenperera/warpspec) runs as the generic checker
+([ADR 0033](../docs/decisions/0033-generic-checker.md)) and is compared with TLC alone.
+corpus98-warpspec (`6ba9097`, TLC `faafd17`) adds no document; the report is
+[corpus98-warpspec](../docs/reports/corpus98-warpspec-pbt.md). These rows of existing documents
+explain its aggregator deviations:
+
+| Deviations (of 4,863) | TLC | WarpSpec | Short title | Assessment |
+|---:|---|---|---|---|
+| 3,614 | 🔴 Fail | 🟢 Counterexample | [Constant-level `FALSE` invariant](constant-false-invariant.md) | Restriction of TLC |
+| 484 | 🔴 Fail | 🟢 Counterexample | [Constant property that TLC rejects](constant-property-tlc-rejects.md) | Restriction of TLC |
+| 4 | 🔴 Fail | 🟢 Pass | [Constant property that TLC rejects](constant-property-tlc-rejects.md) | Restriction of TLC |
+| 102 | 🔴 Fail | 🟢 Counterexample | [Integer outside TLC's supported range](integer-outside-tlc-range.md#warpspec) | Value range |
+| 68 | 🔴 Fail | 🟢 Pass | [Integer outside TLC's supported range](integer-outside-tlc-range.md#warpspec) | Value range |
+| 2 | 🔴 Fail | 🟢 Counterexample | [Finite set containing an infinite set](finite-set-containing-infinite-set.md) | Representation limit |
+
+The other 589 deviations are not conformance differences. On 521, TLC passed or found a
+counterexample and WarpSpec failed; a rerun of 212 of them found the encoding overflow of
+[`warpspec-002`](../findings/warpspec/warpspec-002.md) on 209 and a difference in check order
+on 3. Seven are [`warpspec-001`](../findings/warpspec/warpspec-001.md). On the remaining 61,
+TLC stopped on an evaluation error and WarpSpec reached a violation first, in another initial
+state or successor, or TLC reported the violation together with the error. Defects of
+WarpSpec are in [`findings/warpspec`](../findings/warpspec/).
+
 ## Reproducing a corpus entry
 
 `fuzztla print` renders an entry with the generator settings it is given, so

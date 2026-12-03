@@ -1,0 +1,116 @@
+---
+state: open
+labels: [warpspec]
+---
+
+# WarpSpec evaluates `Tail` and `SubSeq` of constant sequences outside their domain
+
+## Summary
+
+When the argument of `Tail` or `SubSeq` is a constant sequence, WarpSpec evaluates it while
+it generates the model, and there it does not check the domain: `Tail(<<>>)` is `<<>>`, and
+`SubSeq(s, m, n)` keeps the elements of `s` between `m` and `n` that exist. In TLA+ both
+expressions are undefined, and TLC stops with an evaluation error and exit 75 ("Attempted to
+apply Tail to the empty sequence", "The second argument of SubSeq must be in the domain of its
+first argument"). By the definition in `Sequences`, `SubSeq(<<1>>, 1, 3)` has length 3, but
+WarpSpec gives it length 1. WarpSpec therefore passes specifications that TLC rejects, and
+reports violations of invariants that are undefined.
+
+The run-time evaluator checks the domain: with `x = <<>>`, `Tail(x)` and `SubSeq(x, 1, 2)` in
+an invariant stop WarpSpec with exit 76, as TLC does. `Head(<<>>)` is checked while generating
+the model, and WarpSpec refuses it with exit 1. The two unchecked cases are in
+`gen/src/stage.rs` of warpspec `0fe8c52` (lines 6654 and 6685; 5124 and 5155 in `6ba9097`): for
+a value that is not a symbolic sequence, `Tail` skips the first element of the value's graph,
+and `SubSeq` skips `m - 1` elements and takes `n - m + 1`, without comparing `m` and `n` with
+the length.
+
+Observed with WarpSpec `6ba9097` (praveenperera/warpspec
+`6ba9097e5be6f13ccf717d711c2acc7022a17bef`, 2026-12-03), built with cargo 1.99.1 by
+`make warpspec-build` on aarch64 Linux; corpus98-warpspec ran an x86-64 build of the same
+revision. It reproduces on praveenperera/warpspec `0fe8c526abf33be6f874c0d407ff142f2ca218fb`
+(2026-12-03, the head of the default branch). The reference is TLC `faafd17`
+(tlaplus/tlaplus `faafd1753ce53f89ea378419a697cfd2c905f3b7`, tla2tools 2026-12-01) on OpenJDK
+25.0.5.1. Apalache (`0.63.0`, `67b8ec69`) is not involved. FuzzTLA `96d57053`.
+
+## Reproduction
+
+`ConstantTail.tla`:
+
+```tla
+---- MODULE ConstantTail ----
+EXTENDS Integers, Sequences
+VARIABLE x
+Init == x = 0
+Next == UNCHANGED x
+Spec == Init /\ [][Next]_x
+Inv == Tail(<<>>) = <<>>
+====
+```
+
+`ConstantTail.cfg`:
+
+```text
+SPECIFICATION Spec
+INVARIANT Inv
+```
+
+```sh
+warpspec check --cpu --threads 1 ConstantTail.tla ConstantTail.cfg
+```
+
+WarpSpec exits 0:
+
+```text
+warpspec 0.1.0: checking ConstantTail.tla with ConstantTail.cfg on the CPU (1 thread) with the Cranelift JIT
+Model checking completed. No error has been found.
+2 states generated, 1 distinct states found, 0 states left on queue.
+```
+
+`java -cp tla2tools.jar tlc2.TLC -workers 1 -deadlock -config ConstantTail.cfg ConstantTail`
+exits 75:
+
+```text
+Error: Attempted to apply Tail to the empty sequence.
+Error: The error occurred when TLC was evaluating the nested
+expressions at the following positions:
+0. Line 4, column 9 to line 4, column 13 in ConstantTail
+1. Line 7, column 8 to line 7, column 24 in ConstantTail
+```
+
+### Variants
+
+Each row replaces one definition of the module above. Both WarpSpec revisions give the same
+result on every row.
+
+| Definition | TLC | WarpSpec |
+| --- | --- | --- |
+| `Inv == Tail(<<>>) = <<>>` | exit 75, `Tail` error | exit 0 |
+| `Inv == Tail(<<>>) # <<>>` | exit 75, `Tail` error | exit 12, invariant violated by the initial state |
+| `Inv == Len(SubSeq(<<>>, 1, 1)) = 0` | exit 75, `SubSeq` error | exit 0 |
+| `Inv == Len(SubSeq(<<1>>, 1, 3)) = 1` | exit 75, `SubSeq` error | exit 0 |
+| `Inv == SubSeq(<<1, 2>>, 0, 1) = <<>>` | exit 75, `SubSeq` error | exit 0 |
+| `Inv == SubSeq(<<1, 2>>, -1, 1) = <<>>` | exit 75, `SubSeq` error | exit 0 |
+| `Init == x = Tail(<<>>)` | exit 75, `Tail` error | exit 0 |
+| `Next == \E p \in {Tail(<<>>)} : x' = 1` | exit 255, `Tail` error | exit 0 |
+| `Inv == Head(<<>>) = 0` | exit 75, `Head` error | exit 1, refused: "Head of <<>>" |
+| `Init == x \in {<<>>, <<1>>}`, `Inv == Len(Tail(x)) = 0` | exit 75, `Tail` error | exit 76, evaluating `Inv` failed |
+| `Init == x \in {<<>>, <<1>>}`, `Inv == Len(SubSeq(x, 1, 2)) <= 1` | exit 75, `SubSeq` error | exit 76, encoding overflow evaluating `Inv` |
+
+The last two rows are the run-time evaluator, which checks the domain.
+
+## Expected behavior
+
+WarpSpec should treat `Tail(<<>>)` and a `SubSeq` whose bounds are outside the domain of a
+constant sequence as it treats `Head(<<>>)`, or as its run-time evaluator does: stop with an
+evaluation error, not produce a value.
+
+## Impact
+
+In corpus98-warpspec, a 100,000-entry pbt campaign of TLC against WarpSpec, 13 entries on
+which TLC stopped with one of these errors got a verdict from WarpSpec: 7 passed, such as
+`0bd526bf`, `5e3b2104` and `15826c86`, and 6 reported a counterexample, such as `320058b8`
+and `c9a7051f`. In `320058b8` the invariant is `{CASE step <= step -> Tail(<<>>) [] ...} \in
+{...}`, and WarpSpec reports its violation in the initial state. Because these expressions
+are folded before the search, WarpSpec gives a verdict, pass or violation, for a specification
+whose invariant or next-state relation is undefined, where a TLC user gets an error that
+points to the expression.
