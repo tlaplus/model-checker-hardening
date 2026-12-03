@@ -552,6 +552,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#cache-directories" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cache directories
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1402,6 +1413,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#cache-directories" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cache directories
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1528,8 +1550,8 @@ JARs, and writes the table into <code>config.toml</code> with the copied path. W
 </code></pre></div>
 <ul>
 <li><strong>The first four keys go together.</strong> A table that sets only some of them is an error.
-  <code>errors</code>, <code>fairness</code>, <code>apalache</code>, <code>properties</code>, <code>files</code>, <code>config_lines</code> and
-  <code>parallelism</code> are optional.</li>
+  <code>errors</code>, <code>fairness</code>, <code>apalache</code>, <code>properties</code>, <code>files</code>, <code>config_lines</code>,
+  <code>parallelism</code> and <code>cache_dir</code> are optional.</li>
 <li><strong><code>compatibility</code></strong> is <code>tlc</code> or <code>apalache</code>. It decides which configuration file
   FuzzTLA writes and how exit statuses become verdicts.</li>
 <li><strong><code>executable</code></strong> is relative to the file that names it. A corpus with a native tool
@@ -1638,6 +1660,10 @@ P4). A tool that reads Apalache's JSON IR can use <code>{ir}</code> instead of <
 <td><code>{workers}</code></td>
 <td>CPUs reserved per invocation: 1 in process mode, stage workers in thread mode</td>
 </tr>
+<tr>
+<td><code>{cache}</code></td>
+<td>a persistent directory of the invocation's slot, <code>&lt;cache_dir&gt;/slot-&lt;k&gt;</code>; see below</td>
+</tr>
 </tbody>
 </table>
 <p>An unknown placeholder is a configuration error.</p>
@@ -1689,10 +1715,16 @@ CPU permits. At most <code>floor(--max-cpus / workers)</code> invocations run co
 subject to the shared budget. With the default <code>parallelism = "processes"</code>, workers
 instead counts concurrent processes, each reserves one CPU, and <code>{workers}</code> is 1.
 The configured workers must not exceed <code>--max-cpus</code> in either mode.</p>
-<p>The first invocation builds shared dependencies, and later models reuse WarpSpec's
-persistent compilation cache (<code>~/.cache/warpspec</code>, or <code>WARPSPEC_CACHE_DIR</code>). The timeout
-includes compilation and waiting for WarpSpec's build lock. A cold cache may need
-more than 300 seconds. Rust compilation can itself use additional compiler threads;
+<p>WarpSpec compiles a runner for each model in its cache, and holds the cache's
+<code>build.lock</code> for the whole <code>cargo build</code>. With one cache, concurrent invocations would
+build one at a time. Corpus97 ran 16 invocations, each waiting about 20 of its 21.6 s for
+the lock. Both presets therefore pass <code>--cache-dir {cache}</code>, which gives every concurrent
+invocation its own persistent cache (see <a href="#cache-directories">Cache directories</a>). The
+first invocation in each slot builds the shared dependencies, which takes about 30 s and
+184 MB. Later models in that slot reuse them and build in about 1–2 s. WarpSpec also
+keeps every runner it builds, about 3 MB each, and FuzzTLA does not prune them, so a long
+run's cache grows with the number of compiled inputs. Delete the slot directories between
+campaigns to reclaim the space. The timeout includes compilation. Rust compilation can itself use additional compiler threads;
 the reservation describes the configured search threads. To bound Cargo build
 parallelism too, set <code>CARGO_BUILD_JOBS</code> in the environment. Where no systemd user
 manager runs, set <code>max_heap_mb = 0</code>, as described above.</p>
@@ -1721,6 +1753,19 @@ executable, another companion, or a tool JAR are rejected.</p>
 <p><code>config_lines = []</code> appends literal nonblank single lines to each generated tool
 configuration, including separate metamorphic property runs. These strings do not
 expand placeholders. Neither key changes the four required generic keys.</p>
+<h3 id="cache-directories">Cache directories<a class="headerlink" href="#cache-directories" title="Permanent link">&para;</a></h3>
+<p><code>{cache}</code> names a directory that one invocation uses at a time and that persists between
+invocations and runs: <code>&lt;root&gt;/slot-&lt;k&gt;</code>. Each invocation takes the lowest free slot, so a
+stage uses as many slots as invocations ran at once. The root is <code>[generic] cache_dir</code>,
+relative to the configuration file. When it is omitted, the root is
+<code>$XDG_CACHE_HOME/fuzztla/&lt;name&gt;</code>, or <code>~/.cache/fuzztla/&lt;name&gt;</code>, where <code>&lt;name&gt;</code> is <code>name</code>
+in lowercase with other characters than letters and digits replaced by hyphens, such as
+<code>warpspec</code> and <code>warpspec-gpu</code>. Set <code>cache_dir = ".cache"</code> to keep the cache in the corpus
+instead, at the cost of cold builds for every new corpus. FuzzTLA creates slot
+directories only for arguments that name <code>{cache}</code>, and never deletes them.</p>
+<p>Two runs on one host with the same root share slots. The tool's own locking keeps that
+correct, but those runs then contend for builds again. Give concurrent runs different
+<code>cache_dir</code> values.</p>
 
 
 

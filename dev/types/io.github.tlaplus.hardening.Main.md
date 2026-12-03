@@ -1,6 +1,6 @@
 # `Main`
 
-`io.github.tlaplus.hardening` · class · entry point · key · [source](https://github.com/tlaplus/model-checker-hardening/blob/3c2c635991200a79a3520ce17955fc3229cb9fbb/src/main/java/io/github/tlaplus/hardening/Main.java#L12) · module [root](../modules/root.md)
+`io.github.tlaplus.hardening` · class · entry point · key · [source](https://github.com/tlaplus/model-checker-hardening/blob/96d570537f6d2a005b31b5cb7afc622bf70cbb41/src/main/java/io/github/tlaplus/hardening/Main.java#L12) · module [root](../modules/root.md)
 
 The process entry point of `fuzztla`: runs `FuzzTlaCommand` and exits with its status.
 

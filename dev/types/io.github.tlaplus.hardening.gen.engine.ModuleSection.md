@@ -1,6 +1,6 @@
 # `ModuleSection`
 
-`io.github.tlaplus.hardening.gen.engine` · enum · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/3c2c635991200a79a3520ce17955fc3229cb9fbb/src/main/java/io/github/tlaplus/hardening/gen/engine/ModuleSection.java#L25) · module [gen](../modules/gen.md)
+`io.github.tlaplus.hardening.gen.engine` · enum · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/96d570537f6d2a005b31b5cb7afc622bf70cbb41/src/main/java/io/github/tlaplus/hardening/gen/engine/ModuleSection.java#L25) · module [gen](../modules/gen.md)
 
 The independent parts of a module input, each decoded from its own contiguous range of bytes.
 

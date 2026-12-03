@@ -1,6 +1,6 @@
 # FuzzTLA architecture atlas
 
-Generated from commit [`3c2c635`](https://github.com/tlaplus/model-checker-hardening/commit/3c2c635991200a79a3520ce17955fc3229cb9fbb) by `make architecture` ([ADR 0022](https://github.com/tlaplus/model-checker-hardening/blob/3c2c635991200a79a3520ce17955fc3229cb9fbb/docs/decisions/0022-architecture-atlas.md)). The [interactive explorer](https://tlaplus.github.io/model-checker-hardening/dev/) draws the same model.
+Generated from commit [`96d5705`](https://github.com/tlaplus/model-checker-hardening/commit/96d570537f6d2a005b31b5cb7afc622bf70cbb41) by `make architecture` ([ADR 0022](https://github.com/tlaplus/model-checker-hardening/blob/96d570537f6d2a005b31b5cb7afc622bf70cbb41/docs/decisions/0022-architecture-atlas.md)). The [interactive explorer](https://tlaplus.github.io/model-checker-hardening/dev/) draws the same model.
 
 ## Modules
 
@@ -45,7 +45,7 @@ flowchart TB
 | [corpus](modules/corpus.md) | The on-disk corpus: its layout, CBOR formats, locking, stage transitions, and startup recovery, keyed by `CorpusStage` (ADR 0004). | 54 | 11 | common, checker, gen, mutation |
 | [config](modules/config.md) | The `config.toml` of a corpus: its schema, strict TOML reading and writing, and the typed configuration of input generation and of every workflow stage. | 31 | 5 | common, gen, mutation, corpus |
 | [database](modules/database.md) | Exports a corpus to a SQLite database for analysis, as ADR 0009 defines it. | 12 | 3 | common, checker, gen, mutation, corpus |
-| [workflow](modules/workflow.md) | Runs a fuzzing campaign: the stage graph, the generation loop, checker backends, and corpus replay, under one CPU budget. | 127 | 60 | common, checker, gen, signature, mutation, corpus, config |
+| [workflow](modules/workflow.md) | Runs a fuzzing campaign: the stage graph, the generation loop, checker backends, and corpus replay, under one CPU budget. | 128 | 60 | common, checker, gen, signature, mutation, corpus, config |
 | [cli](modules/cli.md) | The `fuzztla` commands and their output: picocli wiring in the `*Command` classes, and renderers and progress displays that do not depend on picocli. | 36 | 10 | common, checker, gen, signature, mutation, corpus, config, database, workflow |
 | [root](modules/root.md) | The `fuzztla` launcher: `Main` hands the command line to `cli`. | 1 | 1 | cli |
 
@@ -58,7 +58,7 @@ flowchart TB
 | contract | an interface or base type that other types implement | 11 |
 | process | a loop or orchestrator that owns threads or a lifecycle | 8 |
 | adapter | wraps an external tool, process, or protocol | 9 |
-| store | layout, locking, persistence | 5 |
+| store | layout, locking, persistence | 6 |
 | codec | a wire or storage format | 12 |
 | policy | a decision rule | 21 |
 | model | a domain value or enum | 35 |

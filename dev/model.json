@@ -1,7 +1,7 @@
 {
   "source" : {
     "repository" : "https://github.com/tlaplus/model-checker-hardening",
-    "commit" : "3c2c635991200a79a3520ce17955fc3229cb9fbb"
+    "commit" : "96d570537f6d2a005b31b5cb7afc622bf70cbb41"
   },
   "decisions" : [ {
     "number" : "0001",
@@ -1053,9 +1053,9 @@
     "kind" : "RECORD",
     "role" : "CONFIG",
     "key" : false,
-    "summary" : "Executable, literal argument templates, companion files and scheduling of a generic tool.",
+    "summary" : "Executable, literal argument templates, companion files, scheduling and persistent cache root of a generic tool.",
     "path" : "src/main/java/io/github/tlaplus/hardening/config/GenericCommand.java",
-    "line" : 11,
+    "line" : 18,
     "adrs" : [ ]
   }, {
     "name" : "io.github.tlaplus.hardening.config.GenericCompatibility",
@@ -3768,6 +3768,16 @@
     "line" : 8,
     "adrs" : [ ]
   }, {
+    "name" : "io.github.tlaplus.hardening.workflow.generic.GenericCacheSlots",
+    "packageName" : "io.github.tlaplus.hardening.workflow.generic",
+    "kind" : "CLASS",
+    "role" : "STORE",
+    "key" : false,
+    "summary" : "The persistent directories that `{cache}` names: `<root>/slot-<k>`, each used by one invocation at a time and kept between invocations and runs.",
+    "path" : "src/main/java/io/github/tlaplus/hardening/workflow/generic/GenericCacheSlots.java",
+    "line" : 24,
+    "adrs" : [ ]
+  }, {
     "name" : "io.github.tlaplus.hardening.workflow.generic.GenericCheckerBackend",
     "packageName" : "io.github.tlaplus.hardening.workflow.generic",
     "kind" : "CLASS",
@@ -3775,7 +3785,7 @@
     "key" : true,
     "summary" : "Runs the generic checker of ADR 0033 as one native process per input, the lifecycle `ToolBackend` describes for TLC, but without a JVM.",
     "path" : "src/main/java/io/github/tlaplus/hardening/workflow/generic/GenericCheckerBackend.java",
-    "line" : 45,
+    "line" : 48,
     "adrs" : [ "0033" ]
   }, {
     "name" : "io.github.tlaplus.hardening.workflow.generic.GenericConvention",
@@ -3795,7 +3805,7 @@
     "key" : false,
     "summary" : "The files and the command line of one generic checker invocation in its working directory (ADR 0033 §3, §4).",
     "path" : "src/main/java/io/github/tlaplus/hardening/workflow/generic/GenericInvocation.java",
-    "line" : 24,
+    "line" : 28,
     "adrs" : [ "0033" ]
   }, {
     "name" : "io.github.tlaplus.hardening.workflow.input.CandidateSource",
@@ -12359,6 +12369,14 @@
     "to" : "io.github.tlaplus.hardening.workflow.WorkflowProgress",
     "kind" : "HAS"
   }, {
+    "from" : "io.github.tlaplus.hardening.workflow.generic.GenericCacheSlots",
+    "to" : "io.github.tlaplus.hardening.config.GenericCheckerConfig",
+    "kind" : "USES"
+  }, {
+    "from" : "io.github.tlaplus.hardening.workflow.generic.GenericCacheSlots",
+    "to" : "io.github.tlaplus.hardening.config.GenericCommand",
+    "kind" : "DEPENDS"
+  }, {
     "from" : "io.github.tlaplus.hardening.workflow.generic.GenericCheckerBackend",
     "to" : "io.github.tlaplus.hardening.common.Diagnostics",
     "kind" : "DEPENDS"
@@ -12414,6 +12432,10 @@
     "from" : "io.github.tlaplus.hardening.workflow.generic.GenericCheckerBackend",
     "to" : "io.github.tlaplus.hardening.workflow.apalache.ApalacheIrJson",
     "kind" : "DEPENDS"
+  }, {
+    "from" : "io.github.tlaplus.hardening.workflow.generic.GenericCheckerBackend",
+    "to" : "io.github.tlaplus.hardening.workflow.generic.GenericCacheSlots",
+    "kind" : "HAS"
   }, {
     "from" : "io.github.tlaplus.hardening.workflow.generic.GenericCheckerBackend",
     "to" : "io.github.tlaplus.hardening.workflow.generic.GenericConvention",
@@ -14858,7 +14880,7 @@
   }, {
     "from" : "workflow",
     "to" : "config",
-    "typePairs" : 95,
+    "typePairs" : 97,
     "allowed" : true,
     "implied" : false,
     "exampleFrom" : "io.github.tlaplus.hardening.workflow.AdoptableBase",
