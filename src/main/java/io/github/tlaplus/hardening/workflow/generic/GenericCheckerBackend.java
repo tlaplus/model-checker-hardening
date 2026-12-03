@@ -54,6 +54,7 @@ public final class GenericCheckerBackend implements ToolBackend {
     /** The modules a tool without the Apalache capability gets no {@code EXTENDS} of (ADR 0033 §8). */
     static final List<String> APALACHE_MODULES = List.of("Apalache", "Variants");
 
+    private final int maximumCpus;
     private final CorpusStage stage;
     private final CheckerStageConfig config;
     private final GenericCheckerConfig checker;
@@ -64,6 +65,13 @@ public final class GenericCheckerBackend implements ToolBackend {
 
     public GenericCheckerBackend(
             CorpusStage stage, CheckerStageConfig config, GenericCheckerConfig checker, Path scratchDirectory) {
+        this(stage, config, checker, scratchDirectory, config.workers());
+    }
+
+    public GenericCheckerBackend(CorpusStage stage, CheckerStageConfig config, GenericCheckerConfig checker,
+                                 Path scratchDirectory, int maximumCpus) {
+        Preconditions.require(maximumCpus >= config.workers(), "workers exceeds maximum CPUs");
+        this.maximumCpus = maximumCpus;
         this.stage = Objects.requireNonNull(stage, "stage");
         this.config = Objects.requireNonNull(config, "config");
         Preconditions.requirePositive(config.workers(), "workers");
@@ -93,13 +101,13 @@ public final class GenericCheckerBackend implements ToolBackend {
 
     @Override
     public int workerCount() {
-        return config.workers();
+        return checker.command().parallelism().invocations(config.workers(), maximumCpus);
     }
 
-    /** One process, which the arguments should limit to one worker of its own. */
+    /** CPUs reserved by the selected process or internal-thread scheduling convention. */
     @Override
     public int cpuPermits() {
-        return 1;
+        return checker.command().parallelism().permits(config.workers());
     }
 
     /**
@@ -131,11 +139,15 @@ public final class GenericCheckerBackend implements ToolBackend {
 
     /** Runs one invocation in a fresh working directory and classifies its exit status. */
     ToolResult check(ToolInput source) throws WorkflowException, InterruptedException {
+        var kind = source.request().kind();
+        if (!checker.capabilities().properties() && (kind.property() || kind.actionInvariant() || kind.hasPropertyRuns())) {
+            throw new WorkflowException(checker.name() + " supports state invariants only");
+        }
         Path directory = null;
         try {
             Files.createDirectories(scratchDirectory);
             directory = Files.createTempDirectory(scratchDirectory, "generic-");
-            var invocation = new GenericInvocation(directory, source.request());
+            var invocation = new GenericInvocation(directory, source.request(), cpuPermits());
             write(invocation, source);
             var arguments = invocation.command(checker);
             var command = new OneShotTool.Invocation(
@@ -167,7 +179,8 @@ public final class GenericCheckerBackend implements ToolBackend {
     private void write(GenericInvocation invocation, ToolInput source) throws IOException {
         var module = checker.names(GenericPlaceholder.IR) ? invocation.ir() : invocation.module();
         Files.writeString(module, source.text(), StandardCharsets.UTF_8);
-        Files.writeString(invocation.configuration(), convention.configuration().apply(source.request()),
+        Files.writeString(invocation.configuration(), convention.configuration().apply(source.request())
+                        + String.join("\n", checker.configLines()) + (checker.configLines().isEmpty() ? "" : "\n"),
                 StandardCharsets.UTF_8);
         if (!checker.capabilities().apalache()) {
             return;

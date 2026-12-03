@@ -245,7 +245,7 @@ weights = {}
 # executable = "tools/manyan-928f503ae8be"
 # The command line, one element per argument. An element may contain the placeholders
 # {dir}, {module}, {module_name}, {config}, {init}, {next}, {inv}, {temporal}, {length}
-# and {ir}. Have the tool use one worker: FuzzTLA runs several invocations at once.
+# and {ir}, {workers}. Set tool parallelism to the CPUs reserved for each invocation.
 # arguments = ["-workers", "1", "-deadlock", "-config", "{config}", "{module}"]
 # Optional, "exact" if omitted: compare the exit statuses as the compatibility defines them.
 # "nonzero": compare only whether the tool exits 0, for a tool whose other statuses differ
@@ -258,3 +258,12 @@ weights = {}
 # modules, the folds and variants, for every checker of the corpus, and gives the tool its
 # module without them in EXTENDS (ADR 0033 §8).
 # apalache = true
+# Optional companion files, relative to this config; init copies them beside the executable.
+# files = []
+# Optional literal lines appended to each tool configuration; no placeholder expansion.
+# config_lines = []
+# Optional, true by default. false restricts generation and checking to state invariants.
+# properties = true
+# processes (default): workers counts concurrent invocations. threads: workers counts
+# threads per invocation and reserves that many CPUs. {workers} expands to the reserved CPUs.
+# parallelism = "processes"

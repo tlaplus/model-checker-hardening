@@ -95,6 +95,11 @@ public final class LibraryInstall {
                 throw new WorkflowException("generic.executable shares the name of a tool JAR: " + installedExecutable);
             }
             tools.put(generic.get().executable(), installedExecutable);
+            for (var file : generic.get().command().files()) {
+                var target = ToolsConfig.DIRECTORY.resolve(file.getFileName());
+                if (tools.containsValue(target)) throw new WorkflowException("generic.files name collision: " + target);
+                tools.put(file, target);
+            }
         }
         return new Plan(installed, classpath.copies, tools);
     }

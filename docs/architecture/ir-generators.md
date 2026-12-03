@@ -1245,3 +1245,19 @@ is at most the step bound, and it is first reached after dist(k) transitions.
 
 [adr-0011]: ../decisions/0011-collection-base-size.md
 [adr-0012]: ../decisions/0012-integer-literals.md
+
+## Generic checker capability and scheduling extension
+
+The generic checker configuration can declare internal thread parallelism instead of
+concurrent processes (ADR 0033). Its worker count then reserves CPU permits per input,
+as TLC does. Companion files are installed with the executable, and literal tool
+configuration lines are appended per invocation. Timeout and cancellation stop native
+subprocess trees, including compilers and model runners.
+
+An invariant-only generic checker (`properties = false`) restricts the effective
+`IrGenerationConfig` before decoding: temporal and fairness categories are excluded,
+maximum fairness is zero, and graph properties are disabled. This uses the existing
+category and graph-property mechanisms; it introduces no decoder format or generator
+engine change. Metamorphic workflows are rejected, and requests requiring property
+checks are refused before launching the tool. Every checker still receives the same
+assembled input and checking obligations.

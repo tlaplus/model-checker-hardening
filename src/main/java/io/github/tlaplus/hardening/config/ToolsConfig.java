@@ -46,7 +46,7 @@ public record ToolsConfig(Map<ToolJar, Path> jars, Optional<GenericCheckerConfig
         for (var tool : ToolJar.values()) {
             installed.put(tool, DIRECTORY.resolve(tool.fileName()));
         }
-        return new ToolsConfig(installed, generic.map(checker -> checker.withExecutable(installedExecutable(checker))));
+        return new ToolsConfig(installed, generic.map(checker -> checker.mapPaths(path -> DIRECTORY.resolve(path.getFileName()))));
     }
 
     /** Returns where {@code init} copies the executable of {@code checker}, relative to the configuration file. */

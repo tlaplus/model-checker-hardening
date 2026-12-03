@@ -63,12 +63,12 @@ public final class OneShotTool {
                     exitCode = OptionalInt.of(process.exitValue());
                 } else {
                     exitCode = OptionalInt.empty();
-                    WorkerLaunch.terminate(process);
+                    ProcessTree.terminate(process);
                 }
             }
             return new Attempt(exitCode, output.text());
         } finally {
-            WorkerLaunch.terminate(process);
+            ProcessTree.terminate(process);
         }
     }
 

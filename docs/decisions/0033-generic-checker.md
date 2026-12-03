@@ -24,6 +24,30 @@ checker ignore `max_heap_mb`, so a native tool could take all of the host's memo
 Section 9 now runs each invocation in a systemd user scope whose `memory.max` is
 `max_heap_mb`, and `0` lifts the limit. Branch: `igor/generic-memory-cap`.
 
+## Revision: multi-file tools and internal parallelism (2026-12-03)
+
+WarpSpec requires a CLI and a companion generator, compiles each model, and supports
+CPU threads per invocation. The generic interface now extends the original decision:
+
+- `files` installs companion regular files beside the executable, preserving permissions
+  and rejecting name collisions. All paths are relative to the configuration file.
+- `config_lines` appends literal single lines to every generated configuration. WarpSpec
+  uses `CHECK_DEADLOCK FALSE` to match TLC's command-line deadlock policy.
+- `parallelism = "processes"` retains concurrent-process workers and one CPU permit per
+  invocation. `"threads"` gives workers TLC's meaning, reserves that many permits per
+  invocation, and runs at most `floor(maximumCpus / workers)` invocations. `{workers}`
+  expands to the permits reserved for one invocation.
+- `properties = false` restricts the whole corpus to state invariants: no temporal or
+  fairness forms, no fairness conditions, and no graph properties. Metamorphic workflows
+  are rejected. The backend refuses requests requiring temporal or action properties.
+- Finite invocation cleanup retains descendant handles before termination and stops
+  compilers and model runners on timeout or cancellation, with bounded signal-based waits.
+
+`make warpspec-build` pins the CLI and generator to one commit. CPU and NVIDIA GPU
+presets share the installed bundle and exact TLC verdict/state-count conventions. The
+GPU preset is invariant-only; it does not silently skip requested properties. These
+extensions preserve the generic stage identity and package dependency boundaries.
+
 ## Context
 
 FuzzTLA runs three checker branches: `tlc`, `tlcn` and `apalache`

@@ -18,11 +18,17 @@ import java.util.Objects;
  * @param apalache whether the tool reads the {@code Apalache} and {@code Variants} modules; without
  *     it the corpus generates none of their operators, the folds and variants, and the tool gets
  *     its module without them in {@code EXTENDS}
+ * @param properties whether temporal and action-property checking is supported; false restricts
+ *     generation to state invariants and excludes metamorphic workflows
  */
 @ArchRole(Role.CONFIG)
-public record GenericCapabilities(GenericErrors errors, boolean fairness, boolean apalache) {
+public record GenericCapabilities(GenericErrors errors, boolean fairness, boolean apalache, boolean properties) {
     /** Exact exit statuses, fairness and the Apalache modules: what TLC itself supports. */
-    public static final GenericCapabilities FULL = new GenericCapabilities(GenericErrors.EXACT, true, true);
+    public static final GenericCapabilities FULL = new GenericCapabilities(GenericErrors.EXACT, true, true, true);
+
+    public GenericCapabilities(GenericErrors errors, boolean fairness, boolean apalache) {
+        this(errors, fairness, apalache, true);
+    }
 
     public GenericCapabilities {
         Objects.requireNonNull(errors, "errors");
@@ -33,7 +39,7 @@ public record GenericCapabilities(GenericErrors errors, boolean fairness, boolea
         var ignored = EnumSet.noneOf(ExpressionCategory.class);
         ignored.addAll(generator.ignoredCategories());
         var modules = generator.modules();
-        if (!fairness) {
+        if (!fairness || !properties) {
             ignored.add(ExpressionCategory.FAIRNESS);
             modules = modules.withMaximumFairnessConditions(0);
         }
@@ -41,6 +47,8 @@ public record GenericCapabilities(GenericErrors errors, boolean fairness, boolea
             ignored.add(ExpressionCategory.FOLD);
             ignored.add(ExpressionCategory.VARIANT);
         }
-        return generator.withIgnoredCategories(ignored).withModuleLimits(modules);
+        if (!properties) ignored.add(ExpressionCategory.TEMPORAL);
+        var restricted = generator.withIgnoredCategories(ignored).withModuleLimits(modules);
+        return properties ? restricted : restricted.withGraphLimits(generator.graphs().withProperties(false));
     }
 }

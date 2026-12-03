@@ -444,7 +444,7 @@ final class ConfigSchema {
             checker -> checker.map(GenericCheckerConfig::arguments), new Absent<>(),
             "The command line, one element per argument. An element may contain the placeholders",
             "{dir}, {module}, {module_name}, {config}, {init}, {next}, {inv}, {temporal}, {length}",
-            "and {ir}. Have the tool use one worker: FuzzTLA runs several invocations at once.");
+            "and {ir}, {workers}. Set tool parallelism to the CPUs reserved for each invocation.");
     static final Key<Optional<GenericErrors>> GENERIC_ERRORS = GENERIC.optional(
             "errors", ConfigValueType.optional(ConfigValueType.GENERIC_ERRORS,
                     GenericCheckerConfig.EXAMPLE.capabilities().errors()),
@@ -465,6 +465,24 @@ final class ConfigSchema {
             "Optional, true if omitted. false generates no operators of the Apalache and Variants",
             "modules, the folds and variants, for every checker of the corpus, and gives the tool its",
             "module without them in EXTENDS (ADR 0033 §8).");
+
+    static final Key<Optional<List<String>>> GENERIC_FILES = GENERIC.optional(
+            "files", ConfigValueType.optional(ConfigValueType.STRINGS, List.of()),
+            checker -> checker.map(value -> value.command().files().stream().map(Path::toString).toList()), new Absent<>(),
+            "Optional companion files, relative to this config; init copies them beside the executable.");
+    static final Key<Optional<List<String>>> GENERIC_CONFIG_LINES = GENERIC.optional(
+            "config_lines", ConfigValueType.optional(ConfigValueType.STRINGS, List.of()),
+            checker -> checker.map(GenericCheckerConfig::configLines), new Absent<>(),
+            "Optional literal lines appended to each tool configuration; no placeholder expansion.");
+    static final Key<Optional<Boolean>> GENERIC_PROPERTIES = GENERIC.optional(
+            "properties", ConfigValueType.optional(ConfigValueType.BOOLEAN, true),
+            checker -> checker.map(value -> value.capabilities().properties()), new Absent<>(),
+            "Optional, true by default. false restricts generation and checking to state invariants.");
+    static final Key<Optional<GenericParallelism>> GENERIC_PARALLELISM = GENERIC.optional(
+            "parallelism", ConfigValueType.optional(ConfigValueType.GENERIC_PARALLELISM, GenericParallelism.PROCESSES),
+            checker -> checker.map(value -> value.command().parallelism()), new Absent<>(),
+            "processes (default): workers counts concurrent invocations. threads: workers counts",
+            "threads per invocation and reserves that many CPUs. {workers} expands to the reserved CPUs.");
 
     private static final ConfigTableBuilder<SeedConfig> SEEDS = new ConfigTableBuilder<>("seeds", FuzzTlaConfig::seeds);
     static final Key<Long> GENERATOR_SEED = SEEDS.key(
@@ -609,7 +627,7 @@ final class ConfigSchema {
         }
         if (missing.size() == keys.size()) {
             var optional = new ArrayList<String>();
-            for (var key : List.of(GENERIC_ERRORS, GENERIC_FAIRNESS, GENERIC_APALACHE)) {
+            for (var key : List.of(GENERIC_ERRORS, GENERIC_FAIRNESS, GENERIC_APALACHE, GENERIC_FILES, GENERIC_CONFIG_LINES, GENERIC_PROPERTIES, GENERIC_PARALLELISM)) {
                 if (key.read(tables).isPresent()) {
                     optional.add(key.name());
                 }
@@ -623,8 +641,13 @@ final class ConfigSchema {
         if (!missing.isEmpty()) {
             throw new ConfigException("missing " + genericPath() + " keys: " + String.join(", ", missing));
         }
-        return Optional.of(new GenericCheckerConfig(name.get(), compatibility.get(), executable.get(), arguments.get(),
-                new GenericCapabilities(errors.orElse(GenericErrors.EXACT), fairness.orElse(true), apalache.orElse(true))));
+        return Optional.of(new GenericCheckerConfig(name.get(), compatibility.get(),
+                new GenericCommand(executable.get(), arguments.get(),
+                        GENERIC_FILES.read(tables).orElse(List.of()).stream().map(Path::of).toList(),
+                        GENERIC_PARALLELISM.read(tables).orElse(GenericParallelism.PROCESSES)),
+                new GenericCapabilities(errors.orElse(GenericErrors.EXACT), fairness.orElse(true), apalache.orElse(true),
+                        GENERIC_PROPERTIES.read(tables).orElse(true)),
+                GENERIC_CONFIG_LINES.read(tables).orElse(List.of())));
     }
 
     private static Map<CorpusStage, CheckerKeys> checkerKeys() {

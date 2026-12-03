@@ -103,7 +103,7 @@ as `"Module!Operator"`.
 | `max_entries` | `workflow.max_entries` | Maximum entries in the stage's result directories. |
 | `timeout_sec` | `30` | Time limit per input. A slower run is a `crash` with a [timeout diagnostic](timeout-diagnostics.md). |
 | `max_heap_mb` | `512`, Apalache `1024` | Heap of each checker JVM. For the generic checker, the memory limit of each process, `0` for none ([Other model checkers](generic-checker.md#2-initializing-a-corpus)). Not for the parser. |
-| `workers` | TLC `1`, TLC-n `4`, Apalache and generic half the processors | For TLC and TLC-n: TLC worker threads per input. For Apalache and the generic checker: concurrent processes. Must not exceed `--max-cpus`. |
+| `workers` | TLC `1`, TLC-n `4`, Apalache and generic half the processors | For TLC and TLC-n: TLC worker threads per input. For Apalache: concurrent processes. For generic: concurrent processes by default, or threads per input with `parallelism = "threads"`. Must not exceed `--max-cpus`. |
 
 ## `[pbt]`: random inputs
 

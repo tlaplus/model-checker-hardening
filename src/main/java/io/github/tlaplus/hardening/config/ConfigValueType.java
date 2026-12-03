@@ -122,6 +122,9 @@ record ConfigValueType<T>(Reader<T> reader, Function<T, String> format) {
     static final ConfigValueType<GenericCompatibility> GENERIC_COMPATIBILITY =
             name(GenericCompatibility.class, GenericCompatibility::configName, "compatibility");
 
+    static final ConfigValueType<GenericParallelism> GENERIC_PARALLELISM =
+            name(GenericParallelism.class, GenericParallelism::configName, "parallelism");
+
     static final ConfigValueType<GenericErrors> GENERIC_ERRORS =
             name(GenericErrors.class, GenericErrors::configName, "errors mode");
 
