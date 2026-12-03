@@ -1,7 +1,7 @@
 {
   "source" : {
     "repository" : "https://github.com/tlaplus/model-checker-hardening",
-    "commit" : "7958d7c8deda5ca2e3c15bf9d623a7c1388ac1d7"
+    "commit" : "3c2c635991200a79a3520ce17955fc3229cb9fbb"
   },
   "decisions" : [ {
     "number" : "0001",
@@ -1035,7 +1035,7 @@
     "key" : false,
     "summary" : "What a generic checker supports of the reference checker's conventions (ADR 0033 §7, §8).",
     "path" : "src/main/java/io/github/tlaplus/hardening/config/GenericCapabilities.java",
-    "line" : 22,
+    "line" : 24,
     "adrs" : [ "0033" ]
   }, {
     "name" : "io.github.tlaplus.hardening.config.GenericCheckerConfig",
@@ -1045,8 +1045,18 @@
     "key" : false,
     "summary" : "The `[generic]` table (ADR 0033 §1): a model checker that claims compatibility with TLC or Apalache, run as a native process for each input.",
     "path" : "src/main/java/io/github/tlaplus/hardening/config/GenericCheckerConfig.java",
-    "line" : 20,
+    "line" : 21,
     "adrs" : [ "0033" ]
+  }, {
+    "name" : "io.github.tlaplus.hardening.config.GenericCommand",
+    "packageName" : "io.github.tlaplus.hardening.config",
+    "kind" : "RECORD",
+    "role" : "CONFIG",
+    "key" : false,
+    "summary" : "Executable, literal argument templates, companion files and scheduling of a generic tool.",
+    "path" : "src/main/java/io/github/tlaplus/hardening/config/GenericCommand.java",
+    "line" : 11,
+    "adrs" : [ ]
   }, {
     "name" : "io.github.tlaplus.hardening.config.GenericCompatibility",
     "packageName" : "io.github.tlaplus.hardening.config",
@@ -1067,6 +1077,16 @@
     "path" : "src/main/java/io/github/tlaplus/hardening/config/GenericErrors.java",
     "line" : 8,
     "adrs" : [ "0033" ]
+  }, {
+    "name" : "io.github.tlaplus.hardening.config.GenericParallelism",
+    "packageName" : "io.github.tlaplus.hardening.config",
+    "kind" : "ENUM",
+    "role" : null,
+    "key" : false,
+    "summary" : "Whether stage workers count concurrent processes or threads within each invocation.",
+    "path" : "src/main/java/io/github/tlaplus/hardening/config/GenericParallelism.java",
+    "line" : 4,
+    "adrs" : [ ]
   }, {
     "name" : "io.github.tlaplus.hardening.config.GenericPlaceholder",
     "packageName" : "io.github.tlaplus.hardening.config",
@@ -4335,7 +4355,7 @@
     "key" : true,
     "summary" : "Tool-specific behavior injected into the shared `ToolStage`.",
     "path" : "src/main/java/io/github/tlaplus/hardening/workflow/tool/ToolBackend.java",
-    "line" : 31,
+    "line" : 32,
     "adrs" : [ "0033" ]
   }, {
     "name" : "io.github.tlaplus.hardening.workflow.tool.ToolStage",
@@ -4446,6 +4466,16 @@
     "summary" : "A finite CLI invocation, unlike protocol workers which serve a sequence of per-input requests.",
     "path" : "src/main/java/io/github/tlaplus/hardening/workflow/worker/OneShotTool.java",
     "line" : 12,
+    "adrs" : [ ]
+  }, {
+    "name" : "io.github.tlaplus.hardening.workflow.worker.ProcessTree",
+    "packageName" : "io.github.tlaplus.hardening.workflow.worker",
+    "kind" : "CLASS",
+    "role" : null,
+    "key" : false,
+    "summary" : "Retains descendants before stopping a finite tool, including compilers and model runners.",
+    "path" : "src/main/java/io/github/tlaplus/hardening/workflow/worker/ProcessTree.java",
+    "line" : 11,
     "adrs" : [ ]
   }, {
     "name" : "io.github.tlaplus.hardening.workflow.worker.StageOutcome",
@@ -5682,11 +5712,19 @@
     "kind" : "USES"
   }, {
     "from" : "io.github.tlaplus.hardening.config.ConfigSchema",
+    "to" : "io.github.tlaplus.hardening.config.GenericCommand",
+    "kind" : "DEPENDS"
+  }, {
+    "from" : "io.github.tlaplus.hardening.config.ConfigSchema",
     "to" : "io.github.tlaplus.hardening.config.GenericCompatibility",
     "kind" : "USES"
   }, {
     "from" : "io.github.tlaplus.hardening.config.ConfigSchema",
     "to" : "io.github.tlaplus.hardening.config.GenericErrors",
+    "kind" : "USES"
+  }, {
+    "from" : "io.github.tlaplus.hardening.config.ConfigSchema",
+    "to" : "io.github.tlaplus.hardening.config.GenericParallelism",
     "kind" : "USES"
   }, {
     "from" : "io.github.tlaplus.hardening.config.ConfigSchema",
@@ -5807,6 +5845,10 @@
   }, {
     "from" : "io.github.tlaplus.hardening.config.ConfigValueType",
     "to" : "io.github.tlaplus.hardening.config.GenericErrors",
+    "kind" : "USES"
+  }, {
+    "from" : "io.github.tlaplus.hardening.config.ConfigValueType",
+    "to" : "io.github.tlaplus.hardening.config.GenericParallelism",
     "kind" : "USES"
   }, {
     "from" : "io.github.tlaplus.hardening.config.ConfigValueType",
@@ -6006,6 +6048,10 @@
     "kind" : "DEPENDS"
   }, {
     "from" : "io.github.tlaplus.hardening.config.GenericCapabilities",
+    "to" : "io.github.tlaplus.hardening.gen.GraphLimits",
+    "kind" : "DEPENDS"
+  }, {
+    "from" : "io.github.tlaplus.hardening.config.GenericCapabilities",
     "to" : "io.github.tlaplus.hardening.gen.IrGenerationConfig",
     "kind" : "USES"
   }, {
@@ -6022,8 +6068,16 @@
     "kind" : "HAS"
   }, {
     "from" : "io.github.tlaplus.hardening.config.GenericCheckerConfig",
+    "to" : "io.github.tlaplus.hardening.config.GenericCommand",
+    "kind" : "HAS"
+  }, {
+    "from" : "io.github.tlaplus.hardening.config.GenericCheckerConfig",
     "to" : "io.github.tlaplus.hardening.config.GenericCompatibility",
     "kind" : "HAS"
+  }, {
+    "from" : "io.github.tlaplus.hardening.config.GenericCheckerConfig",
+    "to" : "io.github.tlaplus.hardening.config.GenericParallelism",
+    "kind" : "DEPENDS"
   }, {
     "from" : "io.github.tlaplus.hardening.config.GenericCheckerConfig",
     "to" : "io.github.tlaplus.hardening.config.GenericPlaceholder",
@@ -6032,6 +6086,10 @@
     "from" : "io.github.tlaplus.hardening.config.GenericCheckerConfig",
     "to" : "io.github.tlaplus.hardening.config.ToolsConfig",
     "kind" : "DEPENDS"
+  }, {
+    "from" : "io.github.tlaplus.hardening.config.GenericCommand",
+    "to" : "io.github.tlaplus.hardening.config.GenericParallelism",
+    "kind" : "HAS"
   }, {
     "from" : "io.github.tlaplus.hardening.config.InputStageConfig",
     "to" : "io.github.tlaplus.hardening.common.Preconditions",
@@ -10970,6 +11028,10 @@
     "kind" : "DEPENDS"
   }, {
     "from" : "io.github.tlaplus.hardening.workflow.CorpusTools",
+    "to" : "io.github.tlaplus.hardening.config.GenericCommand",
+    "kind" : "DEPENDS"
+  }, {
+    "from" : "io.github.tlaplus.hardening.workflow.CorpusTools",
     "to" : "io.github.tlaplus.hardening.config.OperatorLibraryConfig",
     "kind" : "DEPENDS"
   }, {
@@ -12322,11 +12384,19 @@
     "kind" : "HAS"
   }, {
     "from" : "io.github.tlaplus.hardening.workflow.generic.GenericCheckerBackend",
+    "to" : "io.github.tlaplus.hardening.config.GenericCommand",
+    "kind" : "DEPENDS"
+  }, {
+    "from" : "io.github.tlaplus.hardening.workflow.generic.GenericCheckerBackend",
     "to" : "io.github.tlaplus.hardening.config.GenericCompatibility",
     "kind" : "DEPENDS"
   }, {
     "from" : "io.github.tlaplus.hardening.workflow.generic.GenericCheckerBackend",
     "to" : "io.github.tlaplus.hardening.config.GenericErrors",
+    "kind" : "DEPENDS"
+  }, {
+    "from" : "io.github.tlaplus.hardening.workflow.generic.GenericCheckerBackend",
+    "to" : "io.github.tlaplus.hardening.config.GenericParallelism",
     "kind" : "DEPENDS"
   }, {
     "from" : "io.github.tlaplus.hardening.workflow.generic.GenericCheckerBackend",
@@ -12919,6 +12989,10 @@
   }, {
     "from" : "io.github.tlaplus.hardening.workflow.library.LibraryInstall",
     "to" : "io.github.tlaplus.hardening.config.GenericCheckerConfig",
+    "kind" : "DEPENDS"
+  }, {
+    "from" : "io.github.tlaplus.hardening.workflow.library.LibraryInstall",
+    "to" : "io.github.tlaplus.hardening.config.GenericCommand",
     "kind" : "DEPENDS"
   }, {
     "from" : "io.github.tlaplus.hardening.workflow.library.LibraryInstall",
@@ -14398,7 +14472,7 @@
     "kind" : "DEPENDS"
   }, {
     "from" : "io.github.tlaplus.hardening.workflow.worker.OneShotTool",
-    "to" : "io.github.tlaplus.hardening.workflow.worker.WorkerLaunch",
+    "to" : "io.github.tlaplus.hardening.workflow.worker.ProcessTree",
     "kind" : "DEPENDS"
   }, {
     "from" : "io.github.tlaplus.hardening.workflow.worker.StageOutcome",
@@ -14672,7 +14746,7 @@
   }, {
     "from" : "config",
     "to" : "gen",
-    "typePairs" : 41,
+    "typePairs" : 42,
     "allowed" : true,
     "implied" : true,
     "exampleFrom" : "io.github.tlaplus.hardening.config.ConfigSchema",
@@ -14784,7 +14858,7 @@
   }, {
     "from" : "workflow",
     "to" : "config",
-    "typePairs" : 91,
+    "typePairs" : 95,
     "allowed" : true,
     "implied" : false,
     "exampleFrom" : "io.github.tlaplus.hardening.workflow.AdoptableBase",

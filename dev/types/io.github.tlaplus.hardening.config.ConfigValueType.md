@@ -1,6 +1,6 @@
 # `ConfigValueType`
 
-`io.github.tlaplus.hardening.config` · record · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/7958d7c8deda5ca2e3c15bf9d623a7c1388ac1d7/src/main/java/io/github/tlaplus/hardening/config/ConfigValueType.java#L41) · module [config](../modules/config.md)
+`io.github.tlaplus.hardening.config` · record · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/3c2c635991200a79a3520ce17955fc3229cb9fbb/src/main/java/io/github/tlaplus/hardening/config/ConfigValueType.java#L41) · module [config](../modules/config.md)
 
 How the value of one configuration key is read from TOML and written back as TOML syntax.
 
@@ -13,6 +13,9 @@ classDiagram
     <<enum>>
   }
   class GenericErrors {
+    <<enum>>
+  }
+  class GenericParallelism {
     <<enum>>
   }
   class OperatorLibraryConfig {
@@ -51,6 +54,7 @@ classDiagram
   class ConfigTableBuilder
   ConfigValueType ..> GenericCompatibility : uses
   ConfigValueType ..> GenericErrors : uses
+  ConfigValueType ..> GenericParallelism : uses
   ConfigValueType ..> OperatorLibraryConfig : uses
   ConfigValueType ..> RuleLibraryConfig : uses
   ConfigValueType ..> CheckerSet : uses
@@ -65,12 +69,13 @@ classDiagram
   ConfigTableBuilder ..> ConfigValueType : uses
 ```
 
-The diagram draws 14 of 22 relations; the table lists them all.
+The diagram draws 15 of 23 relations; the table lists them all.
 
 | Direction | Relation | Type | Summary |
 |---|---|---|---|
 | → | uses | [GenericCompatibility](io.github.tlaplus.hardening.config.GenericCompatibility.md) | The reference checker whose conventions a generic checker follows (ADR 0033 §2): the configuration file FuzzTLA writes for it and how its exit status becomes a verdict. |
 | → | uses | [GenericErrors](io.github.tlaplus.hardening.config.GenericErrors.md) | How much of a generic checker's exit status the aggregator compares (ADR 0033 §7). |
+| → | uses | [GenericParallelism](io.github.tlaplus.hardening.config.GenericParallelism.md) | Whether stage workers count concurrent processes or threads within each invocation. |
 | → | uses | [OperatorLibraryConfig](io.github.tlaplus.hardening.config.OperatorLibraryConfig.md) | Source-only library settings. |
 | → | uses | [RuleLibraryConfig](io.github.tlaplus.hardening.config.RuleLibraryConfig.md) | A rule module and its weights (ADR 0017 §1), as `[metamorphic]` configures the rewrites of `mt` corpora and `[graph]` the tautological edge guards of ADR 0023 §6. |
 | → | uses | [CheckerSet](io.github.tlaplus.hardening.corpus.CheckerSet.md) | The checker branches a corpus runs: a non-empty set of checking stages, in stage order. |

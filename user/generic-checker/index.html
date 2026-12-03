@@ -529,6 +529,34 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#5-warpspec-cpu-and-nvidia-gpu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. WarpSpec CPU and NVIDIA GPU
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. WarpSpec CPU and NVIDIA GPU">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#companion-files-and-configuration-lines" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Companion files and configuration lines
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1351,6 +1379,34 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#5-warpspec-cpu-and-nvidia-gpu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. WarpSpec CPU and NVIDIA GPU
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. WarpSpec CPU and NVIDIA GPU">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#companion-files-and-configuration-lines" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Companion files and configuration lines
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1382,7 +1438,7 @@ Apalache. FuzzTLA compares its verdicts with those of the other checkers in the 
 The checker is called <code>generic</code> in the checker list and the corpus, and it is described
 by the <code>[generic]</code> table of <code>config.toml</code>.</p>
 <h2 id="1-building-a-checker">1. Building a checker<a class="headerlink" href="#1-building-a-checker" title="Permanent link">&para;</a></h2>
-<p>The repository builds three checkers at pinned revisions:</p>
+<p>The repository builds four checkers at pinned revisions:</p>
 <table>
 <thead>
 <tr>
@@ -1406,6 +1462,12 @@ by the <code>[generic]</code> table of <code>config.toml</code>.</p>
 <td>cargo</td>
 </tr>
 <tr>
+<td><a href="https://github.com/praveenperera/warpspec">WarpSpec</a>, in Rust</td>
+<td><code>make warpspec-build</code></td>
+<td><code>WARPSPEC_REV</code></td>
+<td>cargo and a C compiler</td>
+</tr>
+<tr>
 <td><a href="https://github.com/mattzcarey/everystate">everystate</a>, in Rust</td>
 <td><code>make everystate-build</code></td>
 <td><code>EVERYSTATE_REV</code></td>
@@ -1413,7 +1475,8 @@ by the <code>[generic]</code> table of <code>config.toml</code>.</p>
 </tr>
 </tbody>
 </table>
-<p>Each binary is staged as <code>target/checkers/&lt;checker&gt;-&lt;rev12&gt;</code>. To build another
+<p>Each checker is staged under <code>target/checkers/&lt;checker&gt;-&lt;rev12&gt;</code>: a binary for
+Manyan, tla-rs and everystate, or a bundle directory for WarpSpec. To build another
 revision, pass the variable, as in <code>make manyan-build MANYAN_REV=&lt;sha-or-tag&gt;</code>.</p>
 <h2 id="2-initializing-a-corpus">2. Initializing a corpus<a class="headerlink" href="#2-initializing-a-corpus" title="Permanent link">&para;</a></h2>
 <p>A file with a <code>[generic]</code> table describes the checker. The repository ships these:</p>
@@ -1438,6 +1501,14 @@ revision, pass the variable, as in <code>make manyan-build MANYAN_REV=&lt;sha-or
 <td>tla-rs with TLC, by exit status alone</td>
 </tr>
 <tr>
+<td><code>generic/warpspec.toml</code></td>
+<td>WarpSpec CPU with TLC</td>
+</tr>
+<tr>
+<td><code>generic/warpspec-gpu.toml</code></td>
+<td>WarpSpec NVIDIA GPU with TLC, state invariants only</td>
+</tr>
+<tr>
 <td><code>generic/everystate.toml</code></td>
 <td>everystate with TLC</td>
 </tr>
@@ -1457,14 +1528,15 @@ JARs, and writes the table into <code>config.toml</code> with the copied path. W
 </code></pre></div>
 <ul>
 <li><strong>The first four keys go together.</strong> A table that sets only some of them is an error.
-  <code>errors</code>, <code>fairness</code> and <code>apalache</code> are optional.</li>
+  <code>errors</code>, <code>fairness</code>, <code>apalache</code>, <code>properties</code>, <code>files</code>, <code>config_lines</code> and
+  <code>parallelism</code> are optional.</li>
 <li><strong><code>compatibility</code></strong> is <code>tlc</code> or <code>apalache</code>. It decides which configuration file
   FuzzTLA writes and how exit statuses become verdicts.</li>
 <li><strong><code>executable</code></strong> is relative to the file that names it. A corpus with a native tool
   runs only on the platform that built it. <code>init</code> refuses an executable that is
   missing or not executable.</li>
-<li><strong><code>arguments</code></strong> is the command line, one array element per argument. Have the tool
-  use one worker: FuzzTLA runs several invocations in parallel itself.</li>
+<li><strong><code>arguments</code></strong> is the command line, one array element per argument. In process mode, use one tool
+  worker. In thread mode, use <code>{workers}</code> to match the scheduler's CPU reservation.</li>
 <li><strong><code>errors</code></strong> is <code>"exact"</code> when omitted: the exit statuses mean what they mean to the
   compatibility's checker. <code>"nonzero"</code> is for a tool with exit statuses of its own, such
   as tla-rs, which exits 0 or 1. With it, FuzzTLA compares only whether the tool exits 0:
@@ -1562,6 +1634,10 @@ P4). A tool that reads Apalache's JSON IR can use <code>{ir}</code> instead of <
 <td><code>{ir}</code></td>
 <td><code>{dir}/FuzzInput.json</code>, the module as Apalache's JSON IR</td>
 </tr>
+<tr>
+<td><code>{workers}</code></td>
+<td>CPUs reserved per invocation: 1 in process mode, stage workers in thread mode</td>
+</tr>
 </tbody>
 </table>
 <p>An unknown placeholder is a configuration error.</p>
@@ -1590,6 +1666,61 @@ rejects two constructs of generated modules:
   <code>UNCHANGED &lt;&lt;x&gt;&gt;</code> and <code>[][Next]_&lt;&lt;x&gt;&gt;</code>.</p>
 <p>Until the second is resolved, tla-rs reports an error on almost every input.</p>
 <p>Findings cite the tool's revision, together with the FuzzTLA, TLC and Apalache versions.</p>
+<h2 id="5-warpspec-cpu-and-nvidia-gpu">5. WarpSpec CPU and NVIDIA GPU<a class="headerlink" href="#5-warpspec-cpu-and-nvidia-gpu" title="Permanent link">&para;</a></h2>
+<p><code>make warpspec-build</code> builds both <code>warpspec</code> and <code>tla-gpu-gen</code> from the pinned
+<code>WARPSPEC_REV</code>. The bundle lives in <code>target/checkers/warpspec-&lt;rev12&gt;/</code>; its <code>VERSION</code>
+records the full commit. Both presets install the two executables and <code>VERSION</code> into
+the corpus, so running it needs no source checkout. A Rust toolchain and a C compiler
+must still be available at runtime: WarpSpec compiles a runner for each model.</p>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>warpspec-build
+make<span class="w"> </span>package
+./bin/fuzztla<span class="w"> </span>init<span class="w"> </span>--how<span class="o">=</span>pbt<span class="w"> </span>--corpus<span class="w"> </span>corpus-warpspec<span class="w"> </span>--generic<span class="w"> </span>generic/warpspec.toml
+</code></pre></div>
+<p>In the resulting <code>config.toml</code>, select <code>checkers = ["tlc", "generic"]</code> under
+<code>[workflow]</code>. CPU WarpSpec uses the following scheduling:</p>
+<div class="highlight"><pre><span></span><code><span class="k">[workflow.generic]</span>
+<span class="n">workers</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span>
+<span class="n">max_heap_mb</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2048</span>
+<span class="n">timeout_sec</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">300</span>
+</code></pre></div>
+<p>The CPU preset selects <code>parallelism = "threads"</code>: <code>workers</code> means threads per input,
+as for TLC. <code>{workers}</code> expands to that count, and each invocation reserves that many
+CPU permits. At most <code>floor(--max-cpus / workers)</code> invocations run concurrently,
+subject to the shared budget. With the default <code>parallelism = "processes"</code>, workers
+instead counts concurrent processes, each reserves one CPU, and <code>{workers}</code> is 1.
+The configured workers must not exceed <code>--max-cpus</code> in either mode.</p>
+<p>The first invocation builds shared dependencies, and later models reuse WarpSpec's
+persistent compilation cache (<code>~/.cache/warpspec</code>, or <code>WARPSPEC_CACHE_DIR</code>). The timeout
+includes compilation and waiting for WarpSpec's build lock. A cold cache may need
+more than 300 seconds. Rust compilation can itself use additional compiler threads;
+the reservation describes the configured search threads. To bound Cargo build
+parallelism too, set <code>CARGO_BUILD_JOBS</code> in the environment. Where no systemd user
+manager runs, set <code>max_heap_mb = 0</code>, as described above.</p>
+<p>For NVIDIA, use <code>generic/warpspec-gpu.toml</code> and set <code>[workflow.generic] workers = 1</code>.
+Install a compatible NVIDIA driver and CUDA toolchain, and install cuda-oxide using
+<code>cargo xtask build install-oxide</code> from the pinned WarpSpec checkout. Follow the
+<a href="https://github.com/praveenperera/warpspec/blob/6ba9097e5be6f13ccf717d711c2acc7022a17bef/docs/architecture.md">pinned upstream GPU instructions</a>.
+The first GPU model also builds PTX. The host-memory limit covers the invocation's
+processes, including compilation; it does not limit device memory. WarpSpec's table
+and frontier options control device allocations.</p>
+<p>The GPU preset sets <code>properties = false</code>. Every checker in that corpus receives
+invariant-only inputs: temporal and fairness forms are excluded, maximum fairness is
+zero, and graph properties are disabled. Metamorphic workflows are rejected because
+they check action properties. The generic backend refuses any request requiring a
+temporal or action property. Neither preset uses <code>--skip-liveness</code>.</p>
+<p>Both presets disable unprobed Apalache extensions and append <code>CHECK_DEADLOCK FALSE</code>
+to match FuzzTLA's TLC deadlock policy. CPU checking retains fairness and temporal
+properties within WarpSpec's supported fragment. Unsupported constructs and build
+errors exit 1 and are recorded as crashes under exact TLC classification. Passing
+searches participate in the existing distinct-state comparison.</p>
+<h3 id="companion-files-and-configuration-lines">Companion files and configuration lines<a class="headerlink" href="#companion-files-and-configuration-lines" title="Permanent link">&para;</a></h3>
+<p><code>[generic] files = []</code> lists optional regular files relative to the configuration
+file. <code>init</code> copies them beside the executable, preserves permissions, and rewrites
+their paths. Missing files, directories and destination-name collisions with the
+executable, another companion, or a tool JAR are rejected.</p>
+<p><code>config_lines = []</code> appends literal nonblank single lines to each generated tool
+configuration, including separate metamorphic property runs. These strings do not
+expand placeholders. Neither key changes the four required generic keys.</p>
 
 
 

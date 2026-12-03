@@ -1808,7 +1808,7 @@ as <code>"Module!Operator"</code>.</p>
 <tr>
 <td><code>workers</code></td>
 <td>TLC <code>1</code>, TLC-n <code>4</code>, Apalache and generic half the processors</td>
-<td>For TLC and TLC-n: TLC worker threads per input. For Apalache and the generic checker: concurrent processes. Must not exceed <code>--max-cpus</code>.</td>
+<td>For TLC and TLC-n: TLC worker threads per input. For Apalache: concurrent processes. For generic: concurrent processes by default, or threads per input with <code>parallelism = "threads"</code>. Must not exceed <code>--max-cpus</code>.</td>
 </tr>
 </tbody>
 </table>
