@@ -70,6 +70,14 @@
 #   Manyan for the same reason. manyan-020, a function set with an empty range over an infinite
 #   domain, has an empty range only at run time in generated code. manyan-021 depends on the
 #   run-time value of a subscript under <>[].
+# - everystate-001 to everystate-004: defects of everystate v0.4.6 on inputs that SANY and TLC
+#   accept, so a corpus that does not run everystate must keep them. everystate-001, UNCHANGED
+#   of an expression with a LET, is a shape that no signature has been measured for yet.
+#   everystate-002 and everystate-003 depend on run-time values: an evaluation error in a
+#   property's consequent or in A of <<A>>_v. everystate-004 is the exit status of any
+#   evaluation error.
+# - lazy-function-constructor: TLC and everystate defer different subexpressions; any function
+#   constructor or variant whose body fails at run time can trigger it.
 # - apalache-bmc-025: any sequence application with a non-literal index can reach an index past
 #   the end at run time; a signature for it would quarantine most generated modules.
 # - tlc-024: any partial term in a branch of the violating action cuts TLC's trace short, and
@@ -458,6 +466,7 @@ id = "power"
 references = [
   "../conformance/negative-exponent-tlc-fails.md",
   "../conformance/negative-power-apalache-fails.md",
+  "../conformance/zero-power-zero-everystate.md",
   "../conformance/zero-power-zero-tlc-fails.md",
   "../findings/apalache-bmc/apalache-bmc-004.md",
   "../findings/apalache-cli/apalache-cli-001.md",
