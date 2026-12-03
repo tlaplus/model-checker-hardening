@@ -56,8 +56,8 @@ arguments = ["-workers", "1", "-deadlock", "-config", "{config}", "{module}"]
 ```
 
 - **The first four keys go together.** A table that sets only some of them is an error.
-  `errors`, `fairness`, `apalache`, `properties`, `files`, `config_lines` and
-  `parallelism` are optional.
+  `errors`, `fairness`, `apalache`, `properties`, `files`, `config_lines`,
+  `parallelism` and `cache_dir` are optional.
 - **`compatibility`** is `tlc` or `apalache`. It decides which configuration file
   FuzzTLA writes and how exit statuses become verdicts.
 - **`executable`** is relative to the file that names it. A corpus with a native tool
@@ -136,6 +136,7 @@ invocation, and removes the directory afterwards.
 | `{length}` | the number of steps a bounded checker unrolls |
 | `{ir}` | `{dir}/FuzzInput.json`, the module as Apalache's JSON IR |
 | `{workers}` | CPUs reserved per invocation: 1 in process mode, stage workers in thread mode |
+| `{cache}` | a persistent directory of the invocation's slot, `<cache_dir>/slot-<k>`; see below |
 
 An unknown placeholder is a configuration error.
 
@@ -202,10 +203,16 @@ subject to the shared budget. With the default `parallelism = "processes"`, work
 instead counts concurrent processes, each reserves one CPU, and `{workers}` is 1.
 The configured workers must not exceed `--max-cpus` in either mode.
 
-The first invocation builds shared dependencies, and later models reuse WarpSpec's
-persistent compilation cache (`~/.cache/warpspec`, or `WARPSPEC_CACHE_DIR`). The timeout
-includes compilation and waiting for WarpSpec's build lock. A cold cache may need
-more than 300 seconds. Rust compilation can itself use additional compiler threads;
+WarpSpec compiles a runner for each model in its cache, and holds the cache's
+`build.lock` for the whole `cargo build`. With one cache, concurrent invocations would
+build one at a time. Corpus97 ran 16 invocations, each waiting about 20 of its 21.6 s for
+the lock. Both presets therefore pass `--cache-dir {cache}`, which gives every concurrent
+invocation its own persistent cache (see [Cache directories](#cache-directories)). The
+first invocation in each slot builds the shared dependencies, which takes about 30 s and
+184 MB. Later models in that slot reuse them and build in about 1–2 s. WarpSpec also
+keeps every runner it builds, about 3 MB each, and FuzzTLA does not prune them, so a long
+run's cache grows with the number of compiled inputs. Delete the slot directories between
+campaigns to reclaim the space. The timeout includes compilation. Rust compilation can itself use additional compiler threads;
 the reservation describes the configured search threads. To bound Cargo build
 parallelism too, set `CARGO_BUILD_JOBS` in the environment. Where no systemd user
 manager runs, set `max_heap_mb = 0`, as described above.
@@ -240,3 +247,19 @@ executable, another companion, or a tool JAR are rejected.
 `config_lines = []` appends literal nonblank single lines to each generated tool
 configuration, including separate metamorphic property runs. These strings do not
 expand placeholders. Neither key changes the four required generic keys.
+
+### Cache directories
+
+`{cache}` names a directory that one invocation uses at a time and that persists between
+invocations and runs: `<root>/slot-<k>`. Each invocation takes the lowest free slot, so a
+stage uses as many slots as invocations ran at once. The root is `[generic] cache_dir`,
+relative to the configuration file. When it is omitted, the root is
+`$XDG_CACHE_HOME/fuzztla/<name>`, or `~/.cache/fuzztla/<name>`, where `<name>` is `name`
+in lowercase with other characters than letters and digits replaced by hyphens, such as
+`warpspec` and `warpspec-gpu`. Set `cache_dir = ".cache"` to keep the cache in the corpus
+instead, at the cost of cold builds for every new corpus. FuzzTLA creates slot
+directories only for arguments that name `{cache}`, and never deletes them.
+
+Two runs on one host with the same root share slots. The tool's own locking keeps that
+correct, but those runs then contend for builds again. Give concurrent runs different
+`cache_dir` values.

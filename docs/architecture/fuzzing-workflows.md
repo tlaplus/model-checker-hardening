@@ -883,7 +883,10 @@ The generic checker configuration can declare internal thread parallelism instea
 concurrent processes (ADR 0033). Its worker count then reserves CPU permits per input,
 as TLC does. Companion files are installed with the executable, and literal tool
 configuration lines are appended per invocation. Timeout and cancellation stop native
-subprocess trees, including compilers and model runners.
+subprocess trees, including compilers and model runners. The `{cache}` placeholder
+gives each concurrent invocation a persistent slot directory of its own, so a tool
+that locks its build cache, such as WarpSpec, compiles for concurrent inputs in
+parallel.
 
 An invariant-only generic checker (`properties = false`) restricts the effective
 `IrGenerationConfig` before decoding: temporal and fairness categories are excluded,
