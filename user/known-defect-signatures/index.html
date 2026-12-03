@@ -1128,6 +1128,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#74-everystate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.4. everystate
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1595,6 +1606,17 @@
     <span class="md-ellipsis">
       
         7.3. Manyan database
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#74-everystate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.4. everystate
       
     </span>
   </a>
@@ -2320,6 +2342,14 @@ corpus95-manyan, have no signature either. The function set of <code>manyan-020<
 domain and a range that is empty only at run time, such as <code>S \ S</code>; a signature for
 <code>[STRING -&gt; T]</code> would also match the inputs that TLC rejects. <code>manyan-021</code> depends on the
 run-time value of a subscript of <code>[A]_v</code> under <code>&lt;&gt;[]</code>.</p>
+<h3 id="74-everystate">7.4. everystate<a class="headerlink" href="#74-everystate" title="Permanent link">&para;</a></h3>
+<p><a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/everystate/everystate-001.md"><code>everystate-001</code></a> to
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/everystate/everystate-004.md"><code>everystate-004</code></a>, found with everystate
+<code>v0.4.6</code> in corpus96-everystate, have no signature, and no everystate database exists yet.
+<code>everystate-001</code>, <code>UNCHANGED</code> of an expression with a <code>LET</code>, is a shape that no signature has
+been measured for. <code>everystate-002</code> and <code>everystate-003</code> depend on run-time values: an
+evaluation error in the consequent of <code>[]P ~&gt; Q</code> or in <code>A</code> of <code>&lt;&lt;A&gt;&gt;_v</code>. <code>everystate-004</code> is the
+exit status of every evaluation error.</p>
 <h2 id="background">Background<a class="headerlink" href="#background" title="Permanent link">&para;</a></h2>
 <p><a href="https://github.com/tlaplus/model-checker-hardening/blob/main/docs/decisions/0006-known-defect-signatures.md">ADR 0006</a> records the design and its
 rationale.</p>

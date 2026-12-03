@@ -1,6 +1,6 @@
 # `ModulePrelude`
 
-`io.github.tlaplus.hardening.gen.engine` · class · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/26cae06e7aed67cf4e7337b9b3cf15500fe6e75c/src/main/java/io/github/tlaplus/hardening/gen/engine/ModulePrelude.java#L17) · module [gen](../modules/gen.md)
+`io.github.tlaplus.hardening.gen.engine` · class · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/7958d7c8deda5ca2e3c15bf9d623a7c1388ac1d7/src/main/java/io/github/tlaplus/hardening/gen/engine/ModulePrelude.java#L17) · module [gen](../modules/gen.md)
 
 The declarations every generated module begins with: its state variables and its state-free auxiliary definitions.
 

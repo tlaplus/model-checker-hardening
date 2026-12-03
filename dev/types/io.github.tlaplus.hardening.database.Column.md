@@ -1,6 +1,6 @@
 # `Column`
 
-`io.github.tlaplus.hardening.database` · record · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/26cae06e7aed67cf4e7337b9b3cf15500fe6e75c/src/main/java/io/github/tlaplus/hardening/database/Column.java#L6) · module [database](../modules/database.md)
+`io.github.tlaplus.hardening.database` · record · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/7958d7c8deda5ca2e3c15bf9d623a7c1388ac1d7/src/main/java/io/github/tlaplus/hardening/database/Column.java#L6) · module [database](../modules/database.md)
 
 A column of a database table.
 
