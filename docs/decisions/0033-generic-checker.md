@@ -48,6 +48,23 @@ presets share the installed bundle and exact TLC verdict/state-count conventions
 GPU preset is invariant-only; it does not silently skip requested properties. These
 extensions preserve the generic stage identity and package dependency boundaries.
 
+## Revision: a cache directory per invocation slot (2026-12-03)
+
+WarpSpec (`6ba9097e`) builds a runner per model and holds `<cache>/build.lock` for the
+whole `cargo build`, because all runners share `<cache>/target/`. Every invocation used
+the default cache, so builds ran one at a time. In corpus97-warpspec, each compiled input
+took 21–22 s (p50 21 s, p90 22 s) against TLC's 0–1 s. About 16 invocations ran at once,
+which works out to about 1.4 s per build and about 20 s waiting for the lock.
+
+The placeholder `{cache}` expands to `<root>/slot-<k>`, a persistent directory that one
+invocation holds at a time; an invocation takes the lowest free slot. The root is
+`[generic] cache_dir`, relative to the configuration file, or else
+`$XDG_CACHE_HOME/fuzztla/<slug of name>` (by default `~/.cache/fuzztla/...`). The key
+belongs in `[generic]`, not `[workflow.generic]`: checker-stage tables share one schema
+across checkers. Both WarpSpec presets pass `--cache-dir {cache}`. Each slot pays one cold
+dependency build. A model cache hit across invocations remains impossible, because the
+generated runner source embeds the path of the invocation's temporary directory.
+
 ## Context
 
 FuzzTLA runs three checker branches: `tlc`, `tlcn` and `apalache`

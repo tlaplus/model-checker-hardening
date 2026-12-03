@@ -26,6 +26,8 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.attribute.PosixFilePermissions;
 import java.util.List;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.TimeUnit;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
@@ -103,6 +105,58 @@ class GenericExtensionsTest {
         var configurations = Files.readString(log);
         assertEquals(3, configurations.lines().filter(line -> line.equals("CHECK_DEADLOCK FALSE")).count());
         assertTrue(configurations.contains("PROPERTY PropC"));
+    }
+
+    /** Concurrent invocations get their own {cache} slot; a later one reuses the lowest. */
+    @Test void givesConcurrentInvocationsDistinctPersistentCaches() throws Exception {
+        var log = directory.resolve("caches");
+        Files.createFile(log);
+        // Each run records its cache directory and waits for the other, so the two overlap.
+        var executable = Files.writeString(directory.resolve("cached"), """
+                #!/bin/sh
+                test -d "$1" || exit 1
+                echo "$1" >> '%s'
+                i=0
+                while [ "$(wc -l < '%s')" -lt 2 ] && [ $i -lt 100 ]; do sleep 0.05; i=$((i+1)); done
+                """.formatted(log, log));
+        Files.setPosixFilePermissions(executable, PosixFilePermissions.fromString("rwxr-xr-x"));
+        var root = directory.resolve("cache-root");
+        var checker = new GenericCheckerConfig("Stub", GenericCompatibility.TLC,
+                new GenericCommand(executable, List.of("{cache}"), List.of(), GenericParallelism.PROCESSES),
+                GenericCapabilities.FULL, List.of()).withCacheDirectory(root);
+        var backend = backend(checker);
+        var input = new ToolInput("", CheckRequest.invariant(1));
+        var first = CompletableFuture.supplyAsync(() -> check(backend, input));
+        var second = CompletableFuture.supplyAsync(() -> check(backend, input));
+        assertEquals(StageOutcome.PASS, first.get(10, TimeUnit.SECONDS));
+        assertEquals(StageOutcome.PASS, second.get(10, TimeUnit.SECONDS));
+        assertEquals(List.of(root.resolve("slot-0").toString(), root.resolve("slot-1").toString()),
+                Files.readAllLines(log).stream().sorted().toList());
+        assertEquals(StageOutcome.PASS, backend.startWorker().check(input).outcome());
+        assertEquals(root.resolve("slot-0").toString(), Files.readAllLines(log).getLast());
+    }
+
+    private static StageOutcome check(GenericCheckerBackend backend, ToolInput input) {
+        try {
+            return backend.startWorker().check(input).outcome();
+        } catch (Exception exception) {
+            throw new IllegalStateException(exception);
+        }
+    }
+
+    @Test void roundTripsCacheDirectoryRelativeToTheConfiguration() throws Exception {
+        var checker = checker(GenericParallelism.THREADS, true);
+        var text = TomlConfig.render(FuzzTlaConfig.defaults().withTools(ToolsConfig.none().withGeneric(checker)))
+                .replace("checkers = [\"tlc\", \"apalache\"]", "checkers = [\"tlc\", \"generic\"]");
+        var file = directory.resolve("config.toml");
+        Files.writeString(file, text.replace("# cache_dir = \".cache\"", "cache_dir = \".cache\""));
+        assertEquals(checker.withCacheDirectory(directory.resolve(".cache")), TomlConfig.read(file).tools().generic().orElseThrow());
+        var absolute = checker.withCacheDirectory(directory.resolve("elsewhere"));
+        Files.writeString(file, TomlConfig.render(FuzzTlaConfig.defaults().withTools(ToolsConfig.none().withGeneric(absolute)))
+                .replace("checkers = [\"tlc\", \"apalache\"]", "checkers = [\"tlc\", \"generic\"]"));
+        assertEquals(absolute, TomlConfig.read(file).tools().generic().orElseThrow());
+        // init installs the executable and companions; the cache root is not installed.
+        assertEquals(absolute.command().cacheDirectory(), absolute.mapPaths(path -> Path.of("tools")).command().cacheDirectory());
     }
 
     @Test void rejectsBadCompanionsAndConfigLines() throws Exception {

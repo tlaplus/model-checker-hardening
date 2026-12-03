@@ -35,7 +35,12 @@ public enum GenericPlaceholder {
     /** The module as Apalache's JSON IR, {@code {dir}/FuzzInput.json}. */
     IR("ir"),
     /** Workers within one tool invocation, as reserved by the scheduler. */
-    WORKERS("workers");
+    WORKERS("workers"),
+    /**
+     * A persistent directory that one invocation at a time uses and later invocations reuse, so a
+     * tool can keep build caches without concurrent invocations contending for them.
+     */
+    CACHE("cache");
 
     /** A placeholder candidate: a lowercase name in braces. */
     private static final Pattern CANDIDATE = Pattern.compile("\\{([a-z_]+)\\}");

@@ -245,7 +245,7 @@ weights = {}
 # executable = "tools/manyan-928f503ae8be"
 # The command line, one element per argument. An element may contain the placeholders
 # {dir}, {module}, {module_name}, {config}, {init}, {next}, {inv}, {temporal}, {length}
-# and {ir}, {workers}. Set tool parallelism to the CPUs reserved for each invocation.
+# {ir}, {workers} and {cache}. Set tool parallelism to the CPUs reserved for each invocation.
 # arguments = ["-workers", "1", "-deadlock", "-config", "{config}", "{module}"]
 # Optional, "exact" if omitted: compare the exit statuses as the compatibility defines them.
 # "nonzero": compare only whether the tool exits 0, for a tool whose other statuses differ
@@ -267,3 +267,7 @@ weights = {}
 # processes (default): workers counts concurrent invocations. threads: workers counts
 # threads per invocation and reserves that many CPUs. {workers} expands to the reserved CPUs.
 # parallelism = "processes"
+# Optional root of the directories {cache} names, one per concurrent invocation and kept
+# between runs, relative to this config. If omitted: $XDG_CACHE_HOME/fuzztla/<name>, by
+# default ~/.cache/fuzztla/<name>.
+# cache_dir = ".cache"

@@ -14,7 +14,7 @@ class GenericPlaceholderTest {
     void tokensAreTheDocumentedNames() {
         assertEquals(
                 List.of("{dir}", "{module}", "{module_name}", "{config}", "{init}", "{next}", "{inv}", "{temporal}",
-                        "{length}", "{ir}", "{workers}"),
+                        "{length}", "{ir}", "{workers}", "{cache}"),
                 Arrays.stream(GenericPlaceholder.values()).map(GenericPlaceholder::token).toList());
     }
 

@@ -79,12 +79,17 @@ public record GenericCheckerConfig(
 
     /** Returns this checker with {@code replacement} as its executable. */
     public GenericCheckerConfig withExecutable(Path replacement) {
-        return new GenericCheckerConfig(name, compatibility,
-                new GenericCommand(replacement, arguments(), command.files(), command.parallelism()), capabilities, configLines);
+        return new GenericCheckerConfig(name, compatibility, new GenericCommand(replacement, arguments(),
+                command.files(), command.parallelism(), command.cacheDirectory()), capabilities, configLines);
     }
 
-    /** Resolves the executable relative to the directory of the configuration file. */
+    /** Returns this checker with {@code root} as the root of its {@code {cache}} directories. */
+    public GenericCheckerConfig withCacheDirectory(Path root) {
+        return new GenericCheckerConfig(name, compatibility, command.withCacheDirectory(root), capabilities, configLines);
+    }
+
+    /** Resolves the executable, companion files and cache root relative to the configuration file's directory. */
     GenericCheckerConfig relativeTo(Path directory) {
-        return mapPaths(path -> directory.resolve(path).toAbsolutePath().normalize());
+        return new GenericCheckerConfig(name, compatibility, command.relativeTo(directory), capabilities, configLines);
     }
 }
