@@ -1,6 +1,6 @@
 # `TlcConfiguration`
 
-`io.github.tlaplus.hardening.workflow.tlc` · class · codec · key · [source](https://github.com/tlaplus/model-checker-hardening/blob/96d570537f6d2a005b31b5cb7afc622bf70cbb41/src/main/java/io/github/tlaplus/hardening/workflow/tlc/TlcConfiguration.java#L13) · module [workflow](../modules/workflow.md)
+`io.github.tlaplus.hardening.workflow.tlc` · class · codec · key · [source](https://github.com/tlaplus/model-checker-hardening/blob/90107bd9623e10962804eb66070afa49767b1572/src/main/java/io/github/tlaplus/hardening/workflow/tlc/TlcConfiguration.java#L13) · module [workflow](../modules/workflow.md)
 
 The TLC configuration file for one checked module.
 

@@ -1139,6 +1139,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#75-warpspec" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.5. WarpSpec
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1617,6 +1628,17 @@
     <span class="md-ellipsis">
       
         7.4. everystate
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#75-warpspec" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.5. WarpSpec
       
     </span>
   </a>
@@ -2350,6 +2372,13 @@ run-time value of a subscript of <code>[A]_v</code> under <code>&lt;&gt;[]</code
 been measured for. <code>everystate-002</code> and <code>everystate-003</code> depend on run-time values: an
 evaluation error in the consequent of <code>[]P ~&gt; Q</code> or in <code>A</code> of <code>&lt;&lt;A&gt;&gt;_v</code>. <code>everystate-004</code> is the
 exit status of every evaluation error.</p>
+<h3 id="75-warpspec">7.5. WarpSpec<a class="headerlink" href="#75-warpspec" title="Permanent link">&para;</a></h3>
+<p><a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/warpspec/warpspec-001.md"><code>warpspec-001</code></a> and
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/warpspec/warpspec-002.md"><code>warpspec-002</code></a>, found with WarpSpec <code>6ba9097</code> in
+corpus98-warpspec, have no signature, and no WarpSpec database exists yet. <code>warpspec-001</code>
+needs <code>Tail</code> or <code>SubSeq</code> of a constant sequence outside its domain, which generated code reaches
+only through values that are known at evaluation time. <code>warpspec-002</code> depends on the run-time
+shape of a variable's values: a tuple or record whose domain <code>Next</code> changes.</p>
 <h2 id="background">Background<a class="headerlink" href="#background" title="Permanent link">&para;</a></h2>
 <p><a href="https://github.com/tlaplus/model-checker-hardening/blob/main/docs/decisions/0006-known-defect-signatures.md">ADR 0006</a> records the design and its
 rationale.</p>
