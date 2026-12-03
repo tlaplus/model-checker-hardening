@@ -554,6 +554,16 @@ domain and a range that is empty only at run time, such as `S \ S`; a signature 
 `[STRING -> T]` would also match the inputs that TLC rejects. `manyan-021` depends on the
 run-time value of a subscript of `[A]_v` under `<>[]`.
 
+### 7.4. everystate
+
+[`everystate-001`](../../findings/everystate/everystate-001.md) to
+[`everystate-004`](../../findings/everystate/everystate-004.md), found with everystate
+`v0.4.6` in corpus96-everystate, have no signature, and no everystate database exists yet.
+`everystate-001`, `UNCHANGED` of an expression with a `LET`, is a shape that no signature has
+been measured for. `everystate-002` and `everystate-003` depend on run-time values: an
+evaluation error in the consequent of `[]P ~> Q` or in `A` of `<<A>>_v`. `everystate-004` is the
+exit status of every evaluation error.
+
 ## Background
 
 [ADR 0006](../decisions/0006-known-defect-signatures.md) records the design and its

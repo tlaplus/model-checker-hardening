@@ -1639,6 +1639,25 @@ beyond JVM warnings, none matches a signature, and the `TIMEOUT` bucket keeps
 them out of `NEW`. They establish no conformance difference, but they are the
 majority of this stage's budget.
 
+## everystate
+
+[everystate](https://github.com/mattzcarey/everystate) runs as the generic checker
+([ADR 0033](../docs/decisions/0033-generic-checker.md)) and is compared with TLC alone.
+corpus96-everystate (`v0.4.6`, TLC `faafd17`) adds these documents; the report is
+[corpus96-everystate](../docs/reports/corpus96-everystate-pbt.md).
+
+| Deviations (of 1,996) | TLC | everystate | Short title | Assessment |
+|---:|---|---|---|---|
+| 66 | 🔴 Fail | 🟢 Pass | [everystate evaluates `0^0`](zero-power-zero-everystate.md) | Value difference |
+| 2 | 🟢 Pass | 🔴 Fail | [Different deferred subexpressions](lazy-function-constructor.md) | Evaluation order |
+| 3 | 🟢 Pass | 🔴 Fail | [Finite set containing an infinite set](finite-set-containing-infinite-set.md#everystate) | Representation limit |
+| 9 | 🔴 Fail | 🟢 Pass | [Finite set containing an infinite set](finite-set-containing-infinite-set.md#everystate) | Representation limit |
+
+The deferred-subexpression row counts the two reduced entries. Nine more entries where TLC
+passes and everystate fails on an undefined subexpression, and 37 where TLC fails on one and
+everystate passes, were not reduced. Defects of everystate are in
+[`findings/everystate`](../findings/everystate/).
+
 ## Reproducing a corpus entry
 
 `fuzztla print` renders an entry with the generator settings it is given, so
