@@ -13,6 +13,7 @@ import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 
 /**
  * The files and the command line of one generic checker invocation in its working directory
@@ -20,14 +21,23 @@ import java.util.Objects;
  *
  * @param directory the invocation's fresh working directory
  * @param request what the invocation checks
+ * @param workers the CPUs reserved for the invocation, which {@code {workers}} names
+ * @param cache the persistent cache directory of the invocation's slot, which {@code {cache}}
+ *     names; absent when the arguments do not name it
  */
 @ArchRole(Role.MODEL)
-record GenericInvocation(Path directory, CheckRequest request, int workers) {
+@SuppressWarnings("OptionalUsedAsFieldOrParameterType")
+record GenericInvocation(Path directory, CheckRequest request, int workers, Optional<Path> cache) {
     GenericInvocation(Path directory, CheckRequest request) { this(directory, request, 1); }
+
+    GenericInvocation(Path directory, CheckRequest request, int workers) {
+        this(directory, request, workers, Optional.empty());
+    }
 
     GenericInvocation {
         Objects.requireNonNull(directory, "directory");
         Objects.requireNonNull(request, "request");
+        Objects.requireNonNull(cache, "cache");
     }
 
     /** The module as TLA+ source, which {@code {module}} names. */
@@ -54,7 +64,10 @@ record GenericInvocation(Path directory, CheckRequest request, int workers) {
         return List.copyOf(command);
     }
 
-    /** Returns the value of every placeholder; one the request lacks, such as a property, is empty. */
+    /**
+     * Returns the value of every placeholder; one the request lacks, such as a property, is empty.
+     * {@code {cache}} has a value only with a cache directory.
+     */
     Map<GenericPlaceholder, String> values() {
         var side = FuzzInputModule.entryPoints(request.kind().side());
         var values = new EnumMap<GenericPlaceholder, String>(GenericPlaceholder.class);
@@ -69,6 +82,7 @@ record GenericInvocation(Path directory, CheckRequest request, int workers) {
         values.put(GenericPlaceholder.TEMPORAL, ApalacheArguments.temporal(request).orElse(""));
         values.put(GenericPlaceholder.LENGTH, Integer.toString(request.unrollingLength()));
         values.put(GenericPlaceholder.IR, ir().toString());
+        cache.ifPresent(path -> values.put(GenericPlaceholder.CACHE, path.toString()));
         return values;
     }
 }

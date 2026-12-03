@@ -41,6 +41,9 @@ import java.util.function.Function;
  *
  * <p>Unless {@code max_heap_mb} is 0, each invocation runs in a {@link MemoryScope} of that many
  * megabytes, so a tool that exhausts memory crashes alone instead of starving the host (ADR 0033 §9).
+ *
+ * <p>When the arguments name {@code {cache}}, each invocation also holds one of the persistent
+ * {@link GenericCacheSlots} for its duration.
  */
 @ArchRole(Role.ADAPTER)
 @Key
@@ -62,6 +65,7 @@ public final class GenericCheckerBackend implements ToolBackend {
     private final GenericConvention.Classifier classifier;
     private final Path scratchDirectory;
     private final Optional<MemoryScope> memory;
+    private final Optional<GenericCacheSlots> caches;
 
     public GenericCheckerBackend(
             CorpusStage stage, CheckerStageConfig config, GenericCheckerConfig checker, Path scratchDirectory) {
@@ -80,6 +84,7 @@ public final class GenericCheckerBackend implements ToolBackend {
         this.classifier = convention.classifier(checker.capabilities().errors());
         this.scratchDirectory = Objects.requireNonNull(scratchDirectory, "scratchDirectory");
         this.memory = MemoryScope.of(config.maximumHeapMegabytes());
+        this.caches = checker.names(GenericPlaceholder.CACHE) ? Optional.of(GenericCacheSlots.of(checker)) : Optional.empty();
     }
 
     /**
@@ -144,10 +149,15 @@ public final class GenericCheckerBackend implements ToolBackend {
             throw new WorkflowException(checker.name() + " supports state invariants only");
         }
         Path directory = null;
+        GenericCacheSlots.Slot slot = null;
         try {
             Files.createDirectories(scratchDirectory);
             directory = Files.createTempDirectory(scratchDirectory, "generic-");
-            var invocation = new GenericInvocation(directory, source.request(), cpuPermits());
+            if (caches.isPresent()) {
+                slot = caches.get().acquire();
+            }
+            var invocation = new GenericInvocation(directory, source.request(), cpuPermits(),
+                    Optional.ofNullable(slot).map(GenericCacheSlots.Slot::directory));
             write(invocation, source);
             var arguments = invocation.command(checker);
             var command = new OneShotTool.Invocation(
@@ -166,6 +176,9 @@ public final class GenericCheckerBackend implements ToolBackend {
         } catch (IOException exception) {
             return ToolResult.crash(exception, checker.name() + " could not be run");
         } finally {
+            if (slot != null) {
+                slot.close();
+            }
             if (directory != null) {
                 try {
                     FileTrees.deleteRecursively(directory);

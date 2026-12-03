@@ -444,7 +444,7 @@ final class ConfigSchema {
             checker -> checker.map(GenericCheckerConfig::arguments), new Absent<>(),
             "The command line, one element per argument. An element may contain the placeholders",
             "{dir}, {module}, {module_name}, {config}, {init}, {next}, {inv}, {temporal}, {length}",
-            "and {ir}, {workers}. Set tool parallelism to the CPUs reserved for each invocation.");
+            "{ir}, {workers} and {cache}. Set tool parallelism to the CPUs reserved for each invocation.");
     static final Key<Optional<GenericErrors>> GENERIC_ERRORS = GENERIC.optional(
             "errors", ConfigValueType.optional(ConfigValueType.GENERIC_ERRORS,
                     GenericCheckerConfig.EXAMPLE.capabilities().errors()),
@@ -483,6 +483,12 @@ final class ConfigSchema {
             checker -> checker.map(value -> value.command().parallelism()), new Absent<>(),
             "processes (default): workers counts concurrent invocations. threads: workers counts",
             "threads per invocation and reserves that many CPUs. {workers} expands to the reserved CPUs.");
+    static final Key<Optional<Path>> GENERIC_CACHE_DIR = GENERIC.optional(
+            "cache_dir", ConfigValueType.optionalPath(Path.of(".cache")),
+            checker -> checker.flatMap(value -> value.command().cacheDirectory()), new Absent<>(),
+            "Optional root of the directories {cache} names, one per concurrent invocation and kept",
+            "between runs, relative to this config. If omitted: $XDG_CACHE_HOME/fuzztla/<name>, by",
+            "default ~/.cache/fuzztla/<name>.");
 
     private static final ConfigTableBuilder<SeedConfig> SEEDS = new ConfigTableBuilder<>("seeds", FuzzTlaConfig::seeds);
     static final Key<Long> GENERATOR_SEED = SEEDS.key(
@@ -627,7 +633,8 @@ final class ConfigSchema {
         }
         if (missing.size() == keys.size()) {
             var optional = new ArrayList<String>();
-            for (var key : List.of(GENERIC_ERRORS, GENERIC_FAIRNESS, GENERIC_APALACHE, GENERIC_FILES, GENERIC_CONFIG_LINES, GENERIC_PROPERTIES, GENERIC_PARALLELISM)) {
+            for (var key : List.of(GENERIC_ERRORS, GENERIC_FAIRNESS, GENERIC_APALACHE, GENERIC_FILES, GENERIC_CONFIG_LINES, GENERIC_PROPERTIES, GENERIC_PARALLELISM,
+                    GENERIC_CACHE_DIR)) {
                 if (key.read(tables).isPresent()) {
                     optional.add(key.name());
                 }
@@ -644,7 +651,8 @@ final class ConfigSchema {
         return Optional.of(new GenericCheckerConfig(name.get(), compatibility.get(),
                 new GenericCommand(executable.get(), arguments.get(),
                         GENERIC_FILES.read(tables).orElse(List.of()).stream().map(Path::of).toList(),
-                        GENERIC_PARALLELISM.read(tables).orElse(GenericParallelism.PROCESSES)),
+                        GENERIC_PARALLELISM.read(tables).orElse(GenericParallelism.PROCESSES),
+                        GENERIC_CACHE_DIR.read(tables)),
                 new GenericCapabilities(errors.orElse(GenericErrors.EXACT), fairness.orElse(true), apalache.orElse(true),
                         GENERIC_PROPERTIES.read(tables).orElse(true)),
                 GENERIC_CONFIG_LINES.read(tables).orElse(List.of())));
