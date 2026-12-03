@@ -876,3 +876,19 @@ The metadata depends on the stage. The minimal set of fields is:
 [metrics manual]: ../manual/exploration-metrics.md
 [known-defect manual]: ../manual/known-defect-signatures.md
 [the JSON label finding]: ../../findings/apalache-json/apalache-json-001.md
+
+## Generic checker capability and scheduling extension
+
+The generic checker configuration can declare internal thread parallelism instead of
+concurrent processes (ADR 0033). Its worker count then reserves CPU permits per input,
+as TLC does. Companion files are installed with the executable, and literal tool
+configuration lines are appended per invocation. Timeout and cancellation stop native
+subprocess trees, including compilers and model runners.
+
+An invariant-only generic checker (`properties = false`) restricts the effective
+`IrGenerationConfig` before decoding: temporal and fairness categories are excluded,
+maximum fairness is zero, and graph properties are disabled. This uses the existing
+category and graph-property mechanisms; it introduces no decoder format or generator
+engine change. Metamorphic workflows are rejected, and requests requiring property
+checks are refused before launching the tool. Every checker still receives the same
+assembled input and checking obligations.

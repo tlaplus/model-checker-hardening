@@ -63,6 +63,9 @@ public record FuzzTlaConfig(
             }
             // Every checker gets the inputs the generic checker can read (ADR 0033 §8).
             generator = tools.generic().orElseThrow().capabilities().restrict(generator);
+            if (!tools.generic().orElseThrow().capabilities().properties() && workflow.technique() == Technique.MT) {
+                throw new IllegalArgumentException("generic.properties = false does not support metamorphic testing");
+            }
             // Instance-linked libraries are not probed with a generic checker (ADR 0033, probe P5).
             if (libraries.modules().stream().anyMatch(module -> module.linkage() == LibraryLinkage.INSTANCE)) {
                 throw new IllegalArgumentException(

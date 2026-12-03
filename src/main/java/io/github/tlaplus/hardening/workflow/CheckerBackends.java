@@ -76,7 +76,7 @@ final class CheckerBackends {
                     config,
                     resources.tools().generic().orElseThrow(
                             () -> new IllegalStateException("generic runs without a [generic] table")),
-                    resources.scratch().directory(stage)));
+                    resources.scratch().directory(stage), resources.maximumCpus()));
 
     static {
         if (!FACTORIES.keySet().equals(Set.copyOf(CorpusStage.checkerBranches()))) {

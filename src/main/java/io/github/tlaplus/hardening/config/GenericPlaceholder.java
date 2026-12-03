@@ -33,7 +33,9 @@ public enum GenericPlaceholder {
     /** The number of steps a bounded checker unrolls. */
     LENGTH("length"),
     /** The module as Apalache's JSON IR, {@code {dir}/FuzzInput.json}. */
-    IR("ir");
+    IR("ir"),
+    /** Workers within one tool invocation, as reserved by the scheduler. */
+    WORKERS("workers");
 
     /** A placeholder candidate: a lowercase name in braces. */
     private static final Pattern CANDIDATE = Pattern.compile("\\{([a-z_]+)\\}");

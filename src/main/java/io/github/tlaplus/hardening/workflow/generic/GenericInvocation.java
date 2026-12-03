@@ -22,7 +22,9 @@ import java.util.Objects;
  * @param request what the invocation checks
  */
 @ArchRole(Role.MODEL)
-record GenericInvocation(Path directory, CheckRequest request) {
+record GenericInvocation(Path directory, CheckRequest request, int workers) {
+    GenericInvocation(Path directory, CheckRequest request) { this(directory, request, 1); }
+
     GenericInvocation {
         Objects.requireNonNull(directory, "directory");
         Objects.requireNonNull(request, "request");
@@ -56,6 +58,7 @@ record GenericInvocation(Path directory, CheckRequest request) {
     Map<GenericPlaceholder, String> values() {
         var side = FuzzInputModule.entryPoints(request.kind().side());
         var values = new EnumMap<GenericPlaceholder, String>(GenericPlaceholder.class);
+        values.put(GenericPlaceholder.WORKERS, Integer.toString(workers));
         values.put(GenericPlaceholder.DIR, directory.toString());
         values.put(GenericPlaceholder.MODULE, module().toString());
         values.put(GenericPlaceholder.MODULE_NAME, FuzzInputModule.MODULE_NAME);

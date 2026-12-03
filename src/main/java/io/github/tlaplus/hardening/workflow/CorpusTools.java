@@ -28,6 +28,9 @@ public final class CorpusTools {
         }
         var generic = config.tools().generic();
         if (generic.isPresent()) {
+            for (var file : generic.get().command().files()) {
+                if (!Files.isRegularFile(file)) throw new WorkflowException("generic.files is not a regular file: " + file);
+            }
             var executable = generic.get().executable();
             if (!Files.isRegularFile(executable) || !Files.isExecutable(executable)) {
                 throw new WorkflowException("generic.executable is not an executable file: " + executable);

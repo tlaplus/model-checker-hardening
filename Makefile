@@ -9,6 +9,8 @@ HARDENING_REPO ?= https://github.com/tlaplus/model-checker-hardening
 APALACHE_REPO ?= https://github.com/apalache-mc/apalache
 MANYAN_REPO ?= https://github.com/soasme/manyan
 TLA_RS_REPO ?= https://github.com/fabracht/tla-rs
+WARPSPEC_REPO ?= https://github.com/praveenperera/warpspec
+WARPSPEC_REV ?= 6ba9097e5be6f13ccf717d711c2acc7022a17bef
 EVERYSTATE_REPO ?= https://github.com/mattzcarey/everystate
 # Earlier checker JARs for `fuzztla init --tool` (ADR 0032); `make clean` removes them.
 CHECKERS_DIR ?= target/checkers
@@ -24,7 +26,7 @@ TLA_RS_REV ?= 9438572f8278df75427460597ca48b0e0026684c
 EVERYSTATE_REV ?= d29a5f40b0c0f05a664d0fda877342ef8fb05564
 
 .PHONY: compile test package verify run clean proofs community-modules tlc-build apalache-release \
-	manyan-build tla-rs-build everystate-build architecture user-manual
+	manyan-build tla-rs-build everystate-build warpspec-build architecture user-manual
 
 compile:
 	$(MVN) compile
@@ -112,17 +114,24 @@ apalache-release:
 	mv $$jar.part $$jar; \
 	echo "Apalache $(APALACHE_VERSION) in $$jar"
 
+# Shared checkout protocol for pinned native checker builds. Leaves src and rev in the recipe shell.
+define checkout-checker
+src=$(CHECKERS_DIR)/$(1)-src; \
+mkdir -p $(CHECKERS_DIR); \
+test -d $$src/.git || git clone -q $(2) $$src; \
+git -C $$src fetch -q --tags origin; \
+git -C $$src checkout -q --detach $(3); \
+rev=$$(git -C $$src rev-parse HEAD);
+endef
+
+RUST_CHECKER_BUILD = cargo build --release --locked --manifest-path $$src/Cargo.toml
+
 # Builds Manyan at MANYAN_REV from a clone in $(CHECKERS_DIR)/manyan-src, as
 # $(CHECKERS_DIR)/manyan-<rev12>, for the generic checker (ADR 0033). A plain build: Manyan's
 # profile-guided build would run its test suites. Needs git and a C11 compiler.
 manyan-build:
 	@set -eu; \
-	src=$(CHECKERS_DIR)/manyan-src; \
-	mkdir -p $(CHECKERS_DIR); \
-	test -d $$src/.git || git clone -q $(MANYAN_REPO) $$src; \
-	git -C $$src fetch -q --tags origin; \
-	git -C $$src checkout -q --detach $(MANYAN_REV); \
-	rev=$$(git -C $$src rev-parse HEAD); \
+	$(call checkout-checker,manyan,$(MANYAN_REPO),$(MANYAN_REV)) \
 	$(MAKE) -B -C $$src manyan PGO_TOOLS=; \
 	binary=$(CHECKERS_DIR)/manyan-$$(printf %.12s $$rev); \
 	cp $$src/manyan $$binary; \
@@ -132,13 +141,8 @@ manyan-build:
 # $(CHECKERS_DIR)/tla-rs-<rev12>, for the generic checker (ADR 0033 §7). Needs git and cargo.
 tla-rs-build:
 	@set -eu; \
-	src=$(CHECKERS_DIR)/tla-rs-src; \
-	mkdir -p $(CHECKERS_DIR); \
-	test -d $$src/.git || git clone -q $(TLA_RS_REPO) $$src; \
-	git -C $$src fetch -q --tags origin; \
-	git -C $$src checkout -q --detach $(TLA_RS_REV); \
-	rev=$$(git -C $$src rev-parse HEAD); \
-	cargo build --release --locked --bin tla --manifest-path $$src/Cargo.toml; \
+	$(call checkout-checker,tla-rs,$(TLA_RS_REPO),$(TLA_RS_REV)) \
+	$(RUST_CHECKER_BUILD) --bin tla; \
 	binary=$(CHECKERS_DIR)/tla-rs-$$(printf %.12s $$rev); \
 	cp $$src/target/release/tla $$binary; \
 	echo "tla-rs $$rev in $$binary"
@@ -147,13 +151,19 @@ tla-rs-build:
 # $(CHECKERS_DIR)/everystate-<rev12>, for the generic checker (ADR 0033). Needs git and cargo.
 everystate-build:
 	@set -eu; \
-	src=$(CHECKERS_DIR)/everystate-src; \
-	mkdir -p $(CHECKERS_DIR); \
-	test -d $$src/.git || git clone -q $(EVERYSTATE_REPO) $$src; \
-	git -C $$src fetch -q --tags origin; \
-	git -C $$src checkout -q --detach $(EVERYSTATE_REV); \
-	rev=$$(git -C $$src rev-parse HEAD); \
-	cargo build --release --locked --bin everystate --manifest-path $$src/Cargo.toml; \
+	$(call checkout-checker,everystate,$(EVERYSTATE_REPO),$(EVERYSTATE_REV)) \
+	$(RUST_CHECKER_BUILD) --bin everystate; \
 	binary=$(CHECKERS_DIR)/everystate-$$(printf %.12s $$rev); \
 	cp $$src/target/release/everystate $$binary; \
 	echo "everystate $$rev in $$binary"
+
+# Builds both WarpSpec executables as a portable bundle for the generic checker.
+warpspec-build:
+	@set -eu; \
+	$(call checkout-checker,warpspec,$(WARPSPEC_REPO),$(WARPSPEC_REV)) \
+	$(RUST_CHECKER_BUILD) -p warpspec -p tla-gpu-gen; \
+	bundle=$(CHECKERS_DIR)/warpspec-$$(printf %.12s $$rev); \
+	mkdir -p $$bundle; \
+	cp $$src/target/release/warpspec $$src/target/release/tla-gpu-gen $$bundle/; \
+	printf 'commit %s\n' $$rev > $$bundle/VERSION; \
+	echo "WarpSpec $$rev in $$bundle"

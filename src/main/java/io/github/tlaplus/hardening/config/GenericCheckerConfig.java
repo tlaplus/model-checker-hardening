@@ -6,6 +6,7 @@ import io.github.tlaplus.hardening.common.Role;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.Objects;
+import java.util.function.UnaryOperator;
 
 /**
  * The {@code [generic]} table (ADR 0033 §1): a model checker that claims compatibility with TLC or
@@ -13,14 +14,14 @@ import java.util.Objects;
  *
  * @param name the tool's name in progress output, diagnostics and reports
  * @param compatibility the reference checker whose conventions the tool follows
- * @param executable the tool, relative to the configuration file until it is resolved
- * @param arguments the command-line arguments, each of which may contain placeholders
+ * @param command the executable, companion files, argument templates and scheduling
+ * @param configLines literal lines appended to each generated tool configuration
  * @param capabilities what the tool supports of the reference checker's conventions
  */
 @ArchRole(Role.CONFIG)
 public record GenericCheckerConfig(
-        String name, GenericCompatibility compatibility, Path executable, List<String> arguments,
-        GenericCapabilities capabilities) {
+        String name, GenericCompatibility compatibility, GenericCommand command,
+        GenericCapabilities capabilities, List<String> configLines) {
     /** The table a configuration without a generic checker shows, commented out: Manyan, against TLC. */
     static final GenericCheckerConfig EXAMPLE = new GenericCheckerConfig(
             "Manyan", GenericCompatibility.TLC, ToolsConfig.DIRECTORY.resolve("manyan-928f503ae8be"),
@@ -30,9 +31,14 @@ public record GenericCheckerConfig(
     public GenericCheckerConfig {
         Preconditions.require(!Objects.requireNonNull(name, "name").isBlank(), "generic.name must not be blank");
         Objects.requireNonNull(compatibility, "compatibility");
-        Objects.requireNonNull(executable, "executable");
+        Objects.requireNonNull(command, "command");
         Objects.requireNonNull(capabilities, "capabilities");
-        arguments = List.copyOf(Objects.requireNonNull(arguments, "arguments"));
+        configLines = List.copyOf(configLines);
+        for (var line : configLines) {
+            Preconditions.require(!line.isBlank() && !line.contains("\n") && !line.contains("\r"),
+                    "generic.config_lines requires nonblank single lines");
+        }
+        var arguments = command.arguments();
         for (var argument : arguments) {
             var unknown = GenericPlaceholder.unknownNames(argument);
             Preconditions.require(unknown.isEmpty(),
@@ -49,9 +55,22 @@ public record GenericCheckerConfig(
         this(name, compatibility, executable, arguments, GenericCapabilities.FULL);
     }
 
+    public GenericCheckerConfig(String name, GenericCompatibility compatibility, Path executable,
+                                List<String> arguments, GenericCapabilities capabilities) {
+        this(name, compatibility, new GenericCommand(executable, arguments, List.of(), GenericParallelism.PROCESSES),
+                capabilities, List.of());
+    }
+
+    public Path executable() { return command.executable(); }
+    public List<String> arguments() { return command.arguments(); }
+
+    public GenericCheckerConfig mapPaths(UnaryOperator<Path> mapping) {
+        return new GenericCheckerConfig(name, compatibility, command.mapPaths(mapping), capabilities, configLines);
+    }
+
     /** Reports whether an argument names {@code placeholder}. */
     public boolean names(GenericPlaceholder placeholder) {
-        return names(arguments, placeholder);
+        return names(arguments(), placeholder);
     }
 
     private static boolean names(List<String> arguments, GenericPlaceholder placeholder) {
@@ -60,11 +79,12 @@ public record GenericCheckerConfig(
 
     /** Returns this checker with {@code replacement} as its executable. */
     public GenericCheckerConfig withExecutable(Path replacement) {
-        return new GenericCheckerConfig(name, compatibility, replacement, arguments, capabilities);
+        return new GenericCheckerConfig(name, compatibility,
+                new GenericCommand(replacement, arguments(), command.files(), command.parallelism()), capabilities, configLines);
     }
 
     /** Resolves the executable relative to the directory of the configuration file. */
     GenericCheckerConfig relativeTo(Path directory) {
-        return withExecutable(directory.resolve(executable).toAbsolutePath().normalize());
+        return mapPaths(path -> directory.resolve(path).toAbsolutePath().normalize());
     }
 }

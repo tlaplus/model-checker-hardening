@@ -11,15 +11,17 @@ by the `[generic]` table of `config.toml`.
 
 ## 1. Building a checker
 
-The repository builds three checkers at pinned revisions:
+The repository builds four checkers at pinned revisions:
 
 | checker | target | revision variable | needs |
 | --- | --- | --- | --- |
 | [Manyan](https://github.com/soasme/manyan), in C | `make manyan-build` | `MANYAN_REV` | a C11 compiler |
 | [tla-rs](https://github.com/fabracht/tla-rs), in Rust | `make tla-rs-build` | `TLA_RS_REV` | cargo |
+| [WarpSpec](https://github.com/praveenperera/warpspec), in Rust | `make warpspec-build` | `WARPSPEC_REV` | cargo and a C compiler |
 | [everystate](https://github.com/mattzcarey/everystate), in Rust | `make everystate-build` | `EVERYSTATE_REV` | cargo |
 
-Each binary is staged as `target/checkers/<checker>-<rev12>`. To build another
+Each checker is staged under `target/checkers/<checker>-<rev12>`: a binary for
+Manyan, tla-rs and everystate, or a bundle directory for WarpSpec. To build another
 revision, pass the variable, as in `make manyan-build MANYAN_REV=<sha-or-tag>`.
 
 ## 2. Initializing a corpus
@@ -31,6 +33,8 @@ A file with a `[generic]` table describes the checker. The repository ships thes
 | `generic/manyan.toml` | Manyan with TLC |
 | `generic/manyan-symbolic.toml` | Manyan's bounded mode with Apalache |
 | `generic/tla-rs.toml` | tla-rs with TLC, by exit status alone |
+| `generic/warpspec.toml` | WarpSpec CPU with TLC |
+| `generic/warpspec-gpu.toml` | WarpSpec NVIDIA GPU with TLC, state invariants only |
 | `generic/everystate.toml` | everystate with TLC |
 
 Name one at `init`:
@@ -52,14 +56,15 @@ arguments = ["-workers", "1", "-deadlock", "-config", "{config}", "{module}"]
 ```
 
 - **The first four keys go together.** A table that sets only some of them is an error.
-  `errors`, `fairness` and `apalache` are optional.
+  `errors`, `fairness`, `apalache`, `properties`, `files`, `config_lines` and
+  `parallelism` are optional.
 - **`compatibility`** is `tlc` or `apalache`. It decides which configuration file
   FuzzTLA writes and how exit statuses become verdicts.
 - **`executable`** is relative to the file that names it. A corpus with a native tool
   runs only on the platform that built it. `init` refuses an executable that is
   missing or not executable.
-- **`arguments`** is the command line, one array element per argument. Have the tool
-  use one worker: FuzzTLA runs several invocations in parallel itself.
+- **`arguments`** is the command line, one array element per argument. In process mode, use one tool
+  worker. In thread mode, use `{workers}` to match the scheduler's CPU reservation.
 - **`errors`** is `"exact"` when omitted: the exit statuses mean what they mean to the
   compatibility's checker. `"nonzero"` is for a tool with exit statuses of its own, such
   as tla-rs, which exits 0 or 1. With it, FuzzTLA compares only whether the tool exits 0:
@@ -130,6 +135,7 @@ invocation, and removes the directory afterwards.
 | `{temporal}` | the temporal property to check, if any |
 | `{length}` | the number of steps a bounded checker unrolls |
 | `{ir}` | `{dir}/FuzzInput.json`, the module as Apalache's JSON IR |
+| `{workers}` | CPUs reserved per invocation: 1 in process mode, stage workers in thread mode |
 
 An unknown placeholder is a configuration error.
 
@@ -164,3 +170,73 @@ rejects two constructs of generated modules:
 Until the second is resolved, tla-rs reports an error on almost every input.
 
 Findings cite the tool's revision, together with the FuzzTLA, TLC and Apalache versions.
+
+## 5. WarpSpec CPU and NVIDIA GPU
+
+`make warpspec-build` builds both `warpspec` and `tla-gpu-gen` from the pinned
+`WARPSPEC_REV`. The bundle lives in `target/checkers/warpspec-<rev12>/`; its `VERSION`
+records the full commit. Both presets install the two executables and `VERSION` into
+the corpus, so running it needs no source checkout. A Rust toolchain and a C compiler
+must still be available at runtime: WarpSpec compiles a runner for each model.
+
+```sh
+make warpspec-build
+make package
+./bin/fuzztla init --how=pbt --corpus corpus-warpspec --generic generic/warpspec.toml
+```
+
+In the resulting `config.toml`, select `checkers = ["tlc", "generic"]` under
+`[workflow]`. CPU WarpSpec uses the following scheduling:
+
+```toml
+[workflow.generic]
+workers = 4
+max_heap_mb = 2048
+timeout_sec = 300
+```
+
+The CPU preset selects `parallelism = "threads"`: `workers` means threads per input,
+as for TLC. `{workers}` expands to that count, and each invocation reserves that many
+CPU permits. At most `floor(--max-cpus / workers)` invocations run concurrently,
+subject to the shared budget. With the default `parallelism = "processes"`, workers
+instead counts concurrent processes, each reserves one CPU, and `{workers}` is 1.
+The configured workers must not exceed `--max-cpus` in either mode.
+
+The first invocation builds shared dependencies, and later models reuse WarpSpec's
+persistent compilation cache (`~/.cache/warpspec`, or `WARPSPEC_CACHE_DIR`). The timeout
+includes compilation and waiting for WarpSpec's build lock. A cold cache may need
+more than 300 seconds. Rust compilation can itself use additional compiler threads;
+the reservation describes the configured search threads. To bound Cargo build
+parallelism too, set `CARGO_BUILD_JOBS` in the environment. Where no systemd user
+manager runs, set `max_heap_mb = 0`, as described above.
+
+For NVIDIA, use `generic/warpspec-gpu.toml` and set `[workflow.generic] workers = 1`.
+Install a compatible NVIDIA driver and CUDA toolchain, and install cuda-oxide using
+`cargo xtask build install-oxide` from the pinned WarpSpec checkout. Follow the
+[pinned upstream GPU instructions](https://github.com/praveenperera/warpspec/blob/6ba9097e5be6f13ccf717d711c2acc7022a17bef/docs/architecture.md).
+The first GPU model also builds PTX. The host-memory limit covers the invocation's
+processes, including compilation; it does not limit device memory. WarpSpec's table
+and frontier options control device allocations.
+
+The GPU preset sets `properties = false`. Every checker in that corpus receives
+invariant-only inputs: temporal and fairness forms are excluded, maximum fairness is
+zero, and graph properties are disabled. Metamorphic workflows are rejected because
+they check action properties. The generic backend refuses any request requiring a
+temporal or action property. Neither preset uses `--skip-liveness`.
+
+Both presets disable unprobed Apalache extensions and append `CHECK_DEADLOCK FALSE`
+to match FuzzTLA's TLC deadlock policy. CPU checking retains fairness and temporal
+properties within WarpSpec's supported fragment. Unsupported constructs and build
+errors exit 1 and are recorded as crashes under exact TLC classification. Passing
+searches participate in the existing distinct-state comparison.
+
+### Companion files and configuration lines
+
+`[generic] files = []` lists optional regular files relative to the configuration
+file. `init` copies them beside the executable, preserves permissions, and rewrites
+their paths. Missing files, directories and destination-name collisions with the
+executable, another companion, or a tool JAR are rejected.
+
+`config_lines = []` appends literal nonblank single lines to each generated tool
+configuration, including separate metamorphic property runs. These strings do not
+expand placeholders. Neither key changes the four required generic keys.
