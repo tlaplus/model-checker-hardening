@@ -20,7 +20,9 @@ import java.util.function.Function;
  *       single check, so process state cannot leak between inputs at the cost of one JVM startup
  *       each. TLC works this way, and so does the generic checker (ADR 0033), whose process is the
  *       native tool itself rather than a JVM. A native invocation may launch compilers and model
- *       runners; timeout and cancellation terminate its descendant processes as well.
+ *       runners; timeout and cancellation terminate its descendant processes as well. A generic
+ *       tool with a prepare phase runs two processes per input, the prepare and then the run, and
+ *       its run may wait for one of a fixed number of permits that the stage's workers share.
  *   <li><em>One child process per worker.</em> {@link #startWorker()} returns a worker that serves
  *       many inputs sequentially until a crash retires it, amortizing JVM startup. The parser and
  *       Apalache work this way.

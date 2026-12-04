@@ -30,6 +30,7 @@ import java.nio.file.Path;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.concurrent.Semaphore;
 import java.util.function.Function;
 
 /**
@@ -44,6 +45,12 @@ import java.util.function.Function;
  *
  * <p>When the arguments name {@code {cache}}, each invocation also holds one of the persistent
  * {@link GenericCacheSlots} for its duration.
+ *
+ * <p>A tool with a prepare phase gets two processes per invocation in the same working directory
+ * and cache slot: the prepare, and the run if the prepare exits 0. Otherwise the prepare's exit
+ * status is the result. With {@code run_workers}, a run phase waits for one of that many permits
+ * shared by the stage, for example to keep one GPU to one run while builds proceed in parallel.
+ * Each phase has the stage's timeout; the wait has none.
  */
 @ArchRole(Role.ADAPTER)
 @Key
@@ -66,6 +73,7 @@ public final class GenericCheckerBackend implements ToolBackend {
     private final Path scratchDirectory;
     private final Optional<MemoryScope> memory;
     private final Optional<GenericCacheSlots> caches;
+    private final Optional<Semaphore> runs;
 
     public GenericCheckerBackend(
             CorpusStage stage, CheckerStageConfig config, GenericCheckerConfig checker, Path scratchDirectory) {
@@ -85,6 +93,7 @@ public final class GenericCheckerBackend implements ToolBackend {
         this.scratchDirectory = Objects.requireNonNull(scratchDirectory, "scratchDirectory");
         this.memory = MemoryScope.of(config.maximumHeapMegabytes());
         this.caches = checker.names(GenericPlaceholder.CACHE) ? Optional.of(GenericCacheSlots.of(checker)) : Optional.empty();
+        this.runs = checker.command().phases().runWorkers().map(limit -> new Semaphore(limit, true));
     }
 
     /**
@@ -159,20 +168,23 @@ public final class GenericCheckerBackend implements ToolBackend {
             var invocation = new GenericInvocation(directory, source.request(), cpuPermits(),
                     Optional.ofNullable(slot).map(GenericCacheSlots.Slot::directory));
             write(invocation, source);
-            var arguments = invocation.command(checker);
-            var command = new OneShotTool.Invocation(
-                    memory.map(scope -> scope.wrap(arguments)).orElse(arguments),
-                    directory, config.timeout(), checker.name());
-            var attempt = OneShotTool.attempt(command);
-            if (attempt.timedOut()) {
-                return new ToolResult(StageOutcome.CRASH,
-                        Diagnostics.append(OneShotTool.timeoutMessage(command), attempt.diagnostics()));
+            if (!checker.prepare().isEmpty()) {
+                var prepared = phase(invocation, checker.prepare(), checker.name() + " prepare");
+                if (!prepared.succeeded()) {
+                    return prepared.result();
+                }
             }
-            var status = attempt.exitCode().getAsInt();
-            var exit = checker.name() + " exited with status " + status
-                    + memory.flatMap(scope -> scope.explain(status)).map(reason -> ": " + reason).orElse("");
-            return convention.metrics().apply(classifier.classify(status,
-                    Diagnostics.append(exit, attempt.diagnostics())));
+            var permits = runs.orElse(null);
+            if (permits != null) {
+                permits.acquire();
+            }
+            try {
+                return phase(invocation, checker.arguments(), checker.name()).result();
+            } finally {
+                if (permits != null) {
+                    permits.release();
+                }
+            }
         } catch (IOException exception) {
             return ToolResult.crash(exception, checker.name() + " could not be run");
         } finally {
@@ -188,6 +200,30 @@ public final class GenericCheckerBackend implements ToolBackend {
             }
         }
     }
+
+    /**
+     * Runs one phase of an invocation and classifies its exit status, or reports its timeout as a
+     * crash; {@code description} names the phase in diagnostics.
+     */
+    private Phase phase(GenericInvocation invocation, List<String> arguments, String description)
+            throws IOException, InterruptedException {
+        var line = invocation.command(checker.executable(), arguments);
+        var command = new OneShotTool.Invocation(memory.map(scope -> scope.wrap(line)).orElse(line),
+                invocation.directory(), config.timeout(), description);
+        var attempt = OneShotTool.attempt(command);
+        if (attempt.timedOut()) {
+            return new Phase(new ToolResult(StageOutcome.CRASH,
+                    Diagnostics.append(OneShotTool.timeoutMessage(command), attempt.diagnostics())), false);
+        }
+        var status = attempt.exitCode().getAsInt();
+        var exit = description + " exited with status " + status
+                + memory.flatMap(scope -> scope.explain(status)).map(reason -> ": " + reason).orElse("");
+        return new Phase(convention.metrics().apply(classifier.classify(status,
+                Diagnostics.append(exit, attempt.diagnostics()))), status == 0);
+    }
+
+    /** The classified result of one phase, and whether the phase exited 0. */
+    private record Phase(ToolResult result, boolean succeeded) {}
 
     private void write(GenericInvocation invocation, ToolInput source) throws IOException {
         var module = checker.names(GenericPlaceholder.IR) ? invocation.ir() : invocation.module();
