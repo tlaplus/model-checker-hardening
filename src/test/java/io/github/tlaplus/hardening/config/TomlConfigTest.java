@@ -204,6 +204,36 @@ class TomlConfigTest {
         assertTrue(both.getMessage().contains("{module} or as {ir}, not both"), both.getMessage());
     }
 
+    /**
+     * prepare and run_workers describe a tool in two phases; they round-trip, take the placeholders
+     * of arguments, and need the checker's keys (ADR 0033, revision of 2026-12-04).
+     */
+    @Test
+    void readsTheGenericPhases(@TempDir Path directory) throws Exception {
+        var defaults = TomlConfig.render(FuzzTlaConfig.defaults());
+        assertTrue(defaults.contains("\n# prepare = []\n") && defaults.contains("\n# run_workers = 1\n"), defaults);
+        var alone = assertInvalid(directory, defaults.replace("# prepare = []", "prepare = [\"build\"]"));
+        assertTrue(alone.getMessage().startsWith("generic sets prepare without the keys of a checker"), alone.getMessage());
+
+        var complete = defaults.replace("# name = ", "name = ").replace("# compatibility = ", "compatibility = ")
+                .replace("# executable = ", "executable = ").replace("# arguments = ", "arguments = ");
+        var phases = complete.replace("# prepare = []", "prepare = [\"build\", \"{cache}\", \"{module}\"]")
+                .replace("# run_workers = 1", "run_workers = 2");
+        var read = readConfig(directory, phases).tools().generic().orElseThrow();
+        assertEquals(new GenericPhases(List.of("build", "{cache}", "{module}"), read.arguments(), Optional.of(2)),
+                read.command().phases());
+        assertTrue(read.names(GenericPlaceholder.CACHE), "a placeholder of prepare alone counts");
+        assertEquals(read, readConfig(directory, TomlConfig.render(FuzzTlaConfig.defaults()
+                .withTools(ToolsConfig.none().withGeneric(read)))).tools().generic().orElseThrow());
+
+        var zero = assertInvalid(directory, phases.replace("run_workers = 2", "run_workers = 0"));
+        assertTrue(zero.getMessage().contains("generic.run_workers must be at least 1"), zero.getMessage());
+        var unknown = assertInvalid(directory, phases.replace("\"build\"", "\"{cfg}\""));
+        assertTrue(unknown.getMessage().contains("generic.prepare: unknown placeholder {cfg}"), unknown.getMessage());
+        var both = assertInvalid(directory, phases.replace("\"build\"", "\"{ir}\""));
+        assertTrue(both.getMessage().contains("{module} or as {ir}, not both"), both.getMessage());
+    }
+
     /** Only the generic checker, a native process, takes max_heap_mb = 0: no memory limit (ADR 0033 §9). */
     @Test
     void acceptsAZeroMemoryLimitForTheGenericCheckerAlone(@TempDir Path directory) throws Exception {

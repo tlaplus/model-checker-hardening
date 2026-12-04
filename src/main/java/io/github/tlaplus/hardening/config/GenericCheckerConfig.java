@@ -38,15 +38,6 @@ public record GenericCheckerConfig(
             Preconditions.require(!line.isBlank() && !line.contains("\n") && !line.contains("\r"),
                     "generic.config_lines requires nonblank single lines");
         }
-        var arguments = command.arguments();
-        for (var argument : arguments) {
-            var unknown = GenericPlaceholder.unknownNames(argument);
-            Preconditions.require(unknown.isEmpty(),
-                    "generic.arguments: unknown placeholder {" + String.join("}, {", unknown) + "} in '" + argument + "'");
-        }
-        // A stage passes one rendering of the module: TLA+ source or Apalache's JSON IR.
-        Preconditions.require(!(names(arguments, GenericPlaceholder.MODULE) && names(arguments, GenericPlaceholder.IR)),
-                "generic.arguments: name the module as {module} or as {ir}, not both");
     }
 
     /** A checker with the reference checker's capabilities. */
@@ -63,24 +54,20 @@ public record GenericCheckerConfig(
 
     public Path executable() { return command.executable(); }
     public List<String> arguments() { return command.arguments(); }
+    public List<String> prepare() { return command.phases().prepare(); }
 
     public GenericCheckerConfig mapPaths(UnaryOperator<Path> mapping) {
         return new GenericCheckerConfig(name, compatibility, command.mapPaths(mapping), capabilities, configLines);
     }
 
-    /** Reports whether an argument names {@code placeholder}. */
+    /** Reports whether an argument of either phase names {@code placeholder}. */
     public boolean names(GenericPlaceholder placeholder) {
-        return names(arguments(), placeholder);
-    }
-
-    private static boolean names(List<String> arguments, GenericPlaceholder placeholder) {
-        return arguments.stream().anyMatch(argument -> argument.contains(placeholder.token()));
+        return command.phases().names(placeholder);
     }
 
     /** Returns this checker with {@code replacement} as its executable. */
     public GenericCheckerConfig withExecutable(Path replacement) {
-        return new GenericCheckerConfig(name, compatibility, new GenericCommand(replacement, arguments(),
-                command.files(), command.parallelism(), command.cacheDirectory()), capabilities, configLines);
+        return new GenericCheckerConfig(name, compatibility, command.withExecutable(replacement), capabilities, configLines);
     }
 
     /** Returns this checker with {@code root} as the root of its {@code {cache}} directories. */
