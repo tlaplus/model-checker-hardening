@@ -4,7 +4,10 @@ name = "WarpSpec GPU"
 compatibility = "tlc"
 executable = "../target/checkers/warpspec-6ba9097e5be6/warpspec"
 files = ["../target/checkers/warpspec-6ba9097e5be6/tla-gpu-gen", "../target/checkers/warpspec-6ba9097e5be6/VERSION"]
+# Builds run concurrently across [workflow.generic] workers; one run at a time uses the GPU.
+prepare = ["check", "--gpu", "--build-only", "--cache-dir", "{cache}", "{module}", "{config}"]
 arguments = ["check", "--gpu", "--cache-dir", "{cache}", "--threads", "1", "{module}", "{config}"]
+run_workers = 1
 parallelism = "processes"
 config_lines = ["CHECK_DEADLOCK FALSE"]
 apalache = false

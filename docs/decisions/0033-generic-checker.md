@@ -65,6 +65,50 @@ across checkers. Both WarpSpec presets pass `--cache-dir {cache}`. Each slot pay
 dependency build. A model cache hit across invocations remains impossible, because the
 generated runner source embeds the path of the invocation's temporary directory.
 
+## Revision: a prepare phase and a limit on runs (2026-12-04)
+
+corpus99-warpspec-gpu ran WarpSpec GPU (`6ba9097e`) against TLC (`faafd17`) with FuzzTLA
+`90107bd9` for 11.3 h. It used `[workflow.generic] workers = 1`, because concurrent runs
+compete for the one GPU. The generic stage was busy for 11.1 h of the 11.3 h:
+- the 4087 inputs that WarpSpec accepted took 9–10 s each (p50 10 s, p90 10 s), whatever
+  the verdict;
+- the 4243 inputs that it rejected at generation took 0.2 s;
+- TLC checked the same inputs in about 1 s.
+
+The time goes to building a runner and GPU kernels for each model. The build needs no GPU
+and has its own cache slot. Only the search needs the GPU. When the run ended, 989 entries
+were waiting for the generic stage.
+
+Two optional `[generic]` keys split an invocation into phases. `GenericPhases` holds them
+together with `arguments`:
+- **`prepare`** is the command line of a first phase, such as WarpSpec's
+  `check --build-only`, with the placeholders of `arguments`. It runs in the invocation's
+  `{dir}` and `{cache}` slot, so the run finds its build. WarpSpec's runner source embeds the
+  working directory's path, so only the same directory hits the cache. Prepares run
+  concurrently, as `workers` and `parallelism` allow.
+- **The run** (`arguments`) follows only if the prepare exits 0. Otherwise the prepare's
+  status and output are classified as a run's would be, and the diagnostic reads
+  `<name> prepare exited with status N`.
+- **`run_workers`**, at least 1, is the most runs that execute at once across the stage.
+  When omitted, runs are not limited. A fair semaphore of the backend enforces it. The
+  invocation waits for it interruptibly, so shutdown signals the wait and nothing polls.
+- **Timeouts.** Each phase gets `timeout_sec`, and the wait has none. A prepare timeout is a
+  crash, `<name> prepare timed out after …`, which the triager files under `TIMEOUT`.
+- **Resources.** The memory scope of §9 wraps each phase separately. The invocation keeps its
+  cache slot and its CPU permits while it waits for a run. The stage's start and end times
+  still span the whole invocation.
+
+`ToolBackend`'s javadoc states the lifecycle: a generic invocation may run two processes, and
+its run may wait for a permit shared by the stage's workers. The revision keeps the stage
+identity, the classifiers and the package dependencies. `generic/warpspec-gpu.toml` sets
+`prepare` and `run_workers = 1`. With these keys, `workers` counts concurrent builds.
+
+**Not yet probed.** The split assumes two things that need a GPU host to check:
+- on inputs that WarpSpec rejects, `--build-only` exits with the status and message of a
+  single `check`;
+- on inputs that it accepts, a `check` after `--build-only` in the same directory and cache
+  skips the build.
+
 ## Context
 
 FuzzTLA runs three checker branches: `tlc`, `tlcn` and `apalache`
