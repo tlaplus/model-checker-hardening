@@ -2380,6 +2380,14 @@ corpus98-warpspec, have no signature, and no WarpSpec database exists yet. <code
 needs <code>Tail</code> or <code>SubSeq</code> of a constant sequence outside its domain, which generated code reaches
 only through values that are known at evaluation time. <code>warpspec-002</code> depends on the run-time
 shape of a variable's values: a tuple or record whose domain <code>Next</code> changes.</p>
+<p>Of the findings from corpus99-warpspec-gpu, <a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/warpspec/warpspec-004.md"><code>warpspec-004</code></a>,
+a comparison of <code>Nat</code>, <code>Int</code> or <code>Seq(S)</code> with a finite set, is a reference of the
+<code>infinite-integer-set</code> signature. <a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/warpspec/warpspec-003.md"><code>warpspec-003</code></a> and
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/warpspec/warpspec-005.md"><code>warpspec-005</code></a> have none: the first needs a function
+constructor whose body fails at run time, and the second is an order between a violation and an
+evaluation error within one search level.
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/warpspec/warpspec-006.md"><code>warpspec-006</code></a>, <code>SubSeq</code> outside the domain of a
+sequence known only at run time, has none either: any <code>SubSeq</code> of a variable can reach it.</p>
 <h2 id="background">Background<a class="headerlink" href="#background" title="Permanent link">&para;</a></h2>
 <p><a href="https://github.com/tlaplus/model-checker-hardening/blob/main/docs/decisions/0006-known-defect-signatures.md">ADR 0006</a> records the design and its
 rationale.</p>
