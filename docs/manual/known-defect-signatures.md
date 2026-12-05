@@ -553,6 +553,7 @@ corpus95-manyan, have no signature either. The function set of `manyan-020` has 
 domain and a range that is empty only at run time, such as `S \ S`; a signature for
 `[STRING -> T]` would also match the inputs that TLC rejects. `manyan-021` depends on the
 run-time value of a subscript of `[A]_v` under `<>[]`.
+Manyan `v0.21.0` fixes both; with them every Manyan finding is closed.
 
 ### 7.4. everystate
 

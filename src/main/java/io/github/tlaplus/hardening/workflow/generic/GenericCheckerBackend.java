@@ -124,6 +124,12 @@ public final class GenericCheckerBackend implements ToolBackend {
         return checker.command().parallelism().permits(config.workers());
     }
 
+    /** Extracts bounded diagnostic context using the configured compatibility's output format. */
+    @Override
+    public Optional<String> failureDetail(String diagnostic) {
+        return convention.detail().apply(diagnostic);
+    }
+
     /**
      * TLA+ source, or Apalache's JSON IR when the arguments name {@code {ir}}. The source of a tool
      * without the Apalache capability does not extend the Apalache modules.

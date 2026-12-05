@@ -13,6 +13,7 @@ import io.github.tlaplus.hardening.workflow.worker.StageOutcome;
 import io.github.tlaplus.hardening.workflow.worker.ToolInput;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.Optional;
 import java.util.OptionalLong;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -35,12 +36,7 @@ class ManyanCheckerTest {
 
     @Test
     void reportsAPassWithItsStatesAndACounterexample(@TempDir Path directory) throws Exception {
-        var checker = TomlConfig.readGeneric(Path.of("generic", "manyan.toml"));
-        assumeTrue(Files.isExecutable(checker.executable()), "make manyan-build has not staged Manyan");
-        var defaults = CheckerProfile.GENERIC.defaults();
-        // Uncapped, so the test runs where no systemd user manager does (ADR 0033 §9).
-        var config = new CheckerStageConfig(defaults.maximumEntries(), defaults.timeoutSeconds(), 0, defaults.workers());
-        var backend = new GenericCheckerBackend(CorpusStage.GENERIC, config, checker, directory);
+        var backend = backend(directory);
 
         var pass = backend.startWorker().check(new ToolInput(MODULE.formatted(5), CheckRequest.invariant(3)));
         assertEquals(StageOutcome.PASS, pass.outcome());
@@ -49,5 +45,33 @@ class ManyanCheckerTest {
                 pass.metrics().orElseThrow().count(ExplorationCount.DISTINCT_STATES));
         assertEquals(StageOutcome.COUNTEREXAMPLE,
                 backend.startWorker().check(new ToolInput(MODULE.formatted(2), CheckRequest.invariant(3))).outcome());
+    }
+
+    @Test
+    void extractsTheFailureDetailOfManyansOutput(@TempDir Path directory) throws Exception {
+        var backend = backend(directory);
+        var module = """
+                ---- MODULE FuzzInput ----
+                EXTENDS Integers, Apalache, Variants
+                VARIABLE x
+                Init == x = 0
+                Next == x' = [y \\in {1} |-> y][2]
+                Spec == Init /\\ [][Next]_x
+                Inv == x < 5
+                ====
+                """;
+        var result = backend.startWorker().check(new ToolInput(module, CheckRequest.invariant(3)));
+        assertEquals(StageOutcome.FAIL, result.outcome());
+        assertEquals(Optional.of("In applying the function"),
+                backend.failureDetail(result.diagnostic()));
+    }
+
+    private static GenericCheckerBackend backend(Path directory) throws Exception {
+        var checker = TomlConfig.readGeneric(Path.of("generic", "manyan.toml"));
+        assumeTrue(Files.isExecutable(checker.executable()), "make manyan-build has not staged Manyan");
+        var defaults = CheckerProfile.GENERIC.defaults();
+        // Uncapped, so the test runs without a systemd user manager (ADR 0033 §9).
+        var config = new CheckerStageConfig(defaults.maximumEntries(), defaults.timeoutSeconds(), 0, defaults.workers());
+        return new GenericCheckerBackend(CorpusStage.GENERIC, config, checker, directory);
     }
 }

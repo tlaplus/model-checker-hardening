@@ -157,6 +157,8 @@ class AggregatorSignature:
 
     Every checker of the failing tool (TLC and TLC-n alike) must fail with a
     matching diagnostic, and every checker of another tool must complete.
+    Generic results do not identify their checker by tool or version. A matching
+    diagnostic alone does not establish that a generic failure is a TLC limit.
     """
 
     issue_file: str
@@ -270,6 +272,11 @@ TLC_FORMATTING_DOMAIN_ERROR = (
 )
 # A frame of the evaluator that TLC uses only to replay an error for its call stack.
 TLC_CALL_STACK_FRAME = r"^\tat tlc2\.tool\.impl\.CallStackTool\."
+
+
+# All four historical Manyan crash signatures were confirmed on this release.
+# In particular, a fatal signal alone cannot identify either of the fixed bugs.
+MANYAN_017_BANNER = r"^manyan version 0\.17\.0$"
 
 
 # Keep signatures conservative. Add an alternative only after a crash has been
@@ -502,24 +509,23 @@ SIGNATURES = (
     # encoding; the trace may start in collection or type-unifier frames above typecomp,
     # or in a simplifier mapped over the State, where the 1,024 printed frames below it
     # are only the IndexedStateT bind chain.
-    # Manyan, the first generic checker (ADR 0033), prints TLC's messages itself:
-    # a domain error in the next-state relation follows the initial states
+    # On Manyan v0.17.0, a domain error in Next follows the initial states
     # directly, without TLC's unexpected-exception wrapper, and exits 255 where
     # TLC exits 75.
     finding("manyan-005.md", Tool.GENERIC,
-            all_of(r"^Manyan exited with status 255$",
+            all_of(MANYAN_017_BANNER, r"^Manyan exited with status 255$",
                    r"\A(?![\s\S]*^Error: TLC threw an unexpected exception\.$)",
                    rf"^Finished computing initial states: [^\n]*\n(?:{TLC_WARNING_BLOCK})*"
                    r"Error: In applying the function$")),
-    # Every Manyan SIGABRT observed so far is cup_merge's abort; it prints nothing.
-    finding("manyan-006.md", Tool.GENERIC, all_of(r"^Manyan exited with status 134$")),
-    # Every Manyan SIGSEGV observed so far is op_info reading the string table
-    # that canonical() reallocated; it prints nothing.
-    finding("manyan-007.md", Tool.GENERIC, all_of(r"^Manyan exited with status 139$")),
-    # Generated specifications declare every name they use, so an undefined
-    # identifier is Manyan evaluating a state function too early.
+    # In the v0.17.0 campaign, the abort was in cup_merge and the segmentation
+    # fault was in op_info. A sidecar without the banner stays NEW.
+    finding("manyan-006.md", Tool.GENERIC,
+            all_of(MANYAN_017_BANNER, r"^Manyan exited with status 134$")),
+    finding("manyan-007.md", Tool.GENERIC,
+            all_of(MANYAN_017_BANNER, r"^Manyan exited with status 139$")),
+    # The identifier is undefined because v0.17.0 evaluated a state function too early.
     finding("manyan-008.md", Tool.GENERIC,
-            all_of(r"^Manyan exited with status 255$",
+            all_of(MANYAN_017_BANNER, r"^Manyan exited with status 255$",
                    r"^(?:: )?In evaluation, the identifier \S+ is either undefined or not an operator\.$")),
     finding("apalache-builder-001.md", Tool.APALACHE,
             apalache_error(r"^java\.lang\.StackOverflowError\n(?:\tat .+\n)*?"

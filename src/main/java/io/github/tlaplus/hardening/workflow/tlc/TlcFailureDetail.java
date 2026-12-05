@@ -12,9 +12,10 @@ import java.util.regex.Pattern;
  * <p>TLC often reports the failure it reached inside a message about how it reached it, so the
  * first line of its output names the wrapper rather than the failure. The stored detail is one
  * bounded line and is what triage classifies, so this extracts the innermost reported failure:
- * the first error block with every {@link Wrapper} removed.
+ * the first error block with every {@link Wrapper} removed. The generic checker's TLC
+ * compatibility extracts the same detail (ADR 0033).
  */
-final class TlcFailureDetail {
+public final class TlcFailureDetail {
     private static final String ERROR_PREFIX = "Error:";
 
     /** Lines that end the reported error and begin TLC's trailing context. */
@@ -23,7 +24,8 @@ final class TlcFailureDetail {
 
     private TlcFailureDetail() {}
 
-    static Optional<String> extract(String diagnostic) {
+    /** Extracts the innermost failure from the first TLC-format error block, if present. */
+    public static Optional<String> extract(String diagnostic) {
         return errorBlock(diagnostic)
                 .map(TlcFailureDetail::unwrap)
                 .map(block -> block.lines().findFirst().orElse(""))

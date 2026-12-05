@@ -7,10 +7,12 @@ import io.github.tlaplus.hardening.common.Role;
 import io.github.tlaplus.hardening.config.GenericCompatibility;
 import io.github.tlaplus.hardening.config.GenericErrors;
 import io.github.tlaplus.hardening.workflow.apalache.ApalacheArguments;
+import io.github.tlaplus.hardening.workflow.apalache.ApalacheFailureDetail;
 import io.github.tlaplus.hardening.workflow.apalache.ApalacheOutcomeClassifier;
 import io.github.tlaplus.hardening.workflow.spec.FuzzInputModule;
 import io.github.tlaplus.hardening.workflow.tlc.TlcCommandLineMetrics;
 import io.github.tlaplus.hardening.workflow.tlc.TlcConfiguration;
+import io.github.tlaplus.hardening.workflow.tlc.TlcFailureDetail;
 import io.github.tlaplus.hardening.workflow.tlc.TlcOutcomeClassifier;
 import io.github.tlaplus.hardening.workflow.worker.CheckRequest;
 import io.github.tlaplus.hardening.workflow.worker.StageOutcome;
@@ -18,26 +20,31 @@ import io.github.tlaplus.hardening.workflow.worker.ToolResult;
 import java.util.EnumMap;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.Set;
 import java.util.function.Function;
 import java.util.function.UnaryOperator;
 
 /**
  * What a compatibility means to the generic checker (ADR 0033 §2): the configuration file written
- * as {@code {config}}, how an exit status becomes a verdict, and which exploration metrics the
- * tool's output gives (§5). {@link GenericCompatibility} lives in {@code config}, below the
- * workflow, so its conventions are keyed by it here; loading this class fails if a compatibility
- * has none.
+ * as {@code {config}}, how an exit status becomes a verdict, and how to extract exploration
+ * metrics (§5) and failure detail from the tool's output. {@link GenericCompatibility} lives in
+ * {@code config}, below the workflow, so its conventions are keyed by it here; loading this class
+ * fails if a compatibility has none.
  *
  * @param configuration the configuration file of one invocation
  * @param classifier the verdict of an exit status and the tool's output, when the exit statuses
  *     are compared exactly
  * @param metrics the classified result with the metrics that the tool's output records
+ * @param detail extracts bounded failure context when the output follows the compatibility's format
  */
 @ArchRole(Role.POLICY)
 @Key
 record GenericConvention(
-        Function<CheckRequest, String> configuration, Classifier classifier, UnaryOperator<ToolResult> metrics) {
+        Function<CheckRequest, String> configuration,
+        Classifier classifier,
+        UnaryOperator<ToolResult> metrics,
+        Function<String, Optional<String>> detail) {
     @FunctionalInterface
     interface Classifier {
         ToolResult classify(int exitStatus, String diagnostic);
@@ -49,6 +56,7 @@ record GenericConvention(
         Objects.requireNonNull(configuration, "configuration");
         Objects.requireNonNull(classifier, "classifier");
         Objects.requireNonNull(metrics, "metrics");
+        Objects.requireNonNull(detail, "detail");
     }
 
     /**
@@ -93,10 +101,10 @@ record GenericConvention(
         var conventions = new EnumMap<GenericCompatibility, GenericConvention>(GenericCompatibility.class);
         conventions.put(GenericCompatibility.TLC,
                 new GenericConvention(TlcConfiguration::text, TlcOutcomeClassifier::classifyCommandLine,
-                        TlcCommandLineMetrics::attach));
+                        TlcCommandLineMetrics::attach, TlcFailureDetail::extract));
         conventions.put(GenericCompatibility.APALACHE,
                 new GenericConvention(GenericConvention::apalacheConfiguration, ApalacheOutcomeClassifier::classify,
-                        UnaryOperator.identity()));
+                        UnaryOperator.identity(), ApalacheFailureDetail::extract));
         if (conventions.size() != GenericCompatibility.values().length) {
             throw new ExceptionInInitializerError("every compatibility needs exactly one convention");
         }
