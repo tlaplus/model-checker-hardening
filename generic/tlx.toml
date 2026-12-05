@@ -1,0 +1,18 @@
+# tlx, compared with TLC as the generic checker (ADR 0033). Build it, then name this file
+# at init:
+#
+#   make tlx-build
+#   ./bin/fuzztla init --how=pbt --corpus corpus-tlx --generic generic/tlx.toml
+#
+# -tlc disables automatic reductions so completed state counts can be compared with TLC.
+# One worker preserves TLC-compatible search semantics; -deadlock disables deadlock checking.
+# tlx supports temporal properties, fairness, and the bundled Apalache and Variants modules.
+#
+# init copies the executable into the corpus's tools/. The executable is relative to this file;
+# keep its revision in step with TLX_REV in the Makefile.
+
+[generic]
+name = "tlx"
+compatibility = "tlc"
+executable = "../target/checkers/tlx-1140ecb59284"
+arguments = ["check", "-tlc", "-workers", "1", "-deadlock", "-config", "{config}", "{module}"]
