@@ -28,6 +28,8 @@
 # either. manyan-020, a function set over an infinite domain, has an empty range only at run
 # time, such as S \ S; [STRING -> T] alone matches inputs that TLC rejects too.
 # manyan-021, a failing subscript of [A]_v under <>[], depends on run-time values.
+# Both are fixed in the pinned Manyan v0.21.0; neither has a unique diagnostic that
+# script/triager.py could use to classify historical runs.
 #
 # docs/manual/known-defect-signatures.md describes the format. References are relative to this
 # file.

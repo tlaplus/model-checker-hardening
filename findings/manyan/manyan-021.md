@@ -1,5 +1,5 @@
 ---
-state: open
+state: closed
 labels: [manyan]
 ---
 
@@ -23,6 +23,9 @@ ran an x86-64 build of the same revision. It reproduces on Manyan `v0.20.3` (soa
 `40a7882` (tlaplus/tlaplus `40a7882d69f4d99c29b431d53345417a17812625`, tla2tools
 2026-11-28) on OpenJDK 25.0.5.1. Apalache (`0.63.0`, `67b8ec69`) is not involved. FuzzTLA
 `669da5c0`.
+
+Fixed in [Manyan v0.21.0](https://github.com/soasme/manyan/releases/tag/v0.21.0), by
+`2555008a`.
 
 ## Reproduction
 
@@ -96,3 +99,18 @@ In corpus95-manyan, a 10^6-entry pbt campaign, one entry, `5c170b0d`, has the pr
 without a true arm. TLC cannot handle the equivalence. With it expanded to
 `(A => B) /\ (B => A)`, TLC reports a counterexample and Manyan the `CASE` error, on `v0.19.1`
 and on `v0.20.3`.
+
+## Resolution
+
+Manyan fixed this in
+[`2555008a`](https://github.com/soasme/manyan/commit/2555008a6461073f7867ec6ab1e92405b726efdc),
+"Liveness evaluates its conditions as TLC; [D -> {}] is empty without enumerating D", first
+released in v0.20.5: `[A]_v` of a property evaluates `A` first and `v` only where `A` is
+false, as TLC's LNAction. The fix is in
+[Manyan v0.21.0](https://github.com/soasme/manyan/releases/tag/v0.21.0) (soasme/manyan
+`7d0b682d6bd24f41be4978c804870354f64b9996`, 2026-12-05), which `main` pins.
+
+Rechecked on 2026-12-05 with `v0.21.0`, built by `make manyan-build`, against TLC `40a7882`:
+the reproduction and every variant row give TLC's exit status; the previous pin `v0.20.3`
+(`928f503`) still exits 255 on the reproduction. On the two rows that report the subscript's
+error, TLC alone prints the nested positions of the error. FuzzTLA `36f160b8`.

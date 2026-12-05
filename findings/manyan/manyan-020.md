@@ -1,5 +1,5 @@
 ---
-state: open
+state: closed
 labels: [manyan]
 ---
 
@@ -26,6 +26,9 @@ ran an x86-64 build of the same revision. It reproduces on Manyan `v0.20.3` (soa
 is TLC `40a7882` (tlaplus/tlaplus `40a7882d69f4d99c29b431d53345417a17812625`, tla2tools
 2026-11-28) on OpenJDK 25.0.5.1. Apalache (`0.63.0`, `67b8ec69`) is not involved. FuzzTLA
 `669da5c0`.
+
+Fixed in [Manyan v0.21.0](https://github.com/soasme/manyan/releases/tag/v0.21.0), by
+`2555008a` and `73b8f36e`.
 
 ## Reproduction
 
@@ -95,7 +98,7 @@ enumerate S \cup T".
 | `x' \in [{1, 2} -> {}] \union {1}` | no error | no error |
 | `x' \in [STRING -> {1}] \union {1}` | domain error | union error |
 
-The `Cardinality` row extends `FiniteSets`.
+The `Seq` row extends `Sequences`; the `Cardinality` row extends `FiniteSets`.
 
 ## Expected behavior
 
@@ -110,3 +113,18 @@ TLC reported a counterexample, such as `46058555` and `786f3d10`. Eleven write
 `[STRING -> (S \ S)] \union {f1, f2, f3}` with `S` a finite set; `3683808f` writes
 `[Int -> {e \in {} : P}]`. Manyan's report is a spurious error on a specification that TLC
 checks.
+
+## Resolution
+
+[`2555008a`](https://github.com/soasme/manyan/commit/2555008a6461073f7867ec6ab1e92405b726efdc)
+made Manyan recognize the empty function set without enumerating the domain (v0.20.5).
+[`73b8f36e`](https://github.com/soasme/manyan/commit/73b8f36eb4d9402542e243666d0b7241c6905521)
+fixed the diagnostic in the nonempty-range control: the union now tries to enumerate the
+function set and reports its domain error. Both fixes are in the pinned
+[Manyan v0.21.0](https://github.com/soasme/manyan/releases/tag/v0.21.0) (soasme/manyan
+`7d0b682d6bd24f41be4978c804870354f64b9996`, 2026-12-05).
+
+Rechecked on 2026-12-05 with `v0.21.0`, built by `make manyan-build`, against TLC `40a7882`:
+the reproduction and every variant row give TLC's exit status, including the last row, whose
+`[STRING -> {1}]` both tools now reject with the domain error of `[D -> R]` (exit 75). The
+previous pin `v0.20.3` (`928f503`) still exits 75 on the reproduction. FuzzTLA `36f160b8`.

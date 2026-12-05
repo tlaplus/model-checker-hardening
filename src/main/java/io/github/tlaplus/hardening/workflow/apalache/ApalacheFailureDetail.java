@@ -5,7 +5,7 @@ import java.util.Optional;
 import java.util.regex.Pattern;
 
 /** Extracts bounded human-readable context from Apalache diagnostics. */
-final class ApalacheFailureDetail {
+public final class ApalacheFailureDetail {
     private static final Pattern ERROR_TIMESTAMP = Pattern.compile(
             "\\s+E@\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?$");
     private static final Pattern SOURCE_LOCATION = Pattern.compile("^\\[[^]]+]:\\s*");
@@ -16,7 +16,7 @@ final class ApalacheFailureDetail {
      * Returns the first error line, or the unsupported-feature message when Apalache reported one:
      * such a limitation is thrown, so its first error line only says "Unhandled exception".
      */
-    static Optional<String> extract(String diagnostic) {
+    public static Optional<String> extract(String diagnostic) {
         var unsupported = diagnostic.lines()
                 .map(String::strip)
                 .filter(ApalacheOutcomeClassifier.UNSUPPORTED_FEATURES::contains)

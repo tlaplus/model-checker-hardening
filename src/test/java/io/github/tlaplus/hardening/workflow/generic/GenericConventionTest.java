@@ -59,6 +59,18 @@ class GenericConventionTest {
     }
 
     @Test
+    void extractsTheFailureDetailOfTheCompatibility() {
+        var tlcMessage = "The second argument of % should be a positive number, but instead it is:";
+        assertEquals(Optional.of(tlcMessage),
+                TLC.detail().apply("Checker exited with status 75\nError: " + tlcMessage + "\n0\n"));
+        var apalache = GenericConvention.of(GenericCompatibility.APALACHE);
+        var apalacheMessage = "Input error (see the manual): Division by zero at x";
+        assertEquals(Optional.of(apalacheMessage),
+                apalache.detail().apply("Checker exited with status 75\n" + apalacheMessage + " E@12:34:56.789\n"));
+        assertEquals(Optional.empty(), apalache.detail().apply("Checker exited with status 75\nNo detail\n"));
+    }
+
+    @Test
     void writesTlcsConfigurationForTlcCompatibility() {
         assertEquals("SPECIFICATION Spec\nINVARIANT Inv\nPROPERTY Prop\n",
                 TLC.configuration().apply(new CheckRequest(3, CheckKind.INVARIANT_AND_PROPERTY)));

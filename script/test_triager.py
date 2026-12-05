@@ -100,6 +100,13 @@ class AggregatorClassificationTest(unittest.TestCase):
         )
         self.assertEqual("division-by-zero-apalache-fails.md", actual)
 
+    def test_legacy_manyan_union_error_is_not_a_tlc_limit(self) -> None:
+        """manyan-020: the union diagnostic alone cannot explain why TLC completed."""
+        for other in ("pass", "counterexample"):
+            with self.subTest(other=other):
+                stages = verdicts(generic=(75, r"Attempted to enumerate S \cup T when S:"), tlc=other)
+                self.assertEqual(triager.NEW_FINDING, triager.classify_aggregator(stages, HASH_A))
+
     def test_classifies_tlc_constant_property_restrictions(self) -> None:
         cases = (
             ("The property of Prop is equal to FALSE", 150),
@@ -1481,6 +1488,7 @@ class ManyanCrashTest(unittest.TestCase):
         diagnostic = "\n".join(
             (
                 "Manyan exited with status 255",
+                "manyan version 0.17.0",
                 "Finished computing initial states: 3 distinct states generated.",
                 "Warning: The invariant Inv is a constant-level formula.",
                 "(Use the -nowarning option to disable this warning.)",
@@ -1496,6 +1504,7 @@ class ManyanCrashTest(unittest.TestCase):
         diagnostic = "\n".join(
             (
                 "Manyan exited with status 255",
+                "manyan version 0.17.0",
                 "Finished computing initial states: 1 distinct state generated.",
                 "Error: TLC threw an unexpected exception.",
                 "The exception was a java.lang.RuntimeException",
@@ -1507,7 +1516,7 @@ class ManyanCrashTest(unittest.TestCase):
         )
 
     def test_domain_error_while_computing_initial_states_stays_new(self) -> None:
-        diagnostic = "\n".join(("Manyan exited with status 255", *self.DOMAIN_ERROR))
+        diagnostic = "\n".join(("Manyan exited with status 255", "manyan version 0.17.0", *self.DOMAIN_ERROR))
         self.assertEqual(
             triager.NEW_FINDING, classify_quietly(self, triager.CrashKind.GENERIC, diagnostic)
         )
@@ -1519,10 +1528,20 @@ class ManyanCrashTest(unittest.TestCase):
         )
 
     def test_segmentation_fault_is_manyan_007(self) -> None:
-        diagnostic = "Manyan exited with status 139"
+        diagnostic = "Manyan exited with status 139\nmanyan version 0.17.0"
         self.assertEqual(
             "manyan-007.md", classify_quietly(self, triager.CrashKind.GENERIC, diagnostic)
         )
+
+    def test_fatal_signals_without_an_affected_version_stay_new(self) -> None:
+        for status in (134, 139):
+            for output in ("", "\nmanyan version 0.21.0"):
+                with self.subTest(status=status, output=output):
+                    diagnostic = f"Manyan exited with status {status}{output}"
+                    self.assertEqual(
+                        triager.NEW_FINDING,
+                        classify_quietly(self, triager.CrashKind.GENERIC, diagnostic),
+                    )
 
     def test_undefined_identifier_is_manyan_008(self) -> None:
         """manyan-008's reproduction, as the generic stage records it."""
@@ -1555,9 +1574,19 @@ class ManyanCrashTest(unittest.TestCase):
         )
 
     def test_tlc_crash_signatures_ignore_the_generic_checker(self) -> None:
-        diagnostic = "Manyan exited with status 134"
+        diagnostic = "Manyan exited with status 134\nmanyan version 0.17.0"
         self.assertEqual(
             triager.NEW_FINDING, classify_quietly(self, triager.CrashKind.TLC, diagnostic)
+        )
+
+    def test_generic_crashes_do_not_inherit_tlcs_crash_signatures(self) -> None:
+        """A crash repeats TLC's message without the harness's error-code line: it stays NEW."""
+        diagnostic = (
+            "Manyan exited with status 255\n"
+            "Error: Attempted to apply Head to the empty sequence."
+        )
+        self.assertEqual(
+            triager.NEW_FINDING, classify_quietly(self, triager.CrashKind.GENERIC, diagnostic)
         )
 
 
@@ -1849,6 +1878,15 @@ class FailDirectoryTest(unittest.TestCase):
             self.assertEqual(
                 [(HASH_A, triager.NEW_FINDING)],
                 triager.classify_fail_directory(corpus, triager.FailKind.APALACHE))
+
+    def test_generic_failure_does_not_inherit_tlc_signatures(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            corpus = Path(temporary)
+            self.write_fail(corpus, triager.FailKind.GENERIC, HASH_A,
+                            {"verdict": "fail", "code": 75, "detail": self.SUBSEQ})
+            self.assertEqual(
+                [(HASH_A, triager.NEW_FINDING)],
+                triager.classify_fail_directory(corpus, triager.FailKind.GENERIC))
 
     def test_rejects_an_entry_that_does_not_fail(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
