@@ -1,10 +1,10 @@
 # `EntryOrigin`
 
-`io.github.tlaplus.hardening.corpus` · enum · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/babdf1233a5ea34704c969b307f1c77b419d94e7/src/main/java/io/github/tlaplus/hardening/corpus/EntryOrigin.java#L14) · module [corpus](../modules/corpus.md)
+`io.github.tlaplus.hardening.corpus` · enum · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/bb20d57b3a63004fcacbee17586bf98a240eb38f/src/main/java/io/github/tlaplus/hardening/corpus/EntryOrigin.java#L14) · module [corpus](../modules/corpus.md)
 
 Which candidate source admitted an entry, as its generation metadata records it (ADR 0010, ADR 0016 §6, ADR 0034 §6).
 
-**Decisions:** [ADR 0010: Generational mutation](https://github.com/tlaplus/model-checker-hardening/blob/babdf1233a5ea34704c969b307f1c77b419d94e7/docs/decisions/0010-mutation.md), [ADR 0016: Metamorphic testing](https://github.com/tlaplus/model-checker-hardening/blob/babdf1233a5ea34704c969b307f1c77b419d94e7/docs/decisions/0016-metamorphic-testing.md), [ADR 0034: Replaying counterexamples as corpus inputs](https://github.com/tlaplus/model-checker-hardening/blob/babdf1233a5ea34704c969b307f1c77b419d94e7/docs/decisions/0034-counterexample-replay.md)
+**Decisions:** [ADR 0010: Generational mutation](https://github.com/tlaplus/model-checker-hardening/blob/bb20d57b3a63004fcacbee17586bf98a240eb38f/docs/decisions/0010-mutation.md), [ADR 0016: Metamorphic testing](https://github.com/tlaplus/model-checker-hardening/blob/bb20d57b3a63004fcacbee17586bf98a240eb38f/docs/decisions/0016-metamorphic-testing.md), [ADR 0034: Replaying counterexamples as corpus inputs](https://github.com/tlaplus/model-checker-hardening/blob/bb20d57b3a63004fcacbee17586bf98a240eb38f/docs/decisions/0034-counterexample-replay.md)
 
 ```mermaid
 classDiagram

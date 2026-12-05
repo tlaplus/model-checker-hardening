@@ -1,10 +1,10 @@
 # `CollectionLimits`
 
-`io.github.tlaplus.hardening.gen` · record · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/babdf1233a5ea34704c969b307f1c77b419d94e7/src/main/java/io/github/tlaplus/hardening/gen/CollectionLimits.java#L19) · module [gen](../modules/gen.md)
+`io.github.tlaplus.hardening.gen` · record · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/bb20d57b3a63004fcacbee17586bf98a240eb38f/src/main/java/io/github/tlaplus/hardening/gen/CollectionLimits.java#L19) · module [gen](../modules/gen.md)
 
 Sizes of generated collection values (ADR 0011).
 
-**Decisions:** [ADR 0011: Collection base size](https://github.com/tlaplus/model-checker-hardening/blob/babdf1233a5ea34704c969b307f1c77b419d94e7/docs/decisions/0011-collection-base-size.md)
+**Decisions:** [ADR 0011: Collection base size](https://github.com/tlaplus/model-checker-hardening/blob/bb20d57b3a63004fcacbee17586bf98a240eb38f/docs/decisions/0011-collection-base-size.md)
 
 ```mermaid
 classDiagram
