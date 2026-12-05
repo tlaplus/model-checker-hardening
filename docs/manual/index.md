@@ -14,20 +14,24 @@ defects in either checker and documents where their semantics differ.
 
 ```mermaid
 flowchart LR
-  G[Generate] --> P[Parse with SANY]
-  P --> T[TLC]
-  P --> A[Apalache]
+  G[Generate typed IR] -->|TLA+ source| P[Parse with SANY]
+  G -->|TLA+ source| T[TLC]
+  G -->|Typed IR JSON| A[Apalache]
+  P -. pass required .-> T
+  P -. pass required .-> A
   T --> C[Compare verdicts]
   A --> C
   C --> Q[Select inputs for mutation]
   Q -. next generation .-> G
 ```
 
-1. **Generate.** FuzzTLA turns random bytes into a well-typed TLA<sup>+</sup> module.
-   The same bytes always produce the same module.
-2. **Parse.** SANY, the TLA<sup>+</sup> parser, must accept the module.
-3. **Check.** TLC and Apalache check the module with the same `Init`, `Next` and
-   invariant, independently and in parallel.
+1. **Generate.** FuzzTLA turns random bytes into a typed intermediate representation
+   (IR) of a TLA<sup>+</sup> module. The same bytes always produce the same module.
+2. **Parse.** SANY must accept the rendered TLA<sup>+</sup> source before either
+   checker runs. Neither checker receives SANY's parse tree.
+3. **Check.** Each checker stage regenerates the module from the same input bytes.
+   TLC reads TLA<sup>+</sup> source, while Apalache reads the typed IR directly as
+   JSON. They check the same `Init`, `Next` and invariant independently and in parallel.
 4. **Compare.** If the verdicts differ, for example a pass against a counterexample,
    the entry is a *disagreement*.
 5. **Select and mutate.** Agreeing entries that exercise the checkers well seed the
