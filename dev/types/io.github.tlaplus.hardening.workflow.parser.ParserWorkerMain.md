@@ -1,6 +1,6 @@
 # `ParserWorkerMain`
 
-`io.github.tlaplus.hardening.workflow.parser` · class · entry point · key · [source](https://github.com/tlaplus/model-checker-hardening/blob/36f160b8aecfa6ef884b7816a167985517e72fae/src/main/java/io/github/tlaplus/hardening/workflow/parser/ParserWorkerMain.java#L25) · module [workflow](../modules/workflow.md)
+`io.github.tlaplus.hardening.workflow.parser` · class · entry point · key · [source](https://github.com/tlaplus/model-checker-hardening/blob/babdf1233a5ea34704c969b307f1c77b419d94e7/src/main/java/io/github/tlaplus/hardening/workflow/parser/ParserWorkerMain.java#L25) · module [workflow](../modules/workflow.md)
 
 Child-process entry point for persistent isolated SANY requests.
 

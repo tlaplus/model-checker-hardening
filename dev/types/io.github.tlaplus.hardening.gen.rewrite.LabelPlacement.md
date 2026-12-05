@@ -1,6 +1,6 @@
 # `LabelPlacement`
 
-`io.github.tlaplus.hardening.gen.rewrite` · class · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/36f160b8aecfa6ef884b7816a167985517e72fae/src/main/java/io/github/tlaplus/hardening/gen/rewrite/LabelPlacement.java#L32) · module [gen](../modules/gen.md)
+`io.github.tlaplus.hardening.gen.rewrite` · class · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/babdf1233a5ea34704c969b307f1c77b419d94e7/src/main/java/io/github/tlaplus/hardening/gen/rewrite/LabelPlacement.java#L32) · module [gen](../modules/gen.md)
 
 Where a rule's replacement may not carry a label of the node it rewrites.
 

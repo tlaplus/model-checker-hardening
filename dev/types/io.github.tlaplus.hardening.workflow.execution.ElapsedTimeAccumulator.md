@@ -1,6 +1,6 @@
 # `ElapsedTimeAccumulator`
 
-`io.github.tlaplus.hardening.workflow.execution` · class · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/36f160b8aecfa6ef884b7816a167985517e72fae/src/main/java/io/github/tlaplus/hardening/workflow/execution/ElapsedTimeAccumulator.java#L10) · module [workflow](../modules/workflow.md)
+`io.github.tlaplus.hardening.workflow.execution` · class · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/babdf1233a5ea34704c969b307f1c77b419d94e7/src/main/java/io/github/tlaplus/hardening/workflow/execution/ElapsedTimeAccumulator.java#L10) · module [workflow](../modules/workflow.md)
 
 Accumulates active intervals across workers using a monotonic clock.
 

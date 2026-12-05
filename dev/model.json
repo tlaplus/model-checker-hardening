@@ -1,7 +1,7 @@
 {
   "source" : {
     "repository" : "https://github.com/tlaplus/model-checker-hardening",
-    "commit" : "36f160b8aecfa6ef884b7816a167985517e72fae"
+    "commit" : "babdf1233a5ea34704c969b307f1c77b419d94e7"
   },
   "decisions" : [ {
     "number" : "0001",
@@ -3803,9 +3803,9 @@
     "kind" : "RECORD",
     "role" : "POLICY",
     "key" : true,
-    "summary" : "What a compatibility means to the generic checker (ADR 0033 §2): the configuration file written as `{config}`, how an exit status becomes a verdict, and which exploration metrics the tool's output gives (§5).",
+    "summary" : "What a compatibility means to the generic checker (ADR 0033 §2): the configuration file written as `{config}`, how an exit status becomes a verdict, and how to extract exploration metrics (§5) and failure detail from the tool's output.",
     "path" : "src/main/java/io/github/tlaplus/hardening/workflow/generic/GenericConvention.java",
-    "line" : 37,
+    "line" : 41,
     "adrs" : [ "0033" ]
   }, {
     "name" : "io.github.tlaplus.hardening.workflow.generic.GenericInvocation",
@@ -4245,8 +4245,8 @@
     "key" : false,
     "summary" : "Extracts bounded human-readable context from TLC diagnostics.",
     "path" : "src/main/java/io/github/tlaplus/hardening/workflow/tlc/TlcFailureDetail.java",
-    "line" : 17,
-    "adrs" : [ ]
+    "line" : 18,
+    "adrs" : [ "0033" ]
   }, {
     "name" : "io.github.tlaplus.hardening.workflow.tlc.TlcItfValues",
     "packageName" : "io.github.tlaplus.hardening.workflow.tlc",
@@ -12544,6 +12544,10 @@
     "kind" : "DEPENDS"
   }, {
     "from" : "io.github.tlaplus.hardening.workflow.generic.GenericConvention",
+    "to" : "io.github.tlaplus.hardening.workflow.apalache.ApalacheFailureDetail",
+    "kind" : "DEPENDS"
+  }, {
+    "from" : "io.github.tlaplus.hardening.workflow.generic.GenericConvention",
     "to" : "io.github.tlaplus.hardening.workflow.apalache.ApalacheOutcomeClassifier",
     "kind" : "DEPENDS"
   }, {
@@ -12557,6 +12561,10 @@
   }, {
     "from" : "io.github.tlaplus.hardening.workflow.generic.GenericConvention",
     "to" : "io.github.tlaplus.hardening.workflow.tlc.TlcConfiguration",
+    "kind" : "DEPENDS"
+  }, {
+    "from" : "io.github.tlaplus.hardening.workflow.generic.GenericConvention",
+    "to" : "io.github.tlaplus.hardening.workflow.tlc.TlcFailureDetail",
     "kind" : "DEPENDS"
   }, {
     "from" : "io.github.tlaplus.hardening.workflow.generic.GenericConvention",
