@@ -27,7 +27,7 @@
     
     
       
-        <title>Actions and temporal properties - FuzzTLA user manual</title>
+        <title>Safety, liveness and fairness - FuzzTLA user manual</title>
       
     
     
@@ -78,7 +78,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#actions-temporal-properties-and-fairness" class="md-skip">
+        <a href="#safety-liveness-and-fairness" class="md-skip">
           Skip to content
         </a>
       
@@ -114,7 +114,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Actions and temporal properties
+              Safety, liveness and fairness
             
           </span>
         </div>
@@ -613,7 +613,7 @@
   <span class="md-ellipsis">
     
   
-    Actions and temporal properties
+    Safety, liveness and fairness
   
 
     
@@ -631,7 +631,7 @@
   <span class="md-ellipsis">
     
   
-    Actions and temporal properties
+    Safety, liveness and fairness
   
 
     
@@ -690,10 +690,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#4-expected-results" class="md-nav__link">
+  <a href="#4-interpreting-results" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. Expected results
+        4. Interpreting results
       
     </span>
   </a>
@@ -1363,10 +1363,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#4-expected-results" class="md-nav__link">
+  <a href="#4-interpreting-results" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. Expected results
+        4. Interpreting results
       
     </span>
   </a>
@@ -1415,24 +1415,23 @@
   
 
 
-<h1 id="actions-temporal-properties-and-fairness">Actions, temporal properties and fairness<a class="headerlink" href="#actions-temporal-properties-and-fairness" title="Permanent link">&para;</a></h1>
-<p>A <code>module</code> corpus can generate primed guards in <code>Next</code>, a temporal property
-checked by both model checkers, and fairness conditions in the specification.
-Generation follows the TLA<sup>+</sup> level rules of <em>Specifying Systems</em>, so
-SANY accepts every such module. Shapes that TLC cannot check are generated too,
-and the shipped known-defect signatures quarantine them (section 5).</p>
+<h1 id="safety-liveness-and-fairness">Safety, liveness and fairness<a class="headerlink" href="#safety-liveness-and-fairness" title="Permanent link">&para;</a></h1>
+<p>In a default property-based campaign (<code>pbt</code>), FuzzTLA generates modules and asks
+TLC and Apalache to check the state invariant <code>Inv</code>. Some inputs also generate a
+property <code>Prop</code>. This can express safety, such as <code>[](pending &gt;= 0)</code>, or liveness,
+such as <code>(pending &gt; 0) ~&gt; (pending = 0)</code>: whenever work is pending, it eventually clears.
+A state invariant is checked over reachable states; liveness is about whole,
+potentially infinite behaviors. A finite state space does not rule out a liveness
+violation: a behavior can stutter forever without making progress.</p>
 <h2 id="1-enabling-the-operators">1. Enabling the operators<a class="headerlink" href="#1-enabling-the-operators" title="Permanent link">&para;</a></h2>
-<p><code>fuzztla init</code> enables the operators: it writes a <code>module</code> corpus whose ignore
-list leaves <code>action</code> and <code>temporal</code> out.</p>
+<p><code>fuzztla init --how=pbt</code> enables action and temporal generation by default:</p>
 <div class="highlight"><pre><span></span><code><span class="k">[generator]</span>
 <span class="n">kind</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"module"</span>
-<span class="c1"># Maximum weak and strong fairness conditions in a generated specification.</span>
 <span class="n">max_fairness</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span>
 <span class="n">ignore</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"unbound"</span><span class="p">,</span><span class="w"> </span><span class="s2">"exotic"</span><span class="p">]</span>
 </code></pre></div>
-<p>A corpus created before this default keeps the <code>kind</code> and <code>ignore</code> its
-<code>config.toml</code> records; edit both to enable the operators there. Add <code>action</code> or
-<code>temporal</code> to the ignore list to turn them off.</p>
+<p>Change these settings only before the first run. Add categories to <code>ignore</code> to
+exclude their forms:</p>
 <table>
 <thead>
 <tr>
@@ -1443,50 +1442,52 @@ list leaves <code>action</code> and <code>temporal</code> out.</p>
 <tbody>
 <tr>
 <td><code>action</code></td>
-<td>Post-assignment guards that read primed variables, the operand of <code>ENABLED</code>, and the actions inside <code>[A]_v</code>, <code>&lt;&lt;A&gt;&gt;_v</code>, <code>WF</code> and <code>SF</code>.</td>
+<td>Action forms, including post-assignment guards that read primed variables.</td>
 </tr>
 <tr>
 <td><code>temporal</code></td>
-<td>The property section and <code>ENABLED</code>: <code>[]</code>, <code>&lt;&gt;</code>, <code>~&gt;</code>, <code>[][A]_v</code>, <code>&lt;&gt;&lt;&lt;A&gt;&gt;_v</code>, <code>WF</code> and <code>SF</code>. <code>ENABLED</code> may also occur in <code>Init</code>, <code>Inv</code>, definitions and guards.</td>
+<td>The property section and forms such as <code>[]</code>, <code>&lt;&gt;</code>, <code>~&gt;</code>, <code>[][A]_v</code>, <code>&lt;&gt;&lt;&lt;A&gt;&gt;_v</code>, <code>WF</code> and <code>SF</code>. This category also includes <code>ENABLED</code>, which may appear in state predicates such as <code>Inv</code>.</td>
+</tr>
+<tr>
+<td><code>fairness</code></td>
+<td><code>WF</code> and <code>SF</code> inside formulas.</td>
 </tr>
 <tr>
 <td><code>exotic</code></td>
-<td><code>-+-&gt;</code>, <code>\EE</code>, <code>\AA</code> and <code>\cdot</code>. Keep it ignored: specifications rarely use these forms, and TLC and Apalache both crash on them. No signature quarantines them.</td>
+<td><code>-+-&gt;</code>, <code>\EE</code>, <code>\AA</code> and <code>\cdot</code>. Ignored by default because checker support is limited.</td>
 </tr>
 </tbody>
 </table>
-<p>Enabling <code>action</code> without <code>temporal</code> adds post-assignment guards but no
-property. <code>max_fairness = 0</code> generates properties without fairness conditions in
-<code>Spec</code>; <code>WF</code> and <code>SF</code> can still occur inside the property formula. A corpus that
-ignores <code>temporal</code> keeps the byte layout it had before these operators existed.</p>
-<p>In an <code>expr</code> corpus, which declares no state variables, these categories
-enable only <code>ENABLED</code> of constant actions. Every other action or temporal form
-has nothing to apply to.</p>
+<p>Ignoring <code>temporal</code> turns off property generation but still allows post-assignment
+guards if <code>action</code> is enabled. To generate temporal properties without fairness,
+set <code>max_fairness = 0</code> to omit the assumptions in <code>Spec</code> and add <code>fairness</code> to
+<code>ignore</code> to keep <code>WF</code> and <code>SF</code> out of <code>Prop</code>.</p>
+<p>An <code>expr</code> input has no generated state variables and does not generate a temporal
+property. It can still use <code>ENABLED</code> on a constant action.</p>
 <h2 id="2-what-a-generated-module-contains">2. What a generated module contains<a class="headerlink" href="#2-what-a-generated-module-contains" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code>Next == \/ step &lt; 5 /\ guards /\ assignments /\ step' = step + 1 /\ postGuards
         \/ ...
         \/ UNCHANGED &lt;&lt;var0, var1, step&gt;&gt;
 Inv == ...
-Fairness == WF_&lt;&lt;var0&gt;&gt;(var0' &gt; var0)                          \* TRUE if none
+Fairness == WF_&lt;&lt;var0&gt;&gt;(var0' &gt; var0)  \* TRUE if there are no assumptions
 Spec == Init /\ [][Next]_&lt;&lt;var0, var1, step&gt;&gt; /\ Fairness
-Prop == [][var1' # var1]_var1 /\ \A q \in {1, 2} : (&lt;&gt;(var0 = q) ~&gt; [](var1 = 0))
+Prop == (var0 = 0) ~&gt; (var0 &gt; 0)
 Liveness == Fairness =&gt; Prop
 </code></pre></div>
 <ul>
 <li><strong>Post-assignment guards</strong> follow <code>step' = step + 1</code>. Every primed variable
   they mention has already been assigned.</li>
-<li><strong>The step guard and the stuttering disjunct</strong> replace the former <code>Bound</code>
-  state constraint. No state beyond <code>step = max_steps</code> is reachable and every
-  state may stutter, so both checkers see the same finite graph and the same
-  infinite behaviors.</li>
-<li><strong>The property</strong> is optional. It is one temporal formula, nested as TLA<sup>+</sup>
-  allows: through the Boolean connectives including <code>&lt;=&gt;</code>, <code>IF</code> branches, <code>CASE</code>
-  arms, <code>LET</code> bodies, quantifier bodies, <code>[]</code>, <code>&lt;&gt;</code> and <code>~&gt;</code>. An action appears
-  only inside <code>[][A]_v</code>, <code>&lt;&gt;&lt;&lt;A&gt;&gt;_v</code>, <code>WF</code> or <code>SF</code>.</li>
+<li><strong>The step guard and the stuttering disjunct</strong> bound the number of steps
+  that can change the state. Every state may stutter, even at <code>step = max_steps</code>.
+  The explicit <code>UNCHANGED</code> disjunct gives Apalache the stuttering transitions
+  that TLC allows through <code>[][Next]_vars</code>.</li>
+<li><strong>The property</strong> can contain temporal operators nested in Boolean connectives,
+  <code>IF</code> branches, <code>CASE</code> arms, <code>LET</code> bodies and quantifiers. Actions can occur
+  inside forms such as <code>[][A]_v</code>, <code>&lt;&gt;&lt;&lt;A&gt;&gt;_v</code>, <code>WF</code> and <code>SF</code>.</li>
 </ul>
-<p><code>fuzztla print</code> renders the whole module, including <code>Spec</code>, <code>Prop</code> and
-<code>Liveness</code>. The printer parenthesizes <code>[]([Next]_(vars))</code>; SANY, TLC and
-Apalache treat it as <code>[][Next]_vars</code>.</p>
+<p>Run <code>fuzztla print --spec</code> to see these definitions. Without a temporal check,
+<code>Prop</code> may still be defined as a placeholder, so the presence of the name alone
+does not mean a checker was asked to evaluate it.</p>
 <h2 id="3-what-each-checker-is-asked">3. What each checker is asked<a class="headerlink" href="#3-what-each-checker-is-asked" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -1504,69 +1505,44 @@ Apalache treat it as <code>[][Next]_vars</code>.</p>
 </tr>
 <tr>
 <td>Apalache arguments</td>
-<td><code>--init=Init --next=Next --inv=Inv --length=max_steps</code></td>
-<td>adds <code>--temporal=Liveness</code>, with <code>--length=max_steps + 1</code></td>
+<td><code>--init=Init --next=Next --inv=Inv --length=N</code></td>
+<td>adds <code>--temporal=Liveness</code> and uses <code>--length=N+1</code></td>
 </tr>
 </tbody>
 </table>
-<p>TLC applies fairness through <code>Spec</code>. Apalache does not support fairness, so it
-is asked to check <code>Liveness</code>, which states the same obligation as an
-implication.</p>
-<h2 id="4-expected-results">4. Expected results<a class="headerlink" href="#4-expected-results" title="Permanent link">&para;</a></h2>
-<table>
-<thead>
-<tr>
-<th>Module contains</th>
-<th>TLC</th>
-<th>Apalache</th>
-<th>Aggregation</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>No <code>ENABLED</code>, <code>WF</code> or <code>SF</code></td>
-<td><code>pass</code> or <code>counterexample</code></td>
-<td>the same verdict</td>
-<td>compared as usual</td>
-</tr>
-<tr>
-<td><code>ENABLED</code> anywhere</td>
-<td>evaluates it</td>
-<td><code>fail</code>, "unsupported expression: ENABLED"</td>
-<td>fails; the triager classifies it as a known limitation</td>
-</tr>
-<tr>
-<td><code>WF</code> or <code>SF</code></td>
-<td>evaluates it</td>
-<td><code>fail</code> (<code>spec_eval</code>), "Handling fairness is not supported yet!"</td>
-<td>fails; the triager classifies it as a known limitation</td>
-</tr>
-<tr>
-<td>A property that is constant <code>FALSE</code> or a tautology</td>
-<td><code>fail</code>, "The property of Prop is equal to FALSE" or "Temporal formula is a tautology"</td>
-<td>checks it</td>
-<td>fails; the triager classifies it as a TLC restriction</td>
-</tr>
-</tbody>
-</table>
-<p>A property that makes the parser stage fail with a level error is a decoder
-defect, not a SANY finding. Report it against the generator.</p>
+<p>Here <code>N</code> is the module's step bound (<code>[generator] max_steps</code> for a <code>module</code>
+input). Every transition other than stuttering advances the step counter. A
+lasso therefore needs at most <code>N</code> steps to reach the state that repeats, plus
+one step to close the loop. Apalache needs that extra step to find violations
+that stutter at the bound.</p>
+<p>TLC applies fairness through <code>Spec</code>. <code>Liveness == Fairness =&gt; Prop</code> expresses
+for Apalache that the property is required only on fair behaviors; it does not
+make Apalache support <code>WF</code> or <code>SF</code>. Without fairness assumptions, the obligation
+reduces to <code>Prop</code>. Both checkers run with deadlock checking disabled.</p>
+<p>This table describes a <code>pbt</code> module. <a href="../metamorphic-testing/#7-temporal-properties">Temporal metamorphic testing</a>
+checks the original and rewritten properties in separate runs. <a href="../graph-based-testing/#6-limitations">Graph-based testing</a>
+does not check the generated property, even when <code>[graph] properties = true</code>.
+An optional <a href="../generic-checker/">generic checker</a> can participate if its
+configuration supports property checking.</p>
+<h2 id="4-interpreting-results">4. Interpreting results<a class="headerlink" href="#4-interpreting-results" title="Permanent link">&para;</a></h2>
+<p>A checker can report a <code>counterexample</code> to a temporal property even when <code>Inv</code>
+holds in every reachable state. A liveness violation typically appears as a
+lasso: a finite prefix followed by a loop. With <a href="../counterexample-replay/">counterexample replay</a>,
+FuzzTLA checks that a recorded lasso is a behavior of the module, not that it
+violates the original property again.</p>
+<p>Not every well-formed property is supported. Apalache can reject <code>ENABLED</code>,
+<code>WF</code> and <code>SF</code>; TLC can reject certain temporal nestings or report errors on
+constant properties. An unsupported construct is not a counterexample. See
+<a href="../inspecting/#triage">triage</a> to distinguish known limitations from new results.</p>
 <h2 id="5-shapes-tlc-cannot-check">5. Shapes TLC cannot check<a class="headerlink" href="#5-shapes-tlc-cannot-check" title="Permanent link">&para;</a></h2>
-<p>TLC cannot check some well-formed temporal formulas: a temporal formula under
-<code>&lt;=&gt;</code>, in a <code>CASE</code> arm or under an unbounded quantifier, <code>&lt;&gt;&lt;&lt;A&gt;&gt;_v</code>, <code>[][A]_v</code>
-under another temporal operator or under <code>~</code>, <code>=&gt;</code> or <code>\/</code>, and fairness under <code>&lt;&gt;</code>
-or <code>~&gt;</code>. The shipped known-defect
-database quarantines modules with these shapes, so they land in
-<code>00-known-defects</code> with the signature id instead of crashing TLC. Keep
-<code>known_defects</code> pointing at <code>signatures/known-defects.toml</code>; without it, expect
-roughly 2% of generated modules to crash TLC. The
-<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/conformance/tlc-temporal-formula-limits.md">conformance document</a> lists
-each shape with a reproduction.</p>
-<p>Checking a property adds one transition to Apalache's unrolling and doubles its
-state variables. Expect Apalache time per module to rise when <code>temporal</code> is
-enabled. In a 400-module smoke run, <code>ENABLED</code> and fairness accounted for 15 of 240
-aggregator deviations, and a constant property for 10; ADR 0007 lists the full
-counts.</p>
+<p>The generator follows the TLA<sup>+</sup> level rules of <em>Specifying Systems</em>.
+SANY checks the rendered source before the checkers run, but accepting a formula
+is not the same as supporting it for model checking. TLC can reject, for example,
+a temporal formula under <code>&lt;=&gt;</code> or in a <code>CASE</code> arm. The shipped
+<a href="../known-defect-signatures/#7-shipped-database">known-defect signatures</a> quarantine
+some such shapes before they reach the checkers. See the
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/conformance/tlc-temporal-formula-limits.md">temporal conformance report</a>
+for the tested forms and their results.</p>
 <h2 id="background">Background<a class="headerlink" href="#background" title="Permanent link">&para;</a></h2>
 <p><a href="https://github.com/tlaplus/model-checker-hardening/blob/main/docs/decisions/0007-levels-and-temporal-properties.md">ADR 0007</a> records the design
 and the checker measurements behind it.</p>

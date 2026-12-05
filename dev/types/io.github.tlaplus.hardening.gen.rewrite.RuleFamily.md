@@ -1,10 +1,10 @@
 # `RuleFamily`
 
-`io.github.tlaplus.hardening.gen.rewrite` · enum · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/a74ff1b0403c199ed67cb1d2e9fe5f9de5dde1e8/src/main/java/io/github/tlaplus/hardening/gen/rewrite/RuleFamily.java#L4) · module [gen](../modules/gen.md)
+`io.github.tlaplus.hardening.gen.rewrite` · enum · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/d6ce11e41cdea85ca61a4feef9395863fe8464cb/src/main/java/io/github/tlaplus/hardening/gen/rewrite/RuleFamily.java#L4) · module [gen](../modules/gen.md)
 
 Which rules a rule module may hold, and where they apply (ADR 0017, ADR 0027 §1).
 
-**Decisions:** [ADR 0017: Rewrite rules as a TLA+ library](https://github.com/tlaplus/model-checker-hardening/blob/a74ff1b0403c199ed67cb1d2e9fe5f9de5dde1e8/docs/decisions/0017-rewrite-rule-library.md), [ADR 0027: Metamorphic testing of temporal properties](https://github.com/tlaplus/model-checker-hardening/blob/a74ff1b0403c199ed67cb1d2e9fe5f9de5dde1e8/docs/decisions/0027-temporal-metamorphic-testing.md)
+**Decisions:** [ADR 0017: Rewrite rules as a TLA+ library](https://github.com/tlaplus/model-checker-hardening/blob/d6ce11e41cdea85ca61a4feef9395863fe8464cb/docs/decisions/0017-rewrite-rule-library.md), [ADR 0027: Metamorphic testing of temporal properties](https://github.com/tlaplus/model-checker-hardening/blob/d6ce11e41cdea85ca61a4feef9395863fe8464cb/docs/decisions/0027-temporal-metamorphic-testing.md)
 
 ```mermaid
 classDiagram

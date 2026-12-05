@@ -674,6 +674,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#tools-and-generic-checker-executables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [tools] and [generic]: checker executables
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -784,7 +795,7 @@
   <span class="md-ellipsis">
     
   
-    Actions and temporal properties
+    Safety, liveness and fairness
   
 
     
@@ -1529,6 +1540,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#tools-and-generic-checker-executables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [tools] and [generic]: checker executables
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1551,13 +1573,11 @@
 
 <h1 id="configuration">Configuration<a class="headerlink" href="#configuration" title="Permanent link">&para;</a></h1>
 <p>Each corpus has a <code>config.toml</code>, written by <code>fuzztla init</code>. The file is commented, and
-this page lists every key by table. Paths in the file are relative to the file itself.</p>
-<p>You may leave out a checker table (<code>[workflow.tlc]</code>, <code>[workflow.tlcn]</code>,
-<code>[workflow.apalache]</code>) or any of its keys, as well as <code>[metamorphic]</code>, <code>[graph]</code>,
-<code>checkers</code> and the <code>max_entries</code> key of a stage table. Anything left out takes the default
-shown below. The other keys are required. Settings that decide how entries decode
-and are judged must not change once the corpus holds entries: <code>technique</code>,
-<code>checkers</code>, the <code>[generator]</code> and <code>[graph]</code> tables, the rules and the libraries.
+this page describes its settings by table. Paths in the file are relative to the file itself.
+The defaults below describe what <code>init</code> writes or inherits; not every key is optional.</p>
+<p>Settings that decide how entries decode and are judged must not change once the corpus
+holds entries. These include <code>technique</code>, <code>checkers</code>, the <code>[generator]</code>, <code>[graph]</code> and
+<code>[generic]</code> tables, the rules and the libraries.
 FuzzTLA does not detect such an edit
 (<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/docs/decisions/0025-self-contained-corpora.md">ADR 0025</a> §4). To change them,
 initialize a new corpus.</p>
@@ -1575,7 +1595,7 @@ required. Change it only before the first run
 <tbody>
 <tr>
 <td><code>generator</code></td>
-<td>Nonnegative base of every generator worker's random stream.</td>
+<td>Nonnegative base seed from which the generation and target-entry streams are derived.</td>
 </tr>
 <tr>
 <td><code>tlc_fp</code></td>
@@ -1587,8 +1607,6 @@ required. Change it only before the first run
 </tr>
 </tbody>
 </table>
-<p>A corpus initialized before the table existed needs one, for example
-<code>generator = 1</code>, <code>tlc_fp = 0</code> and <code>tlc_seed = 0</code>.</p>
 <h2 id="generator-what-is-generated"><code>[generator]</code>: what is generated<a class="headerlink" href="#generator-what-is-generated" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -1677,12 +1695,12 @@ required. Change it only before the first run
 <tr>
 <td><code>max_steps</code></td>
 <td><code>5</code></td>
-<td>Steps from an initial state. A step counter guards <code>Next</code>, so the state space is finite.</td>
+<td>Maximum non-stuttering steps from an initial state. A step counter guards <code>Next</code>, but the behavior can stutter indefinitely.</td>
 </tr>
 <tr>
 <td><code>max_fairness</code></td>
 <td><code>2</code></td>
-<td>Maximum weak and strong fairness conditions (<a href="../temporal-properties/">Actions and temporal properties</a>).</td>
+<td>Maximum weak and strong fairness assumptions in <code>Spec</code> (<a href="../temporal-properties/">Safety, liveness and fairness</a>).</td>
 </tr>
 <tr>
 <td><code>ignore</code></td>
@@ -1734,7 +1752,7 @@ as <code>"Module!Operator"</code>.</p>
 <tr>
 <td><code>max_entries</code></td>
 <td><code>1000</code></td>
-<td>Unique entries after which the campaign stops, across all directories.</td>
+<td>Maximum admitted entries, excluding quarantined candidates and counterexample replays.</td>
 </tr>
 <tr>
 <td><code>technique</code></td>
@@ -1744,12 +1762,12 @@ as <code>"Module!Operator"</code>.</p>
 <tr>
 <td><code>checkers</code></td>
 <td><code>["tlc", "apalache"]</code></td>
-<td>Checkers to run, a subset of <code>tlc</code>, <code>tlcn</code> and <code>apalache</code>. With one checker, nothing is compared. Keep it once the corpus holds entries.</td>
+<td>Nonempty list drawn from <code>tlc</code>, <code>tlcn</code>, <code>apalache</code> and <code>generic</code>. With one checker, there is no cross-checker comparison, but technique-specific checks still apply. Keep it once the corpus holds entries.</td>
 </tr>
 <tr>
 <td><code>replay</code></td>
 <td><code>false</code></td>
-<td>Record the trace of every counterexample of TLC, TLC-n and Apalache (<a href="../counterexample-replay/">Counterexample replay</a>). Not with <code>technique = "mt"</code>.</td>
+<td>Capture available counterexample traces from TLC, TLC-n and Apalache and check them in the next generation (<a href="../counterexample-replay/">Counterexample replay</a>). Not with <code>technique = "mt"</code>.</td>
 </tr>
 </tbody>
 </table>
@@ -1798,7 +1816,7 @@ as <code>"Module!Operator"</code>.</p>
 <tr>
 <td><code>timeout_sec</code></td>
 <td><code>30</code></td>
-<td>Time limit per input. A slower run is a <code>crash</code> with a <a href="../timeout-diagnostics/">timeout diagnostic</a>.</td>
+<td>Time limit in seconds. A timeout is a <code>crash</code> with a <a href="../timeout-diagnostics/">timeout diagnostic</a>. A temporal metamorphic check can take up to three runs. A generic checker's prepare and run phases each get this limit.</td>
 </tr>
 <tr>
 <td><code>max_heap_mb</code></td>
@@ -1920,6 +1938,11 @@ Their data variables and expressions use the <code>[generator]</code> keys; <cod
 max_steps</code> does not apply to them. Setting or changing <code>rules</code> changes how every
 <code>graph</code> input decodes, so set it before the first run. <code>init</code> copies the module into
 <code>tla/</code>.</p>
+<h2 id="tools-and-generic-checker-executables"><code>[tools]</code> and <code>[generic]</code>: checker executables<a class="headerlink" href="#tools-and-generic-checker-executables" title="Permanent link">&para;</a></h2>
+<p><code>[tools]</code> records the corpus-local <code>tla2tools</code> and <code>apalache</code> JAR paths. Use
+<a href="../checker-versions/#3-initializing-a-corpus"><code>init --tool</code></a> to install a different JAR.
+Configure the optional native checker with <code>[generic]</code>; see
+<a href="../generic-checker/">Other model checkers</a> for its keys and examples.</p>
 
 
 

@@ -706,7 +706,7 @@
   <span class="md-ellipsis">
     
   
-    Actions and temporal properties
+    Safety, liveness and fairness
   
 
     
@@ -1402,7 +1402,7 @@ found.</p>
 <li>Apache Maven 3.9.10 or newer</li>
 <li>Python 3 for triage and reports (optional)</li>
 </ul>
-<p>The build downloads everything else, including pinned releases of TLC and Apalache.</p>
+<p>The build downloads the checker JARs: a TLC snapshot and a pinned Apalache release.</p>
 <h2 id="build">Build<a class="headerlink" href="#build" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/tlaplus/model-checker-hardening.git
 <span class="nb">cd</span><span class="w"> </span>model-checker-hardening
@@ -1426,35 +1426,41 @@ Then run:</p>
 </code></pre></div>
 <p><code>run</code> follows the technique and the seeds in <code>config.toml</code>. In a terminal, it shows a live flow diagram of the stages and
 their counters. A new value is bold for one second, with an arrow showing its
-direction. When the run ends, it prints a summary:</p>
+direction. When the run ends, it prints a summary, excerpted here:</p>
 <div class="highlight"><pre><span></span><code>Random seed: 42
 Technique: pbt
 Workflow run finished for 'my-corpus'
+Counts and elapsed times are cumulative across corpus runs.
+Generation: 0
 Entries (max_entries): 20/20
 Replays: 0
 Total elapsed: 48s
 Stop reason: COMPLETED
-
+...
 TLC
+  Queued: 0
   Pass 0
   Cex 2
   Fail 18
   Crash 0
-
+...
 APALACHE
+  Queued: 0
   Pass 2
   Cex 8
   Fail 8
   Crash 2
-
+...
 AGGREGATOR
+  Queued: 0
   Agree 8
   Differ 10
 ...
 </code></pre></div>
-<p><code>Cex</code> counts counterexamples, that is, invariant or property violations. <code>Differ</code>
-counts entries on which TLC and Apalache disagree. Most disagreements in a fresh
-corpus are already documented differences. For example, TLC reports <code>Head(&lt;&lt;&gt;&gt;)</code> as
+<p><code>Cex</code> counts counterexamples to a state invariant or a temporal property. By default,
+some generated modules contain <a href="../temporal-properties/">liveness or other temporal properties</a>.
+<code>Differ</code> counts entries on which TLC and Apalache disagree. Many disagreements are
+already documented differences. For example, TLC reports <code>Head(&lt;&lt;&gt;&gt;)</code> as
 an error, while Apalache leaves its value unconstrained. Triage, below, separates
 these from new ones.</p>
 <p>Press <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-c">C</kbd></span> to stop a run. Run the same command with <code>--continue</code> to continue:
@@ -1465,8 +1471,9 @@ marked as not reproducible from its configuration
 <h2 id="look-at-the-results">Look at the results<a class="headerlink" href="#look-at-the-results" title="Permanent link">&para;</a></h2>
 <p>Disagreements are in <code>my-corpus/03aggregator-fail/</code>, and checker crashes are in
 <code>my-corpus/02tlc-crash/</code> and <code>my-corpus/02apa-crash/</code>. Each entry is a CBOR file named
-by the SHA-256 hash of its content. Print the TLA<sup>+</sup> module of one:</p>
-<div class="highlight"><pre><span></span><code>./bin/fuzztla<span class="w"> </span>print<span class="w"> </span>--corpus<span class="w"> </span>my-corpus<span class="w"> </span>my-corpus/03aggregator-fail/13d4df05….cbor
+by the SHA-256 hash of its input bytes. To print the TLA<sup>+</sup> module of one,
+replace <code>HASH</code> with the entry's file name stem:</p>
+<div class="highlight"><pre><span></span><code>./bin/fuzztla<span class="w"> </span>print<span class="w"> </span>--corpus<span class="w"> </span>my-corpus<span class="w"> </span>my-corpus/03aggregator-fail/HASH.cbor
 </code></pre></div>
 <p>Classify all crashes and disagreements against the known findings and conformance
 reports:</p>

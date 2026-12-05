@@ -1,6 +1,6 @@
 # `FileTrees`
 
-`io.github.tlaplus.hardening.common` · class · utility · key · [source](https://github.com/tlaplus/model-checker-hardening/blob/a74ff1b0403c199ed67cb1d2e9fe5f9de5dde1e8/src/main/java/io/github/tlaplus/hardening/common/FileTrees.java#L11) · module [common](../modules/common.md)
+`io.github.tlaplus.hardening.common` · class · utility · key · [source](https://github.com/tlaplus/model-checker-hardening/blob/d6ce11e41cdea85ca61a4feef9395863fe8464cb/src/main/java/io/github/tlaplus/hardening/common/FileTrees.java#L11) · module [common](../modules/common.md)
 
 File-tree operations shared by the corpus and by isolated worker processes.
 

@@ -671,7 +671,7 @@
   <span class="md-ellipsis">
     
   
-    Actions and temporal properties
+    Safety, liveness and fairness
   
 
     
@@ -1331,6 +1331,10 @@ and <a href="https://github.com/apalache-mc/apalache">Apalache</a>, and can run 
 compatible checker. It generates random TLA<sup>+</sup> specifications and compares the
 configured checkers' verdicts to find defects and differences in semantics.</p>
 <div class="admonition note">
+<p class="admonition-title">About this manual</p>
+<p>This user manual was generated with AI.</p>
+</div>
+<div class="admonition note">
 <p class="admonition-title">Under active development</p>
 <p>Input and output formats, configuration keys and corpus layouts may change without
 notice. Initialize a new corpus after upgrading FuzzTLA.</p>
@@ -1357,9 +1361,14 @@ notice. Initialize a new corpus after upgrading FuzzTLA.</p>
 <li><strong>Check.</strong> Each checker stage regenerates the module from the same input bytes.
    TLC reads TLA<sup>+</sup> source, while Apalache reads typed IR JSON. An optional
    <a href="generic-checker/">generic checker</a> reads TLA<sup>+</sup> source or typed IR JSON,
-   depending on its configuration. The checkers run independently and in parallel.</li>
+   depending on its configuration. The checkers run independently and in parallel.
+   In the default campaign, they check a state invariant and, when the input includes
+   one, a <a href="temporal-properties/">temporal property</a>, such as the liveness condition
+   “every request eventually receives a response.”</li>
 <li><strong>Compare.</strong> If the verdicts differ, for example a pass against a counterexample,
-   the entry is a <em>disagreement</em>.</li>
+   the entry is a <em>disagreement</em>. <a href="metamorphic-testing/">Metamorphic</a> and
+   <a href="graph-based-testing/">graph-based</a> campaigns can also flag an input when the
+   checkers agree but their verdict violates the test's expectation.</li>
 <li><strong>Select and mutate.</strong> Agreeing entries that exercise the checkers well seed the
    next generation of inputs.</li>
 </ol>
@@ -1369,6 +1378,8 @@ inspect, query and report on.</p>
 <ul>
 <li><a href="getting-started/">Getting started</a>: build FuzzTLA and run your first campaign.</li>
 <li><a href="corpus/">The corpus</a>: what a campaign stores and what the verdicts mean.</li>
+<li><a href="temporal-properties/">Safety, liveness and fairness</a>: what FuzzTLA asks the
+  checkers to verify and how to configure temporal tests.</li>
 <li><a href="running/">Running campaigns</a> and <a href="configuration/">Configuration</a>: control
   what is generated and how the checkers are run.</li>
 <li><a href="inspecting/">Inspecting a corpus</a>: turn a disagreement into a TLA<sup>+</sup>

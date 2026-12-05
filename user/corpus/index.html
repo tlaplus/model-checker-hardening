@@ -695,7 +695,7 @@
   <span class="md-ellipsis">
     
   
-    Actions and temporal properties
+    Safety, liveness and fairness
   
 
     
@@ -1396,7 +1396,7 @@ the place of a file tells you how far it got and what happened to it.</p>
 </tr>
 <tr>
 <td><code>tools/</code></td>
-<td>Copies of <code>apalache.jar</code> and <code>tla2tools.jar</code>, which every run, <code>print</code> and <code>export-db</code> use. <code>init --tool</code> installs <a href="../checker-versions/">earlier versions</a>.</td>
+<td>Corpus-local checker JARs and, if configured, the <a href="../generic-checker/">generic checker</a> executable and companion files. <code>init --tool</code> installs <a href="../checker-versions/">earlier JAR versions</a>.</td>
 </tr>
 <tr>
 <td><code>00-inputs/</code></td>
@@ -1411,20 +1411,20 @@ the place of a file tells you how far it got and what happened to it.</p>
 <td>Parser verdicts. SANY must accept every generated module, so a <code>fail</code> or <code>crash</code> here is a generator bug or a SANY defect.</td>
 </tr>
 <tr>
-<td><code>02tlc-inputs/</code>, <code>02apa-inputs/</code>, <code>02tlcn-inputs/</code></td>
-<td>Parsed inputs waiting for TLC, Apalache and TLC-n, one copy per configured checker.</td>
+<td><code>02&lt;checker&gt;-inputs/</code></td>
+<td>Inputs SANY accepted, one copy per configured checker. The directory prefixes are <code>02tlc</code>, <code>02apa</code>, <code>02tlcn</code> and <code>02gen</code>.</td>
 </tr>
 <tr>
-<td><code>02tlc-&lt;verdict&gt;/</code>, <code>02apa-&lt;verdict&gt;/</code>, <code>02tlcn-&lt;verdict&gt;/</code></td>
+<td><code>02&lt;checker&gt;-&lt;verdict&gt;/</code></td>
 <td>Checker verdicts: <code>pass</code>, <code>counterexample</code>, <code>fail</code> or <code>crash</code>.</td>
 </tr>
 <tr>
 <td><code>03aggregator-pass/</code></td>
-<td>Entries on which all checkers agree.</td>
+<td>Entries on which all checkers agree and that meet any technique-specific expectation.</td>
 </tr>
 <tr>
 <td><code>03aggregator-fail/</code></td>
-<td><strong>Disagreements.</strong> These are the main output of a conformance campaign.</td>
+<td>Checker disagreements or entries that violate a technique-specific expectation.</td>
 </tr>
 <tr>
 <td><code>04quality-pass/</code>, <code>04quality-fail/</code></td>
@@ -1445,11 +1445,10 @@ and <code>tools/</code> only before the first run; FuzzTLA does not detect a lat
 <p>Other tools add files at the corpus root: triage CSV files, <code>corpus.sqlite</code> from
 <a href="../corpus-database/"><code>export-db</code></a>, and <code>report.md</code> from the
 <a href="../campaign-report/">campaign report</a>.</p>
-<p><code>02tlcn-*</code> is used only when <code>tlcn</code> is among the checkers (<a href="../running/#comparing-tlc-with-itself">Running campaigns</a>).</p>
 <h2 id="entries">Entries<a class="headerlink" href="#entries" title="Permanent link">&para;</a></h2>
-<p>An entry is a CBOR file named by the SHA-256 hash of its content, for example
-<code>00-inputs/13d4df05….cbor</code>. Equal inputs have equal names, so the corpus never holds
-duplicates. An entry stores:</p>
+<p>An entry is a CBOR file named by the SHA-256 hash of its input payload, not of the
+whole file. Equal inputs have equal names, so the corpus never holds duplicate
+inputs. An entry stores:</p>
 <ul>
 <li>the input bytes from which FuzzTLA regenerates the TLA<sup>+</sup> module
   deterministically;</li>
@@ -1490,21 +1489,24 @@ the <a href="../timeout-diagnostics/">timeout diagnostic</a>.</p>
 </tbody>
 </table>
 <p>The aggregator waits until every configured checker has a verdict other than
-<code>crash</code>. It moves an entry to <code>03aggregator-pass</code> when all verdicts are equal: all
-<code>pass</code>, all <code>counterexample</code> or all <code>fail</code>. Failure codes are not compared. Any other
-combination goes to <code>03aggregator-fail</code>, including a counterexample from only one
-checker. Two TLC runs that both complete must also report the same number of
-distinct states. In a <a href="../graph-based-testing/#3-verdicts">graph-based</a> corpus, every
-checker must in addition report the verdict the graph predicts, or fail.</p>
+<code>crash</code>. It compares verdicts, not failure codes. Checkers that complete a search
+and report distinct-state counts must also agree on those counts. A
+<a href="../generic-checker/">generic checker</a> configured with <code>errors = "nonzero"</code> compares
+only pass versus error.</p>
+<p>In property-based testing, agreement is enough to pass aggregation.
+<a href="../metamorphic-testing/">Metamorphic tests</a> also require that no checker reports a
+counterexample. <a href="../graph-based-testing/#3-verdicts">Graph-based tests</a> and
+<a href="../counterexample-replay/#3-results">replayed traces</a> also check the expected outcome.</p>
 <p>An entry that crashes a checker stays in that checker's <code>crash</code> directory and is not
 compared.</p>
 <h2 id="what-the-checkers-are-asked">What the checkers are asked<a class="headerlink" href="#what-the-checkers-are-asked" title="Permanent link">&para;</a></h2>
-<p>The parser and TLC receive a TLA<sup>+</sup> module, and Apalache receives typed
-Apalache IR JSON for the same module. Both check the generated <code>Init</code>, <code>Next</code> and
-invariant <code>Inv</code> with deadlock checking disabled, and the generated temporal property
-when there is one (<a href="../temporal-properties/">Actions and temporal properties</a>).
-A step counter bounds every behaviour, so both tools explore the same finite
-state space.</p>
+<p>SANY and TLC read TLA<sup>+</sup> source. Apalache reads typed IR JSON, and a
+<a href="../generic-checker/">generic checker</a> can read either format, depending on its
+configuration. SANY's verdict gates the checkers; they do not consume its parse tree.</p>
+<p>In a property-based campaign, TLC and Apalache check <code>Inv</code> and, when there is one,
+the generated <a href="../temporal-properties/">temporal property</a>, with deadlock checking
+disabled. The step counter bounds the number of state changes, not the length of
+a behavior: a behavior can stutter indefinitely.</p>
 
 
 

@@ -604,7 +604,7 @@
   <span class="md-ellipsis">
     
   
-    Actions and temporal properties
+    Safety, liveness and fairness
   
 
     
@@ -1387,16 +1387,19 @@ the following in the <code>[workflow]</code> table of <code>config.toml</code>:<
 <div class="highlight"><pre><span></span><code><span class="k">[workflow]</span>
 <span class="n">replay</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
 </code></pre></div>
-<p>The following are configuration errors:
-- replay in an <code>mt</code> corpus;
-- replay together with a generic checker whose <code>errors = "nonzero"</code>.</p>
+<p>The following are configuration errors:</p>
+<ul>
+<li>replay in an <code>mt</code> corpus;</li>
+<li>replay together with a generic checker whose <code>errors = "nonzero"</code>.</li>
+</ul>
 <h2 id="2-what-is-replayed">2. What is replayed<a class="headerlink" href="#2-what-is-replayed" title="Permanent link">&para;</a></h2>
-<p>With replay enabled, TLC, TLC-n and Apalache record the trace of every counterexample in
-the entry, under <code>stages.&lt;checker&gt;.trace</code>. After a generation settles, each recorded trace
-of its aggregated entries becomes a <code>trace</code> entry of the next generation. Equal traces from
-different checkers become one entry. These entries come on top of <code>generation_size</code> and
-of <code>workflow.max_entries</code>. After the last generation, one generation of replays alone
-follows.</p>
+<p>With replay enabled, TLC, TLC-n and Apalache store a trace when they can capture one,
+under <code>stages.&lt;checker&gt;.trace</code>. TLC and TLC-n keep only the first counterexample per run
+and do not record an incomplete trace. Apalache needs a readable counterexample file.
+After a generation settles, each recorded trace from its aggregated entries becomes
+a <code>trace</code> candidate for the next generation. Equal traces from different checkers
+become one entry. Replays come on top of <code>generation_size</code> and <code>workflow.max_entries</code>.
+After the last generation, one generation of replays alone follows.</p>
 <p>The run screen counts them apart. <code>Entries 90.5k/100k</code> counts the entries that
 <code>max_entries</code> bounds, and <code>Replays 49.9k</code> counts the replays on top of them. The final
 summary prints the same counts as <code>Entries (max_entries)</code> and <code>Replays</code>.</p>
@@ -1424,8 +1427,9 @@ fails in the last state exactly when that state is what the checker claimed:</p>
 </tr>
 </tbody>
 </table>
-<p>Fairness and the property are not checked again. Whether the lasso violates the property
-is already compared between the checkers of the parent entry.</p>
+<p>Fairness and the property are not checked again. The parent entry compares the
+checkers' verdicts, not whether they agree that this particular lasso violates the
+property.</p>
 <p>A generic checker checks every <code>trace</code> entry, but its own counterexamples are not
 recorded.</p>
 <h2 id="3-results">3. Results<a class="headerlink" href="#3-results" title="Permanent link">&para;</a></h2>

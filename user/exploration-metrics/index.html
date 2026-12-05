@@ -602,7 +602,7 @@
   <span class="md-ellipsis">
     
   
-    Actions and temporal properties
+    Safety, liveness and fairness
   
 
     
@@ -1501,14 +1501,13 @@ on an evaluation error before a state exists. Exploration metrics record <em>how
 much</em> a checker explored to reach its verdict. The
 <a href="../mutation/">quality gate</a> uses them to keep only agreements that
 exercise the checkers.</p>
-<p>The TLC stage measures its run and stores the result in the corpus entry. The
-Apalache stage stores the length of its counterexample. The checker stages do not
-accept or reject anything based on these metrics, and no configuration key
-controls them. The aggregator compares one metric: checkers whose search
-completed must report the same <code>distinctStates</code>
-(<a href="../corpus/#verdicts">verdicts</a>).</p>
+<p>TLC measures its search; Apalache records the length of a readable counterexample.
+A compatible <a href="../generic-checker/#4-results">generic checker</a> can also report its
+state count. The checkers' own verdicts do not depend on these metrics. The
+aggregator compares <code>distinctStates</code> for any checkers that report it after a
+completed search (<a href="../corpus/#verdicts">verdicts</a>).</p>
 <h2 id="1-where-metrics-are-stored">1. Where metrics are stored<a class="headerlink" href="#1-where-metrics-are-stored" title="Permanent link">&para;</a></h2>
-<p>Each checker stores its metrics in a <code>metrics</code> map under its own stage record:</p>
+<p>When a checker records metrics, they go into a <code>metrics</code> map under its stage record:</p>
 <div class="highlight"><pre><span></span><code>{
   "kind": "module",
   "input": h'…',
@@ -1547,12 +1546,9 @@ completed must report the same <code>distinctStates</code>
 <p>Fields appear in the order of the tables in section 2, with <code>saturated</code> last. A count the checker did
 not measure is absent; for example, <code>actions</code> is absent when TLC stops before
 model checking starts. <code>saturated</code> appears only when it is true.</p>
-<p>The map is written for the <code>pass</code>, <code>counterexample</code> and <code>fail</code> verdicts. A
-<code>crashed</code> entry has no metrics: a timeout or a dead worker JVM returns nothing to
-measure. On <code>fail</code> and <code>counterexample</code>, the counts cover what TLC had explored
-when it stopped.</p>
-<p>The conformance aggregator copies both stage records into the merged entry
-unchanged, so metrics reach <code>03aggregator-pass</code> and <code>03aggregator-fail</code>.</p>
+<p>A <code>crash</code> verdict has no metrics. On <code>fail</code> and <code>counterexample</code>, TLC's counts
+cover what it had explored when it stopped. The aggregator preserves the checker
+records in <code>03aggregator-pass</code> and <code>03aggregator-fail</code>.</p>
 <h2 id="2-metric-reference">2. Metric reference<a class="headerlink" href="#2-metric-reference" title="Permanent link">&para;</a></h2>
 <h3 id="21-tlc">2.1. TLC<a class="headerlink" href="#21-tlc" title="Permanent link">&para;</a></h3>
 <table>
@@ -1728,9 +1724,9 @@ the agreeing entries of corpus22 match at least one of them.</p>
 </tr>
 </tbody>
 </table>
-<p>The gate will combine metrics from both stages. Agreement on <code>traceLength</code>, and
-on the failure code of a fail/fail pair, is derived from the stored values
-rather than stored separately.</p>
+<p>The <a href="../mutation/#3-what-the-gate-keeps">quality gate</a> uses TLC's metrics to rank
+entries for mutation. The graph and replay oracles may also use <code>traceLength</code> to
+check a counterexample against the expected result.</p>
 <h2 id="5-limits">5. Limits<a class="headerlink" href="#5-limits" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Metrics come from one TLC run with the stage's settings. They describe the

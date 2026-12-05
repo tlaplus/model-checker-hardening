@@ -602,7 +602,7 @@
   <span class="md-ellipsis">
     
   
-    Actions and temporal properties
+    Safety, liveness and fairness
   
 
     
@@ -1376,7 +1376,8 @@
 the module behind an entry, rerun it with a checker, and sort a corpus's disagreements
 and crashes into known and new issues.</p>
 <h2 id="printing-an-entry">Printing an entry<a class="headerlink" href="#printing-an-entry" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code>fuzztla<span class="w"> </span>print<span class="w"> </span>--corpus<span class="w"> </span>my-corpus<span class="w"> </span>my-corpus/03aggregator-fail/&lt;hash&gt;.cbor
+<p>Replace <code>HASH</code> with the entry's file name stem:</p>
+<div class="highlight"><pre><span></span><code>fuzztla<span class="w"> </span>print<span class="w"> </span>--corpus<span class="w"> </span>my-corpus<span class="w"> </span>my-corpus/03aggregator-fail/HASH.cbor
 </code></pre></div>
 <table>
 <thead>
@@ -1435,13 +1436,18 @@ stages:
     verdict: fail
 </code></pre></div>
 <h2 id="rerunning-an-entry-by-hand">Rerunning an entry by hand<a class="headerlink" href="#rerunning-an-entry-by-hand" title="Permanent link">&para;</a></h2>
-<p>Write the specification to a file and run TLC on it:</p>
-<div class="highlight"><pre><span></span><code>fuzztla<span class="w"> </span>print<span class="w"> </span>--spec<span class="w"> </span>--corpus<span class="w"> </span>my-corpus<span class="w"> </span>my-corpus/03aggregator-fail/&lt;hash&gt;.cbor<span class="w"> </span>&gt;<span class="w"> </span>FuzzInput.tla
+<p>Export the input in the same format as the checker receives it. Replace <code>HASH</code> with
+the entry's actual file name stem:</p>
+<div class="highlight"><pre><span></span><code><span class="nv">entry</span><span class="o">=</span>my-corpus/03aggregator-fail/HASH.cbor
+fuzztla<span class="w"> </span>print<span class="w"> </span>--spec<span class="w"> </span>--corpus<span class="w"> </span>my-corpus<span class="w"> </span><span class="s2">"</span><span class="nv">$entry</span><span class="s2">"</span><span class="w"> </span>&gt;<span class="w"> </span>FuzzInput.tla
+fuzztla<span class="w"> </span>print<span class="w"> </span>--apalache-ir<span class="w"> </span>--corpus<span class="w"> </span>my-corpus<span class="w"> </span><span class="s2">"</span><span class="nv">$entry</span><span class="s2">"</span><span class="w"> </span>&gt;<span class="w"> </span>FuzzInput.json
 </code></pre></div>
-<p>The module is named <code>FuzzInput</code>. It defines <code>Init</code>, <code>Next</code> and <code>Inv</code>, and for a
-module with a temporal property, also <code>Liveness</code>. FuzzTLA runs both checkers without
-deadlock checking. For the exact arguments, see
-<a href="../temporal-properties/#3-what-each-checker-is-asked">What each checker is asked</a>.</p>
+<p>Use <code>FuzzInput.tla</code> with TLC and <code>FuzzInput.json</code> with Apalache. Use the same
+<a href="../checker-versions/">checker versions</a> as the corpus. For a <code>pbt</code> module with a
+temporal property, TLC's configuration includes <code>PROPERTY Prop</code>, while Apalache
+uses <code>--temporal=Liveness</code>. FuzzTLA disables deadlock checking for both tools.
+See <a href="../temporal-properties/#3-what-each-checker-is-asked">What each checker is asked</a>
+for the settings with and without a property.</p>
 <p>To shrink a metamorphic counterexample to a smaller rewrite, use <code>fuzztla shrink</code>
 (<a href="../metamorphic-testing/#4-triage">Metamorphic testing</a>).</p>
 <h2 id="triage">Triage<a class="headerlink" href="#triage" title="Permanent link">&para;</a></h2>

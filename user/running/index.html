@@ -728,7 +728,7 @@
   <span class="md-ellipsis">
     
   
-    Actions and temporal properties
+    Safety, liveness and fairness
   
 
     
@@ -1438,7 +1438,8 @@
 
 
 <h1 id="running-campaigns">Running campaigns<a class="headerlink" href="#running-campaigns" title="Permanent link">&para;</a></h1>
-<div class="highlight"><pre><span></span><code>fuzztla<span class="w"> </span>init<span class="w"> </span>--how<span class="o">=</span>TECHNIQUE<span class="w"> </span><span class="o">[</span>--corpus<span class="o">=</span>DIR<span class="o">]</span><span class="w"> </span><span class="o">[</span>--library<span class="o">=</span>FILE<span class="w"> </span><span class="p">|</span><span class="w"> </span>--base-corpus<span class="o">=</span>DIR<span class="o">]</span><span class="w"> </span><span class="o">[</span>--generic<span class="o">=</span>FILE<span class="o">]</span>
+<div class="highlight"><pre><span></span><code>fuzztla<span class="w"> </span>init<span class="w"> </span>--how<span class="o">=</span>TECHNIQUE<span class="w"> </span><span class="o">[</span>--corpus<span class="o">=</span>DIR<span class="o">]</span><span class="w"> </span><span class="o">[</span>--library<span class="o">=</span>FILE<span class="w"> </span><span class="p">|</span><span class="w"> </span>--base-corpus<span class="o">=</span>DIR<span class="o">]</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="o">[</span>--generic<span class="o">=</span>FILE<span class="o">]</span><span class="w"> </span><span class="o">[</span>--temporal<span class="o">]</span><span class="w"> </span><span class="o">[</span>--tool<span class="o">=</span><span class="nv">TOOL</span><span class="o">=</span>FILE<span class="o">]</span>...
 fuzztla<span class="w"> </span>run<span class="w"> </span><span class="o">[</span>--corpus<span class="o">=</span>DIR<span class="o">]</span><span class="w"> </span><span class="o">[</span>--continue<span class="o">]</span><span class="w"> </span><span class="o">[</span>--max-cpus<span class="o">=</span>N<span class="o">]</span><span class="w"> </span><span class="o">[</span>--validate-retired<span class="o">=</span>FRACTION<span class="o">]</span>
 </code></pre></div>
 <p><code>init</code> chooses the technique once and writes it into the corpus's <code>config.toml</code> as
@@ -1496,8 +1497,9 @@ determined by its configuration
 </tr>
 </tbody>
 </table>
-<p>A run admits inputs until the corpus holds <code>workflow.max_entries</code> entries, then
-finishes the work in flight and prints a summary. See
+<p>A run admits up to <code>workflow.max_entries</code> entries, not counting quarantined candidates
+or <a href="../counterexample-replay/">counterexample replays</a>. It then finishes the work in
+flight, including a final replay generation if enabled, and prints a summary. See
 <a href="../getting-started/#your-first-campaign">Getting started</a> for an example.</p>
 <h2 id="choosing-a-campaign">Choosing a campaign<a class="headerlink" href="#choosing-a-campaign" title="Permanent link">&para;</a></h2>
 <table>
@@ -1511,6 +1513,14 @@ finishes the work in flight and prints a summary. See
 <tr>
 <td>Compare TLC and Apalache on the standard operators</td>
 <td><code>init --how=pbt</code>, then <code>run</code>.</td>
+</tr>
+<tr>
+<td>Test liveness</td>
+<td><code>pbt</code> generates <a href="../temporal-properties/">temporal properties</a> by default. To test equivalent rewrites of a property, use <a href="../metamorphic-testing/#7-temporal-properties"><code>init --how=mt --temporal</code></a>.</td>
+</tr>
+<tr>
+<td>Test another compatible checker</td>
+<td><a href="../generic-checker/">Other model checkers</a></td>
 </tr>
 <tr>
 <td>Compare them on the TLA<sup>+</sup> Community Modules</td>
@@ -1573,12 +1583,13 @@ redirected to a file, only the final summary is printed.</p>
 <p>Every entry can be replayed exactly. Its input bytes and the corpus's generator
 settings determine the module, and <code>fuzztla print</code> regenerates it
 (<a href="../inspecting/">Inspecting a corpus</a>).</p>
-<p>A whole run is reproducible only approximately. Each generator worker has its own
-random stream derived from <code>[seeds] generator</code>, and every TLC check uses
-<code>[seeds] tlc_fp</code> and <code>tlc_seed</code>, so two fresh corpora with the same configuration and
-<code>--max-cpus</code> draw the same candidate inputs and check them alike. Which candidates
-become entries, however, depends on timing between workers. A corpus with a
-<code>.not-reproducible</code> file was continued, so its configuration does not determine it.</p>
+<p>Random streams belong to target entries, not workers. A target's stream is derived
+from <code>[seeds] generator</code>, its generation and its position in that generation. Worker
+scheduling can still decide which target stores a candidate if two draw the same
+bytes (<a href="../mutation/#5-determinism">Generations and mutation</a>). TLC uses the configured
+<code>tlc_fp</code> and <code>tlc_seed</code>, but verdicts can still depend on timeouts or the order in
+which parallel searches find errors. A <code>.not-reproducible</code> file marks a continued
+corpus whose configuration alone does not determine the result.</p>
 <h2 id="comparing-tlc-with-itself">Comparing TLC with itself<a class="headerlink" href="#comparing-tlc-with-itself" title="Permanent link">&para;</a></h2>
 <p>With <code>checkers = ["tlc", "tlcn"]</code> in <code>[workflow]</code>, every input is checked by TLC with
 one worker and by TLC with <code>workflow.tlcn.workers</code> workers. The two must report the
@@ -1591,11 +1602,6 @@ first, so this is not a defect.</p>
 as <code>STATE_COUNT</code>. Rerun such an entry many times with several workers: in corpus68,
 one was <a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/TLC/tlc-020.md">tlc-020</a>, a race that corrupts values shared
 by TLC's workers.</p>
-<div class="admonition warning">
-<p class="admonition-title">Older corpora</p>
-<p>A corpus created before TLC-n existed lacks its directories. Create them with
-<code>mkdir corpus/02tlcn-{inputs,pass,counterexample,fail,crash}</code>.</p>
-</div>
 <h2 id="when-a-run-stops-with-an-error">When a run stops with an error<a class="headerlink" href="#when-a-run-stops-with-an-error" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
