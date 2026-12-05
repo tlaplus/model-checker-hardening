@@ -2,7 +2,6 @@ package io.github.tlaplus.hardening.workflow.generic;
 
 import io.github.tlaplus.hardening.common.ArchRole;
 import io.github.tlaplus.hardening.common.Role;
-import io.github.tlaplus.hardening.config.GenericCheckerConfig;
 import io.github.tlaplus.hardening.config.GenericPlaceholder;
 import io.github.tlaplus.hardening.workflow.apalache.ApalacheArguments;
 import io.github.tlaplus.hardening.workflow.spec.FuzzInputModule;
@@ -55,12 +54,12 @@ record GenericInvocation(Path directory, CheckRequest request, int workers, Opti
         return directory.resolve(FuzzInputModule.MODULE_NAME + ".cfg");
     }
 
-    /** Returns the command line: the executable and the checker's arguments, expanded. */
-    List<String> command(GenericCheckerConfig checker) {
+    /** Returns the command line of a phase: the executable and the phase's arguments, expanded. */
+    List<String> command(Path executable, List<String> arguments) {
         var values = values();
         var command = new ArrayList<String>();
-        command.add(checker.executable().toString());
-        checker.arguments().forEach(argument -> command.add(GenericPlaceholder.expand(argument, values)));
+        command.add(executable.toString());
+        arguments.forEach(argument -> command.add(GenericPlaceholder.expand(argument, values)));
         return List.copyOf(command);
     }
 

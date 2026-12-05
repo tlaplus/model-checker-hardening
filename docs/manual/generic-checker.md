@@ -57,7 +57,7 @@ arguments = ["-workers", "1", "-deadlock", "-config", "{config}", "{module}"]
 
 - **The first four keys go together.** A table that sets only some of them is an error.
   `errors`, `fairness`, `apalache`, `properties`, `files`, `config_lines`,
-  `parallelism` and `cache_dir` are optional.
+  `parallelism`, `prepare`, `run_workers` and `cache_dir` are optional.
 - **`compatibility`** is `tlc` or `apalache`. It decides which configuration file
   FuzzTLA writes and how exit statuses become verdicts.
 - **`executable`** is relative to the file that names it. A corpus with a native tool
@@ -217,7 +217,11 @@ the reservation describes the configured search threads. To bound Cargo build
 parallelism too, set `CARGO_BUILD_JOBS` in the environment. Where no systemd user
 manager runs, set `max_heap_mb = 0`, as described above.
 
-For NVIDIA, use `generic/warpspec-gpu.toml` and set `[workflow.generic] workers = 1`.
+For NVIDIA, use `generic/warpspec-gpu.toml`. It builds the runner and the kernels in a
+prepare phase, `check --build-only`, and keeps the GPU to one run at a time with
+`run_workers = 1` (see [Prepare and run phases](#prepare-and-run-phases)). Set
+`[workflow.generic] workers` to the number of builds to run at once, such as the CPUs
+left after TLC.
 Install a compatible NVIDIA driver and CUDA toolchain, and install cuda-oxide using
 `cargo xtask build install-oxide` from the pinned WarpSpec checkout. Follow the
 [pinned upstream GPU instructions](https://github.com/praveenperera/warpspec/blob/6ba9097e5be6f13ccf717d711c2acc7022a17bef/docs/architecture.md).
@@ -247,6 +251,32 @@ executable, another companion, or a tool JAR are rejected.
 `config_lines = []` appends literal nonblank single lines to each generated tool
 configuration, including separate metamorphic property runs. These strings do not
 expand placeholders. Neither key changes the four required generic keys.
+
+### Prepare and run phases
+
+A tool that builds each model before it checks it, and checks on a device that only one
+process should use, such as a GPU, can split an invocation into two phases:
+
+```toml
+[generic]
+prepare = ["check", "--gpu", "--build-only", "--cache-dir", "{cache}", "{module}", "{config}"]
+arguments = ["check", "--gpu", "--cache-dir", "{cache}", "--threads", "1", "{module}", "{config}"]
+run_workers = 1
+```
+
+- **`prepare`** is the command line of the first phase and takes the placeholders of
+  `arguments`. It runs in the same `{dir}` and the same `{cache}` slot as the run, so the
+  run finds what the prepare built. Prepares run concurrently, one per invocation, as
+  `workers` and `parallelism` allow.
+- **The run** (`arguments`) follows only if the prepare exits 0. Otherwise the prepare's exit
+  status is the verdict, classified as a run's would be, and the diagnostic reads
+  `WarpSpec GPU prepare exited with status 1`.
+- **`run_workers`** is the most runs that execute at once. When omitted, runs are not
+  limited. An invocation that waits for a run keeps its slot and its CPU reservation.
+- **Timeouts.** Each phase gets `timeout_sec`; the wait for a run has no timeout. A prepare
+  that times out is a crash, `WarpSpec GPU prepare timed out after PT5M`.
+
+Without `prepare`, an invocation is one process, as before.
 
 ### Cache directories
 

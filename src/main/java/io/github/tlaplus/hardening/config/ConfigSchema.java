@@ -483,6 +483,17 @@ final class ConfigSchema {
             checker -> checker.map(value -> value.command().parallelism()), new Absent<>(),
             "processes (default): workers counts concurrent invocations. threads: workers counts",
             "threads per invocation and reserves that many CPUs. {workers} expands to the reserved CPUs.");
+    static final Key<Optional<List<String>>> GENERIC_PREPARE = GENERIC.optional(
+            "prepare", ConfigValueType.optional(ConfigValueType.STRINGS, List.of()),
+            checker -> checker.map(GenericCheckerConfig::prepare).filter(prepare -> !prepare.isEmpty()), new Absent<>(),
+            "Optional command line of a prepare phase, such as a build, with the placeholders of",
+            "arguments. It runs first, in the same {dir} and {cache}, and concurrently across workers.",
+            "The run phase (arguments) follows only if it exits 0; otherwise its exit status is the verdict.");
+    static final Key<Optional<Integer>> GENERIC_RUN_WORKERS = GENERIC.optional(
+            "run_workers", ConfigValueType.optional(ConfigValueType.INTEGER, 1),
+            checker -> checker.flatMap(value -> value.command().phases().runWorkers()), new Absent<>(),
+            "Optional, unlimited if omitted: the most run phases that execute at once, such as 1 for",
+            "one GPU. Invocations wait for a run without a timeout; each phase has timeout_sec.");
     static final Key<Optional<Path>> GENERIC_CACHE_DIR = GENERIC.optional(
             "cache_dir", ConfigValueType.optionalPath(Path.of(".cache")),
             checker -> checker.flatMap(value -> value.command().cacheDirectory()), new Absent<>(),
@@ -634,7 +645,7 @@ final class ConfigSchema {
         if (missing.size() == keys.size()) {
             var optional = new ArrayList<String>();
             for (var key : List.of(GENERIC_ERRORS, GENERIC_FAIRNESS, GENERIC_APALACHE, GENERIC_FILES, GENERIC_CONFIG_LINES, GENERIC_PROPERTIES, GENERIC_PARALLELISM,
-                    GENERIC_CACHE_DIR)) {
+                    GENERIC_PREPARE, GENERIC_RUN_WORKERS, GENERIC_CACHE_DIR)) {
                 if (key.read(tables).isPresent()) {
                     optional.add(key.name());
                 }
@@ -649,7 +660,9 @@ final class ConfigSchema {
             throw new ConfigException("missing " + genericPath() + " keys: " + String.join(", ", missing));
         }
         return Optional.of(new GenericCheckerConfig(name.get(), compatibility.get(),
-                new GenericCommand(executable.get(), arguments.get(),
+                new GenericCommand(executable.get(),
+                        new GenericPhases(GENERIC_PREPARE.read(tables).orElse(List.of()), arguments.get(),
+                                GENERIC_RUN_WORKERS.read(tables)),
                         GENERIC_FILES.read(tables).orElse(List.of()).stream().map(Path::of).toList(),
                         GENERIC_PARALLELISM.read(tables).orElse(GenericParallelism.PROCESSES),
                         GENERIC_CACHE_DIR.read(tables)),

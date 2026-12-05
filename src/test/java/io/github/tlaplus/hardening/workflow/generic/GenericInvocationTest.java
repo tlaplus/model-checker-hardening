@@ -23,7 +23,7 @@ class GenericInvocationTest {
         assertEquals(List.of("/bin/tool", "check", "--init=Init", "--next=Next", "--inv=Inv", "--temporal=Liveness",
                         "--length=5", "--out=/scratch/generic-1/out", "/scratch/generic-1/FuzzInput.cfg", "FuzzInput",
                         "/scratch/generic-1/FuzzInput.tla"),
-                invocation.command(checker));
+                invocation.command(checker.executable(), checker.arguments()));
     }
 
     /** A value the request lacks, such as a property, is an empty argument, not a missing one. */
@@ -33,6 +33,6 @@ class GenericInvocationTest {
                 List.of("{temporal}", "{ir}"));
         var invocation = new GenericInvocation(DIRECTORY, CheckRequest.invariant(2));
 
-        assertEquals(List.of("/bin/tool", "", "/scratch/generic-1/FuzzInput.json"), invocation.command(checker));
+        assertEquals(List.of("/bin/tool", "", "/scratch/generic-1/FuzzInput.json"), invocation.command(checker.executable(), checker.arguments()));
     }
 }

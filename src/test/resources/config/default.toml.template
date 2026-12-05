@@ -267,6 +267,13 @@ weights = {}
 # processes (default): workers counts concurrent invocations. threads: workers counts
 # threads per invocation and reserves that many CPUs. {workers} expands to the reserved CPUs.
 # parallelism = "processes"
+# Optional command line of a prepare phase, such as a build, with the placeholders of
+# arguments. It runs first, in the same {dir} and {cache}, and concurrently across workers.
+# The run phase (arguments) follows only if it exits 0; otherwise its exit status is the verdict.
+# prepare = []
+# Optional, unlimited if omitted: the most run phases that execute at once, such as 1 for
+# one GPU. Invocations wait for a run without a timeout; each phase has timeout_sec.
+# run_workers = 1
 # Optional root of the directories {cache} names, one per concurrent invocation and kept
 # between runs, relative to this config. If omitted: $XDG_CACHE_HOME/fuzztla/<name>, by
 # default ~/.cache/fuzztla/<name>.
