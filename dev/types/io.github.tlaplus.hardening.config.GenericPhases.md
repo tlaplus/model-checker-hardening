@@ -1,10 +1,10 @@
 # `GenericPhases`
 
-`io.github.tlaplus.hardening.config` · record · config · [source](https://github.com/tlaplus/model-checker-hardening/blob/33c70e52a4ca6bab20ee2e57d85b5d74647edea7/src/main/java/io/github/tlaplus/hardening/config/GenericPhases.java#L21) · module [config](../modules/config.md)
+`io.github.tlaplus.hardening.config` · record · config · [source](https://github.com/tlaplus/model-checker-hardening/blob/146e1f8257b9b7dd90573b8e07971aa31f46b7dd/src/main/java/io/github/tlaplus/hardening/config/GenericPhases.java#L21) · module [config](../modules/config.md)
 
 The argument templates of a generic tool's two phases (ADR 0033, revision of 2026-12-04).
 
-**Decisions:** [ADR 0033: A generic checker for TLC- and Apalache-compatible tools](https://github.com/tlaplus/model-checker-hardening/blob/33c70e52a4ca6bab20ee2e57d85b5d74647edea7/docs/decisions/0033-generic-checker.md)
+**Decisions:** [ADR 0033: A generic checker for TLC- and Apalache-compatible tools](https://github.com/tlaplus/model-checker-hardening/blob/146e1f8257b9b7dd90573b8e07971aa31f46b7dd/docs/decisions/0033-generic-checker.md)
 
 ```mermaid
 classDiagram

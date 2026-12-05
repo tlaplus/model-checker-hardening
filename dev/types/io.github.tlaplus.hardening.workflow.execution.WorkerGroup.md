@@ -1,6 +1,6 @@
 # `WorkerGroup`
 
-`io.github.tlaplus.hardening.workflow.execution` · class · process · key · [source](https://github.com/tlaplus/model-checker-hardening/blob/33c70e52a4ca6bab20ee2e57d85b5d74647edea7/src/main/java/io/github/tlaplus/hardening/workflow/execution/WorkerGroup.java#L16) · module [workflow](../modules/workflow.md)
+`io.github.tlaplus.hardening.workflow.execution` · class · process · key · [source](https://github.com/tlaplus/model-checker-hardening/blob/146e1f8257b9b7dd90573b8e07971aa31f46b7dd/src/main/java/io/github/tlaplus/hardening/workflow/execution/WorkerGroup.java#L16) · module [workflow](../modules/workflow.md)
 
 Owns the common lifecycle of a fixed group of stage worker threads.
 
