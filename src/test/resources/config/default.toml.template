@@ -242,7 +242,7 @@ weights = {}
 # "tlc" or "apalache": the checker whose configuration file and exit statuses the tool follows.
 # compatibility = "tlc"
 # The tool, relative to this config file.
-# executable = "tools/manyan-928f503ae8be"
+# executable = "tools/manyan-7d0b682d6bd2"
 # The command line, one element per argument. An element may contain the placeholders
 # {dir}, {module}, {module_name}, {config}, {init}, {next}, {inv}, {temporal}, {length}
 # {ir}, {workers} and {cache}. Set tool parallelism to the CPUs reserved for each invocation.

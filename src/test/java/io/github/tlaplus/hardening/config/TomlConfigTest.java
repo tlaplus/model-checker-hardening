@@ -162,7 +162,7 @@ class TomlConfigTest {
     @Test
     void readsTheGenericChecker(@TempDir Path directory) throws Exception {
         var defaults = TomlConfig.render(FuzzTlaConfig.defaults());
-        assertTrue(defaults.contains("\n# executable = \"tools/manyan-928f503ae8be\"\n"), defaults);
+        assertTrue(defaults.contains("\n# executable = \"tools/manyan-7d0b682d6bd2\"\n"), defaults);
         assertEquals(Optional.empty(), readConfig(directory, defaults).tools().generic());
 
         var checker = new GenericCheckerConfig("Manyan", GenericCompatibility.APALACHE, Path.of("tools/manyan"),
@@ -294,7 +294,7 @@ class TomlConfigTest {
         var examples = Path.of("generic").toAbsolutePath();
         var manyan = TomlConfig.readGeneric(examples.resolve("manyan.toml"));
         assertEquals(GenericCompatibility.TLC, manyan.compatibility());
-        assertEquals(examples.resolveSibling("target/checkers/manyan-928f503ae8be").normalize(), manyan.executable());
+        assertEquals(examples.resolveSibling("target/checkers/manyan-7d0b682d6bd2").normalize(), manyan.executable());
         assertEquals(GenericCompatibility.APALACHE,
                 TomlConfig.readGeneric(examples.resolve("manyan-symbolic.toml")).compatibility());
         assertEquals(GenericCapabilities.FULL, manyan.capabilities());

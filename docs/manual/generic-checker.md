@@ -51,7 +51,7 @@ JARs, and writes the table into `config.toml` with the copied path. Without
 [generic]
 name = "Manyan"
 compatibility = "tlc"
-executable = "../target/checkers/manyan-928f503ae8be"
+executable = "../target/checkers/manyan-7d0b682d6bd2"
 arguments = ["-workers", "1", "-deadlock", "-config", "{config}", "{module}"]
 ```
 
