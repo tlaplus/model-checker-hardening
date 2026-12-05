@@ -12,6 +12,7 @@ TLA_RS_REPO ?= https://github.com/fabracht/tla-rs
 WARPSPEC_REPO ?= https://github.com/praveenperera/warpspec
 WARPSPEC_REV ?= 6ba9097e5be6f13ccf717d711c2acc7022a17bef
 EVERYSTATE_REPO ?= https://github.com/mattzcarey/everystate
+TLX_REPO ?= https://github.com/tlaplus-x/tlx
 # Earlier checker JARs for `fuzztla init --tool` (ADR 0032); `make clean` removes them.
 CHECKERS_DIR ?= target/checkers
 # A release tag of the tlc-build workflow, tlc-YYYYMMDD-<sha12>.
@@ -24,9 +25,11 @@ MANYAN_REV ?= 7d0b682d6bd24f41be4978c804870354f64b9996
 TLA_RS_REV ?= 9438572f8278df75427460597ca48b0e0026684c
 # The everystate revision that everystate-build builds (ADR 0033): a commit or a tag. v0.4.6.
 EVERYSTATE_REV ?= d29a5f40b0c0f05a664d0fda877342ef8fb05564
+# The tlx revision that tlx-build builds (ADR 0033): a commit or a tag. v0.2.1 development.
+TLX_REV ?= 1140ecb59284e7bcf90ef01e6cfbb383d6aa0450
 
 .PHONY: compile test package verify run clean proofs community-modules tlc-build apalache-release \
-	manyan-build tla-rs-build everystate-build warpspec-build architecture user-manual
+	manyan-build tla-rs-build everystate-build tlx-build warpspec-build architecture user-manual
 
 compile:
 	$(MVN) compile
@@ -126,6 +129,16 @@ endef
 
 RUST_CHECKER_BUILD = cargo build --release --locked --manifest-path $$src/Cargo.toml
 
+# Builds and stages a single Rust executable with the shared checkout protocol.
+define build-rust-checker
+@set -eu; \
+$(call checkout-checker,$(1),$(2),$(3)) \
+$(RUST_CHECKER_BUILD) --bin $(4); \
+binary=$(CHECKERS_DIR)/$(1)-$$(printf %.12s $$rev); \
+cp $$src/target/release/$(4) $$binary; \
+echo "$(1) $$rev in $$binary"
+endef
+
 # Builds Manyan at MANYAN_REV from a clone in $(CHECKERS_DIR)/manyan-src, as
 # $(CHECKERS_DIR)/manyan-<rev12>, for the generic checker (ADR 0033). A plain build: Manyan's
 # profile-guided build would run its test suites. Needs git and a C11 compiler.
@@ -140,22 +153,17 @@ manyan-build:
 # Builds tla-rs at TLA_RS_REV from a clone in $(CHECKERS_DIR)/tla-rs-src, as
 # $(CHECKERS_DIR)/tla-rs-<rev12>, for the generic checker (ADR 0033 §7). Needs git and cargo.
 tla-rs-build:
-	@set -eu; \
-	$(call checkout-checker,tla-rs,$(TLA_RS_REPO),$(TLA_RS_REV)) \
-	$(RUST_CHECKER_BUILD) --bin tla; \
-	binary=$(CHECKERS_DIR)/tla-rs-$$(printf %.12s $$rev); \
-	cp $$src/target/release/tla $$binary; \
-	echo "tla-rs $$rev in $$binary"
+	$(call build-rust-checker,tla-rs,$(TLA_RS_REPO),$(TLA_RS_REV),tla)
 
 # Builds everystate at EVERYSTATE_REV from a clone in $(CHECKERS_DIR)/everystate-src, as
 # $(CHECKERS_DIR)/everystate-<rev12>, for the generic checker (ADR 0033). Needs git and cargo.
 everystate-build:
-	@set -eu; \
-	$(call checkout-checker,everystate,$(EVERYSTATE_REPO),$(EVERYSTATE_REV)) \
-	$(RUST_CHECKER_BUILD) --bin everystate; \
-	binary=$(CHECKERS_DIR)/everystate-$$(printf %.12s $$rev); \
-	cp $$src/target/release/everystate $$binary; \
-	echo "everystate $$rev in $$binary"
+	$(call build-rust-checker,everystate,$(EVERYSTATE_REPO),$(EVERYSTATE_REV),everystate)
+
+# Builds tlx at TLX_REV as $(CHECKERS_DIR)/tlx-<rev12>, for the generic checker
+# (ADR 0033). Needs git, cargo and a C compiler.
+tlx-build:
+	$(call build-rust-checker,tlx,$(TLX_REPO),$(TLX_REV),tlx)
 
 # Builds both WarpSpec executables as a portable bundle for the generic checker.
 warpspec-build:
