@@ -1,6 +1,6 @@
 # `CorpusEntryValidator`
 
-`io.github.tlaplus.hardening.corpus` · interface · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/90107bd9623e10962804eb66070afa49767b1572/src/main/java/io/github/tlaplus/hardening/corpus/CorpusEntryValidator.java#L14) · module [corpus](../modules/corpus.md)
+`io.github.tlaplus.hardening.corpus` · interface · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/57b48064951d29543404aca032fdb0b35523500e/src/main/java/io/github/tlaplus/hardening/corpus/CorpusEntryValidator.java#L14) · module [corpus](../modules/corpus.md)
 
 Checks that a stored input is still one this FuzzTLA build can use.
 
