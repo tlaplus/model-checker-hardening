@@ -14,5 +14,5 @@
 [generic]
 name = "Manyan"
 compatibility = "apalache"
-executable = "../target/checkers/manyan-928f503ae8be"
+executable = "../target/checkers/manyan-7d0b682d6bd2"
 arguments = ["-symbolic", "-length", "{length}", "-config", "{config}", "{module}"]

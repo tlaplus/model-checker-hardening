@@ -19,7 +19,7 @@ TLC_BUILD ?=
 # An Apalache release version, such as 0.62.0.
 APALACHE_VERSION ?=
 # The Manyan revision that manyan-build builds (ADR 0033): a commit or a tag. v0.20.3.
-MANYAN_REV ?= 928f503ae8beb2b25ea358d7ba9e70a8fcf62954
+MANYAN_REV ?= 7d0b682d6bd24f41be4978c804870354f64b9996
 # The tla-rs revision that tla-rs-build builds (ADR 0033 §7): a commit or a tag. v0.24.11.
 TLA_RS_REV ?= 9438572f8278df75427460597ca48b0e0026684c
 # The everystate revision that everystate-build builds (ADR 0033): a commit or a tag. v0.4.6.
