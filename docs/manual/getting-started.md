@@ -9,7 +9,7 @@ found.
 - Apache Maven 3.9.10 or newer
 - Python 3 for triage and reports (optional)
 
-The build downloads everything else, including pinned releases of TLC and Apalache.
+The build downloads the checker JARs: a TLC snapshot and a pinned Apalache release.
 
 ## Build
 
@@ -45,38 +45,44 @@ Then run:
 
 `run` follows the technique and the seeds in `config.toml`. In a terminal, it shows a live flow diagram of the stages and
 their counters. A new value is bold for one second, with an arrow showing its
-direction. When the run ends, it prints a summary:
+direction. When the run ends, it prints a summary, excerpted here:
 
 ```text
 Random seed: 42
 Technique: pbt
 Workflow run finished for 'my-corpus'
+Counts and elapsed times are cumulative across corpus runs.
+Generation: 0
 Entries (max_entries): 20/20
 Replays: 0
 Total elapsed: 48s
 Stop reason: COMPLETED
-
+...
 TLC
+  Queued: 0
   Pass 0
   Cex 2
   Fail 18
   Crash 0
-
+...
 APALACHE
+  Queued: 0
   Pass 2
   Cex 8
   Fail 8
   Crash 2
-
+...
 AGGREGATOR
+  Queued: 0
   Agree 8
   Differ 10
 ...
 ```
 
-`Cex` counts counterexamples, that is, invariant or property violations. `Differ`
-counts entries on which TLC and Apalache disagree. Most disagreements in a fresh
-corpus are already documented differences. For example, TLC reports `Head(<<>>)` as
+`Cex` counts counterexamples to a state invariant or a temporal property. By default,
+some generated modules contain [liveness or other temporal properties](temporal-properties.md).
+`Differ` counts entries on which TLC and Apalache disagree. Many disagreements are
+already documented differences. For example, TLC reports `Head(<<>>)` as
 an error, while Apalache leaves its value unconstrained. Triage, below, separates
 these from new ones.
 
@@ -90,10 +96,11 @@ marked as not reproducible from its configuration
 
 Disagreements are in `my-corpus/03aggregator-fail/`, and checker crashes are in
 `my-corpus/02tlc-crash/` and `my-corpus/02apa-crash/`. Each entry is a CBOR file named
-by the SHA-256 hash of its content. Print the TLA<sup>+</sup> module of one:
+by the SHA-256 hash of its input bytes. To print the TLA<sup>+</sup> module of one,
+replace `HASH` with the entry's file name stem:
 
 ```sh
-./bin/fuzztla print --corpus my-corpus my-corpus/03aggregator-fail/13d4df05….cbor
+./bin/fuzztla print --corpus my-corpus my-corpus/03aggregator-fail/HASH.cbor
 ```
 
 Classify all crashes and disagreements against the known findings and conformance

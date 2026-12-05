@@ -20,17 +20,19 @@ replay = true
 ```
 
 The following are configuration errors:
+
 - replay in an `mt` corpus;
 - replay together with a generic checker whose `errors = "nonzero"`.
 
 ## 2. What is replayed
 
-With replay enabled, TLC, TLC-n and Apalache record the trace of every counterexample in
-the entry, under `stages.<checker>.trace`. After a generation settles, each recorded trace
-of its aggregated entries becomes a `trace` entry of the next generation. Equal traces from
-different checkers become one entry. These entries come on top of `generation_size` and
-of `workflow.max_entries`. After the last generation, one generation of replays alone
-follows.
+With replay enabled, TLC, TLC-n and Apalache store a trace when they can capture one,
+under `stages.<checker>.trace`. TLC and TLC-n keep only the first counterexample per run
+and do not record an incomplete trace. Apalache needs a readable counterexample file.
+After a generation settles, each recorded trace from its aggregated entries becomes
+a `trace` candidate for the next generation. Equal traces from different checkers
+become one entry. Replays come on top of `generation_size` and `workflow.max_entries`.
+After the last generation, one generation of replays alone follows.
 
 The run screen counts them apart. `Entries 90.5k/100k` counts the entries that
 `max_entries` bounds, and `Replays 49.9k` counts the replays on top of them. The final
@@ -45,8 +47,9 @@ fails in the last state exactly when that state is what the checker claimed:
 | a lasso, for a temporal property | equal the state the loop returns to |
 | another finite violation | only be reachable |
 
-Fairness and the property are not checked again. Whether the lasso violates the property
-is already compared between the checkers of the parent entry.
+Fairness and the property are not checked again. The parent entry compares the
+checkers' verdicts, not whether they agree that this particular lasso violates the
+property.
 
 A generic checker checks every `trace` entry, but its own counterexamples are not
 recorded.

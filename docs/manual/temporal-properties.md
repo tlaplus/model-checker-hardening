@@ -1,42 +1,41 @@
-# Actions, temporal properties and fairness
+# Safety, liveness and fairness
 
-A `module` corpus can generate primed guards in `Next`, a temporal property
-checked by both model checkers, and fairness conditions in the specification.
-Generation follows the TLA<sup>+</sup> level rules of *Specifying Systems*, so
-SANY accepts every such module. Shapes that TLC cannot check are generated too,
-and the shipped known-defect signatures quarantine them (section 5).
+In a default property-based campaign (`pbt`), FuzzTLA generates modules and asks
+TLC and Apalache to check the state invariant `Inv`. Some inputs also generate a
+property `Prop`. This can express safety, such as `[](pending >= 0)`, or liveness,
+such as `(pending > 0) ~> (pending = 0)`: whenever work is pending, it eventually clears.
+A state invariant is checked over reachable states; liveness is about whole,
+potentially infinite behaviors. A finite state space does not rule out a liveness
+violation: a behavior can stutter forever without making progress.
 
 ## 1. Enabling the operators
 
-`fuzztla init` enables the operators: it writes a `module` corpus whose ignore
-list leaves `action` and `temporal` out.
+`fuzztla init --how=pbt` enables action and temporal generation by default:
 
 ```toml
 [generator]
 kind = "module"
-# Maximum weak and strong fairness conditions in a generated specification.
 max_fairness = 2
 ignore = ["unbound", "exotic"]
 ```
 
-A corpus created before this default keeps the `kind` and `ignore` its
-`config.toml` records; edit both to enable the operators there. Add `action` or
-`temporal` to the ignore list to turn them off.
+Change these settings only before the first run. Add categories to `ignore` to
+exclude their forms:
 
 | Category | Enables |
 | --- | --- |
-| `action` | Post-assignment guards that read primed variables, the operand of `ENABLED`, and the actions inside `[A]_v`, `<<A>>_v`, `WF` and `SF`. |
-| `temporal` | The property section and `ENABLED`: `[]`, `<>`, `~>`, `[][A]_v`, `<><<A>>_v`, `WF` and `SF`. `ENABLED` may also occur in `Init`, `Inv`, definitions and guards. |
-| `exotic` | `-+->`, `\EE`, `\AA` and `\cdot`. Keep it ignored: specifications rarely use these forms, and TLC and Apalache both crash on them. No signature quarantines them. |
+| `action` | Action forms, including post-assignment guards that read primed variables. |
+| `temporal` | The property section and forms such as `[]`, `<>`, `~>`, `[][A]_v`, `<><<A>>_v`, `WF` and `SF`. This category also includes `ENABLED`, which may appear in state predicates such as `Inv`. |
+| `fairness` | `WF` and `SF` inside formulas. |
+| `exotic` | `-+->`, `\EE`, `\AA` and `\cdot`. Ignored by default because checker support is limited. |
 
-Enabling `action` without `temporal` adds post-assignment guards but no
-property. `max_fairness = 0` generates properties without fairness conditions in
-`Spec`; `WF` and `SF` can still occur inside the property formula. A corpus that
-ignores `temporal` keeps the byte layout it had before these operators existed.
+Ignoring `temporal` turns off property generation but still allows post-assignment
+guards if `action` is enabled. To generate temporal properties without fairness,
+set `max_fairness = 0` to omit the assumptions in `Spec` and add `fairness` to
+`ignore` to keep `WF` and `SF` out of `Prop`.
 
-In an `expr` corpus, which declares no state variables, these categories
-enable only `ENABLED` of constant actions. Every other action or temporal form
-has nothing to apply to.
+An `expr` input has no generated state variables and does not generate a temporal
+property. It can still use `ENABLED` on a constant action.
 
 ## 2. What a generated module contains
 
@@ -45,68 +44,73 @@ Next == \/ step < 5 /\ guards /\ assignments /\ step' = step + 1 /\ postGuards
         \/ ...
         \/ UNCHANGED <<var0, var1, step>>
 Inv == ...
-Fairness == WF_<<var0>>(var0' > var0)                          \* TRUE if none
+Fairness == WF_<<var0>>(var0' > var0)  \* TRUE if there are no assumptions
 Spec == Init /\ [][Next]_<<var0, var1, step>> /\ Fairness
-Prop == [][var1' # var1]_var1 /\ \A q \in {1, 2} : (<>(var0 = q) ~> [](var1 = 0))
+Prop == (var0 = 0) ~> (var0 > 0)
 Liveness == Fairness => Prop
 ```
 
 - **Post-assignment guards** follow `step' = step + 1`. Every primed variable
   they mention has already been assigned.
-- **The step guard and the stuttering disjunct** replace the former `Bound`
-  state constraint. No state beyond `step = max_steps` is reachable and every
-  state may stutter, so both checkers see the same finite graph and the same
-  infinite behaviors.
-- **The property** is optional. It is one temporal formula, nested as TLA<sup>+</sup>
-  allows: through the Boolean connectives including `<=>`, `IF` branches, `CASE`
-  arms, `LET` bodies, quantifier bodies, `[]`, `<>` and `~>`. An action appears
-  only inside `[][A]_v`, `<><<A>>_v`, `WF` or `SF`.
+- **The step guard and the stuttering disjunct** bound the number of steps
+  that can change the state. Every state may stutter, even at `step = max_steps`.
+  The explicit `UNCHANGED` disjunct gives Apalache the stuttering transitions
+  that TLC allows through `[][Next]_vars`.
+- **The property** can contain temporal operators nested in Boolean connectives,
+  `IF` branches, `CASE` arms, `LET` bodies and quantifiers. Actions can occur
+  inside forms such as `[][A]_v`, `<><<A>>_v`, `WF` and `SF`.
 
-`fuzztla print` renders the whole module, including `Spec`, `Prop` and
-`Liveness`. The printer parenthesizes `[]([Next]_(vars))`; SANY, TLC and
-Apalache treat it as `[][Next]_vars`.
+Run `fuzztla print --spec` to see these definitions. Without a temporal check,
+`Prop` may still be defined as a placeholder, so the presence of the name alone
+does not mean a checker was asked to evaluate it.
 
 ## 3. What each checker is asked
 
 | | Without a property | With a property |
 | --- | --- | --- |
 | TLC configuration | `SPECIFICATION Spec`, `INVARIANT Inv` | adds `PROPERTY Prop` |
-| Apalache arguments | `--init=Init --next=Next --inv=Inv --length=max_steps` | adds `--temporal=Liveness`, with `--length=max_steps + 1` |
+| Apalache arguments | `--init=Init --next=Next --inv=Inv --length=N` | adds `--temporal=Liveness` and uses `--length=N+1` |
 
-TLC applies fairness through `Spec`. Apalache does not support fairness, so it
-is asked to check `Liveness`, which states the same obligation as an
-implication.
+Here `N` is the module's step bound (`[generator] max_steps` for a `module`
+input). Every transition other than stuttering advances the step counter. A
+lasso therefore needs at most `N` steps to reach the state that repeats, plus
+one step to close the loop. Apalache needs that extra step to find violations
+that stutter at the bound.
 
-## 4. Expected results
+TLC applies fairness through `Spec`. `Liveness == Fairness => Prop` expresses
+for Apalache that the property is required only on fair behaviors; it does not
+make Apalache support `WF` or `SF`. Without fairness assumptions, the obligation
+reduces to `Prop`. Both checkers run with deadlock checking disabled.
 
-| Module contains | TLC | Apalache | Aggregation |
-| --- | --- | --- | --- |
-| No `ENABLED`, `WF` or `SF` | `pass` or `counterexample` | the same verdict | compared as usual |
-| `ENABLED` anywhere | evaluates it | `fail`, "unsupported expression: ENABLED" | fails; the triager classifies it as a known limitation |
-| `WF` or `SF` | evaluates it | `fail` (`spec_eval`), "Handling fairness is not supported yet!" | fails; the triager classifies it as a known limitation |
-| A property that is constant `FALSE` or a tautology | `fail`, "The property of Prop is equal to FALSE" or "Temporal formula is a tautology" | checks it | fails; the triager classifies it as a TLC restriction |
+This table describes a `pbt` module. [Temporal metamorphic testing](metamorphic-testing.md#7-temporal-properties)
+checks the original and rewritten properties in separate runs. [Graph-based testing](graph-based-testing.md#6-limitations)
+does not check the generated property, even when `[graph] properties = true`.
+An optional [generic checker](generic-checker.md) can participate if its
+configuration supports property checking.
 
-A property that makes the parser stage fail with a level error is a decoder
-defect, not a SANY finding. Report it against the generator.
+## 4. Interpreting results
+
+A checker can report a `counterexample` to a temporal property even when `Inv`
+holds in every reachable state. A liveness violation typically appears as a
+lasso: a finite prefix followed by a loop. With [counterexample replay](counterexample-replay.md),
+FuzzTLA checks that a recorded lasso is a behavior of the module, not that it
+violates the original property again.
+
+Not every well-formed property is supported. Apalache can reject `ENABLED`,
+`WF` and `SF`; TLC can reject certain temporal nestings or report errors on
+constant properties. An unsupported construct is not a counterexample. See
+[triage](inspecting.md#triage) to distinguish known limitations from new results.
 
 ## 5. Shapes TLC cannot check
 
-TLC cannot check some well-formed temporal formulas: a temporal formula under
-`<=>`, in a `CASE` arm or under an unbounded quantifier, `<><<A>>_v`, `[][A]_v`
-under another temporal operator or under `~`, `=>` or `\/`, and fairness under `<>`
-or `~>`. The shipped known-defect
-database quarantines modules with these shapes, so they land in
-`00-known-defects` with the signature id instead of crashing TLC. Keep
-`known_defects` pointing at `signatures/known-defects.toml`; without it, expect
-roughly 2% of generated modules to crash TLC. The
-[conformance document](../../conformance/tlc-temporal-formula-limits.md) lists
-each shape with a reproduction.
-
-Checking a property adds one transition to Apalache's unrolling and doubles its
-state variables. Expect Apalache time per module to rise when `temporal` is
-enabled. In a 400-module smoke run, `ENABLED` and fairness accounted for 15 of 240
-aggregator deviations, and a constant property for 10; ADR 0007 lists the full
-counts.
+The generator follows the TLA<sup>+</sup> level rules of *Specifying Systems*.
+SANY checks the rendered source before the checkers run, but accepting a formula
+is not the same as supporting it for model checking. TLC can reject, for example,
+a temporal formula under `<=>` or in a `CASE` arm. The shipped
+[known-defect signatures](known-defect-signatures.md#7-shipped-database) quarantine
+some such shapes before they reach the checkers. See the
+[temporal conformance report](../../conformance/tlc-temporal-formula-limits.md)
+for the tested forms and their results.
 
 ## Background
 
