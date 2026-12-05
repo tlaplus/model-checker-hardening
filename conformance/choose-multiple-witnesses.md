@@ -70,3 +70,58 @@ value is admitted by TLA+.
 Specifications that must be checked by both tools should avoid relying on the
 identity of a `CHOOSE` result, or should constrain the predicate so that exactly
 one element satisfies it.
+
+## WarpSpec
+
+WarpSpec's `CHOOSE` is deterministic and picks the first witness in its order of values,
+which follows TLC's order except for strings and record field names. WarpSpec orders them
+lexicographically. TLC orders them by when it first interned them, which depends on where the
+name first occurs in the module and in the standard modules. A `CHOOSE` among strings, among
+records that differ first in a string, or among records whose fields TLC compares in another
+order can therefore pick another witness than TLC. WarpSpec documents this in
+`docs/architecture.md` from `0fe8c52` on; `6ba9097` does not mention it.
+
+Because both choices are fixed, the difference shows as other reachable states, not as
+nondeterminism. In corpus99-warpspec-gpu, both tools passed 5 entries but reached different
+numbers of distinct states: `7f71d1aa` (TLC 11, WarpSpec 7), `4bb50e03` (20, 16), `3845c1ef`,
+`c1f7baf3` (20, 24) and `5623548a` (29, 33). Each assigns a variable a set containing
+`CHOOSE b \in var0 : P` with `P` true for every `b`, where `var0` holds records or functions
+that differ first in a string. The counts are the same on the GPU and on the CPU, and on
+WarpSpec `6ba9097`, `0fe8c52` and `3ba4f18`.
+
+Observed with WarpSpec `6ba9097` (praveenperera/warpspec
+`6ba9097e5be6f13ccf717d711c2acc7022a17bef`) and reproduced on `0fe8c52`
+(`0fe8c526abf33be6f874c0d407ff142f2ca218fb`) and `3ba4f18`
+(`3ba4f184237c3b3e96182acbe61adf54e111a912`, 2026-12-05), against TLC `5073dc5`
+(tlaplus/tlaplus `5073dc59fc5b1e90558b178f034f910a0d1aab2d`). Apalache (`0.63.0`,
+`67b8ec69`) did not run. FuzzTLA `d6ce11e4`.
+
+### WarpSpec MWE
+
+```tla
+---- MODULE ChooseString ----
+EXTENDS Integers
+VARIABLE x
+Init == x = CHOOSE s \in {"zz", "yy"} : TRUE
+Next == UNCHANGED x
+Inv == x = "zz"
+====
+```
+
+With `INIT Init`, `NEXT Next` and `INVARIANT Inv`, TLC exits 0: it interned `"zz"` first. All
+three WarpSpec revisions exit 12 with `x = "yy"`. Each row replaces `Init` and `Inv`:
+
+| `Init` | `Inv` | TLC | WarpSpec |
+| --- | --- | --- | --- |
+| `x = CHOOSE s \in {"zz", "yy"} : TRUE` | `x = "zz"` | exit 0 | exit 12 |
+| `x = CHOOSE s \in {"yy", "zz"} : TRUE` | `x = "yy"` | exit 0 | exit 0 |
+| `x = CHOOSE r \in {[f \|-> "zz"], [f \|-> "yy"]} : TRUE` | `x = [f \|-> "zz"]` | exit 0 | exit 12 |
+| `x = CHOOSE t \in {<<"zz">>, <<"yy">>} : TRUE` | `x = <<"zz">>` | exit 0 | exit 12 |
+| `x = CHOOSE r \in {[zz \|-> 1, yy \|-> 2], [zz \|-> 2, yy \|-> 1]} : TRUE` | `x.zz = 1` | exit 0 | exit 12 |
+| `x = CHOOSE s \in {"b", "a"} : TRUE` | `x = "a"` | exit 0 | exit 0 |
+| `x = CHOOSE n \in {3, 2} : TRUE` | `x = 2` | exit 0 | exit 0 |
+
+In the second row, the source order puts `"yy"` first, so TLC's order agrees with the
+lexicographic one. In the fifth, TLC compares field `zz` first and WarpSpec field `yy`. In the
+sixth, TLC interned `"a"` before `"b"`, whatever their source order, so the two orders agree;
+which names TLC meets before the module's own text was not determined.

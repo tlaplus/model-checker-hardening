@@ -31,6 +31,12 @@ reference is TLC `faafd17` (tlaplus/tlaplus `faafd1753ce53f89ea378419a697cfd2c90
 tla2tools 2026-12-01) on OpenJDK 25.0.5.1. Apalache (`0.63.0`, `67b8ec69`) is not involved.
 FuzzTLA `96d57053`.
 
+WarpSpec `3ba4f18` (praveenperera/warpspec `3ba4f184237c3b3e96182acbe61adf54e111a912`,
+2026-12-05) fixes the reproduction below and the other rows of its table, but not a tuple of
+sets that `Next` lengthens with `\o` or `Append`: such a variable keeps the domain of `Init`,
+and the successor still overflows. corpus99-warpspec-gpu, which ran `6ba9097` on the GPU,
+found the defect again (see [At `3ba4f18`](#at-3ba4f18)).
+
 ## Reproduction
 
 `TupleLength.tla`:
@@ -93,6 +99,27 @@ the same exit status on every row.
 
 In the `Append` row, TLC reports a violation that WarpSpec does not reach.
 
+### At `3ba4f18`
+
+Each row is a module with `EXTENDS Integers, Sequences`, `VARIABLE x` and
+`CHECK_DEADLOCK FALSE`, run against TLC `5073dc5` (tlaplus/tlaplus
+`5073dc59fc5b1e90558b178f034f910a0d1aab2d`). `6ba9097` and `0fe8c52` exit 75 on every row.
+
+| `Init` | `Next` | `Inv` | TLC | WarpSpec `3ba4f18` |
+| --- | --- | --- | --- | --- |
+| `x = <<{TRUE}>>` | `Len(x) < 3 /\ x' = x \o <<{FALSE}>>` | `TRUE` | exit 0 | exit 75 |
+| `x = <<{TRUE}>>` | `Len(x) < 3 /\ x' = Append(x, {TRUE})` | `TRUE` | exit 0 | exit 75 |
+| `x = <<{TRUE}>>` | `Len(x) < 3 /\ x' = x \o <<{TRUE}, {FALSE}>>` | `Len(x) < 3` | exit 12, `Inv` violated | exit 75 |
+| `x = <<{TRUE}>>` | `x' = <<{TRUE}, {FALSE}>>` | `TRUE` | exit 0 | exit 0 |
+| `x = <<TRUE>>` | `Len(x) < 3 /\ x' = Append(x, TRUE)` | `TRUE` | exit 0 | exit 0 |
+| `x = <<1>>` | `Len(x) < 3 /\ x' = x \o <<2>>` | `TRUE` | exit 0 | exit 0 |
+| `x = [a \|-> 1]` | `x' = [a \|-> 1, b \|-> 2]` | `TRUE` | exit 0 | exit 0 |
+| `x = <<1, 2>>` | `x' = Append(x, 3)` | `Len(x) <= 3` | exit 12, `Inv` violated | exit 12, `Inv` violated |
+
+For the first three rows, `3ba4f18` prints `type inferred from Init and widened from Next ([1
+keys -> subset of 1 values])`, a tuple of length 1; for the others, a sequence or a record of
+the fields that `Next` assigns.
+
 ## Expected behavior
 
 WarpSpec should widen the domain of a tuple or record by the values that `Next` assigns, as it
@@ -110,3 +137,12 @@ in check order. Of the 256 overflowing entries rerun with `--int-bits 32`, none 
 WarpSpec pass with TLC's number of distinct states. On the 92 entries, WarpSpec hides a
 counterexample behind the overflow. The defect affects any specification without a `TypeOK`
 whose tuples or records change shape, a common pattern for queues and messages.
+
+In corpus99-warpspec-gpu, a 100,000-entry pbt campaign of TLC against WarpSpec `6ba9097` on an
+NVIDIA GPU, WarpSpec stopped with the overflow and exit 75 on 264 entries that TLC passed and on
+29 on which TLC reported a counterexample. All 293 reproduce on the CPU. On `3ba4f18`, 243 of
+them pass with TLC's number of distinct states and 25 report a counterexample, as TLC does; 23
+are refused with exit 1; one, `06ab5186`, is an evaluation error that TLC does not reach
+([`warpspec-003`](warpspec-003.md)); and
+one, `1719fcca`, still overflows, a tuple of sets lengthened by `\o` on which TLC reports a
+counterexample.

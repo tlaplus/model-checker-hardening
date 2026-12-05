@@ -1,5 +1,5 @@
 ---
-state: open
+state: closed
 labels: [warpspec]
 ---
 
@@ -31,6 +31,9 @@ revision. It reproduces on praveenperera/warpspec `0fe8c526abf33be6f874c0d407ff1
 (2026-12-03, the head of the default branch). The reference is TLC `faafd17`
 (tlaplus/tlaplus `faafd1753ce53f89ea378419a697cfd2c905f3b7`, tla2tools 2026-12-01) on OpenJDK
 25.0.5.1. Apalache (`0.63.0`, `67b8ec69`) is not involved. FuzzTLA `96d57053`.
+
+Fixed in WarpSpec by `3407a6e8`; WarpSpec `3ba4f18` gives TLC's exit status on the
+reproduction.
 
 ## Reproduction
 
@@ -114,3 +117,21 @@ and `c9a7051f`. In `320058b8` the invariant is `{CASE step <= step -> Tail(<<>>)
 are folded before the search, WarpSpec gives a verdict, pass or violation, for a specification
 whose invariant or next-state relation is undefined, where a TLC user gets an error that
 points to the expression.
+
+## Resolution
+
+WarpSpec fixed this in `3407a6e8` (praveenperera/warpspec
+`3407a6e8e1f25bb5045044c1d5b2356141639525`, "Fail constant Tail and SubSeq out of range as
+TLC", 2026-12-03). Its parent `43763537` still gives a verdict on the first eight rows of
+[Variants](#variants), and `3407a6e8` stops on all of them with an evaluation error. Both were
+built with `make warpspec-build`.
+
+Rechecked on 2026-12-05 with WarpSpec `3ba4f18` (`3ba4f184237c3b3e96182acbe61adf54e111a912`,
+the head of the default branch) against TLC `5073dc5` (tlaplus/tlaplus
+`5073dc59fc5b1e90558b178f034f910a0d1aab2d`), with `warpspec check` and with `warpspec tlc`:
+the reproduction and the `Inv` rows exit 75, as TLC does. The `Init` row, checked with
+`Inv == TRUE`, exits 75 with TLC. The `Next` row exits 75 where TLC exits 255, which is TLC's
+[`tlc-002`](../TLC/tlc-002.md). In corpus99-warpspec-gpu, `3ba4f18` exits 75 on all 14 entries
+that `6ba9097` passed or reported a violation on. The last variant row, `SubSeq` of a variable
+in an invariant, is the run-time evaluator, not this defect. It still exits 76, with "Encoding
+overflow evaluating invariant Inv", where TLC exits 75; that is [`warpspec-006`](warpspec-006.md). FuzzTLA `d6ce11e4`.

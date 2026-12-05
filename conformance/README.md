@@ -1683,6 +1683,25 @@ TLC stopped on an evaluation error and WarpSpec reached a violation first, in an
 state or successor, or TLC reported the violation together with the error. Defects of
 WarpSpec are in [`findings/warpspec`](../findings/warpspec/).
 
+corpus99-warpspec-gpu ran the same WarpSpec revision on an NVIDIA GPU (TLC `5073dc5`); the
+report is [corpus99-warpspec-gpu](../docs/reports/corpus99-warpspec-gpu-pbt.md). WarpSpec claims
+TLC compatibility, so a deviation that WarpSpec could avoid is a WarpSpec finding, not a
+conformance row, unless TLA+ leaves the result open, as for `CHOOSE`. The campaign adds one
+WarpSpec section, on `CHOOSE`, and the findings `warpspec-003` to `warpspec-005`:
+
+| Deviations (of 4,550) | TLC | WarpSpec | Short title | Assessment |
+|---:|---|---|---|---|
+| 3,930 | 🔴 Fail | 🟢 Counterexample | [Constant-level `FALSE` invariant](constant-false-invariant.md) | Restriction of TLC; WarpSpec `3ba4f18` follows it with exit 151 |
+| 123 | 🔴 Fail | 🟢 Counterexample | [Integer outside TLC's supported range](integer-outside-tlc-range.md#warpspec) | Value range; `3ba4f18` follows TLC under `warpspec tlc` |
+| 56 | 🔴 Fail | 🟢 Pass | [Integer outside TLC's supported range](integer-outside-tlc-range.md#warpspec) | Value range; as above |
+| 120 | 🔴 Fail | 🟢 Counterexample | [A violation reported over TLC's first error](../findings/warpspec/warpspec-005.md) | WarpSpec defect |
+| 9 | 🔴 Fail | 🟢 Pass or Counterexample | [`Nat` compared with a finite set](../findings/warpspec/warpspec-004.md) | WarpSpec defect |
+| 5 | 🟢 Pass, other state count | 🟢 Pass | [`CHOOSE` with several witnesses](choose-multiple-witnesses.md#warpspec) | Known WarpSpec limitation |
+| 1 | 🟢 Pass | 🔴 Fail | [Function constructor evaluated where TLC defers it](../findings/warpspec/warpspec-003.md) | WarpSpec defect |
+
+The other 306 are [`warpspec-002`](../findings/warpspec/warpspec-002.md) (292) and
+[`warpspec-001`](../findings/warpspec/warpspec-001.md) (14).
+
 ## Reproducing a corpus entry
 
 `fuzztla print` renders an entry with the generator settings it is given, so

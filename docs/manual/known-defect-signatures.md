@@ -574,6 +574,15 @@ needs `Tail` or `SubSeq` of a constant sequence outside its domain, which genera
 only through values that are known at evaluation time. `warpspec-002` depends on the run-time
 shape of a variable's values: a tuple or record whose domain `Next` changes.
 
+Of the findings from corpus99-warpspec-gpu, [`warpspec-004`](../../findings/warpspec/warpspec-004.md),
+a comparison of `Nat`, `Int` or `Seq(S)` with a finite set, is a reference of the
+`infinite-integer-set` signature. [`warpspec-003`](../../findings/warpspec/warpspec-003.md) and
+[`warpspec-005`](../../findings/warpspec/warpspec-005.md) have none: the first needs a function
+constructor whose body fails at run time, and the second is an order between a violation and an
+evaluation error within one search level.
+[`warpspec-006`](../../findings/warpspec/warpspec-006.md), `SubSeq` outside the domain of a
+sequence known only at run time, has none either: any `SubSeq` of a variable can reach it.
+
 ## Background
 
 [ADR 0006](../decisions/0006-known-defect-signatures.md) records the design and its

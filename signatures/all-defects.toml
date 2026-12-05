@@ -82,6 +82,12 @@
 #   of a constant sequence outside its domain, needs an empty or short sequence only at
 #   evaluation time in generated code. warpspec-002 depends on the run-time shape of a
 #   variable's values: a tuple or record whose domain Next changes.
+# - warpspec-003 and warpspec-005: defects of WarpSpec on inputs that TLC checks. warpspec-003
+#   needs a function constructor whose body fails at run time, as lazy-function-constructor
+#   does. warpspec-005 is an order between a violation and an evaluation error in one search
+#   level, which no structural signature expresses.
+# - warpspec-006: SubSeq outside the domain of a sequence known only at run time, in an
+#   invariant; any SubSeq of a variable can reach it.
 # - lazy-function-constructor: TLC and everystate defer different subexpressions; any function
 #   constructor or variant whose body fails at run time can trigger it.
 # - apalache-bmc-025: any sequence application with a non-literal index can reach an index past
@@ -268,8 +274,9 @@ references = [
   "../findings/apalache-bmc/apalache-bmc-016.md",
   "../findings/apalache-cli/apalache-cli-001.md",
   "../findings/TLC/tlc-021.md",
+  "../findings/warpspec/warpspec-004.md",
 ]
-description = "TLC cannot enumerate or represent Int and Nat in most positions, and Apalache mishandles them in filters, quantifiers, unions, IsFiniteSet and function domains."
+description = "TLC cannot enumerate or represent Int and Nat in most positions, Apalache mishandles them in filters, quantifiers, unions, IsFiniteSet and function domains, and WarpSpec compares them with finite sets where TLC stops."
 status = "open"
 match = [
   'Int',
@@ -595,7 +602,7 @@ match = [
 [[signature]]
 id = "choose-literal-several-witnesses"
 references = ["../conformance/choose-multiple-witnesses.md"]
-description = "TLC and Apalache may pick different witnesses of CHOOSE with the predicate TRUE."
+description = "TLC, Apalache and WarpSpec may pick different witnesses of CHOOSE with the predicate TRUE."
 status = "open"
 match = ['(CHOOSE3 _ _ TRUE)']
 
