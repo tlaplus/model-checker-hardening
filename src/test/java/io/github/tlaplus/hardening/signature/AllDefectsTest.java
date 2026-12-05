@@ -100,7 +100,10 @@ class AllDefectsTest {
             "findings/tlc-performance/tlc-performance-002.md",
             "findings/tlc-performance/tlc-performance-003.md",
             "findings/warpspec/warpspec-001.md",
-            "findings/warpspec/warpspec-002.md");
+            "findings/warpspec/warpspec-002.md",
+            "findings/warpspec/warpspec-003.md",
+            "findings/warpspec/warpspec-005.md",
+            "findings/warpspec/warpspec-006.md");
 
     private final SignatureShapes shapes = new SignatureShapes();
     private final TlaTypedScopeUncheckedBuilder builder = shapes.builder;

@@ -50,3 +50,9 @@ in the `Inv` row with `+`, where `6ba9097` refuses with exit 1 and `0fe8c52` exi
 | `x = 2147483647 + 1` | `UNCHANGED x` | `TRUE` | exit 75, overflow | exit 1, refused |
 | `x = 0` | `UNCHANGED x` | `2147483647 + 1 > 0` | exit 75, overflow | exit 1 or 76 |
 | `x = 2147483647` | `x' = x + 1` | `TRUE` | exit 255, overflow | exit 75, encoding overflow |
+
+WarpSpec `3ba4f18` (`3ba4f184237c3b3e96182acbe61adf54e111a912`) follows TLC on every row when
+asked: with `--tlc-ints`, and always under `warpspec tlc`, its TLC-compatible command line, it
+exits as TLC does, with TLC's message. `warpspec check` without the flag still exits 0 on the
+first two rows, 1 on the third and 75 on the last; it exits 75 on the fourth and fifth, as TLC
+does. TLC `5073dc5`.

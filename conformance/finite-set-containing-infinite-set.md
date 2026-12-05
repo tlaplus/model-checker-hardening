@@ -53,3 +53,8 @@ Each row is an invariant in a module with `VARIABLE x`, `Init == x = 0`,
 | `Int \in {Int, {0}}` | no error | error |
 | `{Int, {0}} # {}` | error | error |
 | `(CHOOSE s \in {Nat, {}} : FALSE) = {}` | error | error |
+
+## WarpSpec
+
+WarpSpec evaluates these comparisons and gives a verdict where TLC stops with exit 75; this is
+the WarpSpec defect [`warpspec-004`](../findings/warpspec/warpspec-004.md).

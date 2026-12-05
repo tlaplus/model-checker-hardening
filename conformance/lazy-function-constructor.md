@@ -59,3 +59,8 @@ Under `ENABLED`, the same difference meets an unbound primed variable. In entry 
 TLC passes and everystate reports `the identifier var0 is either undefined`; it reduces to
 `Inv == ENABLED (DOMAIN ((<<[i \in {1} |-> x]>>[1])') = {1})` with `Next == x' = x`, on which
 TLC exits 0 and everystate 76.
+
+## WarpSpec
+
+WarpSpec evaluates such a constructor's body where TLC does not, and fails where TLC passes;
+this is the WarpSpec defect [`warpspec-003`](../findings/warpspec/warpspec-003.md).
