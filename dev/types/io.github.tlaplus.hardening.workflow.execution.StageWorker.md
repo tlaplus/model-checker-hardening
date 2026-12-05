@@ -1,6 +1,6 @@
 # `StageWorker`
 
-`io.github.tlaplus.hardening.workflow.execution` · class · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/bb20d57b3a63004fcacbee17586bf98a240eb38f/src/main/java/io/github/tlaplus/hardening/workflow/execution/StageWorker.java#L8) · module [workflow](../modules/workflow.md)
+`io.github.tlaplus.hardening.workflow.execution` · class · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/20b07c6da99d20caba92b0fd39d7269e829a1022/src/main/java/io/github/tlaplus/hardening/workflow/execution/StageWorker.java#L8) · module [workflow](../modules/workflow.md)
 
 Runs one stage worker, turning its interruption or failure into shared stop state.
 

@@ -1338,19 +1338,23 @@ notice. Initialize a new corpus after upgrading FuzzTLA.</p>
 </div>
 <h2 id="how-it-works">How it works<a class="headerlink" href="#how-it-works" title="Permanent link">&para;</a></h2>
 <pre class="mermaid"><code>flowchart LR
-  G[Generate] --&gt; P[Parse with SANY]
-  P --&gt; T[TLC]
-  P --&gt; A[Apalache]
+  G[Generate typed IR] --&gt;|TLA+ source| P[Parse with SANY]
+  G --&gt;|TLA+ source| T[TLC]
+  G --&gt;|Typed IR JSON| A[Apalache]
+  P -. pass required .-&gt; T
+  P -. pass required .-&gt; A
   T --&gt; C[Compare verdicts]
   A --&gt; C
   C --&gt; Q[Select inputs for mutation]
   Q -. next generation .-&gt; G</code></pre>
 <ol>
-<li><strong>Generate.</strong> FuzzTLA turns random bytes into a well-typed TLA<sup>+</sup> module.
-   The same bytes always produce the same module.</li>
-<li><strong>Parse.</strong> SANY, the TLA<sup>+</sup> parser, must accept the module.</li>
-<li><strong>Check.</strong> TLC and Apalache check the module with the same <code>Init</code>, <code>Next</code> and
-   invariant, independently and in parallel.</li>
+<li><strong>Generate.</strong> FuzzTLA turns random bytes into a typed intermediate representation
+   (IR) of a TLA<sup>+</sup> module. The same bytes always produce the same module.</li>
+<li><strong>Parse.</strong> SANY must accept the rendered TLA<sup>+</sup> source before either
+   checker runs. Neither checker receives SANY's parse tree.</li>
+<li><strong>Check.</strong> Each checker stage regenerates the module from the same input bytes.
+   TLC reads TLA<sup>+</sup> source, while Apalache reads the typed IR directly as
+   JSON. They check the same <code>Init</code>, <code>Next</code> and invariant independently and in parallel.</li>
 <li><strong>Compare.</strong> If the verdicts differ, for example a pass against a counterexample,
    the entry is a <em>disagreement</em>.</li>
 <li><strong>Select and mutate.</strong> Agreeing entries that exercise the checkers well seed the
