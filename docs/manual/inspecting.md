@@ -6,8 +6,10 @@ and crashes into known and new issues.
 
 ## Printing an entry
 
+Replace `HASH` with the entry's file name stem:
+
 ```sh
-fuzztla print --corpus my-corpus my-corpus/03aggregator-fail/<hash>.cbor
+fuzztla print --corpus my-corpus my-corpus/03aggregator-fail/HASH.cbor
 ```
 
 | Option | Prints |
@@ -50,16 +52,21 @@ stages:
 
 ## Rerunning an entry by hand
 
-Write the specification to a file and run TLC on it:
+Export the input in the same format as the checker receives it. Replace `HASH` with
+the entry's actual file name stem:
 
 ```sh
-fuzztla print --spec --corpus my-corpus my-corpus/03aggregator-fail/<hash>.cbor > FuzzInput.tla
+entry=my-corpus/03aggregator-fail/HASH.cbor
+fuzztla print --spec --corpus my-corpus "$entry" > FuzzInput.tla
+fuzztla print --apalache-ir --corpus my-corpus "$entry" > FuzzInput.json
 ```
 
-The module is named `FuzzInput`. It defines `Init`, `Next` and `Inv`, and for a
-module with a temporal property, also `Liveness`. FuzzTLA runs both checkers without
-deadlock checking. For the exact arguments, see
-[What each checker is asked](temporal-properties.md#3-what-each-checker-is-asked).
+Use `FuzzInput.tla` with TLC and `FuzzInput.json` with Apalache. Use the same
+[checker versions](checker-versions.md) as the corpus. For a `pbt` module with a
+temporal property, TLC's configuration includes `PROPERTY Prop`, while Apalache
+uses `--temporal=Liveness`. FuzzTLA disables deadlock checking for both tools.
+See [What each checker is asked](temporal-properties.md#3-what-each-checker-is-asked)
+for the settings with and without a property.
 
 To shrink a metamorphic counterexample to a smaller rewrite, use `fuzztla shrink`
 ([Metamorphic testing](metamorphic-testing.md#4-triage)).

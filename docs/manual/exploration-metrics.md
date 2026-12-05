@@ -8,16 +8,15 @@ much* a checker explored to reach its verdict. The
 [quality gate](mutation.md) uses them to keep only agreements that
 exercise the checkers.
 
-The TLC stage measures its run and stores the result in the corpus entry. The
-Apalache stage stores the length of its counterexample. The checker stages do not
-accept or reject anything based on these metrics, and no configuration key
-controls them. The aggregator compares one metric: checkers whose search
-completed must report the same `distinctStates`
-([verdicts](corpus.md#verdicts)).
+TLC measures its search; Apalache records the length of a readable counterexample.
+A compatible [generic checker](generic-checker.md#4-results) can also report its
+state count. The checkers' own verdicts do not depend on these metrics. The
+aggregator compares `distinctStates` for any checkers that report it after a
+completed search ([verdicts](corpus.md#verdicts)).
 
 ## 1. Where metrics are stored
 
-Each checker stores its metrics in a `metrics` map under its own stage record:
+When a checker records metrics, they go into a `metrics` map under its stage record:
 
 ```cbor
 {
@@ -60,13 +59,9 @@ Fields appear in the order of the tables in section 2, with `saturated` last. A 
 not measure is absent; for example, `actions` is absent when TLC stops before
 model checking starts. `saturated` appears only when it is true.
 
-The map is written for the `pass`, `counterexample` and `fail` verdicts. A
-`crashed` entry has no metrics: a timeout or a dead worker JVM returns nothing to
-measure. On `fail` and `counterexample`, the counts cover what TLC had explored
-when it stopped.
-
-The conformance aggregator copies both stage records into the merged entry
-unchanged, so metrics reach `03aggregator-pass` and `03aggregator-fail`.
+A `crash` verdict has no metrics. On `fail` and `counterexample`, TLC's counts
+cover what it had explored when it stopped. The aggregator preserves the checker
+records in `03aggregator-pass` and `03aggregator-fail`.
 
 ## 2. Metric reference
 
@@ -147,9 +142,9 @@ the agreeing entries of corpus22 match at least one of them.
 | No discovering action | `actionsDiscovering: 0` | No disjunct of `Next` reaches a new state. |
 | Counter-only progress | `projectedStates` at most 1 | Only the control variables change: `step`, and `pc` in a graph entry. Every data variable keeps its initial value. |
 
-The gate will combine metrics from both stages. Agreement on `traceLength`, and
-on the failure code of a fail/fail pair, is derived from the stored values
-rather than stored separately.
+The [quality gate](mutation.md#3-what-the-gate-keeps) uses TLC's metrics to rank
+entries for mutation. The graph and replay oracles may also use `traceLength` to
+check a counterexample against the expected result.
 
 ## 5. Limits
 

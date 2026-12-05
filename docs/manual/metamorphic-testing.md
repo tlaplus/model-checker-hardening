@@ -276,9 +276,9 @@ you write the proof, a quick TLC check over small domains can catch a wrong rule
   transitions satisfy C. A rewrite that only adds initial states or successors is
   detected only by entries that explore M2. In ADR 0016's probe, one direction
   detected 108 of 301 perturbations, and both directions together detected 111.
-- **Temporal properties are not rewritten yet.** The relation leaves a module's
-  property and fairness out, and the loader rejects temporal rules. Section 7
-  describes the proposed temporal mode.
+- **Temporal rewriting is opt-in.** Without `--temporal`, the relation leaves
+  the module's property and fairness out. [Temporal mode](#7-temporal-properties)
+  rewrites them and checks each side's property in a separate run.
 - **TLC-only corpora.** A corpus with `checkers = ["tlc"]` compares no checkers, so
   its entries are not conformance tests.
 

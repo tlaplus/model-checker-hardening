@@ -1,14 +1,12 @@
 # Configuration
 
 Each corpus has a `config.toml`, written by `fuzztla init`. The file is commented, and
-this page lists every key by table. Paths in the file are relative to the file itself.
+this page describes its settings by table. Paths in the file are relative to the file itself.
+The defaults below describe what `init` writes or inherits; not every key is optional.
 
-You may leave out a checker table (`[workflow.tlc]`, `[workflow.tlcn]`,
-`[workflow.apalache]`) or any of its keys, as well as `[metamorphic]`, `[graph]`,
-`checkers` and the `max_entries` key of a stage table. Anything left out takes the default
-shown below. The other keys are required. Settings that decide how entries decode
-and are judged must not change once the corpus holds entries: `technique`,
-`checkers`, the `[generator]` and `[graph]` tables, the rules and the libraries.
+Settings that decide how entries decode and are judged must not change once the corpus
+holds entries. These include `technique`, `checkers`, the `[generator]`, `[graph]` and
+`[generic]` tables, the rules and the libraries.
 FuzzTLA does not detect such an edit
 ([ADR 0025](../decisions/0025-self-contained-corpora.md) §4). To change them,
 initialize a new corpus.
@@ -21,12 +19,9 @@ required. Change it only before the first run
 
 | Key | Meaning |
 |---|---|
-| `generator` | Nonnegative base of every generator worker's random stream. |
+| `generator` | Nonnegative base seed from which the generation and target-entry streams are derived. |
 | `tlc_fp` | TLC's `-fp`: the fingerprint polynomial, `0` to `130`, of every TLC stage. |
 | `tlc_seed` | TLC's `-seed`, for operators that draw random values, of every TLC stage. |
-
-A corpus initialized before the table existed needs one, for example
-`generator = 1`, `tlc_fp = 0` and `tlc_seed = 0`.
 
 ## `[generator]`: what is generated
 
@@ -47,8 +42,8 @@ A corpus initialized before the table existed needs one, for example
 | `max_actions` | `3` | Maximum disjuncts of `Next`. |
 | `max_action_parameters` | `2` | Maximum `\E` parameters of one action. |
 | `max_action_depth` | `3` | Maximum nesting of `\/`, `/\` and `IF` within one disjunct of `Next`; `0` keeps each disjunct a flat conjunction. |
-| `max_steps` | `5` | Steps from an initial state. A step counter guards `Next`, so the state space is finite. |
-| `max_fairness` | `2` | Maximum weak and strong fairness conditions ([Actions and temporal properties](temporal-properties.md)). |
+| `max_steps` | `5` | Maximum non-stuttering steps from an initial state. A step counter guards `Next`, but the behavior can stutter indefinitely. |
+| `max_fairness` | `2` | Maximum weak and strong fairness assumptions in `Spec` ([Safety, liveness and fairness](temporal-properties.md)). |
 | `ignore` | `["unbound", "exotic"]` | Categories of expressions not to generate (below). |
 | `weights` | `{ name = 8, always = 16, eventually = 16, leads_to = 16, enum_set = 16 }` | Relative frequency of expression forms (below). |
 | `classpath`, `custom_operators` | `[]` | Operator libraries to generate calls to ([Custom operators](custom-operators.md)). |
@@ -83,10 +78,10 @@ as `"Module!Operator"`.
 
 | Key | Default | Meaning |
 |---|---|---|
-| `max_entries` | `1000` | Unique entries after which the campaign stops, across all directories. |
+| `max_entries` | `1000` | Maximum admitted entries, excluding quarantined candidates and counterexample replays. |
 | `technique` | `"pbt"` | `"pbt"`, `"mt"` or `"gbt"`, written by `init --how`. Every `run` follows it. Keep it once the corpus holds entries. |
-| `checkers` | `["tlc", "apalache"]` | Checkers to run, a subset of `tlc`, `tlcn` and `apalache`. With one checker, nothing is compared. Keep it once the corpus holds entries. |
-| `replay` | `false` | Record the trace of every counterexample of TLC, TLC-n and Apalache ([Counterexample replay](counterexample-replay.md)). Not with `technique = "mt"`. |
+| `checkers` | `["tlc", "apalache"]` | Nonempty list drawn from `tlc`, `tlcn`, `apalache` and `generic`. With one checker, there is no cross-checker comparison, but technique-specific checks still apply. Keep it once the corpus holds entries. |
+| `replay` | `false` | Capture available counterexample traces from TLC, TLC-n and Apalache and check them in the next generation ([Counterexample replay](counterexample-replay.md)). Not with `technique = "mt"`. |
 
 ### `[workflow.inputs]`
 
@@ -101,7 +96,7 @@ as `"Module!Operator"`.
 | Key | Default | Meaning |
 |---|---|---|
 | `max_entries` | `workflow.max_entries` | Maximum entries in the stage's result directories. |
-| `timeout_sec` | `30` | Time limit per input. A slower run is a `crash` with a [timeout diagnostic](timeout-diagnostics.md). |
+| `timeout_sec` | `30` | Time limit in seconds. A timeout is a `crash` with a [timeout diagnostic](timeout-diagnostics.md). A temporal metamorphic check can take up to three runs. A generic checker's prepare and run phases each get this limit. |
 | `max_heap_mb` | `512`, Apalache `1024` | Heap of each checker JVM. For the generic checker, the memory limit of each process, `0` for none ([Other model checkers](generic-checker.md#2-initializing-a-corpus)). Not for the parser. |
 | `workers` | TLC `1`, TLC-n `4`, Apalache and generic half the processors | For TLC and TLC-n: TLC worker threads per input. For Apalache: concurrent processes. For generic: concurrent processes by default, or threads per input with `parallelism = "threads"`. Must not exceed `--max-cpus`. |
 
@@ -157,3 +152,10 @@ Their data variables and expressions use the `[generator]` keys; `[generator]
 max_steps` does not apply to them. Setting or changing `rules` changes how every
 `graph` input decodes, so set it before the first run. `init` copies the module into
 `tla/`.
+
+## `[tools]` and `[generic]`: checker executables
+
+`[tools]` records the corpus-local `tla2tools` and `apalache` JAR paths. Use
+[`init --tool`](checker-versions.md#3-initializing-a-corpus) to install a different JAR.
+Configure the optional native checker with `[generic]`; see
+[Other model checkers](generic-checker.md) for its keys and examples.

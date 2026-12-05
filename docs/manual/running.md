@@ -1,7 +1,8 @@
 # Running campaigns
 
 ```sh
-fuzztla init --how=TECHNIQUE [--corpus=DIR] [--library=FILE | --base-corpus=DIR] [--generic=FILE]
+fuzztla init --how=TECHNIQUE [--corpus=DIR] [--library=FILE | --base-corpus=DIR] \
+  [--generic=FILE] [--temporal] [--tool=TOOL=FILE]...
 fuzztla run [--corpus=DIR] [--continue] [--max-cpus=N] [--validate-retired=FRACTION]
 ```
 
@@ -26,8 +27,9 @@ determined by its configuration
 | `--max-cpus=N` | Maximum number of jobs that run at the same time. Default: all processors. |
 | `--validate-retired=FRACTION` | Share of retired entries that startup decodes, from 0 to 1. Default: 0.01. See [Stopping and resuming](#stopping-and-resuming). |
 
-A run admits inputs until the corpus holds `workflow.max_entries` entries, then
-finishes the work in flight and prints a summary. See
+A run admits up to `workflow.max_entries` entries, not counting quarantined candidates
+or [counterexample replays](counterexample-replay.md). It then finishes the work in
+flight, including a final replay generation if enabled, and prints a summary. See
 [Getting started](getting-started.md#your-first-campaign) for an example.
 
 ## Choosing a campaign
@@ -35,6 +37,8 @@ finishes the work in flight and prints a summary. See
 | Goal | Setup |
 |---|---|
 | Compare TLC and Apalache on the standard operators | `init --how=pbt`, then `run`. |
+| Test liveness | `pbt` generates [temporal properties](temporal-properties.md) by default. To test equivalent rewrites of a property, use [`init --how=mt --temporal`](metamorphic-testing.md#7-temporal-properties). |
+| Test another compatible checker | [Other model checkers](generic-checker.md) |
 | Compare them on the TLA<sup>+</sup> Community Modules | [Community Modules](community-modules.md) |
 | Compare TLC's recursion with Apalache's folds | [Recursive operators](recursive-operators.md) |
 | Generate calls to your own operators | [Custom operators](custom-operators.md) |
@@ -88,12 +92,13 @@ Every entry can be replayed exactly. Its input bytes and the corpus's generator
 settings determine the module, and `fuzztla print` regenerates it
 ([Inspecting a corpus](inspecting.md)).
 
-A whole run is reproducible only approximately. Each generator worker has its own
-random stream derived from `[seeds] generator`, and every TLC check uses
-`[seeds] tlc_fp` and `tlc_seed`, so two fresh corpora with the same configuration and
-`--max-cpus` draw the same candidate inputs and check them alike. Which candidates
-become entries, however, depends on timing between workers. A corpus with a
-`.not-reproducible` file was continued, so its configuration does not determine it.
+Random streams belong to target entries, not workers. A target's stream is derived
+from `[seeds] generator`, its generation and its position in that generation. Worker
+scheduling can still decide which target stores a candidate if two draw the same
+bytes ([Generations and mutation](mutation.md#5-determinism)). TLC uses the configured
+`tlc_fp` and `tlc_seed`, but verdicts can still depend on timeouts or the order in
+which parallel searches find errors. A `.not-reproducible` file marks a continued
+corpus whose configuration alone does not determine the result.
 
 ## Comparing TLC with itself
 
@@ -110,10 +115,6 @@ The triager reports two completed searches with different numbers of distinct st
 as `STATE_COUNT`. Rerun such an entry many times with several workers: in corpus68,
 one was [tlc-020](../../findings/TLC/tlc-020.md), a race that corrupts values shared
 by TLC's workers.
-
-!!! warning "Older corpora"
-    A corpus created before TLC-n existed lacks its directories. Create them with
-    `mkdir corpus/02tlcn-{inputs,pass,counterexample,fail,crash}`.
 
 ## When a run stops with an error
 

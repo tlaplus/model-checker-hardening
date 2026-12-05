@@ -74,7 +74,7 @@ nav:
       - Configuration: configuration.md
   - Campaigns:
       - Generations and mutation: mutation.md
-      - Actions and temporal properties: temporal-properties.md
+      - Safety, liveness and fairness: temporal-properties.md
       - Custom operators: custom-operators.md
       - Community Modules: community-modules.md
       - Recursive operators: recursive-operators.md
