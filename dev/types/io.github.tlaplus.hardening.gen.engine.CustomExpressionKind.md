@@ -1,6 +1,6 @@
 # `CustomExpressionKind`
 
-`io.github.tlaplus.hardening.gen.engine` · record · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/57b48064951d29543404aca032fdb0b35523500e/src/main/java/io/github/tlaplus/hardening/gen/engine/CustomExpressionKind.java#L12) · module [gen](../modules/gen.md)
+`io.github.tlaplus.hardening.gen.engine` · record · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/36f160b8aecfa6ef884b7816a167985517e72fae/src/main/java/io/github/tlaplus/hardening/gen/engine/CustomExpressionKind.java#L12) · module [gen](../modules/gen.md)
 
 One configured operator kind; its type scheme comes from the immutable prepared library.
 

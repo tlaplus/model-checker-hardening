@@ -1,7 +1,7 @@
 {
   "source" : {
     "repository" : "https://github.com/tlaplus/model-checker-hardening",
-    "commit" : "57b48064951d29543404aca032fdb0b35523500e"
+    "commit" : "36f160b8aecfa6ef884b7816a167985517e72fae"
   },
   "decisions" : [ {
     "number" : "0001",
@@ -1053,7 +1053,7 @@
     "kind" : "RECORD",
     "role" : "CONFIG",
     "key" : false,
-    "summary" : "Executable, literal argument templates, companion files, scheduling and persistent cache root of a generic tool.",
+    "summary" : "Executable, argument templates of its phases, companion files, scheduling and persistent cache root of a generic tool.",
     "path" : "src/main/java/io/github/tlaplus/hardening/config/GenericCommand.java",
     "line" : 18,
     "adrs" : [ ]
@@ -1087,6 +1087,16 @@
     "path" : "src/main/java/io/github/tlaplus/hardening/config/GenericParallelism.java",
     "line" : 4,
     "adrs" : [ ]
+  }, {
+    "name" : "io.github.tlaplus.hardening.config.GenericPhases",
+    "packageName" : "io.github.tlaplus.hardening.config",
+    "kind" : "RECORD",
+    "role" : "CONFIG",
+    "key" : false,
+    "summary" : "The argument templates of a generic tool's two phases (ADR 0033, revision of 2026-12-04).",
+    "path" : "src/main/java/io/github/tlaplus/hardening/config/GenericPhases.java",
+    "line" : 21,
+    "adrs" : [ "0033" ]
   }, {
     "name" : "io.github.tlaplus.hardening.config.GenericPlaceholder",
     "packageName" : "io.github.tlaplus.hardening.config",
@@ -3785,7 +3795,7 @@
     "key" : true,
     "summary" : "Runs the generic checker of ADR 0033 as one native process per input, the lifecycle `ToolBackend` describes for TLC, but without a JVM.",
     "path" : "src/main/java/io/github/tlaplus/hardening/workflow/generic/GenericCheckerBackend.java",
-    "line" : 48,
+    "line" : 55,
     "adrs" : [ "0033" ]
   }, {
     "name" : "io.github.tlaplus.hardening.workflow.generic.GenericConvention",
@@ -3805,7 +3815,7 @@
     "key" : false,
     "summary" : "The files and the command line of one generic checker invocation in its working directory (ADR 0033 §3, §4).",
     "path" : "src/main/java/io/github/tlaplus/hardening/workflow/generic/GenericInvocation.java",
-    "line" : 28,
+    "line" : 27,
     "adrs" : [ "0033" ]
   }, {
     "name" : "io.github.tlaplus.hardening.workflow.input.CandidateSource",
@@ -4365,7 +4375,7 @@
     "key" : true,
     "summary" : "Tool-specific behavior injected into the shared `ToolStage`.",
     "path" : "src/main/java/io/github/tlaplus/hardening/workflow/tool/ToolBackend.java",
-    "line" : 32,
+    "line" : 34,
     "adrs" : [ "0033" ]
   }, {
     "name" : "io.github.tlaplus.hardening.workflow.tool.ToolStage",
@@ -5738,6 +5748,10 @@
     "kind" : "USES"
   }, {
     "from" : "io.github.tlaplus.hardening.config.ConfigSchema",
+    "to" : "io.github.tlaplus.hardening.config.GenericPhases",
+    "kind" : "DEPENDS"
+  }, {
+    "from" : "io.github.tlaplus.hardening.config.ConfigSchema",
     "to" : "io.github.tlaplus.hardening.config.InputStageConfig",
     "kind" : "USES"
   }, {
@@ -6090,6 +6104,10 @@
     "kind" : "DEPENDS"
   }, {
     "from" : "io.github.tlaplus.hardening.config.GenericCheckerConfig",
+    "to" : "io.github.tlaplus.hardening.config.GenericPhases",
+    "kind" : "DEPENDS"
+  }, {
+    "from" : "io.github.tlaplus.hardening.config.GenericCheckerConfig",
     "to" : "io.github.tlaplus.hardening.config.GenericPlaceholder",
     "kind" : "USES"
   }, {
@@ -6100,6 +6118,18 @@
     "from" : "io.github.tlaplus.hardening.config.GenericCommand",
     "to" : "io.github.tlaplus.hardening.config.GenericParallelism",
     "kind" : "HAS"
+  }, {
+    "from" : "io.github.tlaplus.hardening.config.GenericCommand",
+    "to" : "io.github.tlaplus.hardening.config.GenericPhases",
+    "kind" : "HAS"
+  }, {
+    "from" : "io.github.tlaplus.hardening.config.GenericPhases",
+    "to" : "io.github.tlaplus.hardening.common.Preconditions",
+    "kind" : "DEPENDS"
+  }, {
+    "from" : "io.github.tlaplus.hardening.config.GenericPhases",
+    "to" : "io.github.tlaplus.hardening.config.GenericPlaceholder",
+    "kind" : "USES"
   }, {
     "from" : "io.github.tlaplus.hardening.config.InputStageConfig",
     "to" : "io.github.tlaplus.hardening.common.Preconditions",
@@ -12418,6 +12448,10 @@
     "kind" : "DEPENDS"
   }, {
     "from" : "io.github.tlaplus.hardening.workflow.generic.GenericCheckerBackend",
+    "to" : "io.github.tlaplus.hardening.config.GenericPhases",
+    "kind" : "DEPENDS"
+  }, {
+    "from" : "io.github.tlaplus.hardening.workflow.generic.GenericCheckerBackend",
     "to" : "io.github.tlaplus.hardening.config.GenericPlaceholder",
     "kind" : "DEPENDS"
   }, {
@@ -12544,10 +12578,6 @@
     "from" : "io.github.tlaplus.hardening.workflow.generic.GenericConvention",
     "to" : "io.github.tlaplus.hardening.workflow.worker.ToolResult",
     "kind" : "HAS"
-  }, {
-    "from" : "io.github.tlaplus.hardening.workflow.generic.GenericInvocation",
-    "to" : "io.github.tlaplus.hardening.config.GenericCheckerConfig",
-    "kind" : "USES"
   }, {
     "from" : "io.github.tlaplus.hardening.workflow.generic.GenericInvocation",
     "to" : "io.github.tlaplus.hardening.config.GenericPlaceholder",
@@ -14760,7 +14790,7 @@
   }, {
     "from" : "config",
     "to" : "common",
-    "typePairs" : 11,
+    "typePairs" : 12,
     "allowed" : true,
     "implied" : true,
     "exampleFrom" : "io.github.tlaplus.hardening.config.CheckerStageConfig",

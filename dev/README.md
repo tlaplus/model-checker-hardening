@@ -1,6 +1,6 @@
 # FuzzTLA architecture atlas
 
-Generated from commit [`57b4806`](https://github.com/tlaplus/model-checker-hardening/commit/57b48064951d29543404aca032fdb0b35523500e) by `make architecture` ([ADR 0022](https://github.com/tlaplus/model-checker-hardening/blob/57b48064951d29543404aca032fdb0b35523500e/docs/decisions/0022-architecture-atlas.md)). The [interactive explorer](https://tlaplus.github.io/model-checker-hardening/dev/) draws the same model.
+Generated from commit [`36f160b`](https://github.com/tlaplus/model-checker-hardening/commit/36f160b8aecfa6ef884b7816a167985517e72fae) by `make architecture` ([ADR 0022](https://github.com/tlaplus/model-checker-hardening/blob/36f160b8aecfa6ef884b7816a167985517e72fae/docs/decisions/0022-architecture-atlas.md)). The [interactive explorer](https://tlaplus.github.io/model-checker-hardening/dev/) draws the same model.
 
 ## Modules
 
@@ -43,7 +43,7 @@ flowchart TB
 | [signature](modules/signature.md) | Known-defect signatures: patterns over the typed Apalache IR and the databases holding them. | 17 | 6 | common |
 | [mutation](modules/mutation.md) | Byte-level mutation operators that derive new generator inputs from corpus entries. | 2 | 2 | common |
 | [corpus](modules/corpus.md) | The on-disk corpus: its layout, CBOR formats, locking, stage transitions, and startup recovery, keyed by `CorpusStage` (ADR 0004). | 54 | 11 | common, checker, gen, mutation |
-| [config](modules/config.md) | The `config.toml` of a corpus: its schema, strict TOML reading and writing, and the typed configuration of input generation and of every workflow stage. | 31 | 5 | common, gen, mutation, corpus |
+| [config](modules/config.md) | The `config.toml` of a corpus: its schema, strict TOML reading and writing, and the typed configuration of input generation and of every workflow stage. | 32 | 5 | common, gen, mutation, corpus |
 | [database](modules/database.md) | Exports a corpus to a SQLite database for analysis, as ADR 0009 defines it. | 12 | 3 | common, checker, gen, mutation, corpus |
 | [workflow](modules/workflow.md) | Runs a fuzzing campaign: the stage graph, the generation loop, checker backends, and corpus replay, under one CPU budget. | 128 | 60 | common, checker, gen, signature, mutation, corpus, config |
 | [cli](modules/cli.md) | The `fuzztla` commands and their output: picocli wiring in the `*Command` classes, and renderers and progress displays that do not depend on picocli. | 36 | 10 | common, checker, gen, signature, mutation, corpus, config, database, workflow |
@@ -62,7 +62,7 @@ flowchart TB
 | codec | a wire or storage format | 12 |
 | policy | a decision rule | 21 |
 | model | a domain value or enum | 35 |
-| config | configuration and its schema | 12 |
+| config | configuration and its schema | 13 |
 | view | rendering and formatting | 3 |
 | utility | a helper with no domain meaning | 7 |
 | other | no `@ArchRole` | 274 |

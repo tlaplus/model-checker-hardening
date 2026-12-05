@@ -553,6 +553,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#prepare-and-run-phases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prepare and run phases
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#cache-directories" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1414,6 +1425,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#prepare-and-run-phases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prepare and run phases
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#cache-directories" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1551,7 +1573,7 @@ JARs, and writes the table into <code>config.toml</code> with the copied path. W
 <ul>
 <li><strong>The first four keys go together.</strong> A table that sets only some of them is an error.
   <code>errors</code>, <code>fairness</code>, <code>apalache</code>, <code>properties</code>, <code>files</code>, <code>config_lines</code>,
-  <code>parallelism</code> and <code>cache_dir</code> are optional.</li>
+  <code>parallelism</code>, <code>prepare</code>, <code>run_workers</code> and <code>cache_dir</code> are optional.</li>
 <li><strong><code>compatibility</code></strong> is <code>tlc</code> or <code>apalache</code>. It decides which configuration file
   FuzzTLA writes and how exit statuses become verdicts.</li>
 <li><strong><code>executable</code></strong> is relative to the file that names it. A corpus with a native tool
@@ -1728,7 +1750,11 @@ campaigns to reclaim the space. The timeout includes compilation. Rust compilati
 the reservation describes the configured search threads. To bound Cargo build
 parallelism too, set <code>CARGO_BUILD_JOBS</code> in the environment. Where no systemd user
 manager runs, set <code>max_heap_mb = 0</code>, as described above.</p>
-<p>For NVIDIA, use <code>generic/warpspec-gpu.toml</code> and set <code>[workflow.generic] workers = 1</code>.
+<p>For NVIDIA, use <code>generic/warpspec-gpu.toml</code>. It builds the runner and the kernels in a
+prepare phase, <code>check --build-only</code>, and keeps the GPU to one run at a time with
+<code>run_workers = 1</code> (see <a href="#prepare-and-run-phases">Prepare and run phases</a>). Set
+<code>[workflow.generic] workers</code> to the number of builds to run at once, such as the CPUs
+left after TLC.
 Install a compatible NVIDIA driver and CUDA toolchain, and install cuda-oxide using
 <code>cargo xtask build install-oxide</code> from the pinned WarpSpec checkout. Follow the
 <a href="https://github.com/praveenperera/warpspec/blob/6ba9097e5be6f13ccf717d711c2acc7022a17bef/docs/architecture.md">pinned upstream GPU instructions</a>.
@@ -1753,6 +1779,28 @@ executable, another companion, or a tool JAR are rejected.</p>
 <p><code>config_lines = []</code> appends literal nonblank single lines to each generated tool
 configuration, including separate metamorphic property runs. These strings do not
 expand placeholders. Neither key changes the four required generic keys.</p>
+<h3 id="prepare-and-run-phases">Prepare and run phases<a class="headerlink" href="#prepare-and-run-phases" title="Permanent link">&para;</a></h3>
+<p>A tool that builds each model before it checks it, and checks on a device that only one
+process should use, such as a GPU, can split an invocation into two phases:</p>
+<div class="highlight"><pre><span></span><code><span class="k">[generic]</span>
+<span class="n">prepare</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"check"</span><span class="p">,</span><span class="w"> </span><span class="s2">"--gpu"</span><span class="p">,</span><span class="w"> </span><span class="s2">"--build-only"</span><span class="p">,</span><span class="w"> </span><span class="s2">"--cache-dir"</span><span class="p">,</span><span class="w"> </span><span class="s2">"{cache}"</span><span class="p">,</span><span class="w"> </span><span class="s2">"{module}"</span><span class="p">,</span><span class="w"> </span><span class="s2">"{config}"</span><span class="p">]</span>
+<span class="n">arguments</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"check"</span><span class="p">,</span><span class="w"> </span><span class="s2">"--gpu"</span><span class="p">,</span><span class="w"> </span><span class="s2">"--cache-dir"</span><span class="p">,</span><span class="w"> </span><span class="s2">"{cache}"</span><span class="p">,</span><span class="w"> </span><span class="s2">"--threads"</span><span class="p">,</span><span class="w"> </span><span class="s2">"1"</span><span class="p">,</span><span class="w"> </span><span class="s2">"{module}"</span><span class="p">,</span><span class="w"> </span><span class="s2">"{config}"</span><span class="p">]</span>
+<span class="n">run_workers</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+</code></pre></div>
+<ul>
+<li><strong><code>prepare</code></strong> is the command line of the first phase and takes the placeholders of
+  <code>arguments</code>. It runs in the same <code>{dir}</code> and the same <code>{cache}</code> slot as the run, so the
+  run finds what the prepare built. Prepares run concurrently, one per invocation, as
+  <code>workers</code> and <code>parallelism</code> allow.</li>
+<li><strong>The run</strong> (<code>arguments</code>) follows only if the prepare exits 0. Otherwise the prepare's exit
+  status is the verdict, classified as a run's would be, and the diagnostic reads
+  <code>WarpSpec GPU prepare exited with status 1</code>.</li>
+<li><strong><code>run_workers</code></strong> is the most runs that execute at once. When omitted, runs are not
+  limited. An invocation that waits for a run keeps its slot and its CPU reservation.</li>
+<li><strong>Timeouts.</strong> Each phase gets <code>timeout_sec</code>; the wait for a run has no timeout. A prepare
+  that times out is a crash, <code>WarpSpec GPU prepare timed out after PT5M</code>.</li>
+</ul>
+<p>Without <code>prepare</code>, an invocation is one process, as before.</p>
 <h3 id="cache-directories">Cache directories<a class="headerlink" href="#cache-directories" title="Permanent link">&para;</a></h3>
 <p><code>{cache}</code> names a directory that one invocation uses at a time and that persists between
 invocations and runs: <code>&lt;root&gt;/slot-&lt;k&gt;</code>. Each invocation takes the lowest free slot, so a
