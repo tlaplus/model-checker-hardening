@@ -1,10 +1,9 @@
 # FuzzTLA
 
 FuzzTLA tests the TLA<sup>+</sup> model checkers [TLC](https://github.com/tlaplus/tlaplus)
-and [Apalache](https://github.com/apalache-mc/apalache). It generates random
-TLA<sup>+</sup> specifications, checks each one with both tools, and keeps every
-specification on which they disagree, fail or crash. A campaign therefore finds
-defects in either checker and documents where their semantics differ.
+and [Apalache](https://github.com/apalache-mc/apalache), and can run an additional
+compatible checker. It generates random TLA<sup>+</sup> specifications and compares the
+configured checkers' verdicts to find defects and differences in semantics.
 
 !!! note "Under active development"
     Input and output formats, configuration keys and corpus layouts may change without
@@ -17,21 +16,25 @@ flowchart LR
   G[Generate typed IR] -->|TLA+ source| P[Parse with SANY]
   G -->|TLA+ source| T[TLC]
   G -->|Typed IR JSON| A[Apalache]
+  G -->|TLA+ source or typed IR JSON| X["Generic checker (optional)"]
   P -. pass required .-> T
   P -. pass required .-> A
+  P -. pass required .-> X
   T --> C[Compare verdicts]
   A --> C
+  X --> C
   C --> Q[Select inputs for mutation]
   Q -. next generation .-> G
 ```
 
 1. **Generate.** FuzzTLA turns random bytes into a typed intermediate representation
    (IR) of a TLA<sup>+</sup> module. The same bytes always produce the same module.
-2. **Parse.** SANY must accept the rendered TLA<sup>+</sup> source before either
-   checker runs. Neither checker receives SANY's parse tree.
+2. **Parse.** SANY must accept the rendered TLA<sup>+</sup> source before any
+   checker runs. No checker receives SANY's parse tree.
 3. **Check.** Each checker stage regenerates the module from the same input bytes.
-   TLC reads TLA<sup>+</sup> source, while Apalache reads the typed IR directly as
-   JSON. They check the same `Init`, `Next` and invariant independently and in parallel.
+   TLC reads TLA<sup>+</sup> source, while Apalache reads typed IR JSON. An optional
+   [generic checker](generic-checker.md) reads TLA<sup>+</sup> source or typed IR JSON,
+   depending on its configuration. The checkers run independently and in parallel.
 4. **Compare.** If the verdicts differ, for example a pass against a counterexample,
    the entry is a *disagreement*.
 5. **Select and mutate.** Agreeing entries that exercise the checkers well seed the
