@@ -8,7 +8,7 @@ FuzzTLA is work-in-progress on the grant "Hardened Testing of TLA+ Model Checker
 The project uses Apalache's Java façade for its TLA+ intermediate representation to synthesize TLA+ specifications.
 
 > [!TIP]
-> Read the [detailed report](https://arxiv.org/abs/2612.06013) on the tool design and findings.
+> Read a short [blog post](https://protocols-made-fun.com/who-checks-the-model-checkers.html) or the [detailed report](https://arxiv.org/abs/2612.06013) on the tool design and findings.
 
 ## Results
 
