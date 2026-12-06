@@ -1,10 +1,10 @@
 # `BoundaryInteger`
 
-`io.github.tlaplus.hardening.gen.engine` · enum · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/146e1f8257b9b7dd90573b8e07971aa31f46b7dd/src/main/java/io/github/tlaplus/hardening/gen/engine/BoundaryInteger.java#L13) · module [gen](../modules/gen.md)
+`io.github.tlaplus.hardening.gen.engine` · enum · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/a083459ab3facdeb0c901c9149274f4c37b6b25b/src/main/java/io/github/tlaplus/hardening/gen/engine/BoundaryInteger.java#L13) · module [gen](../modules/gen.md)
 
 Integer values at which checker arithmetic changes behaviour (ADR 0012).
 
-**Decisions:** [ADR 0012: Integer terminal and boundary literals](https://github.com/tlaplus/model-checker-hardening/blob/146e1f8257b9b7dd90573b8e07971aa31f46b7dd/docs/decisions/0012-integer-literals.md)
+**Decisions:** [ADR 0012: Integer terminal and boundary literals](https://github.com/tlaplus/model-checker-hardening/blob/a083459ab3facdeb0c901c9149274f4c37b6b25b/docs/decisions/0012-integer-literals.md)
 
 ```mermaid
 classDiagram

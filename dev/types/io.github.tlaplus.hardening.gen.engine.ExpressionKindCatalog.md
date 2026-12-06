@@ -1,6 +1,6 @@
 # `ExpressionKindCatalog`
 
-`io.github.tlaplus.hardening.gen.engine` · class · model · key · [source](https://github.com/tlaplus/model-checker-hardening/blob/146e1f8257b9b7dd90573b8e07971aa31f46b7dd/src/main/java/io/github/tlaplus/hardening/gen/engine/ExpressionKindCatalog.java#L21) · module [gen](../modules/gen.md)
+`io.github.tlaplus.hardening.gen.engine` · class · model · key · [source](https://github.com/tlaplus/model-checker-hardening/blob/a083459ab3facdeb0c901c9149274f4c37b6b25b/src/main/java/io/github/tlaplus/hardening/gen/engine/ExpressionKindCatalog.java#L21) · module [gen](../modules/gen.md)
 
 The catalog of every expression form, in decoder order.
 

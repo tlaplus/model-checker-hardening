@@ -1,6 +1,6 @@
 # `ToolWorkerProtocol`
 
-`io.github.tlaplus.hardening.workflow.worker` · class · codec · key · [source](https://github.com/tlaplus/model-checker-hardening/blob/146e1f8257b9b7dd90573b8e07971aa31f46b7dd/src/main/java/io/github/tlaplus/hardening/workflow/worker/ToolWorkerProtocol.java#L23) · module [workflow](../modules/workflow.md)
+`io.github.tlaplus.hardening.workflow.worker` · class · codec · key · [source](https://github.com/tlaplus/model-checker-hardening/blob/a083459ab3facdeb0c901c9149274f4c37b6b25b/src/main/java/io/github/tlaplus/hardening/workflow/worker/ToolWorkerProtocol.java#L23) · module [workflow](../modules/workflow.md)
 
 Binary framing shared by isolated parser and model-checker workers.
 

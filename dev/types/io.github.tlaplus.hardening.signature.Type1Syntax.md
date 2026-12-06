@@ -1,6 +1,6 @@
 # `Type1Syntax`
 
-`io.github.tlaplus.hardening.signature` · class · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/146e1f8257b9b7dd90573b8e07971aa31f46b7dd/src/main/java/io/github/tlaplus/hardening/signature/Type1Syntax.java#L15) · module [signature](../modules/signature.md)
+`io.github.tlaplus.hardening.signature` · class · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/a083459ab3facdeb0c901c9149274f4c37b6b25b/src/main/java/io/github/tlaplus/hardening/signature/Type1Syntax.java#L15) · module [signature](../modules/signature.md)
 
 Parses Apalache's type syntax, the syntax of the `type` fields in its IR JSON.
 
