@@ -1,10 +1,10 @@
 # `GenericConvention`
 
-`io.github.tlaplus.hardening.workflow.generic` · record · policy · key · [source](https://github.com/tlaplus/model-checker-hardening/blob/a083459ab3facdeb0c901c9149274f4c37b6b25b/src/main/java/io/github/tlaplus/hardening/workflow/generic/GenericConvention.java#L41) · module [workflow](../modules/workflow.md)
+`io.github.tlaplus.hardening.workflow.generic` · record · policy · key · [source](https://github.com/tlaplus/model-checker-hardening/blob/fba710857834a9edade03bfcbb5a37ab117d78fe/src/main/java/io/github/tlaplus/hardening/workflow/generic/GenericConvention.java#L41) · module [workflow](../modules/workflow.md)
 
 What a compatibility means to the generic checker (ADR 0033 §2): the configuration file written as `{config}`, how an exit status becomes a verdict, and how to extract exploration metrics (§5) and failure detail from the tool's output.
 
-**Decisions:** [ADR 0033: A generic checker for TLC- and Apalache-compatible tools](https://github.com/tlaplus/model-checker-hardening/blob/a083459ab3facdeb0c901c9149274f4c37b6b25b/docs/decisions/0033-generic-checker.md)
+**Decisions:** [ADR 0033: A generic checker for TLC- and Apalache-compatible tools](https://github.com/tlaplus/model-checker-hardening/blob/fba710857834a9edade03bfcbb5a37ab117d78fe/docs/decisions/0033-generic-checker.md)
 
 ```mermaid
 classDiagram
