@@ -583,6 +583,19 @@ evaluation error within one search level.
 [`warpspec-006`](../../findings/warpspec/warpspec-006.md), `SubSeq` outside the domain of a
 sequence known only at run time, has none either: any `SubSeq` of a variable can reach it.
 
+### 7.6. tlx
+
+[`tlx-001`](../../findings/tlx/tlx-001.md) to [`tlx-006`](../../findings/tlx/tlx-006.md), found
+with tlx 0.2.1 (build `1140ecb59284`) in corpus100-tlx, have no signature, and no tlx database
+exists yet. `tlx-001`, `TRUE` or `FALSE` as the subscript of `WF_`, `SF_` or `[A]_`, is a shape
+that no signature has been measured for; it is the largest class of the campaign. `tlx-002`,
+`ENABLED` in the initial predicate, and `tlx-005`, a constant `FALSE` conjunct of a property,
+cannot be anchored to `Init` or `Prop`. `tlx-003` and `tlx-004` depend on where a fold occurs and
+on whether its innermost operator fails at run time, and `tlx-006` on a consequent of `FALSE ~>`
+that fails at run time. The TLC finding of the same campaign,
+[`tlc-026`](../../findings/TLC/tlc-026.md), is an exit status that depends on TLC's diagnostic
+replay, which no structural signature expresses.
+
 ## Background
 
 [ADR 0006](../decisions/0006-known-defect-signatures.md) records the design and its
