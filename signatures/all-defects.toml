@@ -88,6 +88,15 @@
 #   level, which no structural signature expresses.
 # - warpspec-006: SubSeq outside the domain of a sequence known only at run time, in an
 #   invariant; any SubSeq of a variable can reach it.
+# - tlx-001 to tlx-006: defects of tlx 0.2.1 (build 1140ecb59284) on inputs that SANY and TLC
+#   accept, so a corpus that does not run tlx must keep them. tlx-001, TRUE or FALSE as the
+#   subscript of WF_, SF_ or [A]_, is a shape that no signature has been measured for yet.
+#   tlx-002, ENABLED in the initial predicate, cannot be anchored to Init. tlx-003 and tlx-004
+#   depend on where a fold occurs and on whether its innermost operator fails at run time.
+#   tlx-005 cannot be anchored to Prop, as constant-property-tlc-rejects. tlx-006 needs a
+#   constant FALSE left of ~> and a consequent that fails at run time.
+# - tlc-026: the exit status depends on what TLC's diagnostic replay meets after an evaluation
+#   error in a property on an initial state, which no structural signature expresses.
 # - lazy-function-constructor: TLC and everystate defer different subexpressions; any function
 #   constructor or variant whose body fails at run time can trigger it.
 # - apalache-bmc-025: any sequence application with a non-literal index can reach an index past
