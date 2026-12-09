@@ -10,7 +10,9 @@ APALACHE_REPO ?= https://github.com/apalache-mc/apalache
 MANYAN_REPO ?= https://github.com/soasme/manyan
 TLA_RS_REPO ?= https://github.com/fabracht/tla-rs
 WARPSPEC_REPO ?= https://github.com/praveenperera/warpspec
-WARPSPEC_REV ?= 6ba9097e5be6f13ccf717d711c2acc7022a17bef
+# The WarpSpec revision that warpspec-build builds (ADR 0033): a commit or a tag. v0.3.2
+# development, the head of master on 2026-12-09.
+WARPSPEC_REV ?= e9becb8b3eddc1b08e9b7204644ec5216f7d6720
 EVERYSTATE_REPO ?= https://github.com/mattzcarey/everystate
 TLX_REPO ?= https://github.com/tlaplus-x/tlx
 # Earlier checker JARs for `fuzztla init --tool` (ADR 0032); `make clean` removes them.
@@ -166,13 +168,14 @@ everystate-build:
 tlx-build:
 	$(call build-rust-checker,tlx,$(TLX_REPO),$(TLX_REV),tlx)
 
-# Builds both WarpSpec executables as a portable bundle for the generic checker.
+# Builds the WarpSpec executable, which has the generator built in since v0.3.0, as a
+# portable bundle for the generic checker.
 warpspec-build:
 	@set -eu; \
 	$(call checkout-checker,warpspec,$(WARPSPEC_REPO),$(WARPSPEC_REV)) \
-	$(RUST_CHECKER_BUILD) -p warpspec -p tla-gpu-gen; \
+	$(RUST_CHECKER_BUILD) -p warpspec; \
 	bundle=$(CHECKERS_DIR)/warpspec-$$(printf %.12s $$rev); \
 	mkdir -p $$bundle; \
-	cp $$src/target/release/warpspec $$src/target/release/tla-gpu-gen $$bundle/; \
+	cp $$src/target/release/warpspec $$bundle/; \
 	printf 'commit %s\n' $$rev > $$bundle/VERSION; \
 	echo "WarpSpec $$rev in $$bundle"
