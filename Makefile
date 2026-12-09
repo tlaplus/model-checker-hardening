@@ -25,8 +25,8 @@ APALACHE_VERSION ?=
 MANYAN_REV ?= 7d0b682d6bd24f41be4978c804870354f64b9996
 # The tla-rs revision that tla-rs-build builds (ADR 0033 §7): a commit or a tag. v0.24.11.
 TLA_RS_REV ?= 9438572f8278df75427460597ca48b0e0026684c
-# The everystate revision that everystate-build builds (ADR 0033): a commit or a tag. v0.4.6.
-EVERYSTATE_REV ?= d29a5f40b0c0f05a664d0fda877342ef8fb05564
+# The everystate revision that everystate-build builds (ADR 0033): a commit or a tag. v0.4.7.
+EVERYSTATE_REV ?= bebe03c3ca59a197176f4d373771cf75bcd0307e
 # The tlx revision that tlx-build builds (ADR 0033): a commit or a tag. v0.2.1 development,
 # the head of main on 2026-12-09.
 TLX_REV ?= ca9b3aebfb29bb6699545a559f4ea6a6bf24edc5
