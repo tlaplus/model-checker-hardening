@@ -1,5 +1,5 @@
 ---
-state: open
+state: closed
 labels: [everystate]
 ---
 
@@ -25,6 +25,9 @@ revision. It reproduces on mattzcarey/everystate `d3cbb45b5521b27b9863282bbaeccc
 (the head of `main` on 2026-12-03). The reference is TLC `faafd17` (tlaplus/tlaplus
 `faafd1753ce53f89ea378419a697cfd2c905f3b7`, tla2tools 2026-12-01) on OpenJDK 25.0.5.1.
 Apalache (`0.63.0`, `67b8ec69`) is not involved. FuzzTLA `26cae06e`.
+
+Fixed in everystate by `53964d7d`, released in `v0.4.7`, which exits 75 where TLC does; it
+still prints the message of an unexpected exception (see [Resolution](#resolution)).
 
 ## Reproduction
 
@@ -112,3 +115,24 @@ In a 1,000-entry pbt trial of TLC against everystate, 446 entries were crashes o
 where TLC reported an evaluation failure, 434 of them in the initial predicate. corpus96-everystate
 therefore ran everystate with `errors = "nonzero"` (§7), which compares only whether a
 checker passes.
+
+## Resolution
+
+everystate fixed the exit status in `53964d7d` (mattzcarey/everystate
+`53964d7d0ad3348de4733bd2733d9a1884706713`, "Evaluation errors end a run as TLC ends it", #118,
+2026-12-03). Its parent `ba358f57` still exits 255 on the first six rows and 76 on the
+invariant row, and `53964d7d` exits 75 on them. Both were built with `cargo build --release
+--locked --bin everystate` on aarch64 Linux.
+
+Rechecked on 2026-12-09 with everystate `v0.4.7` (mattzcarey/everystate
+`bebe03c3ca59a197176f4d373771cf75bcd0307e`, the head of `main`), which `main` pins, against TLC
+`ee917f6` (tlaplus/tlaplus `ee917f66ce5cd75fe18845f5fdd9aa0dbdf41e9c`, tla2tools 2026-12-06),
+with `-workers 1 -deadlock` as the preset runs it: every row gives TLC's exit status. The exit
+status is what FuzzTLA reads, so a corpus can run everystate with the default `errors` again.
+
+The message is not TLC's yet. On the six rows with exit 75, everystate still prints "TLC threw
+an unexpected exception ... The exception was a java.lang.RuntimeException" before the error,
+where TLC prints the error itself; TLC 2.19 (tlaplus/tlaplus `5a47802`), the version that
+everystate's banner names, prints it as TLC `ee917f6` does. On the `Head(<<>>)` row and in an
+invariant, everystate prints TLC's message. corpus96-everystate was not rerun. FuzzTLA
+`fe7dfc63`.

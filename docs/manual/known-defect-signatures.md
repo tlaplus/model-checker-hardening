@@ -563,7 +563,7 @@ Manyan `v0.21.0` fixes both; with them every Manyan finding is closed.
 `everystate-001`, `UNCHANGED` of an expression with a `LET`, is a shape that no signature has
 been measured for. `everystate-002` and `everystate-003` depend on run-time values: an
 evaluation error in the consequent of `[]P ~> Q` or in `A` of `<<A>>_v`. `everystate-004` is the
-exit status of every evaluation error.
+exit status of every evaluation error. everystate `v0.4.7` fixes all four.
 
 ### 7.5. WarpSpec
 

@@ -1,5 +1,5 @@
 ---
-state: open
+state: closed
 labels: [everystate]
 ---
 
@@ -22,6 +22,9 @@ revision. It reproduces on mattzcarey/everystate `d3cbb45b5521b27b9863282bbaeccc
 (the head of `main` on 2026-12-03). The reference is TLC `faafd17` (tlaplus/tlaplus
 `faafd1753ce53f89ea378419a697cfd2c905f3b7`, tla2tools 2026-12-01) on OpenJDK 25.0.5.1.
 Apalache (`0.63.0`, `67b8ec69`) is not involved. FuzzTLA `26cae06e`.
+
+Fixed in everystate by `a50a0e9a`, released in `v0.4.7`, which gives TLC's exit status on the
+reproduction and every variant row.
 
 ## Reproduction
 
@@ -94,3 +97,18 @@ everystate reported this error: `0f6af482`, whose property is
 `TRUE ~> ([]([](step > step)) ~> Q)`, and `dd95cec5`, whose property is `[]var2 ~> Q`. In
 both, `Q` contains an undefined expression; with `Q` replaced by `FALSE`, both tools pass.
 everystate's report is a spurious error on a property that holds.
+
+## Resolution
+
+everystate fixed this in `a50a0e9a` (mattzcarey/everystate
+`a50a0e9a06b766659e2fefa6898c639e35080890`, "Tableau predicates in TLC's order and in every
+state, as TLC", #160, 2026-12-09). Its parent `55a0321a` still exits 255 on the first five
+rows, and `a50a0e9a` exits 0 on them. Both were built with `cargo build --release --locked
+--bin everystate` on aarch64 Linux.
+
+Rechecked on 2026-12-09 with everystate `v0.4.7` (mattzcarey/everystate
+`bebe03c3ca59a197176f4d373771cf75bcd0307e`, the head of `main`), which `main` pins, against TLC
+`ee917f6` (tlaplus/tlaplus `ee917f66ce5cd75fe18845f5fdd9aa0dbdf41e9c`, tla2tools 2026-12-06),
+with `-workers 1 -deadlock` as the preset runs it: the reproduction and every variant row give
+TLC's exit status: 0 on the first six rows and 255 on the last two. corpus96-everystate was not
+rerun. FuzzTLA `fe7dfc63`.

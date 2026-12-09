@@ -1,5 +1,5 @@
 ---
-state: open
+state: closed
 labels: [everystate]
 ---
 
@@ -21,6 +21,9 @@ revision. It reproduces on mattzcarey/everystate `d3cbb45b5521b27b9863282bbaeccc
 (the head of `main` on 2026-12-03). The reference is TLC `faafd17` (tlaplus/tlaplus
 `faafd1753ce53f89ea378419a697cfd2c905f3b7`, tla2tools 2026-12-01) on OpenJDK 25.0.5.1.
 Apalache (`0.63.0`, `67b8ec69`) is not involved. FuzzTLA `26cae06e`.
+
+Fixed in everystate by `17c87100`, released in `v0.4.7`, which gives TLC's exit status on the
+reproduction and every variant row.
 
 ## Reproduction
 
@@ -91,3 +94,19 @@ In corpus96-everystate, a 500,000-entry pbt campaign, the invariant of `e54c9ed1
 `ENABLED (UNCHANGED (LET LocalOp4 == step IN step))`. TLC passed the entry; everystate
 reported this error. FuzzTLA's printer writes `LET` wherever a generated operator has a local
 definition, so any `UNCHANGED` over such an operator is affected.
+
+## Resolution
+
+everystate fixed this in `17c87100` (mattzcarey/everystate
+`17c87100a4fc616e38aa02c5c9a52cbfec080127`, "UNCHANGED of a LET, an operator call or an
+instance's tuple as in TLC", #157, 2026-12-09). Its parent `02283a4e` still fails the
+reproduction and the second, third and fifth rows, with exit 75 since `53964d7d`
+([`everystate-004`](everystate-004.md)), and `17c87100` passes them. Both were built with
+`cargo build --release --locked --bin everystate` on aarch64 Linux.
+
+Rechecked on 2026-12-09 with everystate `v0.4.7` (mattzcarey/everystate
+`bebe03c3ca59a197176f4d373771cf75bcd0307e`, the head of `main`), which `main` pins, against TLC
+`ee917f6` (tlaplus/tlaplus `ee917f66ce5cd75fe18845f5fdd9aa0dbdf41e9c`, tla2tools 2026-12-06),
+with `-workers 1 -deadlock` as the preset runs it: the reproduction and every variant row exit
+0, as TLC does, with TLC's number of distinct states. corpus96-everystate was not rerun. FuzzTLA
+`fe7dfc63`.
