@@ -27,6 +27,6 @@ classDiagram
 
 ## Decisions
 
-- [ADR 0010: Generational mutation](https://github.com/tlaplus/model-checker-hardening/blob/fe7dfc633c2dc93af15f3524c01267254a172a4e/docs/decisions/0010-mutation.md)
-- [ADR 0016: Metamorphic testing](https://github.com/tlaplus/model-checker-hardening/blob/fe7dfc633c2dc93af15f3524c01267254a172a4e/docs/decisions/0016-metamorphic-testing.md)
-- [ADR 0034: Replaying counterexamples as corpus inputs](https://github.com/tlaplus/model-checker-hardening/blob/fe7dfc633c2dc93af15f3524c01267254a172a4e/docs/decisions/0034-counterexample-replay.md)
+- [ADR 0010: Generational mutation](https://github.com/tlaplus/model-checker-hardening/blob/68911d6554b475ea71cc2794d585d4d644588e7c/docs/decisions/0010-mutation.md)
+- [ADR 0016: Metamorphic testing](https://github.com/tlaplus/model-checker-hardening/blob/68911d6554b475ea71cc2794d585d4d644588e7c/docs/decisions/0016-metamorphic-testing.md)
+- [ADR 0034: Replaying counterexamples as corpus inputs](https://github.com/tlaplus/model-checker-hardening/blob/68911d6554b475ea71cc2794d585d4d644588e7c/docs/decisions/0034-counterexample-replay.md)

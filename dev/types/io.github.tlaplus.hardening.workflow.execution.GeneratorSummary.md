@@ -1,6 +1,6 @@
 # `GeneratorSummary`
 
-`io.github.tlaplus.hardening.workflow.execution` · record · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/fe7dfc633c2dc93af15f3524c01267254a172a4e/src/main/java/io/github/tlaplus/hardening/workflow/execution/GeneratorSummary.java#L9) · module [workflow](../modules/workflow.md)
+`io.github.tlaplus.hardening.workflow.execution` · record · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/68911d6554b475ea71cc2794d585d4d644588e7c/src/main/java/io/github/tlaplus/hardening/workflow/execution/GeneratorSummary.java#L9) · module [workflow](../modules/workflow.md)
 
 Cumulative generation statistics decorated with invocation-facing replay and timing fields.
 
