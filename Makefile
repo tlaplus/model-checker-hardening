@@ -25,8 +25,9 @@ MANYAN_REV ?= 7d0b682d6bd24f41be4978c804870354f64b9996
 TLA_RS_REV ?= 9438572f8278df75427460597ca48b0e0026684c
 # The everystate revision that everystate-build builds (ADR 0033): a commit or a tag. v0.4.6.
 EVERYSTATE_REV ?= d29a5f40b0c0f05a664d0fda877342ef8fb05564
-# The tlx revision that tlx-build builds (ADR 0033): a commit or a tag. v0.2.1 development.
-TLX_REV ?= 1140ecb59284e7bcf90ef01e6cfbb383d6aa0450
+# The tlx revision that tlx-build builds (ADR 0033): a commit or a tag. v0.2.1 development,
+# the head of main on 2026-12-09.
+TLX_REV ?= ca9b3aebfb29bb6699545a559f4ea6a6bf24edc5
 
 .PHONY: compile test package verify run clean proofs community-modules tlc-build apalache-release \
 	manyan-build tla-rs-build everystate-build tlx-build warpspec-build architecture user-manual
