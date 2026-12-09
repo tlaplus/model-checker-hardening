@@ -1,10 +1,10 @@
 # `MemoryScope`
 
-`io.github.tlaplus.hardening.workflow.worker` · record · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/fba710857834a9edade03bfcbb5a37ab117d78fe/src/main/java/io/github/tlaplus/hardening/workflow/worker/MemoryScope.java#L27) · module [workflow](../modules/workflow.md)
+`io.github.tlaplus.hardening.workflow.worker` · record · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/918a990fd196a3a702e61025b45f3f3db3292c89/src/main/java/io/github/tlaplus/hardening/workflow/worker/MemoryScope.java#L27) · module [workflow](../modules/workflow.md)
 
 Bounds the memory of a native child process: the process runs in a transient systemd user scope whose `memory.max` is the limit and whose swap limit is zero (ADR 0033 §9).
 
-**Decisions:** [ADR 0033: A generic checker for TLC- and Apalache-compatible tools](https://github.com/tlaplus/model-checker-hardening/blob/fba710857834a9edade03bfcbb5a37ab117d78fe/docs/decisions/0033-generic-checker.md)
+**Decisions:** [ADR 0033: A generic checker for TLC- and Apalache-compatible tools](https://github.com/tlaplus/model-checker-hardening/blob/918a990fd196a3a702e61025b45f3f3db3292c89/docs/decisions/0033-generic-checker.md)
 
 ```mermaid
 classDiagram

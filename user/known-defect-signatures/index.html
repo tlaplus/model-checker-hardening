@@ -2420,7 +2420,14 @@ cannot be anchored to <code>Init</code> or <code>Prop</code>. <code>tlx-003</cod
 on whether its innermost operator fails at run time, and <code>tlx-006</code> on a consequent of <code>FALSE ~&gt;</code>
 that fails at run time. The TLC finding of the same campaign,
 <a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/TLC/tlc-026.md"><code>tlc-026</code></a>, is an exit status that depends on TLC's diagnostic
-replay, which no structural signature expresses.</p>
+replay, which no structural signature expresses. tlx <code>ca9b3ae</code> fixes <code>tlx-001</code>, <code>tlx-002</code>,
+<code>tlx-003</code>, <code>tlx-005</code> and <code>tlx-006</code>, and <code>tlx-004</code> for folds outside function constructors.</p>
+<p><a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/tlx/tlx-007.md"><code>tlx-007</code></a> to <a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/tlx/tlx-010.md"><code>tlx-010</code></a>, found
+in corpus101-tlx, have no signature either. <code>tlx-007</code> needs a function constructor applied
+outside its domain under <code>ENABLED</code>, which depends on run-time values; <code>tlx-008</code>, a primed
+<code>ENABLED</code> formula, occurred once and is fixed in tlx <code>ca9b3ae</code>; <code>tlx-009</code> depends on whether
+tlx's interpreter evaluates the <code>IsFiniteSet</code>; <code>tlx-010</code> is a memory limit reached by values that
+grow at run time.</p>
 <h2 id="background">Background<a class="headerlink" href="#background" title="Permanent link">&para;</a></h2>
 <p><a href="https://github.com/tlaplus/model-checker-hardening/blob/main/docs/decisions/0006-known-defect-signatures.md">ADR 0006</a> records the design and its
 rationale.</p>
