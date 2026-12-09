@@ -87,7 +87,13 @@
 #   does. warpspec-005 is an order between a violation and an evaluation error in one search
 #   level, which no structural signature expresses.
 # - warpspec-006: SubSeq outside the domain of a sequence known only at run time, in an
-#   invariant; any SubSeq of a variable can reach it.
+#   invariant; any SubSeq of a variable can reach it. WarpSpec e9becb8b fixes warpspec-001 to
+#   warpspec-006.
+# - warpspec-007 and warpspec-008: defects of WarpSpec found by rerunning corpus98-warpspec with
+#   e9becb8b. warpspec-007 is the phase in which a labeled []P or []~<>P PROPERTY is checked,
+#   which matters only when the search meets another failure, as for warpspec-005.
+#   warpspec-008 needs an IF whose branches fold to the same constant temporal formula and
+#   whose condition fails at run time.
 # - tlx-001 to tlx-006: defects of tlx 0.2.1 (build 1140ecb59284) on inputs that SANY and TLC
 #   accept, so a corpus that does not run tlx must keep them. tlx-001, TRUE or FALSE as the
 #   subscript of WF_, SF_ or [A]_, is a shape that no signature has been measured for yet.

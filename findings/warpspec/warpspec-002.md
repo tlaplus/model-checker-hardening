@@ -1,5 +1,5 @@
 ---
-state: open
+state: closed
 labels: [warpspec]
 ---
 
@@ -36,6 +36,9 @@ WarpSpec `3ba4f18` (praveenperera/warpspec `3ba4f184237c3b3e96182acbe61adf54e111
 sets that `Next` lengthens with `\o` or `Append`: such a variable keeps the domain of `Init`,
 and the successor still overflows. corpus99-warpspec-gpu, which ran `6ba9097` on the GPU,
 found the defect again (see [At `3ba4f18`](#at-3ba4f18)).
+
+Fixed in WarpSpec by `d97b3df5`; WarpSpec `e9becb8b` gives TLC's exit status on the
+reproduction and on every row of both tables.
 
 ## Reproduction
 
@@ -146,3 +149,34 @@ are refused with exit 1; one, `06ab5186`, is an evaluation error that TLC does n
 ([`warpspec-003`](warpspec-003.md)); and
 one, `1719fcca`, still overflows, a tuple of sets lengthened by `\o` on which TLC reports a
 counterexample.
+
+## Resolution
+
+WarpSpec fixed this in `d97b3df5` (praveenperera/warpspec
+`d97b3df50a491672fc6ebb83e9bf4a474efc5f17`, "Add the tier-0 interpreter and drop rustc from
+auto", #128, 2026-12-07). From it on, the default CPU backend, `--cpu-backend auto`, checks a
+cold model with an interpreter that has no state encoding to outgrow. The parent `3406db33`
+still exits 75 on the first three rows of [At `3ba4f18`](#at-3ba4f18), and `d97b3df5` gives
+TLC's exit status on every row. Both were built with `cargo build --release --locked -p
+warpspec` on aarch64 Linux. Since v0.3.0, a value that outgrows the encoding past every
+widening stops the check with exit 1, WarpSpec's refusal status, as
+[Expected behavior](#expected-behavior) asks.
+
+Rechecked on 2026-12-09 with WarpSpec `e9becb8b` (praveenperera/warpspec
+`e9becb8b3eddc1b08e9b7204644ec5216f7d6720`, the head of `master` after v0.3.2), which `main`
+pins, against TLC `ee917f6` (tlaplus/tlaplus `ee917f66ce5cd75fe18845f5fdd9aa0dbdf41e9c`,
+tla2tools 2026-12-06): the reproduction and every row of both tables give TLC's exit status
+and number of distinct states, with the CPU preset and with `--cpu-backend jit`, the compiled
+pipeline. Of the 521 corpus98-warpspec entries of this finding, rerun with the CPU preset,
+none stops with an encoding overflow:
+
+- 282 give TLC's exit status: 207 pass with TLC's number of distinct states, and 75 report a
+  counterexample;
+- 238 are refused with exit 1 while generating the model, 222 of them passed by TLC. In 231,
+  the interpreter declines a `PROPERTY` whose temporal formula folds to `TRUE` ("which TLC may
+  refuse as a tautology"), and the generator then refuses the model, in 209 of them because a
+  variable has no `TypeOK` type and `Init` does not enumerate it;
+- 1, `203058c9`, differs in which property WarpSpec checks during the search, which is
+  [`warpspec-007`](warpspec-007.md).
+
+corpus99-warpspec-gpu was not rerun. FuzzTLA `918a990f`.

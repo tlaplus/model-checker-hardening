@@ -184,11 +184,13 @@ Findings cite the tool's revision, together with the FuzzTLA, TLC and Apalache v
 
 ## 5. WarpSpec CPU and NVIDIA GPU
 
-`make warpspec-build` builds both `warpspec` and `tla-gpu-gen` from the pinned
-`WARPSPEC_REV`. The bundle lives in `target/checkers/warpspec-<rev12>/`; its `VERSION`
-records the full commit. Both presets install the two executables and `VERSION` into
-the corpus, so running it needs no source checkout. A Rust toolchain and a C compiler
-must still be available at runtime: WarpSpec compiles a runner for each model.
+`make warpspec-build` builds `warpspec` from the pinned `WARPSPEC_REV`; since v0.3.0 the
+generator, formerly `tla-gpu-gen`, is built into it. The bundle lives in
+`target/checkers/warpspec-<rev12>/`; its `VERSION` records the full commit. Both presets
+install the executable and `VERSION` into the corpus, so running it needs no source
+checkout. The CPU preset needs no Rust toolchain at run time: with the default
+`--cpu-backend auto`, WarpSpec's interpreter answers cold checks, which every corpus entry
+is, and hands a model it cannot check as TLC does to its Cranelift JIT.
 
 ```sh
 make warpspec-build
@@ -213,29 +215,25 @@ subject to the shared budget. With the default `parallelism = "processes"`, work
 instead counts concurrent processes, each reserves one CPU, and `{workers}` is 1.
 The configured workers must not exceed `--max-cpus` in either mode.
 
-WarpSpec compiles a runner for each model in its cache, and holds the cache's
-`build.lock` for the whole `cargo build`. With one cache, concurrent invocations would
-build one at a time. Corpus97 ran 16 invocations, each waiting about 20 of its 21.6 s for
-the lock. Both presets therefore pass `--cache-dir {cache}`, which gives every concurrent
-invocation its own persistent cache (see [Cache directories](#cache-directories)). The
-first invocation in each slot builds the shared dependencies, which takes about 30 s and
-184 MB. Later models in that slot reuse them and build in about 1–2 s. WarpSpec also
-keeps every runner it builds, about 3 MB each, and FuzzTLA does not prune them, so a long
-run's cache grows with the number of compiled inputs. Delete the slot directories between
-campaigns to reclaim the space. The timeout includes compilation. Rust compilation can itself use additional compiler threads;
-the reservation describes the configured search threads. To bound Cargo build
-parallelism too, set `CARGO_BUILD_JOBS` in the environment. Where no systemd user
-manager runs, set `max_heap_mb = 0`, as described above.
+Both presets pass `--cache-dir {cache}`, which gives every concurrent invocation its own
+persistent cache (see [Cache directories](#cache-directories)). WarpSpec keeps compiled
+code there and holds the cache's `build.lock` while it builds a GPU or rustc runner, so with
+one cache concurrent builds would run one at a time; corpus97, with WarpSpec `6ba9097`,
+which built a runner for every model, spent about 20 of each invocation's 21.6 s waiting for
+the lock. Since v0.3.0 a check trims its cache to 128 MiB when it finishes
+(`WARPSPEC_CACHE_MAX`), so the slot directories stay bounded. The timeout includes
+generation and compilation. Where no systemd user manager runs, set `max_heap_mb = 0`, as
+described above.
 
 For NVIDIA, use `generic/warpspec-gpu.toml`. It builds the runner and the kernels in a
 prepare phase, `check --build-only`, and keeps the GPU to one run at a time with
 `run_workers = 1` (see [Prepare and run phases](#prepare-and-run-phases)). Set
 `[workflow.generic] workers` to the number of builds to run at once, such as the CPUs
 left after TLC.
-Install a compatible NVIDIA driver and CUDA toolchain, and install cuda-oxide using
-`cargo xtask build install-oxide` from the pinned WarpSpec checkout. Follow the
-[pinned upstream GPU instructions](https://github.com/praveenperera/warpspec/blob/6ba9097e5be6f13ccf717d711c2acc7022a17bef/docs/architecture.md).
-The first GPU model also builds PTX. The host-memory limit covers the invocation's
+Install a compatible NVIDIA driver. WarpSpec emits PTX directly; for a model that direct
+PTX declines, it needs NVRTC, which `check --install-nvrtc` downloads into the cache. Follow
+the [pinned upstream instructions](https://github.com/praveenperera/warpspec/blob/e9becb8b3eddc1b08e9b7204644ec5216f7d6720/docs/cli.md).
+The GPU preset has not been run with `e9becb8b`. The host-memory limit covers the invocation's
 processes, including compilation; it does not limit device memory. WarpSpec's table
 and frontier options control device allocations.
 

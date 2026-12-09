@@ -1,5 +1,5 @@
 ---
-state: open
+state: closed
 labels: [warpspec]
 ---
 
@@ -25,6 +25,9 @@ including `warpspec tlc`, the TLC-compatible command line of `3ba4f18`. `6ba9097
 report the error as "Encoding overflow". The reference is TLC `5073dc5` (tlaplus/tlaplus
 `5073dc59fc5b1e90558b178f034f910a0d1aab2d`, tla2tools 2026-12-03) on OpenJDK 25.0.5.1. Apalache
 (`0.63.0`, `67b8ec69`) is not involved. FuzzTLA `d6ce11e4`.
+
+Fixed in WarpSpec by `92bd27d2`; WarpSpec `e9becb8b` gives TLC's exit status on the
+reproduction and every variant row.
 
 ## Reproduction
 
@@ -102,3 +105,22 @@ domain. On `6ba9097` the error looks like the encoding overflow of
 [`warpspec-002`](warpspec-002.md). The pattern is rare in generated specifications. In
 hand-written ones it arises where a record or tuple carries a function that is applied only
 on some paths, such as a handler table whose unused entries are partial.
+
+## Resolution
+
+WarpSpec fixed this in `92bd27d2` (praveenperera/warpspec
+`92bd27d20821c634aaf7c59dd7803ddc0b2eb4a2`, "Stop on encoding limits and fix FuzzTLA bugs",
+#176, 2026-12-07). The parent `47d755e9` still exits 75 on the reproduction and on the
+`DOMAIN` row, and refuses the second and third rows with exit 1; `92bd27d2` gives TLC's exit
+status on every row. Both were built with `cargo build --release --locked -p warpspec` on
+aarch64 Linux and run with the CPU preset (`check --cpu`, `--cpu-backend auto`).
+
+Rechecked on 2026-12-09 with WarpSpec `e9becb8b` (praveenperera/warpspec
+`e9becb8b3eddc1b08e9b7204644ec5216f7d6720`, the head of `master` after v0.3.2), which `main`
+pins, against TLC `ee917f6` (tlaplus/tlaplus `ee917f66ce5cd75fe18845f5fdd9aa0dbdf41e9c`,
+tla2tools 2026-12-06), with the CPU preset and with `--cpu-backend jit`: the reproduction and
+every variant row give TLC's exit status, and the rows that pass reach TLC's number of
+distinct states. The interpreter declines every row whose constructor body fails ("an error in
+`[x \in S |-> e]`'s `e`, which TLC evaluates only where it is used"), and the Cranelift JIT
+answers each as TLC does. corpus99-warpspec-gpu, which holds `06ab5186`, was not rerun.
+FuzzTLA `918a990f`.

@@ -1,5 +1,5 @@
 ---
-state: open
+state: closed
 labels: [warpspec]
 ---
 
@@ -25,6 +25,9 @@ refuse most variants with exit 1. Found while rechecking the last variant of
 [`warpspec-001`](warpspec-001.md). The reference is TLC `5073dc5` (tlaplus/tlaplus
 `5073dc59fc5b1e90558b178f034f910a0d1aab2d`, tla2tools 2026-12-03) on OpenJDK 25.0.5.1.
 Apalache (`0.63.0`, `67b8ec69`) is not involved. FuzzTLA `d6ce11e4`.
+
+Fixed in WarpSpec by `d97b3df5`; WarpSpec `e9becb8b` gives TLC's exit status on the
+reproduction and every variant row.
 
 ## Reproduction
 
@@ -107,3 +110,23 @@ which both tools stopped on `SubSeq` fail in `Init`, where `3ba4f18` gives TLC's
 who scripts on exit statuses gets 76 for an error in an initial
 state. A user who reads the message is sent to widen the encoding, which cannot help, instead
 of to the `SubSeq` call.
+
+## Resolution
+
+WarpSpec fixed this in `d97b3df5` (praveenperera/warpspec
+`d97b3df50a491672fc6ebb83e9bf4a474efc5f17`, "Add the tier-0 interpreter and drop rustc from
+auto", #128, 2026-12-07). Its parent `3406db33` still exits 76 with "Encoding overflow" on the
+reproduction and the first three rows, and `d97b3df5` exits 75 on them. Both were built with
+`cargo build --release --locked -p warpspec` on aarch64 Linux and run with the CPU preset
+(`check --cpu`).
+
+Rechecked on 2026-12-09 with WarpSpec `e9becb8b` (praveenperera/warpspec
+`e9becb8b3eddc1b08e9b7204644ec5216f7d6720`, the head of `master` after v0.3.2), which `main`
+pins, against TLC `ee917f6` (tlaplus/tlaplus `ee917f66ce5cd75fe18845f5fdd9aa0dbdf41e9c`,
+tla2tools 2026-12-06), with the CPU preset and with `--cpu-backend jit`: the reproduction and
+every variant row give TLC's exit status. WarpSpec reports "Evaluating invariant Inv failed"
+with the hint that TLC reports the error too, and no longer mentions the encoding. On a
+successor, its interpreter answers and adds TLC's `SubSeq` message as a note; on an initial
+state, the interpreter declines and the Cranelift JIT reports the error without it. The `x' = SubSeq(x, 1, 2)` row now exits 255, as TLC does. The
+one corpus98-warpspec entry of `SubSeq` outside the domain exits 75 as TLC does. FuzzTLA
+`918a990f`.
