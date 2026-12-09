@@ -94,7 +94,14 @@
 #   tlx-002, ENABLED in the initial predicate, cannot be anchored to Init. tlx-003 and tlx-004
 #   depend on where a fold occurs and on whether its innermost operator fails at run time.
 #   tlx-005 cannot be anchored to Prop, as constant-property-tlc-rejects. tlx-006 needs a
-#   constant FALSE left of ~> and a consequent that fails at run time.
+#   constant FALSE left of ~> and a consequent that fails at run time. tlx ca9b3ae fixes
+#   tlx-001, tlx-002, tlx-003, tlx-005 and tlx-006, and tlx-004 for folds outside function
+#   constructors.
+# - tlx-007 to tlx-010: defects of tlx 0.2.1 (build 1140ecb59284) found in corpus101-tlx.
+#   tlx-007 needs a function constructor applied outside its domain at run time under ENABLED.
+#   tlx-008, a primed ENABLED formula, occurred in one entry; tlx ca9b3ae fixes it. tlx-009
+#   depends on whether tlx's interpreter evaluates the IsFiniteSet. tlx-010 is a resource limit
+#   reached by values that grow at run time.
 # - tlc-026: the exit status depends on what TLC's diagnostic replay meets after an evaluation
 #   error in a property on an initial state, which no structural signature expresses.
 # - lazy-function-constructor: TLC and everystate defer different subexpressions; any function
