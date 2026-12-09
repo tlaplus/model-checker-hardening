@@ -2409,7 +2409,14 @@ a comparison of <code>Nat</code>, <code>Int</code> or <code>Seq(S)</code> with a
 constructor whose body fails at run time, and the second is an order between a violation and an
 evaluation error within one search level.
 <a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/warpspec/warpspec-006.md"><code>warpspec-006</code></a>, <code>SubSeq</code> outside the domain of a
-sequence known only at run time, has none either: any <code>SubSeq</code> of a variable can reach it.</p>
+sequence known only at run time, has none either: any <code>SubSeq</code> of a variable can reach it.
+WarpSpec <code>e9becb8b</code> fixes <code>warpspec-001</code> to <code>warpspec-006</code>.</p>
+<p><a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/warpspec/warpspec-007.md"><code>warpspec-007</code></a> and
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/warpspec/warpspec-008.md"><code>warpspec-008</code></a>, found by rerunning corpus98-warpspec
+with <code>e9becb8b</code>, have no signature. <code>warpspec-007</code>, the phase in which a labeled <code>[]P</code> or
+<code>[]~&lt;&gt;P</code> property is checked, changes the outcome only when the search meets another failure.
+<code>warpspec-008</code> needs an <code>IF</code> whose branches fold to the same constant temporal formula and
+whose condition fails at run time.</p>
 <h3 id="76-tlx">7.6. tlx<a class="headerlink" href="#76-tlx" title="Permanent link">&para;</a></h3>
 <p><a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/tlx/tlx-001.md"><code>tlx-001</code></a> to <a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/tlx/tlx-006.md"><code>tlx-006</code></a>, found
 with tlx 0.2.1 (build <code>1140ecb59284</code>) in corpus100-tlx, have no signature, and no tlx database
