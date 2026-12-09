@@ -14,5 +14,5 @@
 [generic]
 name = "tlx"
 compatibility = "tlc"
-executable = "../target/checkers/tlx-1140ecb59284"
+executable = "../target/checkers/tlx-ca9b3aebfb29"
 arguments = ["check", "-tlc", "-workers", "1", "-deadlock", "-config", "{config}", "{module}"]

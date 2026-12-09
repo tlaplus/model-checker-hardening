@@ -594,7 +594,15 @@ cannot be anchored to `Init` or `Prop`. `tlx-003` and `tlx-004` depend on where 
 on whether its innermost operator fails at run time, and `tlx-006` on a consequent of `FALSE ~>`
 that fails at run time. The TLC finding of the same campaign,
 [`tlc-026`](../../findings/TLC/tlc-026.md), is an exit status that depends on TLC's diagnostic
-replay, which no structural signature expresses.
+replay, which no structural signature expresses. tlx `ca9b3ae` fixes `tlx-001`, `tlx-002`,
+`tlx-003`, `tlx-005` and `tlx-006`, and `tlx-004` for folds outside function constructors.
+
+[`tlx-007`](../../findings/tlx/tlx-007.md) to [`tlx-010`](../../findings/tlx/tlx-010.md), found
+in corpus101-tlx, have no signature either. `tlx-007` needs a function constructor applied
+outside its domain under `ENABLED`, which depends on run-time values; `tlx-008`, a primed
+`ENABLED` formula, occurred once and is fixed in tlx `ca9b3ae`; `tlx-009` depends on whether
+tlx's interpreter evaluates the `IsFiniteSet`; `tlx-010` is a memory limit reached by values that
+grow at run time.
 
 ## Background
 
