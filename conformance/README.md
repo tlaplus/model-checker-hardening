@@ -1658,6 +1658,9 @@ passes and everystate fails on an undefined subexpression, and 37 where TLC fail
 everystate passes, were not reduced. Defects of everystate are in
 [`findings/everystate`](../findings/everystate/).
 
+everystate `v0.4.7` gives TLC's result on the `0^0` and infinite-set rows; the
+deferred-subexpression rows remain.
+
 ## WarpSpec
 
 [WarpSpec](https://github.com/praveenperera/warpspec) runs as the generic checker

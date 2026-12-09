@@ -54,6 +54,10 @@ Each row is an invariant in a module with `VARIABLE x`, `Init == x = 0`,
 | `{Int, {0}} # {}` | error | error |
 | `(CHOOSE s \in {Nat, {}} : FALSE) = {}` | error | error |
 
+everystate `v0.4.7` (mattzcarey/everystate `bebe03c3ca59`) gives TLC's result on every row, exit
+0 or 75, since `443794a0`, "Give TLC's result where values of several kinds meet". Rechecked on
+2026-12-09 against TLC `ee917f6`.
+
 ## WarpSpec
 
 WarpSpec evaluates these comparisons and gives a verdict where TLC stops with exit 75; this is

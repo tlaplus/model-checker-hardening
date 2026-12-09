@@ -15,6 +15,11 @@ Observed with everystate `v0.4.6` (mattzcarey/everystate
 `faafd17` (tlaplus/tlaplus `faafd1753ce53f89ea378419a697cfd2c905f3b7`). Apalache (`0.63.0`,
 `67b8ec69`) did not run. FuzzTLA `26cae06e`.
 
+everystate `v0.4.7` (mattzcarey/everystate `bebe03c3ca59`) follows TLC: since `55a0321a`, "0^0
+is TLC's error", it reports `0^0 is undefined.` and exits 75 on the MWE and on `Inv == 0^0 # 1`.
+Rechecked on 2026-12-09 against TLC `ee917f6`; the difference stays recorded for
+corpus96-everystate.
+
 ## Representative MWE
 
 ```tla

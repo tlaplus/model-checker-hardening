@@ -1,5 +1,5 @@
 ---
-state: open
+state: closed
 labels: [everystate]
 ---
 
@@ -24,6 +24,9 @@ revision. It reproduces on mattzcarey/everystate `d3cbb45b5521b27b9863282bbaeccc
 (the head of `main` on 2026-12-03). The reference is TLC `faafd17` (tlaplus/tlaplus
 `faafd1753ce53f89ea378419a697cfd2c905f3b7`, tla2tools 2026-12-01) on OpenJDK 25.0.5.1.
 Apalache (`0.63.0`, `67b8ec69`) is not involved. FuzzTLA `26cae06e`.
+
+Fixed in everystate by `0b530b44`, released in `v0.4.7`, which gives TLC's exit status on the
+reproduction and every variant row.
 
 ## Reproduction
 
@@ -94,3 +97,18 @@ In corpus96-everystate, a 500,000-entry pbt campaign, TLC passed three entries o
 everystate reported this error: `8b7b2f58` (`<>~<>(<<CASE var0 -> FALSE>>_var0)`),
 `d8b069bb` (`<>~<>(<<CASE FALSE -> var0>>_FALSE)`) and `c81b3b6e`, a large `~[]<>(<<A>>_v)`
 whose subscript is a constant variant.
+
+## Resolution
+
+everystate fixed this in `0b530b44` (mattzcarey/everystate
+`0b530b4410ab0d5b9f587bea13504638f873618f`, "<<A>>_v in a temporal formula: the subscript
+first, as TLC", #158, 2026-12-09). Its parent `17c87100` still exits 255 on the first four
+rows, and `0b530b44` gives TLC's exit status on them. Both were built with `cargo build
+--release --locked --bin everystate` on aarch64 Linux.
+
+Rechecked on 2026-12-09 with everystate `v0.4.7` (mattzcarey/everystate
+`bebe03c3ca59a197176f4d373771cf75bcd0307e`, the head of `main`), which `main` pins, against TLC
+`ee917f6` (tlaplus/tlaplus `ee917f66ce5cd75fe18845f5fdd9aa0dbdf41e9c`, tla2tools 2026-12-06),
+with `-workers 1 -deadlock` as the preset runs it: the reproduction and every variant row give
+TLC's exit status; on the `[]<>` row, everystate reports the liveness violation with exit 13, as
+TLC does. corpus96-everystate was not rerun. FuzzTLA `fe7dfc63`.

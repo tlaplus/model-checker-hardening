@@ -14,5 +14,5 @@
 [generic]
 name = "everystate"
 compatibility = "tlc"
-executable = "../target/checkers/everystate-d29a5f40b0c0"
+executable = "../target/checkers/everystate-bebe03c3ca59"
 arguments = ["-workers", "1", "-deadlock", "-config", "{config}", "{module}"]

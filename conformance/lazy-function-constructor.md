@@ -60,6 +60,10 @@ TLC passes and everystate reports `the identifier var0 is either undefined`; it 
 `Inv == ENABLED (DOMAIN ((<<[i \in {1} |-> x]>>[1])') = {1})` with `Next == x' = x`, on which
 TLC exits 0 and everystate 76.
 
+Rechecked on 2026-12-09 with everystate `v0.4.7` (mattzcarey/everystate `bebe03c3ca59`) against
+TLC `ee917f6`: every row and the `ENABLED` reduction give the same results, except that
+everystate now exits 75 where it fails, as TLC does for an evaluation error.
+
 ## WarpSpec
 
 WarpSpec evaluates such a constructor's body where TLC does not, and fails where TLC passes;
