@@ -582,6 +582,14 @@ constructor whose body fails at run time, and the second is an order between a v
 evaluation error within one search level.
 [`warpspec-006`](../../findings/warpspec/warpspec-006.md), `SubSeq` outside the domain of a
 sequence known only at run time, has none either: any `SubSeq` of a variable can reach it.
+WarpSpec `e9becb8b` fixes `warpspec-001` to `warpspec-006`.
+
+[`warpspec-007`](../../findings/warpspec/warpspec-007.md) and
+[`warpspec-008`](../../findings/warpspec/warpspec-008.md), found by rerunning corpus98-warpspec
+with `e9becb8b`, have no signature. `warpspec-007`, the phase in which a labeled `[]P` or
+`[]~<>P` property is checked, changes the outcome only when the search meets another failure.
+`warpspec-008` needs an `IF` whose branches fold to the same constant temporal formula and
+whose condition fails at run time.
 
 ### 7.6. tlx
 

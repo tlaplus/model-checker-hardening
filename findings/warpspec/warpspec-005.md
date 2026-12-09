@@ -1,5 +1,5 @@
 ---
-state: open
+state: closed
 labels: [warpspec]
 ---
 
@@ -31,6 +31,9 @@ corpus99-warpspec-gpu (GPU), and reproduced on the CPU with `0fe8c52`
 The reference is TLC `5073dc5` (tlaplus/tlaplus `5073dc59fc5b1e90558b178f034f910a0d1aab2d`,
 tla2tools 2026-12-03) with `-workers 1` on OpenJDK 25.0.5.1. Apalache (`0.63.0`, `67b8ec69`) is
 not involved. FuzzTLA `d6ce11e4`.
+
+Fixed in WarpSpec by `d49e2a1c` and `1627c6e3`; WarpSpec `e9becb8b` gives TLC's exit status on
+the reproduction and every variant row.
 
 ## Reproduction
 
@@ -112,3 +115,29 @@ successor of the same state. `3ba4f18` matches TLC on these 61. corpus98-warpspe
 of both kinds. The verdict is not wrong, since the specification has the violation, but the
 error TLC reports is not reported, and tools that compare exit statuses, as FuzzTLA does,
 count a disagreement.
+
+## Resolution
+
+WarpSpec fixed this in two commits, each built with `cargo build --release --locked -p
+warpspec` on aarch64 Linux and run with the CPU preset (`check --cpu`):
+
+1. `d49e2a1c` (praveenperera/warpspec `d49e2a1cda22314d3b63d63c395d849308d44df8`, "Speed up
+   JIT liveness, fix print order and --continue init checks", #143, 2026-12-05) orders the
+   checks of initial states as TLC does: it exits 75 on the reproduction and on the first two
+   rows, where its parent `4e77151c` exits 12.
+2. `1627c6e3` (`1627c6e39dd0665fe72ebc3ad34988574321191c`, "Split specs and run more models as
+   TLC does", #139, 2026-12-06) does so for successors: it exits 76 on the third row and 12 on
+   the fifth, where its parent `2fdae250` exits 12 and 75.
+
+Rechecked on 2026-12-09 with WarpSpec `e9becb8b` (praveenperera/warpspec
+`e9becb8b3eddc1b08e9b7204644ec5216f7d6720`, the head of `master` after v0.3.2), which `main`
+pins, against TLC `ee917f6` (tlaplus/tlaplus `ee917f66ce5cd75fe18845f5fdd9aa0dbdf41e9c`,
+tla2tools 2026-12-06), with the CPU preset and with `--cpu-backend jit`: the reproduction and
+every variant row give TLC's exit status and the state TLC reports. With `x = 3` in place of
+`x = 1` in `Inv`, both tools still report the violation at `x = 1`.
+
+Of the 61 corpus98-warpspec entries of this finding, 54 give TLC's exit status; one,
+`5220106a`, is refused with exit 1. The other six involve a temporal `PROPERTY`, not an
+invariant, and are other defects: five, such as `4d6261fa`, label a `[]P` that TLC therefore
+checks after the search, which is [`warpspec-007`](warpspec-007.md), and `4c70017f` is
+[`warpspec-008`](warpspec-008.md). corpus99-warpspec-gpu was not rerun. FuzzTLA `918a990f`.

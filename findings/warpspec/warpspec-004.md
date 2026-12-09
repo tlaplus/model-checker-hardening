@@ -1,5 +1,5 @@
 ---
-state: open
+state: closed
 labels: [warpspec]
 ---
 
@@ -25,6 +25,9 @@ corpus99-warpspec-gpu (GPU), and reproduced on the CPU with `0fe8c52`
 including `warpspec tlc`, the TLC-compatible command line of `3ba4f18`. The reference is TLC
 `5073dc5` (tlaplus/tlaplus `5073dc59fc5b1e90558b178f034f910a0d1aab2d`, tla2tools 2026-12-03) on
 OpenJDK 25.0.5.1. Apalache (`0.63.0`, `67b8ec69`) is not involved. FuzzTLA `d6ce11e4`.
+
+Fixed in WarpSpec by `5a1ff358` and `92bd27d2`; WarpSpec `e9becb8b` gives TLC's exit status
+on the reproduction and every variant row.
 
 ## Reproduction
 
@@ -100,3 +103,28 @@ WarpSpec `6ba9097` passed 6, such as `48026b53`, and reported a counterexample o
 rejected with exit 151. corpus98-warpspec had 2 more, such as `a884cbe1`. A user who relies on
 WarpSpec's TLC compatibility gets a verdict for a specification that TLC cannot check. The
 pattern is rare outside generated specifications, since a set holding `Nat` is unusual.
+
+## Resolution
+
+WarpSpec fixed this in three steps, each built with `cargo build --release --locked -p
+warpspec` on aarch64 Linux and run with the CPU preset (`check --cpu`):
+
+1. `fec763b5` (praveenperera/warpspec `fec763b5d16ecc0a937b7dcb37fbbba0071d5988`, "Follow TLC
+   on membership errors and lazy apply", #145, 2026-12-06) stops giving a verdict: it refuses
+   the reproduction and the second row with exit 1 and exits 75 on the fourth, where its
+   parent `1d709601` exits 0, 151 and 0.
+2. `5a1ff358` (`5a1ff3584a0fb60fcc8eaeb3abc3adca5daf7235`, "Reject specs TLC rejects and take
+   cfg operator symbols", #135, 2026-12-06), the next commit, exits 75 on the reproduction and
+   the second row, as TLC does.
+3. `92bd27d2` (`92bd27d20821c634aaf7c59dd7803ddc0b2eb4a2`, "Stop on encoding limits and fix
+   FuzzTLA bugs", #176, 2026-12-07) exits 75 on the third and sixth rows, which its parent
+   `47d755e9` refuses with exit 1.
+
+Rechecked on 2026-12-09 with WarpSpec `e9becb8b` (praveenperera/warpspec
+`e9becb8b3eddc1b08e9b7204644ec5216f7d6720`, the head of `master` after v0.3.2), which `main`
+pins, against TLC `ee917f6` (tlaplus/tlaplus `ee917f66ce5cd75fe18845f5fdd9aa0dbdf41e9c`,
+tla2tools 2026-12-06), with the CPU preset and with `--cpu-backend jit`: the reproduction and
+every variant row exit 75, as TLC does. WarpSpec names the comparison it cannot make, such as
+"cannot compare C(Sym(Nat)) and C(Set([])), which TLC stops on". Both corpus98-warpspec
+entries of this finding, such as `a884cbe1`, exit 75 as TLC does. corpus99-warpspec-gpu was
+not rerun. FuzzTLA `918a990f`.

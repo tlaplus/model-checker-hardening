@@ -135,3 +135,12 @@ the reproduction and the `Inv` rows exit 75, as TLC does. The `Init` row, checke
 that `6ba9097` passed or reported a violation on. The last variant row, `SubSeq` of a variable
 in an invariant, is the run-time evaluator, not this defect. It still exits 76, with "Encoding
 overflow evaluating invariant Inv", where TLC exits 75; that is [`warpspec-006`](warpspec-006.md). FuzzTLA `d6ce11e4`.
+
+Rechecked on 2026-12-09 with WarpSpec `e9becb8b` (praveenperera/warpspec
+`e9becb8b3eddc1b08e9b7204644ec5216f7d6720`, the head of `master` after v0.3.2), which `main`
+pins, against TLC `ee917f6` (tlaplus/tlaplus `ee917f66ce5cd75fe18845f5fdd9aa0dbdf41e9c`,
+tla2tools 2026-12-06), with the CPU preset (`--cpu-backend auto`) and with
+`--cpu-backend jit`: the reproduction and every variant row give TLC's exit status. The `Next`
+row now exits 255, as TLC does, and the last row 75, since `warpspec-006` is fixed. All 7
+corpus98-warpspec aggregator entries of this finding give TLC's exit status. FuzzTLA
+`918a990f`.
