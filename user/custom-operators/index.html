@@ -811,6 +811,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../bags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bags overrides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../metamorphic-testing/" class="md-nav__link">
         
   
@@ -1397,8 +1425,8 @@
 <p>FuzzTLA can generate calls to operators from your own TLA<sup>+</sup> modules,
 alongside the standard operators. A library campaign therefore tests both checkers
 on the operators that your specifications use. The
-<a href="../community-modules/">Community Modules</a> and <a href="../recursive-operators/">recursive-operator</a>
-campaigns are prepared libraries of this kind.</p>
+<a href="../community-modules/">Community Modules</a>, <a href="../recursive-operators/">recursive-operator</a>
+and <a href="../bags/">Bags</a> campaigns are prepared libraries of this kind.</p>
 <h2 id="adding-a-module">Adding a module<a class="headerlink" href="#adding-a-module" title="Permanent link">&para;</a></h2>
 <p>Put the module in the corpus, for example in <code>my-corpus/tla/MyOperators.tla</code>:</p>
 <div class="highlight"><pre><span></span><code>---- MODULE MyOperators ----
@@ -1472,8 +1500,8 @@ TLC side may be recursive.</p>
 <div class="highlight"><pre><span></span><code>fuzztla<span class="w"> </span>init<span class="w"> </span>--corpus<span class="w"> </span>my-corpus<span class="w"> </span>--library<span class="w"> </span>libraries/community-modules.toml
 </code></pre></div>
 <p><code>init --library</code> copies the classpath into <code>my-corpus/tla/</code> and writes both keys into
-<code>config.toml</code>. The repository ships <code>libraries/community-modules.toml</code> and
-<code>libraries/recursion.toml</code>.</p>
+<code>config.toml</code>. The repository ships <code>libraries/community-modules.toml</code>,
+<code>libraries/recursion.toml</code> and <code>libraries/bags.toml</code> (<a href="../bags/">The Bags overrides</a>).</p>
 <h2 id="the-library-is-fixed-per-corpus">The library is fixed per corpus<a class="headerlink" href="#the-library-is-fixed-per-corpus" title="Permanent link">&para;</a></h2>
 <p><code>init</code> copies the library's classpath into <code>&lt;corpus&gt;/tla/</code>, and the Apalache JAR that
 types it into <code>&lt;corpus&gt;/tools/</code>. Every run, and <code>print --corpus</code>, uses these copies,

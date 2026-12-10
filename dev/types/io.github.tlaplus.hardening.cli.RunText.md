@@ -1,6 +1,6 @@
 # `RunText`
 
-`io.github.tlaplus.hardening.cli` · record · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/ae70e39bfce8348a6fa41c8b322e97de4914c14c/src/main/java/io/github/tlaplus/hardening/cli/RunText.java#L13) · module [cli](../modules/cli.md)
+`io.github.tlaplus.hardening.cli` · record · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/b73e129320d802b2f972b4f47c875fd9287cf9fb/src/main/java/io/github/tlaplus/hardening/cli/RunText.java#L13) · module [cli](../modules/cli.md)
 
 Shared field formatting; attributed text keeps terminal escapes out of width arithmetic.
 

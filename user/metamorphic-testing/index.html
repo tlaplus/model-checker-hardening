@@ -13,7 +13,7 @@
         <link rel="canonical" href="https://tlaplus.github.io/model-checker-hardening/user/metamorphic-testing/">
       
       
-        <link rel="prev" href="../recursive-operators/">
+        <link rel="prev" href="../bags/">
       
       
         <link rel="next" href="../graph-based-testing/">
@@ -689,6 +689,34 @@
     
   
     Recursive operators
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bags overrides
   
 
     
@@ -1484,7 +1512,8 @@ rejects.</p>
 - copies the base's <code>tla/</code> and <code>tools/</code>, so adopted parents decode with the same
   libraries and tools;
 - sets <code>technique = "mt"</code>, <code>base_corpus</code>, the shipped rules and, with Apalache among
-  the checkers, <code>metamorphic-defects.toml</code>.</p>
+  the checkers, <code>metamorphic-defects.toml</code> and the <code>weights</code> that turn off
+  <code>AssignViaCtor</code> and <code>ExceptGetLazy</code>, whose functions over <code>Int</code> Apalache rejects.</p>
 <p>Review the inherited settings before the first run: a 100,000-entry base gives a
 100,000-entry <code>max_entries</code>, and its <code>workers</code> suit the machine it ran on. Without
 <code>--base-corpus</code>, <code>init --how=mt</code> starts from the defaults and generates its own bases.
@@ -1503,7 +1532,9 @@ The <code>[metamorphic]</code> table then reads:</p>
 <li><strong>The technique is fixed.</strong> <code>init --how=mt</code> writes <code>technique = "mt"</code> under
   <code>[workflow]</code>. Every <code>run</code> follows it, and <code>print</code>, <code>export-db</code> and <code>shrink</code> read it.
   <code>init</code> also sets the shipped rules and, with Apalache among the checkers,
-  <code>metamorphic-defects.toml</code>.</li>
+  <code>metamorphic-defects.toml</code> and <code>weights = { AssignViaCtor = 0, ExceptGetLazy = 0 }</code>.
+  When you remove <code>apalache</code> from <code>checkers</code> later, remove both too; <code>run</code> warns about
+  each.</li>
 <li><strong>Adopted parents.</strong> A generation takes <code>adopt_ratio</code> of its entries from adopted
   parents: the <code>04quality-pass</code> entries of <code>base_corpus</code>, each combined with random
   rewrite bytes. <code>[mutator] feedback_ratio</code> still sets the share of byte mutants, and
@@ -1743,6 +1774,9 @@ ForallNotExists(S, P(_)) == (\A e \in S : P(e)) = ~(\E e \in S : ~P(e))
 <li><strong>Apply higher-order parameters in B.</strong> B may apply <code>P</code> to any term, and the
   rewriter beta-reduces the application. To pass <code>P</code> to an operator, write
   <code>LAMBDA x : P(x)</code>; the loader rejects a bare <code>P</code>.</li>
+<li><strong>Fresh operands under binders.</strong> A fresh parameter that B places under a binder
+  of its own, as <code>y</code> in <code>[e \in {k} |-&gt; y]</code>, is drawn without labels, since a label
+  there would have to declare <code>e</code>.</li>
 <li><strong>Bind names, not tuples, in B.</strong> Apalache's <code>PrettyWriter</code> prints a tuple binder
   of <code>\A</code>, <code>\E</code> or <code>CHOOSE</code> as one identifier, which SANY rejects. Bind a pair <code>t</code> and
   use <code>t[1]</code> and <code>t[2]</code>.</li>
@@ -1844,8 +1878,9 @@ checkers:</p>
 <li><strong>Without Apalache,</strong> <code>metamorphic-defects.toml</code>, which quarantines <code>CHOOSE</code> for
   Apalache, is left out, and every temporal rule keeps its weight.</li>
 <li><strong>Editing <code>checkers</code> after <code>init</code></strong> does not update these settings. When you remove
-  <code>apalache</code>, also remove both Apalache databases from <code>known_defects</code> and the
-  <code>WFDef</code> and <code>SFDef</code> entries from <code>temporal_weights</code>. Otherwise every module with
+  <code>apalache</code>, also remove both Apalache databases from <code>known_defects</code>, the
+  <code>WFDef</code> and <code>SFDef</code> entries from <code>temporal_weights</code>, and the <code>AssignViaCtor</code> and
+  <code>ExceptGetLazy</code> entries from <code>weights</code>. Otherwise every module with
   <code>CHOOSE</code>, fairness or <code>ENABLED</code> is quarantined although TLC checks it; <code>run</code> warns
   about each such setting.</li>
 <li><strong>The base must generate modules with properties:</strong> a <code>module</code> base, or a <code>graph</code> base
@@ -1957,6 +1992,11 @@ rewrite markers as for any entry.</p>
 - <strong>Raising the level.</strong> A rule may introduce a temporal operator that A lacks, as
   <code>F &lt;=&gt; (F /\ &lt;&gt;F)</code> does. Such a rule applies only where the property admits a
   temporal formula.
+- <strong>Operators of formulas.</strong> B may pass a formula parameter to a <code>LET</code> definition
+  that holds its parameter in formula positions only, as
+  <code>LET Op(P) == &lt;&gt;P IN Op(F)</code> does. In a property or a fairness condition, the
+  rewriter leaves the body of a definition with a Boolean parameter as it is, and no
+  fresh operand applies a definition whose body is temporal.
 - <strong>Proofs.</strong> Prove each rule in <code>TemporalRewritesProofs.tla</code> by <code>PTL</code>, under
   <code>ASSUME TEMPORAL F</code>, <code>ACTION A</code> or <code>STATE v</code>.</p>
 <h2 id="background">Background<a class="headerlink" href="#background" title="Permanent link">&para;</a></h2>
@@ -1964,7 +2004,9 @@ rewrite markers as for any entry.</p>
 probes behind it, <a href="https://github.com/tlaplus/model-checker-hardening/blob/main/docs/decisions/0017-rewrite-rule-library.md">ADR 0017</a> the rule
 format, <a href="https://github.com/tlaplus/model-checker-hardening/blob/main/docs/decisions/0027-temporal-metamorphic-testing.md">ADR 0027</a> the temporal mode,
 and <a href="https://github.com/tlaplus/model-checker-hardening/blob/main/docs/decisions/0029-apalache-temporal-metamorphic-testing.md">ADR 0029</a> its Apalache
-runs. The rule catalog will be specified in a later ADR.</p>
+runs. <a href="https://github.com/tlaplus/model-checker-hardening/blob/main/docs/decisions/0035-tlc-internal-defect-classes.md">ADR 0035</a> adds rules aimed at
+TLC's evaluation of function applications in actions and of temporal operators. The
+rule catalog will be specified in a later ADR.</p>
 
 
 
@@ -2000,7 +2042,7 @@ runs. The rule catalog will be specified in a later ADR.</p>
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../recursive-operators/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Recursive operators">
+          <a href="../bags/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Bags overrides">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -2010,7 +2052,7 @@ runs. The rule catalog will be specified in a later ADR.</p>
                 Previous
               </span>
               <div class="md-ellipsis">
-                Recursive operators
+                Bags overrides
               </div>
             </div>
           </a>
