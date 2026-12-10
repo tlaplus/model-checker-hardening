@@ -41,6 +41,7 @@ flight, including a final replay generation if enabled, and prints a summary. Se
 | Test another compatible checker | [Other model checkers](generic-checker.md) |
 | Compare them on the TLA<sup>+</sup> Community Modules | [Community Modules](community-modules.md) |
 | Compare TLC's recursion with Apalache's folds | [Recursive operators](recursive-operators.md) |
+| Compare TLC's `Bags` overrides with the definitions of `Bags.tla` | [The Bags overrides](bags.md) |
 | Generate calls to your own operators | [Custom operators](custom-operators.md) |
 | Test one checker against itself | [Metamorphic testing](metamorphic-testing.md) |
 | Check verdicts against a predicted outcome | [Graph-based testing](graph-based-testing.md) |

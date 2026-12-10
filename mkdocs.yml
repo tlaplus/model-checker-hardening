@@ -78,6 +78,7 @@ nav:
       - Custom operators: custom-operators.md
       - Community Modules: community-modules.md
       - Recursive operators: recursive-operators.md
+      - Bags overrides: bags.md
       - Metamorphic testing: metamorphic-testing.md
       - Graph-based testing: graph-based-testing.md
       - Counterexample replay: counterexample-replay.md

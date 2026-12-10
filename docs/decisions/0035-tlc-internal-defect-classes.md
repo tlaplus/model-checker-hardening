@@ -2,9 +2,14 @@
 
 **Authors:** Igor Konnov and Claude
 
-**Status:** Proposed
+**Status:** Implemented
 
 **Date:** 2026-12-10
+
+**Implementation.** Branch `igor/adr-tlc-internal-defects`. Checked against TLC `ee917f6`
+(tlaplus/tlaplus `ee917f66ce5cd75fe18845f5fdd9aa0dbdf41e9c`) and Apalache 0.63.0. The
+implementation deviates from the decisions below; section *Implementation notes* lists
+where and why.
 
 ## Context
 
@@ -148,6 +153,93 @@ test, like `RecursionPairs.tla`, checks agreement on valid bags only.
   - a skeleton that runs the checked side through `INSTANCE ... WITH`.
 
   Each of these needs an ADR of its own.
+
+## Implementation notes
+
+**Upstream status.** On TLC `ee917f6`, bugs 01 and 03 no longer reproduce: their
+examples from tlaplus-bugs give the expected verdicts. Bugs 16, 20 and 28 still
+reproduce. The rules of decision 1 stay as coverage of that code path.
+
+**Decision 1.** The three rules ship as proposed, but at weight 1, not 8. They match
+every value, as `FunApplyCtor` does, so they belong to the padding tier. At weight 8, they
+took a quarter of all rewrites in a 3,000-module sample. Base rules also apply in
+property bodies, so they need no copy in `TemporalRewrites.tla`.
+
+**Decision 2.** The rewriter never rewrites a primed term or anything beneath it, and a
+replacement may prime a parameter only when the parameter is bound to a name. These two
+constraints keep TLC's assignments intact. Rules with a pattern rooted at a prime can
+therefore never apply, and a replacement cannot prime a fresh operand. This rules out
+`PrimeApplyCtor`, `PrimeOverApply` and `PrimeOverIf`. They are replaced by one rule
+rooted at an assignment:
+
+```tla
+AssignViaCtor(x, y) == (x' = y) = (x' = y /\ ([e \in Int |-> x = e])'[y])
+```
+
+The constructor is primed and applied outside the prime, as in bug 28. TLC `ee917f6`
+misjudges it only when another assignment follows in the same action. A generated action
+always assigns `step` as well, so the rule reaches the defect whenever it rewrites an
+earlier assignment. The domain is `Int`, so `init` turns the rule off for Apalache.
+
+Two of the proposed rules were dropped:
+- `EnabledGuard`, because a base rule cannot restrict a parameter to state predicates;
+- `UnchangedPair`, which had no target bug.
+
+`EnabledOr` ships. TLAPS refuses to expand `ENABLED` over a declared operator applied
+to a primed variable, so its theorem states the actions as membership of a step
+`<<x, x'>>` in a relation.
+
+**Decision 3.** The three rules ship. On TLC `ee917f6`, each one, with a temporal
+argument, makes TLC fail with "cannot handle the temporal formula" (bug 16). SANY admits
+a temporal argument only while the definition's body holds the parameter in formula
+positions. Keeping that true needed three changes to the rewriter:
+- **Level analysis.** An argument of a `LET` definition is a formula position when the
+  definition holds that parameter in formula positions only.
+- **Definition bodies.** In a property or a fairness condition, the walk leaves the
+  body of a definition with a Boolean parameter as it is. A rule sees the parameter as
+  a name, and could otherwise move it under `=` or into a tuple.
+- **Temporal definitions.** An application of a `LET` definition whose body is temporal
+  counts as temporal when the matcher checks levels. Such a definition is also left out
+  of the scope that fresh operands are drawn in. The generator would otherwise apply it
+  as a state predicate, for example under a prime.
+
+**Fresh operands under binders.** Decision 1 is the first set of rules to place a fresh
+parameter under a binder of their own, as `y` in `[e \in {k} |-> y]`. A label drawn
+there must declare `e`, and SANY rejected such modules. A rule now records the fresh
+parameters that land where a label is invalid, and the rewriter draws them without
+labels, as edge guards already did.
+
+**Decision 4.** The probe passed: the typed builder keeps the field order it is given,
+and so does the renderer. A record literal draws a one-byte rotation of its fields
+before the field values. Record sets reuse the literal, so they rotate too.
+
+**Decision 5.** The operators are named `SetOfBag`, `BagOfSet`, `InBag`, `CopiesOf`,
+`BagSum`, `BagMinus`, `BagUnionAll`, `IsSubBag` and `BagSize`, because `BagsTLC` must
+`EXTEND Bags` for TLC to apply its overrides.
+
+On TLC `ee917f6`, the overrides deviate from the definitions on these arguments:
+- **Silent deviations.** `IsSubBag` with a zero count, `IsSubBag` with the overflow of
+  bug 20, and `InBag` with a zero count. These are the defects the library targets.
+- **Rejections.** The overrides of `(+)` and `BagCardinality` reject every function
+  with a count of zero or below.
+
+Generated functions rarely have only positive counts, so the rejections would decide
+most entries that apply either operator. `BagSum` and `BagSize` therefore pass both
+modules the bag of positive counts.
+
+**Tests.**
+- `RuleLibraryPreparationTest` pins the rule order and the new levels.
+- `ParserBackendTest` has SANY parse rewritten modules. Beyond its 400 samples, 3,000
+  module and 3,000 graph samples with both rule modules parsed.
+- `DiffLinkedLibraryIntegrationTest`, formerly `RecursionLibraryIntegrationTest`, covers
+  both diff-linked libraries.
+
+**Corpora will report known defects.** An `mt` corpus with temporal rules will report
+bug 16 whenever a rule of decision 3 receives a temporal argument. An `mt` corpus
+without Apalache will report bug 28 through `AssignViaCtor`. A corpus with the Bags
+library will report bug 20. Quarantining them needs a known-defect signature, and a
+signature must reference a finding or conformance document. Whether to file these as
+findings that cross-reference tlaplus-bugs is left to triage.
 
 ## Deferred
 

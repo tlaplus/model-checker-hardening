@@ -3,8 +3,8 @@
 FuzzTLA can generate calls to operators from your own TLA<sup>+</sup> modules,
 alongside the standard operators. A library campaign therefore tests both checkers
 on the operators that your specifications use. The
-[Community Modules](community-modules.md) and [recursive-operator](recursive-operators.md)
-campaigns are prepared libraries of this kind.
+[Community Modules](community-modules.md), [recursive-operator](recursive-operators.md)
+and [Bags](bags.md) campaigns are prepared libraries of this kind.
 
 ## Adding a module
 
@@ -75,8 +75,8 @@ fuzztla init --corpus my-corpus --library libraries/community-modules.toml
 ```
 
 `init --library` copies the classpath into `my-corpus/tla/` and writes both keys into
-`config.toml`. The repository ships `libraries/community-modules.toml` and
-`libraries/recursion.toml`.
+`config.toml`. The repository ships `libraries/community-modules.toml`,
+`libraries/recursion.toml` and `libraries/bags.toml` ([The Bags overrides](bags.md)).
 
 ## The library is fixed per corpus
 

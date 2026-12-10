@@ -61,7 +61,7 @@ A disagreement must mean a defect. Each pair therefore follows these rules:
      constrain: `F(n) == LET k == n + 1 IN k` gets `(a) => Int`
      ([apalache-typechecker-001](../../findings/apalache-typechecker/apalache-typechecker-001.md)).
      The generator then passes any value to `F`, and Apalache computes arbitrary values
-     or crashes in its rewriter. Give such operators an explicit `@type`. `RecursionLibraryIntegrationTest` pins which
+     or crashes in its rewriter. Give such operators an explicit `@type`. `DiffLinkedLibraryIntegrationTest` pins which
      exports are polymorphic.
 2. **Equal and total.** Both sides agree on every argument of the Apalache signature.
    Define edge cases explicitly on both sides: empty sets and sequences, and negative
