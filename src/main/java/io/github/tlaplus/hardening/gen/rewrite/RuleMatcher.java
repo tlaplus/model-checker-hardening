@@ -109,9 +109,13 @@ public final class RuleMatcher {
         return true;
     }
 
-    /** Whether no label of a binding would land where SANY rejects it (see {@link LabelPlacement}). */
+    /**
+     * Whether no label of a binding would land where SANY rejects it (see {@link LabelPlacement}).
+     * A fresh parameter has no binding: its value is drawn without labels.
+     */
     private static boolean admitsLabels(RuleMatch match) {
         return match.rule().unlabelled().stream()
+                .filter(match.bindings()::containsKey)
                 .allMatch(parameter -> IrNames.labels(match.bindings().get(parameter)).isEmpty());
     }
 

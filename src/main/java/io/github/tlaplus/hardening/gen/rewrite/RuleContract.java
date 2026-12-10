@@ -125,7 +125,7 @@ final class RuleContract {
         replacement = LetSpecialization.specialize(name, replacement, signature);
         return new RewriteRule(name, weight, TlaExpressions.withArguments(relation, List.of(pattern, replacement)), parameters,
                 AssignmentAnalysis.of(pattern, replacement, parameters),
-                LabelPlacement.unlabelled(replacement, bound(parameters)),
+                LabelPlacement.unlabelled(replacement, parameterNames),
                 LevelAnalysis.of(name, pattern, replacement, parameters, family));
     }
 
@@ -133,14 +133,6 @@ final class RuleContract {
     /** Whether the rule's formula applies no action-level operator, so its instances are state predicates. */
     static boolean isStateLevel(RewriteRule rule) {
         return operators(rule.formula(), ACTION).isEmpty() && operators(rule.formula(), FormulaLevels.TEMPORAL).isEmpty();
-    }
-
-    /** Returns the parameters a match binds to subterms of the node: every one but the fresh ones. */
-    private static Set<String> bound(List<RuleParameter> parameters) {
-        return parameters.stream()
-                .filter(parameter -> parameter.kind() != RuleParameter.Kind.FRESH)
-                .map(RuleParameter::name)
-                .collect(Collectors.toSet());
     }
 
     /**

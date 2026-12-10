@@ -371,7 +371,9 @@ public final class Rewriter {
         }
 
         private TlaEx apply(RuleOperands.Plan option, List<OperandGenerator.Name> scope) {
-            var drawn = RuleOperands.draw(option, draw, operands, scope, ignored -> exceptReplacements > 0);
+            var unlabelled = option.match().rule().unlabelled();
+            var drawn = RuleOperands.draw(
+                    option, draw, operands, scope, parameter -> exceptReplacements > 0 || unlabelled.contains(parameter));
             return RuleInstantiation.instantiate(
                     option.match(), drawn.values(), drawn.types(), RuleOperands.freshNames(operands));
         }
