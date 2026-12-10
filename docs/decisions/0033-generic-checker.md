@@ -24,6 +24,26 @@ checker ignore `max_heap_mb`, so a native tool could take all of the host's memo
 Section 9 now runs each invocation in a systemd user scope whose `memory.max` is
 `max_heap_mb`, and `0` lifts the limit. Branch: `igor/generic-memory-cap`.
 
+## Revision: library modules (2026-12-10)
+
+Section 4 wrote only the module, its configuration, `Apalache.tla` and `Variants.tla`. A module
+generated with instance- or diff-linked custom operators
+([ADR 0014](0014-per-checker-library-linking.md), [ADR 0015](0015-diff-linked-libraries.md))
+also names a library module, such as `INSTANCE RecursionTLC`, which the parser and TLC resolve
+from their class path and a generic checker only from its working directory. In
+corpus102-everystate, everystate stopped with "Cannot find source file for module
+RecursionTLC", exit 150, on the 103,414 of 200,000 entries that applied a `recursion`
+operator.
+
+The stage now snapshots the TLA+ sources of the operator library's classpath once, with
+`LibrarySources`, the snapshot that the library preparation takes for Apalache, and copies
+them into each working directory after the bundled modules (`GenericLibraryModules`). A
+source named like a standard module of the Apalache distribution, `Apalache.tla` included, is
+left out, so a library never replaces a bundled or standard module. A tool that reads the JSON
+IR gets none: the IR is self-contained. Diff-linked libraries, which loading a configuration
+admits with `generic`, now reach the tool; instance-linked ones stay refused until probe P5.
+Branch: `igor/generic-stage-classpath`.
+
 ## Revision: multi-file tools and internal parallelism (2026-12-03)
 
 WarpSpec requires a CLI and a companion generator, compiles each model, and supports
@@ -216,7 +236,9 @@ several, so there is no quoting to get wrong.
 lifecycle that TLC uses, except that the process is the tool itself rather than a child
 JVM. For each invocation, it:
 1. creates a fresh directory under the stage's scratch directory, and writes into it the
-   module, `{config}`, and the bundled `Apalache.tla` and `Variants.tla` (probe P1);
+   module, `{config}`, the bundled `Apalache.tla` and `Variants.tla` (probe P1), and, for
+   TLA+ source, the modules of the operator library's classpath that the parser and TLC read
+   from their class path (see [Revision: library modules](#revision-library-modules-2026-12-10));
 2. runs the executable through `OneShotTool.attempt`, which bounds the captured output,
    kills the process on timeout or interruption, and reports a timeout in its result;
 3. classifies the exit status by the compatibility.

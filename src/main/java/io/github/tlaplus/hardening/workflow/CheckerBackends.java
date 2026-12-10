@@ -12,6 +12,7 @@ import io.github.tlaplus.hardening.corpus.CorpusStage;
 import io.github.tlaplus.hardening.corpus.StageScratchSet;
 import io.github.tlaplus.hardening.workflow.apalache.ApalacheCheckerBackend;
 import io.github.tlaplus.hardening.workflow.generic.GenericCheckerBackend;
+import io.github.tlaplus.hardening.workflow.generic.GenericLibraryModules;
 import io.github.tlaplus.hardening.workflow.tlc.TlcCheckerBackend;
 import io.github.tlaplus.hardening.workflow.tlc.TlcSettings;
 import io.github.tlaplus.hardening.workflow.tool.ToolBackend;
@@ -41,19 +42,24 @@ final class CheckerBackends {
 
     /**
      * The tools the checkers run. {@code sourceClasspath} precedes the class path of checkers that
-     * read TLA+ source; {@code generic} is the corpus's generic checker, if it has one (ADR 0033).
+     * read TLA+ source; {@code libraryClasspath} is its operator-library part alone, whose modules a
+     * generic checker gets beside the generated module; {@code generic} is the corpus's generic
+     * checker, if it has one (ADR 0033).
      */
     @SuppressWarnings("OptionalUsedAsFieldOrParameterType")
-    record Tools(Path apalacheJar, List<Path> sourceClasspath, Optional<GenericCheckerConfig> generic) {
+    record Tools(Path apalacheJar, List<Path> sourceClasspath, List<Path> libraryClasspath,
+                 Optional<GenericCheckerConfig> generic) {
         Tools {
             Objects.requireNonNull(apalacheJar, "apalacheJar");
             sourceClasspath = List.copyOf(sourceClasspath);
+            libraryClasspath = List.copyOf(libraryClasspath);
             Objects.requireNonNull(generic, "generic");
         }
 
         /** Returns the tools of {@code config}, with its Apalache JAR already located. */
         static Tools of(FuzzTlaConfig config, Path apalacheJar) {
-            return new Tools(apalacheJar, CorpusTools.sourceCheckerClasspath(config), config.tools().generic());
+            return new Tools(apalacheJar, CorpusTools.sourceCheckerClasspath(config),
+                    config.libraries().sourceCheckerClasspath(), config.tools().generic());
         }
     }
 
@@ -76,7 +82,9 @@ final class CheckerBackends {
                     config,
                     resources.tools().generic().orElseThrow(
                             () -> new IllegalStateException("generic runs without a [generic] table")),
-                    resources.scratch().directory(stage), resources.maximumCpus()));
+                    new GenericCheckerBackend.Resources(resources.scratch().directory(stage), resources.maximumCpus(),
+                            GenericLibraryModules.of(resources.tools().libraryClasspath(),
+                                    resources.tools().apalacheJar()))));
 
     static {
         if (!FACTORIES.keySet().equals(Set.copyOf(CorpusStage.checkerBranches()))) {

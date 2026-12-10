@@ -61,7 +61,7 @@ class ReplayModuleCheckersTest {
         var decoders = SpecDecoders.of(IrGenerationConfig.defaults());
         var corpus = CorpusDirectory.initialize(directory.resolve("corpus"), "");
         try (var lock = corpus.acquireExclusiveLock(); var scratch = corpus.createScratch()) {
-            var tools = new CheckerBackends.Tools(StagedTools.locate(ToolJar.APALACHE), List.of(), Optional.empty());
+            var tools = new CheckerBackends.Tools(StagedTools.locate(ToolJar.APALACHE), List.of(), List.of(), Optional.empty());
             var resources = new CheckerBackends.Resources(1, scratch, tools, SeedConfig.derive(0));
             for (var stage : CHECKERS) {
                 var backend = CheckerBackends.create(stage, CONFIG, resources);

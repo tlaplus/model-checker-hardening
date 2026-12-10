@@ -14,8 +14,11 @@ import java.util.stream.Collectors;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
 
-/** Materializes an ordered module search path as one source-only snapshot for SANY. */
-final class LibrarySources {
+/**
+ * Materializes an ordered module search path as one source-only snapshot: for SANY in Apalache's
+ * library preparation, and for a generic checker, which finds modules only beside the generated one.
+ */
+public final class LibrarySources {
     static final int MAXIMUM_SOURCE_BYTES = 32 * 1024 * 1024;
     private int remaining = MAXIMUM_SOURCE_BYTES;
     private final Path directory;
@@ -26,7 +29,12 @@ final class LibrarySources {
         this.standardModules = standardModules;
     }
 
-    static void snapshot(List<Path> classpath, Path directory, Path distribution) throws IOException {
+    /**
+     * Writes the TLA+ modules of {@code classpath}, directories and JARs, into {@code directory}; an
+     * earlier entry wins over a later one. A module named like a standard module of {@code
+     * distribution} is left to the tool.
+     */
+    public static void snapshot(List<Path> classpath, Path directory, Path distribution) throws IOException {
         var snapshot = new LibrarySources(directory, standardModules(distribution));
         for (var path : classpath) {
             if (Thread.currentThread().isInterrupted()) throw new InterruptedIOException();

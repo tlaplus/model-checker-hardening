@@ -123,7 +123,9 @@ that links a library through `INSTANCE`.
 
 FuzzTLA writes the module, the configuration file, and the `Apalache` and `Variants`
 modules that every generated module extends into a fresh working directory for each
-invocation, and removes the directory afterwards.
+invocation, and removes the directory afterwards. With a diff-linked library, such as
+`libraries/recursion.toml`, it also writes the TLA<sup>+</sup> modules of the library's
+`classpath`, such as `RecursionTLC.tla`, which TLC reads from its class path.
 
 !!! warning
     In the bounded mode of `generic/manyan-symbolic.toml`, Manyan rejects most generated

@@ -36,9 +36,10 @@ import java.util.function.Function;
 /**
  * Runs the generic checker of ADR 0033 as one native process per input, the lifecycle {@link
  * ToolBackend} describes for TLC, but without a JVM. Each invocation gets a fresh working directory
- * with the module, its configuration file, and the bundled modules every generated module extends;
- * the directory is removed afterwards. A metamorphic module whose properties are checked apart takes
- * up to three invocations, which {@link PropertyRunsVerdict} folds into one result.
+ * with the module, its configuration file, the bundled modules every generated module extends, and
+ * the {@link GenericLibraryModules} that TLC reads from its class path; the directory is removed
+ * afterwards. A metamorphic module whose properties are checked apart takes up to three
+ * invocations, which {@link PropertyRunsVerdict} folds into one result.
  *
  * <p>Unless {@code max_heap_mb} is 0, each invocation runs in a {@link MemoryScope} of that many
  * megabytes, so a tool that exhausts memory crashes alone instead of starving the host (ADR 0033 §9).
@@ -64,6 +65,17 @@ public final class GenericCheckerBackend implements ToolBackend {
     /** The modules a tool without the Apalache capability gets no {@code EXTENDS} of (ADR 0033 §8). */
     static final List<String> APALACHE_MODULES = List.of("Apalache", "Variants");
 
+    /**
+     * What the run provides to the backend: the stage's scratch directory, the CPUs the stage may
+     * reserve, and the library modules of the generated modules.
+     */
+    public record Resources(Path scratchDirectory, int maximumCpus, GenericLibraryModules libraryModules) {
+        public Resources {
+            Objects.requireNonNull(scratchDirectory, "scratchDirectory");
+            Objects.requireNonNull(libraryModules, "libraryModules");
+        }
+    }
+
     private final int maximumCpus;
     private final CorpusStage stage;
     private final CheckerStageConfig config;
@@ -71,26 +83,28 @@ public final class GenericCheckerBackend implements ToolBackend {
     private final GenericConvention convention;
     private final GenericConvention.Classifier classifier;
     private final Path scratchDirectory;
+    private final GenericLibraryModules libraryModules;
     private final Optional<MemoryScope> memory;
     private final Optional<GenericCacheSlots> caches;
     private final Optional<Semaphore> runs;
 
     public GenericCheckerBackend(
             CorpusStage stage, CheckerStageConfig config, GenericCheckerConfig checker, Path scratchDirectory) {
-        this(stage, config, checker, scratchDirectory, config.workers());
+        this(stage, config, checker, new Resources(scratchDirectory, config.workers(), GenericLibraryModules.none()));
     }
 
     public GenericCheckerBackend(CorpusStage stage, CheckerStageConfig config, GenericCheckerConfig checker,
-                                 Path scratchDirectory, int maximumCpus) {
-        Preconditions.require(maximumCpus >= config.workers(), "workers exceeds maximum CPUs");
-        this.maximumCpus = maximumCpus;
+                                 Resources resources) {
+        Preconditions.require(resources.maximumCpus() >= config.workers(), "workers exceeds maximum CPUs");
+        this.maximumCpus = resources.maximumCpus();
         this.stage = Objects.requireNonNull(stage, "stage");
         this.config = Objects.requireNonNull(config, "config");
         Preconditions.requirePositive(config.workers(), "workers");
         this.checker = Objects.requireNonNull(checker, "checker");
         this.convention = GenericConvention.of(checker.compatibility());
         this.classifier = convention.classifier(checker.capabilities().errors());
-        this.scratchDirectory = Objects.requireNonNull(scratchDirectory, "scratchDirectory");
+        this.scratchDirectory = resources.scratchDirectory();
+        this.libraryModules = resources.libraryModules();
         this.memory = MemoryScope.of(config.maximumHeapMegabytes());
         this.caches = checker.names(GenericPlaceholder.CACHE) ? Optional.of(GenericCacheSlots.of(checker)) : Optional.empty();
         this.runs = checker.command().phases().runWorkers().map(limit -> new Semaphore(limit, true));
@@ -231,23 +245,30 @@ public final class GenericCheckerBackend implements ToolBackend {
     /** The classified result of one phase, and whether the phase exited 0. */
     private record Phase(ToolResult result, boolean succeeded) {}
 
+    /**
+     * Writes the input, its configuration and the modules it reaches: the bundled modules for a tool
+     * with the Apalache capability, then the library modules, which never replace a bundled one. The
+     * JSON IR is self-contained; TLA+ source instantiates the library modules by name.
+     */
     private void write(GenericInvocation invocation, ToolInput source) throws IOException {
-        var module = checker.names(GenericPlaceholder.IR) ? invocation.ir() : invocation.module();
-        Files.writeString(module, source.text(), StandardCharsets.UTF_8);
+        var ir = checker.names(GenericPlaceholder.IR);
+        Files.writeString(ir ? invocation.ir() : invocation.module(), source.text(), StandardCharsets.UTF_8);
         Files.writeString(invocation.configuration(), convention.configuration().apply(source.request())
                         + String.join("\n", checker.configLines()) + (checker.configLines().isEmpty() ? "" : "\n"),
                 StandardCharsets.UTF_8);
-        if (!checker.capabilities().apalache()) {
-            return;
-        }
-        for (var name : BUNDLED_MODULES) {
-            try (var resource = GenericCheckerBackend.class.getClassLoader()
-                    .getResourceAsStream(StandardModuleResources.PREFIX + name)) {
-                if (resource == null) {
-                    throw new IOException("missing standard module: " + StandardModuleResources.PREFIX + name);
+        if (checker.capabilities().apalache()) {
+            for (var name : BUNDLED_MODULES) {
+                try (var resource = GenericCheckerBackend.class.getClassLoader()
+                        .getResourceAsStream(StandardModuleResources.PREFIX + name)) {
+                    if (resource == null) {
+                        throw new IOException("missing standard module: " + StandardModuleResources.PREFIX + name);
+                    }
+                    Files.copy(resource, invocation.directory().resolve(name));
                 }
-                Files.copy(resource, invocation.directory().resolve(name));
             }
+        }
+        if (!ir) {
+            libraryModules.copyInto(invocation.directory(), scratchDirectory);
         }
     }
 }
