@@ -21,8 +21,9 @@
 (*   an action under       NEW VARIABLE x, NEW R, and <<x, x'>> \in R      *)
 (*   ENABLED               for the action                                  *)
 (*                                                                         *)
-(* CI runs TLAPM 1.6.0-pre (d8b9747). Checked with b064bce: all 235       *)
-(* obligations proved.                                                     *)
+(* CI runs TLAPM 1.6.0-pre (d8b9747), whose release has no Isabelle:       *)
+(* proofs must go through with SMT and Zenon. Checked with b064bce and     *)
+(* --method smt,zenon: all 233 obligations proved.                         *)
 (*                                                                         *)
 (*   make proofs                                                           *)
 (***************************************************************************)
@@ -52,10 +53,7 @@ THEOREM AssignViaCtorValid == ASSUME NEW VARIABLE x, NEW y \in Int PROVE AssignV
 THEOREM EnabledOrValid ==
   ASSUME NEW VARIABLE x, NEW R, NEW S
   PROVE  EnabledOr(<<x, x'>> \in R, <<x, x'>> \in S)
-  <1>1. (ENABLED (<<x, x'>> \in R \/ <<x, x'>> \in S))
-          <=> (ENABLED (<<x, x'>> \in R) \/ ENABLED (<<x, x'>> \in S))
-    BY ExpandENABLED
-  <1>2. QED BY <1>1 DEF EnabledOr
+  BY ExpandENABLED DEF EnabledOr
 
 THEOREM ForallNotExistsValid ==
   ASSUME NEW S, NEW P(_), \A e \in S : P(e) \in BOOLEAN PROVE ForallNotExists(S, P)
