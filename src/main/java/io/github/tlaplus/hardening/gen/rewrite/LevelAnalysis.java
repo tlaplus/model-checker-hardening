@@ -6,12 +6,17 @@ import at.forsyte.apalache.tla.lir.LetInEx;
 import at.forsyte.apalache.tla.lir.NameEx;
 import at.forsyte.apalache.tla.lir.OperEx;
 import at.forsyte.apalache.tla.lir.TlaEx;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
+import org.apalache_mc.tla.jir.TlaDeclarations;
 import org.apalache_mc.tla.jir.TlaExpressions;
 import org.apalache_mc.tla.jir.TlaTypes;
+import org.apalache_mc.tla.jir.TypedParameter;
 
 /** Computes the {@link RuleLevels} of a rule as its loader checks it (ADR 0027 §1). */
 final class LevelAnalysis {
@@ -52,22 +57,35 @@ final class LevelAnalysis {
     /**
      * Returns the Boolean parameters that every occurrence in {@code replacement} holds in a formula
      * position, reached from the root through operands that pass a temporal formula on. An applied
-     * higher-order parameter stands where its application stands; its arguments are values.
+     * higher-order parameter stands where its application stands; its arguments are values. An
+     * argument of a {@code LET} definition the replacement applies is a formula position when the
+     * definition holds that parameter in formula positions only, as {@code Op(F)} does for {@code
+     * LET Op(P) == <>P} (ADR 0035 §3).
      */
     private static Set<String> formulaPositions(TlaEx replacement, List<RuleParameter> parameters) {
         var booleans = parameters.stream()
                 .filter(RuleContract::carriesFormulas)
                 .map(RuleParameter::name)
                 .collect(Collectors.toSet());
+        return formulaOnly(replacement, booleans, Map.of());
+    }
+
+    /**
+     * Returns the names of {@code booleans} that {@code expression}, standing in a formula position,
+     * holds in formula positions only; {@code definitions} gives the formula arguments of the
+     * {@code LET} definitions in scope.
+     */
+    private static Set<String> formulaOnly(TlaEx expression, Set<String> booleans, Map<String, Set<Integer>> definitions) {
         var outside = new HashSet<String>();
-        collectOutsideFormulas(replacement, true, booleans, outside);
+        collectOutsideFormulas(expression, true, booleans, definitions, outside);
         var result = new HashSet<>(booleans);
         result.removeAll(outside);
         return result;
     }
 
     /** Collects the parameters of {@code booleans} that {@code expression} holds outside a formula position. */
-    private static void collectOutsideFormulas(TlaEx expression, boolean formula, Set<String> booleans, Set<String> outside) {
+    private static void collectOutsideFormulas(TlaEx expression, boolean formula, Set<String> booleans,
+            Map<String, Set<Integer>> definitions, Set<String> outside) {
         switch (expression) {
             case NameEx name -> {
                 if (!formula && booleans.contains(name.name())) {
@@ -75,19 +93,38 @@ final class LevelAnalysis {
                 }
             }
             case LetInEx let -> {
-                TlaExpressions.localDeclarations(let)
-                        .forEach(declaration -> collectOutsideFormulas(declaration.body(), false, booleans, outside));
-                collectOutsideFormulas(let.body(), formula, booleans, outside);
+                var inner = new HashMap<>(definitions);
+                for (var declaration : TlaExpressions.localDeclarations(let)) {
+                    collectOutsideFormulas(declaration.body(), false, booleans, inner, outside);
+                    var declared = TlaDeclarations.parameters(declaration).stream().map(TypedParameter::name).toList();
+                    var formulas = formulaOnly(declaration.body(), Set.copyOf(declared), inner);
+                    var indexes = new HashSet<Integer>();
+                    for (var index = 0; index < declared.size(); index++) {
+                        if (formulas.contains(declared.get(index))) {
+                            indexes.add(index + 1);
+                        }
+                    }
+                    inner.put(declaration.name(), indexes);
+                }
+                collectOutsideFormulas(let.body(), formula, booleans, inner, outside);
             }
             case OperEx application -> {
                 var arguments = TlaExpressions.arguments(application);
-                var applied = application.oper() == OPER_APP && arguments.getFirst() instanceof NameEx head
-                        && booleans.contains(head.name());
+                var head = application.oper() == OPER_APP && arguments.getFirst() instanceof NameEx name
+                        ? Optional.of(name.name())
+                        : Optional.<String>empty();
+                var applied = head.filter(booleans::contains).isPresent();
+                var definition = head.map(definitions::get);
                 for (var index = 0; index < arguments.size(); index++) {
-                    var operand = applied
-                            ? index == 0 && formula
-                            : formula && FormulaLevels.passesFormula(application.oper(), index, arguments.size());
-                    collectOutsideFormulas(arguments.get(index), operand, booleans, outside);
+                    boolean operand;
+                    if (applied) {
+                        operand = index == 0 && formula;
+                    } else if (definition.isPresent()) {
+                        operand = formula && definition.get().contains(index);
+                    } else {
+                        operand = formula && FormulaLevels.passesFormula(application.oper(), index, arguments.size());
+                    }
+                    collectOutsideFormulas(arguments.get(index), operand, booleans, definitions, outside);
                 }
             }
             default -> {}

@@ -32,7 +32,7 @@ class ApalacheOnlySettingsTest {
 
     /** corpus80: init's Apalache settings, then checkers edited to TLC and TLC-n. */
     @Test
-    void droppingApalacheFromTheCheckersLeavesThreeWarnings() {
+    void droppingApalacheFromTheCheckersLeavesFourWarnings() {
         var config = withCheckers(temporalWithApalache(), CheckerSet.of(CorpusStage.TLC, CorpusStage.TLCN));
 
         assertEquals(List.of(
@@ -40,6 +40,8 @@ class ApalacheOnlySettingsTest {
                                 + " but checkers omit apalache",
                         "known_defects lists temporal-apalache-defects.toml, which quarantines inputs only for"
                                 + " Apalache, but checkers omit apalache",
+                        "weights turns off AssignViaCtor and ExceptGetLazy, which only Apalache needs, but checkers"
+                                + " omit apalache",
                         "temporal_weights turns off SFDef and WFDef, which only Apalache needs, but checkers omit"
                                 + " apalache"),
                 ApalacheOnlySettings.warnings(config));
@@ -47,7 +49,8 @@ class ApalacheOnlySettingsTest {
 
     @Test
     void initWithoutApalacheHasNoWarning() {
-        var mt = withCheckers(initial.create(Technique.MT), CheckerSet.of(CorpusStage.TLC, CorpusStage.TLCN));
+        var tlc = withCheckers(FuzzTlaConfig.defaults(), CheckerSet.of(CorpusStage.TLC, CorpusStage.TLCN));
+        var mt = initial.forTechnique(tlc, Technique.MT);
 
         assertEquals(List.of(), ApalacheOnlySettings.warnings(initial.withTemporalRules(mt)));
     }

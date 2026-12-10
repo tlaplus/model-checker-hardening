@@ -1,6 +1,7 @@
 package io.github.tlaplus.hardening.config;
 
 import io.github.tlaplus.hardening.gen.rewrite.RewriteLimits;
+import io.github.tlaplus.hardening.gen.rewrite.RuleFamily;
 import java.nio.file.Path;
 import java.util.Objects;
 import java.util.Optional;
@@ -50,6 +51,14 @@ public record MetamorphicConfig(
     public static MetamorphicConfig defaults() {
         return new MetamorphicConfig(
                 RuleLibraryConfig.none(), RuleLibraryConfig.none(), RewriteLimits.defaults(), Adoption.defaults());
+    }
+
+    /** The rule module of {@code family} and its weights. */
+    public RuleLibraryConfig rules(RuleFamily family) {
+        return switch (family) {
+            case REWRITES -> rules;
+            case TEMPORAL_REWRITES -> temporalRules;
+        };
     }
 
     public MetamorphicConfig withRules(RuleLibraryConfig replacement) {

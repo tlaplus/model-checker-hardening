@@ -13,9 +13,15 @@ import io.github.tlaplus.hardening.gen.IrGenerationConfig;
 import io.github.tlaplus.hardening.gen.TlaIrTestSupport;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.regex.Pattern;
+import java.util.stream.Collectors;
+import org.apalache_mc.tla.jir.TlaTypes;
 import org.junit.jupiter.api.Test;
 
 class GeneralExprGenFactoryTest {
+    /** A field of a printed record literal. */
+    private static final Pattern FIELD = Pattern.compile("(\\w+) \\|->");
+
     @Test
     void terminalsAreClosedByteFreeExpressionsForEveryTypeKind() {
         var types = List.<IrType>of(
@@ -152,6 +158,33 @@ class GeneralExprGenFactoryTest {
     void aZeroBaseSizeKeepsEmptyCollectionTerminals() {
         assertEquals("{}", closedTerminal(0, 64, new SetType(PrimitiveType.INT)));
         assertEquals("<<>>", closedTerminal(0, 64, new SequenceType(PrimitiveType.INT)));
+    }
+
+    /** A record literal lists its fields rotated by one drawn byte; its type does not change (ADR 0035 §4). */
+    @Test
+    void aRecordLiteralRotatesItsFieldsByADrawnOffset() {
+        var type = new RecordType(List.of(
+                new Field("a", PrimitiveType.BOOL), new Field("b", PrimitiveType.INT), new Field("c", PrimitiveType.STRING)));
+        var orders = new ArrayList<String>();
+        for (var offset = 0; offset < 3; offset++) {
+            var fixture = fixture();
+            var draw = new Draw(new byte[] {(byte) offset});
+            var expression = draw.draw(fixture.factory().record(type, fixture.factory()::terminal));
+            assertEquals(0, draw.remaining(), "the rotation takes one byte");
+            assertEquals(type.toTlaType(), TlaTypes.typeOf(expression));
+            orders.add(FIELD.matcher(print(expression)).results().map(match -> match.group(1))
+                    .collect(Collectors.joining()));
+        }
+        assertEquals(List.of("abc", "bca", "cab"), orders);
+    }
+
+    @Test
+    void aTerminalRecordDrawsNoRotation() {
+        var type = new RecordType(List.of(new Field("a", PrimitiveType.BOOL), new Field("b", PrimitiveType.INT)));
+        var draw = new Draw(new byte[] {1});
+        var expression = draw.draw(fixture().factory().terminal(type));
+        assertEquals(1, draw.remaining(), "a terminal consumed bytes");
+        assertTrue(print(expression).indexOf("a |->") < print(expression).indexOf("b |->"), print(expression));
     }
 
     private String closedTerminal(int baseSize, int atoms, IrType type) {

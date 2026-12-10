@@ -28,6 +28,9 @@ import org.apalache_mc.tla.jir.TlaOperators;
  *
  * <p>A higher-order parameter applied to anything but variables that the replacement binds is
  * itself unlabelled: a label in its body declares the variable that beta reduction replaces.
+ *
+ * <p>A fresh parameter's value is drawn in the node's scope, so the same places hold for it: the
+ * rewriter draws it without labels there.
  */
 final class LabelPlacement {
     private LabelPlacement() {}

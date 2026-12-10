@@ -31,7 +31,8 @@ class RuleLibraryPreparationTest {
     void preparesTheShippedRulesInDeclarationOrder() throws Exception {
         var prepared = prepare(config(SHIPPED, "Rewrites", Map.of("AddSub", 3)));
         var rules = prepared.library().rules();
-        assertEquals(List.of("PlusZero", "AddSub", "DoubleNeg", "UnionSelf", "UnchangedPrime", "ForallNotExists",
+        assertEquals(List.of("PlusZero", "AddSub", "DoubleNeg", "UnionSelf", "UnchangedPrime", "AssignViaCtor",
+                "EnabledOr", "ForallNotExists",
                 "TimesOne", "NegNeg", "PlusComm", "TimesComm", "PlusAssoc", "MinusAsPlusNeg", "TimesDistrib",
                 "LtAsNotGe", "LeAsLtOrEq", "GtAsLt", "GeAsLe", "NegAsMinus", "DoubleAsTimes", "MinusMinus",
                 "DivSplit", "DivSplitTwo", "DivModTwo", "DivModThree", "ModTwoFloor", "ModInRange", "AndTrue",
@@ -45,6 +46,7 @@ class RuleLibraryPreparationTest {
                 "ForallFilter", "ExistsMap", "MapMap", "MapAsUnion", "FilterAsUnion", "InFilter", "InMap",
                 "InAsExists", "InRange", "UnionAsBigUnion", "SubsetAsPowerset", "InPowersetAsSubset",
                 "SetEqAsSubset", "FunEta", "DomainOfCtor", "ExceptTwice", "InFunSet", "ExceptAsCtor", "DomainExcept",
+                "ExceptGetHit", "ExceptGetMiss", "ExceptGetLazy",
                 "ConcatEmpty", "EmptyConcat", "ConcatAssoc", "AppendAsConcat", "LenConcat", "LenAppend",
                 "SubSeqWhole", "TailCons", "InSeqSet", "PairEta", "PairEqAsAnd", "PairInProduct", "RecordExceptSame",
                 "RecordExceptTwice", "RecordExceptGet", "VariantTagOf", "VariantGetOf", "LetName", "LetApply",
@@ -63,11 +65,16 @@ class RuleLibraryPreparationTest {
         assertEquals(8, weights.get("ExistsViaLet"));
         assertEquals(1, weights.get("LetApply"), "a redex that matches every value pads");
         assertEquals(RuleParameter.Kind.FRESH, rules.get(1).parameter("y").orElseThrow().kind());
-        assertEquals(RuleParameter.Kind.HIGHER_ORDER, rules.get(5).parameter("P").orElseThrow().kind());
+        assertEquals(RuleParameter.Kind.HIGHER_ORDER, rules.get(7).parameter("P").orElseThrow().kind());
+        var exceptGetHit = rules.stream().filter(rule -> rule.name().equals("ExceptGetHit")).findFirst().orElseThrow();
+        assertEquals(RuleParameter.Kind.FRESH, exceptGetHit.parameter("y").orElseThrow().kind());
+        assertEquals(Set.of("x", "y"), exceptGetHit.unlabelled(),
+                "x lands in an EXCEPT replacement, and the fresh y under the binder e, which no label may skip");
         assertTrue(prepared.manifest().startsWith("fuzztla-rules-v1\napalache "), prepared.manifest());
         assertTrue(prepared.manifest().contains("\nsource Rewrites.tla "), prepared.manifest());
         assertTrue(prepared.manifest().contains(
-                "\nmodule Rewrites\nweight AddSub 3\nweight UnchangedPrime 8\nweight ForallNotExists 8\n"),
+                "\nmodule Rewrites\nweight AddSub 3\nweight UnchangedPrime 8\nweight AssignViaCtor 8\nweight EnabledOr 8\n"
+                        + "weight ForallNotExists 8\n"),
                 prepared.manifest());
         assertTrue(prepared.manifest().endsWith("\nweight FilterViaLambda 8\nweight ExistsViaLambda 8\nweight FunBeta 8\n"),
                 prepared.manifest());
@@ -79,7 +86,7 @@ class RuleLibraryPreparationTest {
         assertEquals(List.of("AlwaysTwice", "EventuallyTwice", "AlwaysAndSplit", "EventuallyOrSplit",
                 "AlwaysAsNotEventually", "EventuallyAsNotAlways", "AlwaysUnfold", "EventuallyUnfold", "InfOftenIdem",
                 "EventuallyAlwaysIdem", "LeadsToDef", "BoxActionUnchanged", "DiamondActionChanged", "WFDef", "SFDef",
-                "AlwaysWithEventually", "AlwaysAndIdem", "AlwaysOrIdem", "EventuallyAndIdem", "EventuallyOrIdem",
+                "EventuallyViaOp", "AlwaysViaOp", "LeadsToViaOp", "AlwaysWithEventually", "AlwaysAndIdem", "AlwaysOrIdem", "EventuallyAndIdem", "EventuallyOrIdem",
                 "AlwaysOrBreak", "EventuallyWeaken"),
                 rules.stream().map(RewriteRule::name).toList());
         var byName = new HashMap<String, RewriteRule>();
@@ -95,6 +102,8 @@ class RuleLibraryPreparationTest {
         assertTrue(byName.get("EventuallyWeaken").levels().raisesLevel());
         assertTrue(byName.get("AlwaysOrBreak").levels().raisesLevel());
         assertFalse(byName.get("LeadsToDef").levels().raisesLevel());
+        assertEquals(Set.of("F", "G"), byName.get("LeadsToViaOp").levels().formulaPositions(),
+                "a LET definition that holds its parameters in formula positions passes temporal arguments on");
     }
 
     @Test

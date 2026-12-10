@@ -76,16 +76,27 @@ public final class RuleMatcher {
      * state variables in {@code Init}, and none in an action.
      */
     public static Optional<RuleMatch> match(RewriteRule rule, TlaEx node, Set<String> assigned) {
+        return match(rule, node, assigned, Set.of());
+    }
+
+    /**
+     * Returns the match of {@code rule} at {@code node} as {@link #match(RewriteRule, TlaEx, Set)}
+     * does; {@code temporalDefinitions} names the {@code LET} definitions in scope whose bodies are
+     * temporal, so that an application of one is a temporal formula (ADR 0035 §3).
+     */
+    public static Optional<RuleMatch> match(
+            RewriteRule rule, TlaEx node, Set<String> assigned, Set<String> temporalDefinitions) {
         Objects.requireNonNull(rule, "rule");
         Objects.requireNonNull(node, "node");
         Objects.requireNonNull(assigned, "assigned");
+        Objects.requireNonNull(temporalDefinitions, "temporalDefinitions");
         var state = new State(rule);
         if (!state.unify(TlaTypes.typeOf(rule.pattern()), TlaTypes.typeOf(node))
                 || !state.match(rule.pattern(), node, Map.of())) {
             return Optional.empty();
         }
         var match = new RuleMatch(rule, state.bindings, state.types.orElse(TlaTypeSubstitution.empty()));
-        return admitsLevels(match) && admitsAssignments(match, node, assigned) && admitsLabels(match)
+        return admitsLevels(match, temporalDefinitions) && admitsAssignments(match, node, assigned) && admitsLabels(match)
                 ? Optional.of(match)
                 : Optional.empty();
     }
@@ -95,23 +106,28 @@ public final class RuleMatcher {
      * a temporal rule is bound to an action, and a temporal formula is bound only to a parameter
      * the replacement holds in formula positions. SANY rejects every other result.
      */
-    private static boolean admitsLevels(RuleMatch match) {
+    private static boolean admitsLevels(RuleMatch match, Set<String> temporalDefinitions) {
         var levels = match.rule().levels();
         for (var binding : match.bindings().entrySet()) {
             var parameter = binding.getKey();
             if (levels.formulaParameters().contains(parameter) && FormulaLevels.isAction(binding.getValue())) {
                 return false;
             }
-            if (FormulaLevels.isTemporal(binding.getValue()) && !levels.formulaPositions().contains(parameter)) {
+            if (FormulaLevels.isTemporal(binding.getValue(), temporalDefinitions)
+                    && !levels.formulaPositions().contains(parameter)) {
                 return false;
             }
         }
         return true;
     }
 
-    /** Whether no label of a binding would land where SANY rejects it (see {@link LabelPlacement}). */
+    /**
+     * Whether no label of a binding would land where SANY rejects it (see {@link LabelPlacement}).
+     * A fresh parameter has no binding: its value is drawn without labels.
+     */
     private static boolean admitsLabels(RuleMatch match) {
         return match.rule().unlabelled().stream()
+                .filter(match.bindings()::containsKey)
                 .allMatch(parameter -> IrNames.labels(match.bindings().get(parameter)).isEmpty());
     }
 

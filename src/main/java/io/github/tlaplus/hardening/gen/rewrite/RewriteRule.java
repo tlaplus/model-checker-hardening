@@ -22,8 +22,9 @@ import org.apalache_mc.tla.jir.TlaOperators;
  * @param formula {@code A = B} or {@code A <=> B}, as the rule declares it, where B has its LET
  *     definitions specialized
  * @param weight the number of selection slots the rule takes when it applies; 0 disables it
- * @param unlabelled the parameters the replacement places where a label of their binding is
- *     invalid, see {@link LabelPlacement}
+ * @param unlabelled the parameters the replacement places where a label is invalid, see {@link
+ *     LabelPlacement}: a match binds none with a label to a matched or higher-order one, and a
+ *     fresh one is drawn without labels
  * @param levels what the rule's levels require of a match (ADR 0027 §1)
  */
 @ArchRole(Role.MODEL)

@@ -100,7 +100,7 @@ Probed with fuzztla `f08b942`, tla2tools 1.8.0-SNAPSHOT (tlaplus/tlaplus commit
    export as `ModuleLink(linkage, sourceModule)`.
 8. `libraries/recursion.toml` and `libraries/recursion/{RecursionApalache,RecursionTLC}.tla`
    ship a diff-linked library of 39 recursive operators
-   ([manual](../manual/recursive-operators.md)). `RecursionLibraryIntegrationTest`:
+   ([manual](../manual/recursive-operators.md)). `DiffLinkedLibraryIntegrationTest`:
    - prepares the library;
    - checks that `src/test/resources/recursion/RecursionPairs.tla` covers every operator;
    - runs TLC on that module, which asserts pairwise equality over small domains, like

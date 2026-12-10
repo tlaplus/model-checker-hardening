@@ -134,7 +134,7 @@ final class GeneralExprGenFactory extends AbstractExprGenFactory {
                         BuilderArrays.pairs(List.of(pair)));
             }
             case TupleType tupleType -> draw.draw(tuple(tupleType, this::terminal));
-            case RecordType recordType -> draw.draw(record(recordType, this::terminal));
+            case RecordType recordType -> draw.draw(orderedRecord(recordType, this::terminal));
             case VariantType variantType -> {
                 var field = variantType.fields().getFirst();
                 yield builder().variant(

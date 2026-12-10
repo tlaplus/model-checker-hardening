@@ -64,6 +64,17 @@ WFDef(A, v) == WF_v(A) <=> ([]<>~ENABLED <<A>>_v \/ []<><<A>>_v)
 \* @weight: 8;
 SFDef(A, v) == SF_v(A) <=> (<>[]~ENABLED <<A>>_v \/ []<><<A>>_v)
 
+\* Temporal operators of a LET definition applied to the formula (ADR 0035 §3). TLC
+\* translates a property through the definition, also when the argument is temporal.
+\* @weight: 8;
+EventuallyViaOp(F) == <>F <=> (LET Op(P) == <>P IN Op(F))
+
+\* @weight: 8;
+AlwaysViaOp(F) == []F <=> (LET Op(P) == []P IN Op(F))
+
+\* @weight: 8;
+LeadsToViaOp(F, G) == (F ~> G) <=> (LET Op(P, Q) == P ~> Q IN Op(F, G))
+
 \* Idempotence: TLC checks []F alone as an invariant, the disjunction and the
 \* conjunction with <>F by its liveness checker
 \* @weight: 8;

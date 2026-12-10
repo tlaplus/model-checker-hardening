@@ -31,7 +31,8 @@ Adopting elite entries of a previous `pbt` or `gbt` run gives the richest inputs
 - copies the base's `tla/` and `tools/`, so adopted parents decode with the same
   libraries and tools;
 - sets `technique = "mt"`, `base_corpus`, the shipped rules and, with Apalache among
-  the checkers, `metamorphic-defects.toml`.
+  the checkers, `metamorphic-defects.toml` and the `weights` that turn off
+  `AssignViaCtor` and `ExceptGetLazy`, whose functions over `Int` Apalache rejects.
 
 Review the inherited settings before the first run: a 100,000-entry base gives a
 100,000-entry `max_entries`, and its `workers` suit the machine it ran on. Without
@@ -53,7 +54,9 @@ max_rewrite_temporal_operators = 16
 - **The technique is fixed.** `init --how=mt` writes `technique = "mt"` under
   `[workflow]`. Every `run` follows it, and `print`, `export-db` and `shrink` read it.
   `init` also sets the shipped rules and, with Apalache among the checkers,
-  `metamorphic-defects.toml`.
+  `metamorphic-defects.toml` and `weights = { AssignViaCtor = 0, ExceptGetLazy = 0 }`.
+  When you remove `apalache` from `checkers` later, remove both too; `run` warns about
+  each.
 - **Adopted parents.** A generation takes `adopt_ratio` of its entries from adopted
   parents: the `04quality-pass` entries of `base_corpus`, each combined with random
   rewrite bytes. `[mutator] feedback_ratio` still sets the share of byte mutants, and
@@ -223,6 +226,9 @@ ForallNotExists(S, P(_)) == (\A e \in S : P(e)) = ~(\E e \in S : ~P(e))
 - **Apply higher-order parameters in B.** B may apply `P` to any term, and the
   rewriter beta-reduces the application. To pass `P` to an operator, write
   `LAMBDA x : P(x)`; the loader rejects a bare `P`.
+- **Fresh operands under binders.** A fresh parameter that B places under a binder
+  of its own, as `y` in `[e \in {k} |-> y]`, is drawn without labels, since a label
+  there would have to declare `e`.
 - **Bind names, not tuples, in B.** Apalache's `PrettyWriter` prints a tuple binder
   of `\A`, `\E` or `CHOOSE` as one identifier, which SANY rejects. Bind a pair `t` and
   use `t[1]` and `t[2]`.
@@ -315,8 +321,9 @@ known_defects = ["../signatures/all-defects.toml",
 - **Without Apalache,** `metamorphic-defects.toml`, which quarantines `CHOOSE` for
   Apalache, is left out, and every temporal rule keeps its weight.
 - **Editing `checkers` after `init`** does not update these settings. When you remove
-  `apalache`, also remove both Apalache databases from `known_defects` and the
-  `WFDef` and `SFDef` entries from `temporal_weights`. Otherwise every module with
+  `apalache`, also remove both Apalache databases from `known_defects`, the
+  `WFDef` and `SFDef` entries from `temporal_weights`, and the `AssignViaCtor` and
+  `ExceptGetLazy` entries from `weights`. Otherwise every module with
   `CHOOSE`, fairness or `ENABLED` is quarantined although TLC checks it; `run` warns
   about each such setting.
 - **The base must generate modules with properties:** a `module` base, or a `graph` base
@@ -400,6 +407,11 @@ rewrite markers as for any entry.
 - **Raising the level.** A rule may introduce a temporal operator that A lacks, as
   `F <=> (F /\ <>F)` does. Such a rule applies only where the property admits a
   temporal formula.
+- **Operators of formulas.** B may pass a formula parameter to a `LET` definition
+  that holds its parameter in formula positions only, as
+  `LET Op(P) == <>P IN Op(F)` does. In a property or a fairness condition, the
+  rewriter leaves the body of a definition with a Boolean parameter as it is, and no
+  fresh operand applies a definition whose body is temporal.
 - **Proofs.** Prove each rule in `TemporalRewritesProofs.tla` by `PTL`, under
   `ASSUME TEMPORAL F`, `ACTION A` or `STATE v`.
 
@@ -409,4 +421,6 @@ rewrite markers as for any entry.
 probes behind it, [ADR 0017](../decisions/0017-rewrite-rule-library.md) the rule
 format, [ADR 0027](../decisions/0027-temporal-metamorphic-testing.md) the temporal mode,
 and [ADR 0029](../decisions/0029-apalache-temporal-metamorphic-testing.md) its Apalache
-runs. The rule catalog will be specified in a later ADR.
+runs. [ADR 0035](../decisions/0035-tlc-internal-defect-classes.md) adds rules aimed at
+TLC's evaluation of function applications in actions and of temporal operators. The
+rule catalog will be specified in a later ADR.

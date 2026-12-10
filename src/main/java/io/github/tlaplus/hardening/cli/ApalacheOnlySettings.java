@@ -2,10 +2,12 @@ package io.github.tlaplus.hardening.cli;
 
 import io.github.tlaplus.hardening.config.FuzzTlaConfig;
 import io.github.tlaplus.hardening.corpus.CorpusStage;
+import io.github.tlaplus.hardening.gen.rewrite.RuleFamily;
 import io.github.tlaplus.hardening.signature.KnownDefectDatabase;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.TreeSet;
 
 /**
@@ -17,6 +19,10 @@ final class ApalacheOnlySettings {
     /** The databases that quarantine inputs only for Apalache, by file name. */
     private static final List<Path> DATABASES =
             List.of(KnownDefectDatabase.METAMORPHIC, KnownDefectDatabase.TEMPORAL_APALACHE);
+
+    /** The {@code [metamorphic]} key of each rule module's weights. */
+    private static final Map<RuleFamily, String> WEIGHTS_KEYS =
+            Map.of(RuleFamily.REWRITES, "weights", RuleFamily.TEMPORAL_REWRITES, "temporal_weights");
 
     private ApalacheOnlySettings() {}
 
@@ -33,11 +39,13 @@ final class ApalacheOnlySettings {
                         + ", which quarantines inputs only for Apalache, but checkers omit apalache");
             }
         }
-        var temporal = config.metamorphic().temporalRules();
-        if (temporal.module().isPresent()
-                && temporal.weights().entrySet().containsAll(InitialConfig.APALACHE_TEMPORAL_WEIGHTS.entrySet())) {
-            warnings.add("temporal_weights turns off " + String.join(" and ", new TreeSet<>(InitialConfig.APALACHE_TEMPORAL_WEIGHTS.keySet()))
-                    + ", which only Apalache needs, but checkers omit apalache");
+        for (var family : RuleFamily.values()) {
+            var rules = config.metamorphic().rules(family);
+            var apalache = InitialConfig.APALACHE_WEIGHTS.get(family);
+            if (rules.module().isPresent() && rules.weights().entrySet().containsAll(apalache.entrySet())) {
+                warnings.add(WEIGHTS_KEYS.get(family) + " turns off " + String.join(" and ", new TreeSet<>(apalache.keySet()))
+                        + ", which only Apalache needs, but checkers omit apalache");
+            }
         }
         return List.copyOf(warnings);
     }

@@ -1,0 +1,20 @@
+# The standard module Bags, linked by diff (ADR 0015, ADR 0035 section 5): the parser and TLC
+# evaluate BagsTLC, which applies the operators of Bags and so TLC's Java overrides of them;
+# Apalache evaluates BagsApalache, which copies the definitions of Bags.tla with folds where
+# they recurse, and also types the generated calls.
+#
+#   ./bin/fuzztla init --corpus <dir> --library libraries/bags.toml
+#
+# A generated bag is any function into Int, so counts of zero and below occur: there the
+# overrides must still agree with the definitions they override. The overrides of (+) and
+# BagCardinality reject such a function, so BagSum and BagSize pass both sides its positive
+# counts. SubBag is left out, since its result is a power set. src/test/resources/bags/BagsPairs.tla checks every pair under TLC on
+# bags; add a new operator there too.
+[generator]
+classpath = ["bags"]
+custom_operators = [
+  { module = "BagsApalache", link = "diff", tlc_module = "BagsTLC", operators = [
+    "SetOfBag", "BagOfSet", "InBag", "CopiesOf", "BagSum", "BagMinus", "BagUnionAll", "IsSubBag",
+    "BagSize",
+  ] },
+]

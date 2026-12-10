@@ -18,9 +18,12 @@
 (*   (a, b) => Bool        NEW P(_, _),                                    *)
 (*                         \A e \in S, d \in T : P(e, d) \in BOOLEAN       *)
 (*   a primed parameter    NEW VARIABLE x                                  *)
+(*   an action under       NEW VARIABLE x, NEW R, and <<x, x'>> \in R      *)
+(*   ENABLED               for the action                                  *)
 (*                                                                         *)
-(* Checked with TLAPM 1.6.0-pre (d8b9747), which CI runs, and b064bce:     *)
-(* all 227 obligations proved.                                             *)
+(* CI runs TLAPM 1.6.0-pre (d8b9747), whose release has no Isabelle:       *)
+(* proofs must go through with SMT and Zenon. Checked with b064bce and     *)
+(* --method smt,zenon: all 233 obligations proved.                         *)
 (*                                                                         *)
 (*   make proofs                                                           *)
 (***************************************************************************)
@@ -40,6 +43,17 @@ THEOREM UnionSelfValid == ASSUME NEW S PROVE UnionSelf(S)
 
 THEOREM UnchangedPrimeValid == ASSUME NEW VARIABLE x PROVE UnchangedPrime(x)
   BY DEF UnchangedPrime
+
+THEOREM AssignViaCtorValid == ASSUME NEW VARIABLE x, NEW y \in Int PROVE AssignViaCtor(x, y)
+  BY DEF AssignViaCtor
+
+\* TLAPS expands ENABLED only where no declared operator is applied to a primed
+\* variable: an action is the membership of a step <<x, x'>> in a relation, where x is a
+\* tuple of every variable.
+THEOREM EnabledOrValid ==
+  ASSUME NEW VARIABLE x, NEW R, NEW S
+  PROVE  EnabledOr(<<x, x'>> \in R, <<x, x'>> \in S)
+  BY ExpandENABLED DEF EnabledOr
 
 THEOREM ForallNotExistsValid ==
   ASSUME NEW S, NEW P(_), \A e \in S : P(e) \in BOOLEAN PROVE ForallNotExists(S, P)
@@ -402,6 +416,15 @@ THEOREM ExceptAsCtorValid ==
 THEOREM DomainExceptValid ==
   ASSUME NEW D, NEW R, NEW f \in [D -> R], NEW x, NEW y PROVE DomainExcept(f, x, y)
   BY DEF DomainExcept
+
+THEOREM ExceptGetHitValid == ASSUME NEW x, NEW y, NEW k PROVE ExceptGetHit(x, y, k)
+  BY DEF ExceptGetHit
+
+THEOREM ExceptGetMissValid == ASSUME NEW x, NEW y, NEW k \in Int PROVE ExceptGetMiss(x, y, k)
+  BY DEF ExceptGetMiss
+
+THEOREM ExceptGetLazyValid == ASSUME NEW x, NEW y, NEW k \in Int PROVE ExceptGetLazy(x, y, k)
+  BY DEF ExceptGetLazy
 
 \* Sequences
 THEOREM ConcatEmptyValid == ASSUME NEW A, NEW s \in Seq(A) PROVE ConcatEmpty(s)
