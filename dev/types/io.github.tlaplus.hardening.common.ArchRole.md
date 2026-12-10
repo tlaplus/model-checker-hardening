@@ -1,10 +1,10 @@
 # `ArchRole`
 
-`io.github.tlaplus.hardening.common` · annotation · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/6af7d543b2bba0f50ab6c595a7558297e8f35643/src/main/java/io/github/tlaplus/hardening/common/ArchRole.java#L15) · module [common](../modules/common.md)
+`io.github.tlaplus.hardening.common` · annotation · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/603c7f92a90be1a654dba5225b75333a309891ce/src/main/java/io/github/tlaplus/hardening/common/ArchRole.java#L15) · module [common](../modules/common.md)
 
 Declares the `Role` of a top-level type for the architecture atlas (ADR 0022).
 
-**Decisions:** [ADR 0022: Architecture atlas](https://github.com/tlaplus/model-checker-hardening/blob/6af7d543b2bba0f50ab6c595a7558297e8f35643/docs/decisions/0022-architecture-atlas.md)
+**Decisions:** [ADR 0022: Architecture atlas](https://github.com/tlaplus/model-checker-hardening/blob/603c7f92a90be1a654dba5225b75333a309891ce/docs/decisions/0022-architecture-atlas.md)
 
 ```mermaid
 classDiagram

@@ -2394,7 +2394,10 @@ Manyan <code>v0.21.0</code> fixes both; with them every Manyan finding is closed
 <code>everystate-001</code>, <code>UNCHANGED</code> of an expression with a <code>LET</code>, is a shape that no signature has
 been measured for. <code>everystate-002</code> and <code>everystate-003</code> depend on run-time values: an
 evaluation error in the consequent of <code>[]P ~&gt; Q</code> or in <code>A</code> of <code>&lt;&lt;A&gt;&gt;_v</code>. <code>everystate-004</code> is the
-exit status of every evaluation error. everystate <code>v0.4.7</code> fixes all four.</p>
+exit status of every evaluation error. everystate <code>v0.4.7</code> fixes all four.
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/everystate/everystate-005.md"><code>everystate-005</code></a>, found with <code>v0.4.7</code> in
+corpus102-everystate, has no signature either: it depends on an evaluation error in a property
+on two or more initial states.</p>
 <h3 id="75-warpspec">7.5. WarpSpec<a class="headerlink" href="#75-warpspec" title="Permanent link">&para;</a></h3>
 <p><a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/warpspec/warpspec-001.md"><code>warpspec-001</code></a> and
 <a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/warpspec/warpspec-002.md"><code>warpspec-002</code></a>, found with WarpSpec <code>6ba9097</code> in
