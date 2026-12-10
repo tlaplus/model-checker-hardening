@@ -77,6 +77,8 @@
 #   everystate-002 and everystate-003 depend on run-time values: an evaluation error in a
 #   property's consequent or in A of <<A>>_v. everystate-004 is the exit status of any
 #   evaluation error. everystate v0.4.7 fixes everystate-001 to everystate-004.
+# - everystate-005: a defect of everystate v0.4.7 that depends on run-time values: an evaluation
+#   error in a tableau property on two or more initial states.
 # - warpspec-001 and warpspec-002: defects of WarpSpec 6ba9097 on inputs that SANY and TLC
 #   accept, so a corpus that does not run WarpSpec must keep them. warpspec-001, Tail or SubSeq
 #   of a constant sequence outside its domain, needs an empty or short sequence only at
