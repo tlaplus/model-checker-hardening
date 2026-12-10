@@ -1661,6 +1661,25 @@ everystate passes, were not reduced. Defects of everystate are in
 everystate `v0.4.7` gives TLC's result on the `0^0` and infinite-set rows; the
 deferred-subexpression rows remain.
 
+corpus102-everystate (`v0.4.7`, TLC `ee917f6`) compares exit statuses (`errors = "exact"`) and
+adds no document; the report is
+[corpus102-everystate](../docs/reports/corpus102-everystate-pbt.md). everystate claims TLC
+compatibility, so a deviation it could avoid is an everystate finding. everystate fixed the
+constant-level and infinite-set rows after `v0.4.7`, so they are recorded here and not filed.
+These rows explain the 12,178 aggregator deviations that are not a FuzzTLA staging error:
+
+| Deviations (of 40,601) | TLC | everystate | Short title | Assessment |
+|---:|---|---|---|---|
+| 10,654 | 🔴 Fail | 🟢 Counterexample or pass | [Constant-level `FALSE` invariant](constant-false-invariant.md) | Restriction of TLC; everystate `3e5ba2b` follows it with exit 151 |
+| 1,511 | 🔴 Fail | 🟢 Counterexample or pass | [Constant property that TLC rejects](constant-property-tlc-rejects.md) | Restriction of TLC; as above, and exit 77 for a tautology |
+| 3 | 🔴 Fail | 🟢 Counterexample | [A recursive operator's argument evaluated as a constant](../findings/TLC/tlc-015.md) | TLC defect |
+| 6 | 🔴 Fail | 🟢 Counterexample | [A property error reported after the search](../findings/everystate/everystate-005.md) | everystate defect |
+| 4 | 🔴 Fail | 🟢 Pass or counterexample | [Finite set containing an infinite set](finite-set-containing-infinite-set.md#everystate) | Representation limit; everystate `2376fbf` follows TLC |
+
+The other 28,423 are entries whose module instantiates `RecursionTLC`, which the generic stage
+did not copy beside the module; everystate stopped with "Cannot find source file for module
+RecursionTLC". Of 400 of them rerun with the module present, everystate agreed with TLC on all.
+
 ## WarpSpec
 
 [WarpSpec](https://github.com/praveenperera/warpspec) runs as the generic checker

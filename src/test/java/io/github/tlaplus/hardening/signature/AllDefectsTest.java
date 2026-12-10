@@ -69,6 +69,7 @@ class AllDefectsTest {
             "findings/everystate/everystate-002.md",
             "findings/everystate/everystate-003.md",
             "findings/everystate/everystate-004.md",
+            "findings/everystate/everystate-005.md",
             "findings/manyan/manyan-001.md",
             "findings/manyan/manyan-002.md",
             "findings/manyan/manyan-003.md",

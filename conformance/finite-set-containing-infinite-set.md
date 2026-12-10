@@ -58,6 +58,24 @@ everystate `v0.4.7` (mattzcarey/everystate `bebe03c3ca59`) gives TLC's result on
 0 or 75, since `443794a0`, "Give TLC's result where values of several kinds meet". Rechecked on
 2026-12-09 against TLC `ee917f6`.
 
+`v0.4.7` still compares an infinite set with a finite set outside a set literal. In
+corpus102-everystate, TLC failed and everystate passed on 3 entries (`c8bd734d` and `d4dd3d2b`,
+`Int # {1, 2, 3}`; `d0d28ded`, a union with `Nat`, the shape of
+[union-containing-infinite-set](union-containing-infinite-set.md)), and reported a violation on 1
+(`d613f90e`). With the module above, TLC `ee917f6` exits 75 on every row:
+
+| Invariant | everystate `v0.4.7` | everystate `2376fbf` |
+| --- | ---: | ---: |
+| `Int # {1, 2, 3}` | 0 | 75 |
+| `Int # {x}` | 0 | 75 |
+| `Nat \in {{1}, {2}}` | 12 | 75 |
+| `(Nat \cup {x}) # {1}` | 0 | 75 |
+
+everystate `2376fbf` (mattzcarey/everystate `2376fbfe59b7dad52d3787abcff788569ce81c72`, "Count,
+compare and test [D -> R] over an infinite D as TLC does", #170) gives TLC's status on every row;
+its parent `3e5ba2b` does not. `e25c2a6`, the head of `main` on 2026-12-10, keeps it. FuzzTLA
+`68911d65`.
+
 ## WarpSpec
 
 WarpSpec evaluates these comparisons and gives a verdict where TLC stops with exit 75; this is

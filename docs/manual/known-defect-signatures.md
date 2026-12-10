@@ -564,6 +564,9 @@ Manyan `v0.21.0` fixes both; with them every Manyan finding is closed.
 been measured for. `everystate-002` and `everystate-003` depend on run-time values: an
 evaluation error in the consequent of `[]P ~> Q` or in `A` of `<<A>>_v`. `everystate-004` is the
 exit status of every evaluation error. everystate `v0.4.7` fixes all four.
+[`everystate-005`](../../findings/everystate/everystate-005.md), found with `v0.4.7` in
+corpus102-everystate, has no signature either: it depends on an evaluation error in a property
+on two or more initial states.
 
 ### 7.5. WarpSpec
 
