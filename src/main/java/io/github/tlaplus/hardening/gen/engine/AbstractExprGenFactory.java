@@ -9,6 +9,7 @@ import io.github.tlaplus.hardening.gen.BasicGenerators;
 import io.github.tlaplus.hardening.gen.Generator;
 import io.vavr.Function3;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.function.BiFunction;
 import java.util.function.BinaryOperator;
@@ -187,14 +188,38 @@ abstract class AbstractExprGenFactory {
                         .toList()));
     }
 
-    /** Returns a record whose field values are drawn in declaration order. */
+    /** The largest number of field orders a record literal draws from, one byte's worth. */
+    private static final int RECORD_ROTATIONS = 256;
+
+    /**
+     * Returns a record whose field values are drawn in declaration order and whose literal lists
+     * the fields rotated by a drawn offset, so that equal records occur with different field
+     * orders (ADR 0035 §4). The type, and so every other draw, does not depend on the offset.
+     */
     protected final Generator<TlaEx> record(
             RecordType type, Function<IrType, Generator<TlaEx>> value) {
-        return draw -> builder().record(BuilderArrays.named(
-                type.fields().stream()
-                        .map(field -> new NamedExpression<>(
-                                field.name(), draw.draw(value.apply(field.type()))))
-                        .toList()));
+        return draw -> {
+            var fields = type.fields();
+            var rotation = fields.size() > 1 ? draw.drawIndex(Math.min(fields.size(), RECORD_ROTATIONS), 1) : 0;
+            return draw.draw(record(type, value, rotation));
+        };
+    }
+
+    /** Returns a record in declaration order, which draws no byte of its own, as a terminal must. */
+    protected final Generator<TlaEx> orderedRecord(
+            RecordType type, Function<IrType, Generator<TlaEx>> value) {
+        return record(type, value, 0);
+    }
+
+    private Generator<TlaEx> record(
+            RecordType type, Function<IrType, Generator<TlaEx>> value, int rotation) {
+        return draw -> {
+            var named = new ArrayList<NamedExpression<TlaEx>>(type.fields().stream()
+                    .map(field -> new NamedExpression<>(field.name(), draw.draw(value.apply(field.type()))))
+                    .toList());
+            Collections.rotate(named, -rotation);
+            return builder().record(BuilderArrays.named(named));
+        };
     }
 
     /**
