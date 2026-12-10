@@ -51,7 +51,7 @@ class GenericExtensionsTest {
 
     private GenericCheckerBackend backend(GenericCheckerConfig checker) {
         return new GenericCheckerBackend(CorpusStage.GENERIC, new CheckerStageConfig(10, 10, 0, 4),
-                checker, directory.resolve("scratch"), 12);
+                checker, new GenericCheckerBackend.Resources(directory.resolve("scratch"), 12, GenericLibraryModules.none()));
     }
 
     @Test void installsPortableCompanionsAndAccountsForThreads() throws Exception {

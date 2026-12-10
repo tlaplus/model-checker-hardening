@@ -16,13 +16,18 @@ import io.github.tlaplus.hardening.corpus.CorpusStage;
 import io.github.tlaplus.hardening.workflow.worker.CheckRequest;
 import io.github.tlaplus.hardening.workflow.worker.MemoryScopeTest;
 import io.github.tlaplus.hardening.workflow.worker.StageOutcome;
+import io.github.tlaplus.hardening.workflow.worker.StandardModuleResources;
 import io.github.tlaplus.hardening.workflow.worker.ToolInput;
 import io.github.tlaplus.hardening.workflow.worker.ToolResult;
+import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.Optional;
 import java.util.OptionalLong;
+import java.util.zip.ZipEntry;
+import java.util.zip.ZipOutputStream;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
@@ -103,6 +108,49 @@ class GenericCheckerBackendTest {
         assertEquals(StageOutcome.PASS, result.outcome(), result.diagnostic());
     }
 
+    /**
+     * A generated module instantiates library modules by name, which TLC resolves from its class
+     * path, so they are copied beside it. A standard module of the distribution is left to the tool,
+     * and a bundled module is never replaced.
+     */
+    @Test
+    void copiesTheLibraryModulesBesideTheModule() throws Exception {
+        var library = Files.createDirectory(directory.resolve("library"));
+        Files.writeString(library.resolve("RecursionTLC.tla"), "---- MODULE RecursionTLC ----\n====\n");
+        Files.writeString(library.resolve("Integers.tla"), "user override\n");
+        Files.writeString(library.resolve("Apalache.tla"), "user override\n");
+        var modules = GenericLibraryModules.of(List.of(library), distribution("Integers.tla"));
+        var worker = backend(stub("""
+                dir="$(dirname "$1")"
+                test -f "$dir/RecursionTLC.tla" && test ! -e "$dir/Integers.tla" || exit 1
+                grep -q 'MODULE Apalache' "$dir/Apalache.tla" || exit 1
+                exit 0"""), modules).startWorker();
+
+        for (var run = 0; run < 2; run++) {
+            var result = worker.check(INPUT);
+            assertEquals(StageOutcome.PASS, result.outcome(), "run " + run + ": " + result.diagnostic());
+        }
+    }
+
+    /** Apalache's JSON IR is self-contained, so a tool that reads it gets no library modules. */
+    @Test
+    void writesNoLibraryModulesForAToolThatReadsTheIr() throws Exception {
+        var library = Files.createDirectory(directory.resolve("library"));
+        Files.writeString(library.resolve("RecursionTLC.tla"), "---- MODULE RecursionTLC ----\n====\n");
+        var script = stub("""
+                test -f "$1" && test ! -e "$(dirname "$1")/RecursionTLC.tla" || exit 1
+                exit 0""");
+        var checker = new GenericCheckerConfig("Stub", GenericCompatibility.TLC, script, List.of("{ir}", "{config}"));
+        var backend = new GenericCheckerBackend(CorpusStage.GENERIC,
+                new CheckerStageConfig(CheckerStageConfig.DEFAULT_MAXIMUM_ENTRIES, 10, UNLIMITED, 1), checker,
+                new GenericCheckerBackend.Resources(directory.resolve("scratch"), 1,
+                        GenericLibraryModules.of(List.of(library), distribution("Integers.tla"))));
+
+        var result = backend.startWorker().check(INPUT);
+
+        assertEquals(StageOutcome.PASS, result.outcome(), result.diagnostic());
+    }
+
     /** Compared by exit status alone, an error of any status fails and a fatal signal crashes. */
     @Test
     void classifiesOnlyZeroAndNonzeroInTheNonzeroMode() throws Exception {
@@ -158,6 +206,27 @@ class GenericCheckerBackendTest {
         return new GenericCheckerBackend(CorpusStage.GENERIC,
                 new CheckerStageConfig(CheckerStageConfig.DEFAULT_MAXIMUM_ENTRIES, timeoutSeconds, UNLIMITED, 1), checker,
                 directory.resolve("scratch"));
+    }
+
+    private GenericCheckerBackend backend(Path executable, GenericLibraryModules modules) {
+        var checker = new GenericCheckerConfig("Stub", GenericCompatibility.TLC, executable,
+                List.of("{module}", "{config}"));
+        return new GenericCheckerBackend(CorpusStage.GENERIC,
+                new CheckerStageConfig(CheckerStageConfig.DEFAULT_MAXIMUM_ENTRIES, 10, UNLIMITED, 1), checker,
+                new GenericCheckerBackend.Resources(directory.resolve("scratch"), 1, modules));
+    }
+
+    /** A JAR that holds the given standard modules, as a tool distribution does. */
+    private Path distribution(String... standardModules) throws Exception {
+        var jar = Files.createTempFile(directory, "distribution-", ".jar");
+        try (OutputStream file = Files.newOutputStream(jar); var zip = new ZipOutputStream(file)) {
+            for (var name : standardModules) {
+                zip.putNextEntry(new ZipEntry(StandardModuleResources.PREFIX + name));
+                zip.write("standard\n".getBytes(StandardCharsets.UTF_8));
+                zip.closeEntry();
+            }
+        }
+        return jar;
     }
 
     private Path stub(String body) throws Exception {

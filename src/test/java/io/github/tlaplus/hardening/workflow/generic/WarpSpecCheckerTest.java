@@ -44,7 +44,8 @@ class WarpSpecCheckerTest {
         for (int workers : gpu ? new int[]{1} : new int[]{1, 2}) {
             // Cold runner compilation is included in the timeout; no systemd dependency in tests.
             var backend = new GenericCheckerBackend(CorpusStage.GENERIC,
-                    new CheckerStageConfig(10, 300, 0, workers), checker, directory, 2);
+                    new CheckerStageConfig(10, 300, 0, workers), checker,
+                    new GenericCheckerBackend.Resources(directory, 2, GenericLibraryModules.none()));
             var pass = backend.startWorker().check(input("", 5, CheckKind.INVARIANT));
             assertEquals(StageOutcome.PASS, pass.outcome(), pass.diagnostic());
             assertEquals(OptionalLong.of(4), pass.metrics().orElseThrow().count(ExplorationCount.DISTINCT_STATES));
