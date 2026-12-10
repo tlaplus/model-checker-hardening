@@ -1,10 +1,10 @@
 # `ItfTraces`
 
-`io.github.tlaplus.hardening.gen.trace` · class · codec · key · [source](https://github.com/tlaplus/model-checker-hardening/blob/68911d6554b475ea71cc2794d585d4d644588e7c/src/main/java/io/github/tlaplus/hardening/gen/trace/ItfTraces.java#L45) · module [gen](../modules/gen.md)
+`io.github.tlaplus.hardening.gen.trace` · class · codec · key · [source](https://github.com/tlaplus/model-checker-hardening/blob/6af7d543b2bba0f50ab6c595a7558297e8f35643/src/main/java/io/github/tlaplus/hardening/gen/trace/ItfTraces.java#L45) · module [gen](../modules/gen.md)
 
 Reads a counterexample that a checker worker recorded (ADR 0034 §5) into a canonical `Trace`.
 
-**Decisions:** [ADR 0034: Replaying counterexamples as corpus inputs](https://github.com/tlaplus/model-checker-hardening/blob/68911d6554b475ea71cc2794d585d4d644588e7c/docs/decisions/0034-counterexample-replay.md)
+**Decisions:** [ADR 0034: Replaying counterexamples as corpus inputs](https://github.com/tlaplus/model-checker-hardening/blob/6af7d543b2bba0f50ab6c595a7558297e8f35643/docs/decisions/0034-counterexample-replay.md)
 
 ```mermaid
 classDiagram

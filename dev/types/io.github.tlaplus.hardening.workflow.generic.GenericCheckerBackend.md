@@ -1,10 +1,10 @@
 # `GenericCheckerBackend`
 
-`io.github.tlaplus.hardening.workflow.generic` · class · adapter · key · [source](https://github.com/tlaplus/model-checker-hardening/blob/68911d6554b475ea71cc2794d585d4d644588e7c/src/main/java/io/github/tlaplus/hardening/workflow/generic/GenericCheckerBackend.java#L55) · module [workflow](../modules/workflow.md)
+`io.github.tlaplus.hardening.workflow.generic` · class · adapter · key · [source](https://github.com/tlaplus/model-checker-hardening/blob/6af7d543b2bba0f50ab6c595a7558297e8f35643/src/main/java/io/github/tlaplus/hardening/workflow/generic/GenericCheckerBackend.java#L56) · module [workflow](../modules/workflow.md)
 
 Runs the generic checker of ADR 0033 as one native process per input, the lifecycle `ToolBackend` describes for TLC, but without a JVM.
 
-**Decisions:** [ADR 0033: A generic checker for TLC- and Apalache-compatible tools](https://github.com/tlaplus/model-checker-hardening/blob/68911d6554b475ea71cc2794d585d4d644588e7c/docs/decisions/0033-generic-checker.md)
+**Decisions:** [ADR 0033: A generic checker for TLC- and Apalache-compatible tools](https://github.com/tlaplus/model-checker-hardening/blob/6af7d543b2bba0f50ab6c595a7558297e8f35643/docs/decisions/0033-generic-checker.md)
 
 ```mermaid
 classDiagram
@@ -29,6 +29,7 @@ classDiagram
   class GenericConvention {
     <<policy>>
   }
+  class GenericLibraryModules
   class MemoryScope {
     <<record>>
   }
@@ -50,6 +51,7 @@ classDiagram
   GenericCheckerBackend --> CorpusStage : has
   GenericCheckerBackend --> GenericCacheSlots : has
   GenericCheckerBackend --> GenericConvention : has
+  GenericCheckerBackend --> GenericLibraryModules : has
   GenericCheckerBackend --> MemoryScope : has
   GenericCheckerBackend ..> SpecArtifact : uses
   GenericCheckerBackend ..> ToolWorker : uses
@@ -57,7 +59,7 @@ classDiagram
   GenericCheckerBackend ..> ToolResult : uses
 ```
 
-The diagram draws 11 of 31 relations; the table lists them all.
+The diagram draws 12 of 32 relations; the table lists them all.
 
 | Direction | Relation | Type | Summary |
 |---|---|---|---|
@@ -67,6 +69,7 @@ The diagram draws 11 of 31 relations; the table lists them all.
 | → | has | [CorpusStage](io.github.tlaplus.hardening.corpus.CorpusStage.md) | One implemented stage of the fuzzing pipeline, and the corpus directories it owns. |
 | → | has | [GenericCacheSlots](io.github.tlaplus.hardening.workflow.generic.GenericCacheSlots.md) | The persistent directories that `{cache}` names: `&lt;root&gt;/slot-&lt;k&gt;`, each used by one invocation at a time and kept between invocations and runs. |
 | → | has | [GenericConvention](io.github.tlaplus.hardening.workflow.generic.GenericConvention.md) | What a compatibility means to the generic checker (ADR 0033 §2): the configuration file written as `{config}`, how an exit status becomes a verdict, and how to extract exploration metrics (§5) and failure detail from the tool's output. |
+| → | has | [GenericLibraryModules](io.github.tlaplus.hardening.workflow.generic.GenericLibraryModules.md) | The TLA+ modules of the operator library's classpath, which a generated module instantiates through an instance- or diff-linked operator. |
 | → | has | [MemoryScope](io.github.tlaplus.hardening.workflow.worker.MemoryScope.md) | Bounds the memory of a native child process: the process runs in a transient systemd user scope whose `memory.max` is the limit and whose swap limit is zero (ADR 0033 §9). |
 | → | uses | [SpecArtifact](io.github.tlaplus.hardening.workflow.spec.SpecArtifact.md) | One assembled module, what its checkers are asked about it, and what its decoder produced. |
 | → | uses | [ToolWorker](io.github.tlaplus.hardening.workflow.tool.ToolWorker.md) | Worker-local tool state used for one or more sequential inputs. |

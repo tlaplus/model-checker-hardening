@@ -1,7 +1,7 @@
 {
   "source" : {
     "repository" : "https://github.com/tlaplus/model-checker-hardening",
-    "commit" : "68911d6554b475ea71cc2794d585d4d644588e7c"
+    "commit" : "6af7d543b2bba0f50ab6c595a7558297e8f35643"
   },
   "decisions" : [ {
     "number" : "0001",
@@ -3355,7 +3355,7 @@
     "key" : true,
     "summary" : "How each model-checker stage builds its backend for one invocation.",
     "path" : "src/main/java/io/github/tlaplus/hardening/workflow/CheckerBackends.java",
-    "line" : 29,
+    "line" : 30,
     "adrs" : [ ]
   }, {
     "name" : "io.github.tlaplus.hardening.workflow.CorpusEntryCounts",
@@ -3795,7 +3795,7 @@
     "key" : true,
     "summary" : "Runs the generic checker of ADR 0033 as one native process per input, the lifecycle `ToolBackend` describes for TLC, but without a JVM.",
     "path" : "src/main/java/io/github/tlaplus/hardening/workflow/generic/GenericCheckerBackend.java",
-    "line" : 55,
+    "line" : 56,
     "adrs" : [ "0033" ]
   }, {
     "name" : "io.github.tlaplus.hardening.workflow.generic.GenericConvention",
@@ -3817,6 +3817,16 @@
     "path" : "src/main/java/io/github/tlaplus/hardening/workflow/generic/GenericInvocation.java",
     "line" : 27,
     "adrs" : [ "0033" ]
+  }, {
+    "name" : "io.github.tlaplus.hardening.workflow.generic.GenericLibraryModules",
+    "packageName" : "io.github.tlaplus.hardening.workflow.generic",
+    "kind" : "CLASS",
+    "role" : null,
+    "key" : false,
+    "summary" : "The TLA+ modules of the operator library's classpath, which a generated module instantiates through an instance- or diff-linked operator.",
+    "path" : "src/main/java/io/github/tlaplus/hardening/workflow/generic/GenericLibraryModules.java",
+    "line" : 16,
+    "adrs" : [ ]
   }, {
     "name" : "io.github.tlaplus.hardening.workflow.input.CandidateSource",
     "packageName" : "io.github.tlaplus.hardening.workflow.input",
@@ -3993,9 +4003,9 @@
     "kind" : "CLASS",
     "role" : null,
     "key" : false,
-    "summary" : "Materializes an ordered module search path as one source-only snapshot for SANY.",
+    "summary" : "Materializes an ordered module search path as one source-only snapshot: for SANY in Apalache's library preparation, and for a generic checker, which finds modules only beside the generated one.",
     "path" : "src/main/java/io/github/tlaplus/hardening/workflow/library/LibrarySources.java",
-    "line" : 18,
+    "line" : 21,
     "adrs" : [ ]
   }, {
     "name" : "io.github.tlaplus.hardening.workflow.library.LibraryTypechecker",
@@ -11004,6 +11014,10 @@
     "kind" : "USES"
   }, {
     "from" : "io.github.tlaplus.hardening.workflow.CheckerBackends",
+    "to" : "io.github.tlaplus.hardening.config.OperatorLibraryConfig",
+    "kind" : "DEPENDS"
+  }, {
+    "from" : "io.github.tlaplus.hardening.workflow.CheckerBackends",
     "to" : "io.github.tlaplus.hardening.config.SeedConfig",
     "kind" : "USES"
   }, {
@@ -11041,6 +11055,10 @@
   }, {
     "from" : "io.github.tlaplus.hardening.workflow.CheckerBackends",
     "to" : "io.github.tlaplus.hardening.workflow.generic.GenericCheckerBackend",
+    "kind" : "DEPENDS"
+  }, {
+    "from" : "io.github.tlaplus.hardening.workflow.CheckerBackends",
+    "to" : "io.github.tlaplus.hardening.workflow.generic.GenericLibraryModules",
     "kind" : "DEPENDS"
   }, {
     "from" : "io.github.tlaplus.hardening.workflow.CheckerBackends",
@@ -12480,6 +12498,10 @@
     "kind" : "DEPENDS"
   }, {
     "from" : "io.github.tlaplus.hardening.workflow.generic.GenericCheckerBackend",
+    "to" : "io.github.tlaplus.hardening.workflow.generic.GenericLibraryModules",
+    "kind" : "HAS"
+  }, {
+    "from" : "io.github.tlaplus.hardening.workflow.generic.GenericCheckerBackend",
     "to" : "io.github.tlaplus.hardening.workflow.spec.SpecArtifact",
     "kind" : "USES"
   }, {
@@ -12606,6 +12628,10 @@
     "from" : "io.github.tlaplus.hardening.workflow.generic.GenericInvocation",
     "to" : "io.github.tlaplus.hardening.workflow.worker.CheckRequest",
     "kind" : "HAS"
+  }, {
+    "from" : "io.github.tlaplus.hardening.workflow.generic.GenericLibraryModules",
+    "to" : "io.github.tlaplus.hardening.workflow.library.LibrarySources",
+    "kind" : "DEPENDS"
   }, {
     "from" : "io.github.tlaplus.hardening.workflow.input.CandidateSource",
     "to" : "io.github.tlaplus.hardening.corpus.GenerationMetadata",
@@ -14918,7 +14944,7 @@
   }, {
     "from" : "workflow",
     "to" : "config",
-    "typePairs" : 97,
+    "typePairs" : 98,
     "allowed" : true,
     "implied" : false,
     "exampleFrom" : "io.github.tlaplus.hardening.workflow.AdoptableBase",

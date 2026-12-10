@@ -1641,7 +1641,9 @@ checker without a limit, at the risk of an input that exhausts the host's memory
 that links a library through <code>INSTANCE</code>.</p>
 <p>FuzzTLA writes the module, the configuration file, and the <code>Apalache</code> and <code>Variants</code>
 modules that every generated module extends into a fresh working directory for each
-invocation, and removes the directory afterwards.</p>
+invocation, and removes the directory afterwards. With a diff-linked library, such as
+<code>libraries/recursion.toml</code>, it also writes the TLA<sup>+</sup> modules of the library's
+<code>classpath</code>, such as <code>RecursionTLC.tla</code>, which TLC reads from its class path.</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
 <p>In the bounded mode of <code>generic/manyan-symbolic.toml</code>, Manyan rejects most generated
