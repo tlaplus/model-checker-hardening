@@ -1,6 +1,6 @@
 # `KnownDefectDatabaseException`
 
-`io.github.tlaplus.hardening.signature` · class · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/603c7f92a90be1a654dba5225b75333a309891ce/src/main/java/io/github/tlaplus/hardening/signature/KnownDefectDatabaseException.java#L4) · module [signature](../modules/signature.md)
+`io.github.tlaplus.hardening.signature` · class · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/ae70e39bfce8348a6fa41c8b322e97de4914c14c/src/main/java/io/github/tlaplus/hardening/signature/KnownDefectDatabaseException.java#L4) · module [signature](../modules/signature.md)
 
 A known-defect database that cannot be read, or that does not follow the database format.
 

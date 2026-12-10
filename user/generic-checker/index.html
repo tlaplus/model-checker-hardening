@@ -1482,7 +1482,7 @@ Apalache. FuzzTLA compares its verdicts with those of the other checkers in the 
 The checker is called <code>generic</code> in the checker list and the corpus, and it is described
 by the <code>[generic]</code> table of <code>config.toml</code>.</p>
 <h2 id="1-building-a-checker">1. Building a checker<a class="headerlink" href="#1-building-a-checker" title="Permanent link">&para;</a></h2>
-<p>The repository builds five checkers at pinned revisions:</p>
+<p>The repository builds six checkers at pinned revisions:</p>
 <table>
 <thead>
 <tr>
@@ -1523,10 +1523,16 @@ by the <code>[generic]</code> table of <code>config.toml</code>.</p>
 <td><code>TLX_REV</code></td>
 <td>cargo and a C compiler</td>
 </tr>
+<tr>
+<td><a href="https://github.com/voiys/tiger-tla">ttla</a>, in Zig</td>
+<td><code>make ttla-build</code></td>
+<td><code>TTLA_REV</code></td>
+<td>Zig 0.16.0</td>
+</tr>
 </tbody>
 </table>
 <p>Each checker is staged under <code>target/checkers/&lt;checker&gt;-&lt;rev12&gt;</code>: a binary for
-Manyan, tla-rs, everystate and tlx, or a bundle directory for WarpSpec. To build another
+Manyan, tla-rs, everystate, tlx and ttla, or a bundle directory for WarpSpec. To build another
 revision, pass the variable, as in <code>make manyan-build MANYAN_REV=&lt;sha-or-tag&gt;</code>.</p>
 <h2 id="2-initializing-a-corpus">2. Initializing a corpus<a class="headerlink" href="#2-initializing-a-corpus" title="Permanent link">&para;</a></h2>
 <p>A file with a <code>[generic]</code> table describes the checker. The repository ships these:</p>
@@ -1565,6 +1571,10 @@ revision, pass the variable, as in <code>make manyan-build MANYAN_REV=&lt;sha-or
 <tr>
 <td><code>generic/tlx.toml</code></td>
 <td>tlx with TLC, in <code>-tlc</code> mode with one worker</td>
+</tr>
+<tr>
+<td><code>generic/ttla.toml</code></td>
+<td>ttla with TLC</td>
 </tr>
 </tbody>
 </table>
