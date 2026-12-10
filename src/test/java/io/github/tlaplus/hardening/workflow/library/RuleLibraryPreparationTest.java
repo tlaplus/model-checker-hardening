@@ -86,7 +86,7 @@ class RuleLibraryPreparationTest {
         assertEquals(List.of("AlwaysTwice", "EventuallyTwice", "AlwaysAndSplit", "EventuallyOrSplit",
                 "AlwaysAsNotEventually", "EventuallyAsNotAlways", "AlwaysUnfold", "EventuallyUnfold", "InfOftenIdem",
                 "EventuallyAlwaysIdem", "LeadsToDef", "BoxActionUnchanged", "DiamondActionChanged", "WFDef", "SFDef",
-                "AlwaysWithEventually", "AlwaysAndIdem", "AlwaysOrIdem", "EventuallyAndIdem", "EventuallyOrIdem",
+                "EventuallyViaOp", "AlwaysViaOp", "LeadsToViaOp", "AlwaysWithEventually", "AlwaysAndIdem", "AlwaysOrIdem", "EventuallyAndIdem", "EventuallyOrIdem",
                 "AlwaysOrBreak", "EventuallyWeaken"),
                 rules.stream().map(RewriteRule::name).toList());
         var byName = new HashMap<String, RewriteRule>();
@@ -102,6 +102,8 @@ class RuleLibraryPreparationTest {
         assertTrue(byName.get("EventuallyWeaken").levels().raisesLevel());
         assertTrue(byName.get("AlwaysOrBreak").levels().raisesLevel());
         assertFalse(byName.get("LeadsToDef").levels().raisesLevel());
+        assertEquals(Set.of("F", "G"), byName.get("LeadsToViaOp").levels().formulaPositions(),
+                "a LET definition that holds its parameters in formula positions passes temporal arguments on");
     }
 
     @Test

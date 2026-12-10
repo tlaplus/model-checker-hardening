@@ -3,6 +3,7 @@ package io.github.tlaplus.hardening.gen.rewrite;
 import static org.apalache_mc.tla.jir.TlaOperators.*;
 
 import at.forsyte.apalache.tla.lir.LetInEx;
+import at.forsyte.apalache.tla.lir.NameEx;
 import at.forsyte.apalache.tla.lir.OperEx;
 import at.forsyte.apalache.tla.lir.TlaEx;
 import at.forsyte.apalache.tla.lir.oper.TlaOper;
@@ -74,9 +75,20 @@ final class FormulaLevels {
 
     /** Whether {@code expression} applies a temporal operator. */
     static boolean isTemporal(TlaEx expression) {
+        return isTemporal(expression, Set.of());
+    }
+
+    /**
+     * Whether {@code expression} applies a temporal operator or one of {@code temporalDefinitions},
+     * the {@code LET} definitions in scope whose bodies apply one.
+     */
+    static boolean isTemporal(TlaEx expression, Set<String> temporalDefinitions) {
         var found = new boolean[1];
         TlaExpressions.forEach(expression, node -> {
-            if (node instanceof OperEx application && TEMPORAL.contains(application.oper())) {
+            if (node instanceof OperEx application && (TEMPORAL.contains(application.oper())
+                    || application.oper() == OPER_APP
+                            && TlaExpressions.arguments(application).getFirst() instanceof NameEx head
+                            && temporalDefinitions.contains(head.name()))) {
                 found[0] = true;
             }
         });

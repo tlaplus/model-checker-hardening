@@ -60,6 +60,15 @@ THEOREM WFDefValid == ASSUME ACTION A, STATE v PROVE WFDef(A, v)
 THEOREM SFDefValid == ASSUME ACTION A, STATE v PROVE SFDef(A, v)
   BY PTL DEF SFDef
 
+THEOREM EventuallyViaOpValid == ASSUME TEMPORAL F PROVE EventuallyViaOp(F)
+  BY PTL DEF EventuallyViaOp
+
+THEOREM AlwaysViaOpValid == ASSUME TEMPORAL F PROVE AlwaysViaOp(F)
+  BY PTL DEF AlwaysViaOp
+
+THEOREM LeadsToViaOpValid == ASSUME TEMPORAL F, TEMPORAL G PROVE LeadsToViaOp(F, G)
+  BY PTL DEF LeadsToViaOp
+
 THEOREM AlwaysWithEventuallyValid == ASSUME TEMPORAL F PROVE AlwaysWithEventually(F)
   BY PTL DEF AlwaysWithEventually
 

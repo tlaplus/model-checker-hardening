@@ -190,6 +190,10 @@ public final class Rewriter {
         private Set<String> assigned = Set.of();
         /** The {@code EXCEPT} replacements the walk is in, where a fresh operand may hold no label. */
         private int exceptReplacements;
+        /** The {@code LET} definitions in scope whose bodies are temporal (ADR 0035 §3). */
+        private Set<String> temporalDefinitions = Set.of();
+        /** Whether the body is a property or a fairness condition, which may hold temporal formulas. */
+        private boolean formulas;
 
         Walk(Draw draw, OperandGenerator operands) {
             this.draw = Objects.requireNonNull(draw, "draw");
@@ -221,6 +225,8 @@ public final class Rewriter {
                 RewriteLibrary bodyRules, boolean temporal) {
             this.assigned = assigned;
             this.rules = bodyRules;
+            this.formulas = temporal;
+            temporalDefinitions = Set.of();
             rewrites = 0;
             body = Extent.of(expression);
             sizeLimit = body.nodes() * limits.maximumGrowth() + freshSize();
@@ -305,8 +311,23 @@ public final class Rewriter {
          * Visits a LET. A declaration's body sees the declarations before it but neither itself nor
          * a later one, since LET definitions are not recursive, and it starts a new label scope: a
          * binder enclosing the LET stays visible there but is no parameter of a label in it.
+         *
+         * <p>In a property or a fairness condition, a definition with a Boolean parameter may be
+         * applied to a temporal formula, which SANY admits only while the body holds that parameter
+         * in formula positions. A rule sees the parameter as a name, so the walk leaves such a body
+         * as it is (ADR 0035 §3).
          */
         private TlaEx descendLet(LetInEx let, List<OperandGenerator.Name> scope, Stack stack, boolean temporal) {
+            var enclosing = temporalDefinitions;
+            try {
+                return descendLetDeclarations(let, scope, stack, temporal);
+            } finally {
+                temporalDefinitions = enclosing;
+            }
+        }
+
+        private TlaEx descendLetDeclarations(
+                LetInEx let, List<OperandGenerator.Name> scope, Stack stack, boolean temporal) {
             var declarations = TlaExpressions.localDeclarations(let);
             var inner = new ArrayList<>(scope);
             var preceding = newLabelScope(scope);
@@ -316,13 +337,20 @@ public final class Rewriter {
                 var parameters = new ArrayList<>(preceding);
                 TlaDeclarations.parameters(declaration).forEach(parameter -> parameters.add(new OperandGenerator.Name(
                         parameter.name(), parameter.type(), OperandGenerator.Kind.DEFINITION)));
-                var body = visit(declaration.body(), parameters, stack, false);
+                var formulaParameters = formulas && TlaDeclarations.parameters(declaration).stream()
+                        .anyMatch(parameter -> parameter.type().equals(TlaTypes.BOOL));
+                var body = formulaParameters ? declaration.body() : visit(declaration.body(), parameters, stack, false);
                 changed |= body != declaration.body();
                 rebuilt.add(body == declaration.body() ? declaration : TlaDeclarations.withBody(declaration, body));
                 var defined = new OperandGenerator.Name(
                         declaration.name(), TlaTypes.typeOf(declaration), OperandGenerator.Kind.DEFINITION);
                 preceding.add(defined);
                 inner.add(defined);
+                if (FormulaLevels.isTemporal(body, temporalDefinitions)) {
+                    var extended = new HashSet<>(temporalDefinitions);
+                    extended.add(declaration.name());
+                    temporalDefinitions = Set.copyOf(extended);
+                }
             }
             var body = visit(let.body(), inner, stack, temporal);
             if (!changed && body == let.body()) {
@@ -355,7 +383,7 @@ public final class Rewriter {
                 if (rule.weight() == 0 || rule.levels().raisesLevel() && !temporal) {
                     continue;
                 }
-                RuleMatcher.match(rule, node, assigned).ifPresent(match -> {
+                RuleMatcher.match(rule, node, assigned, temporalDefinitions).ifPresent(match -> {
                     var original = Extent.of(node);
                     var replacement = estimated(match);
                     var after = body.replace(original, replacement);
@@ -370,10 +398,15 @@ public final class Rewriter {
             return options;
         }
 
+        /**
+         * Applies {@code option}, drawing its fresh operands in {@code scope} without the temporal
+         * {@code LET} definitions, which the generator would apply as state predicates.
+         */
         private TlaEx apply(RuleOperands.Plan option, List<OperandGenerator.Name> scope) {
             var unlabelled = option.match().rule().unlabelled();
+            var visible = scope.stream().filter(name -> !temporalDefinitions.contains(name.name())).toList();
             var drawn = RuleOperands.draw(
-                    option, draw, operands, scope, parameter -> exceptReplacements > 0 || unlabelled.contains(parameter));
+                    option, draw, operands, visible, parameter -> exceptReplacements > 0 || unlabelled.contains(parameter));
             return RuleInstantiation.instantiate(
                     option.match(), drawn.values(), drawn.types(), RuleOperands.freshNames(operands));
         }
