@@ -11,7 +11,7 @@ by the `[generic]` table of `config.toml`.
 
 ## 1. Building a checker
 
-The repository builds five checkers at pinned revisions:
+The repository builds six checkers at pinned revisions:
 
 | checker | target | revision variable | needs |
 | --- | --- | --- | --- |
@@ -20,9 +20,10 @@ The repository builds five checkers at pinned revisions:
 | [WarpSpec](https://github.com/praveenperera/warpspec), in Rust | `make warpspec-build` | `WARPSPEC_REV` | cargo and a C compiler |
 | [everystate](https://github.com/mattzcarey/everystate), in Rust | `make everystate-build` | `EVERYSTATE_REV` | cargo |
 | [tlx](https://github.com/tlaplus-x/tlx), in Rust | `make tlx-build` | `TLX_REV` | cargo and a C compiler |
+| [ttla](https://github.com/voiys/tiger-tla), in Zig | `make ttla-build` | `TTLA_REV` | Zig 0.16.0 |
 
 Each checker is staged under `target/checkers/<checker>-<rev12>`: a binary for
-Manyan, tla-rs, everystate and tlx, or a bundle directory for WarpSpec. To build another
+Manyan, tla-rs, everystate, tlx and ttla, or a bundle directory for WarpSpec. To build another
 revision, pass the variable, as in `make manyan-build MANYAN_REV=<sha-or-tag>`.
 
 ## 2. Initializing a corpus
@@ -38,6 +39,7 @@ A file with a `[generic]` table describes the checker. The repository ships thes
 | `generic/warpspec-gpu.toml` | WarpSpec NVIDIA GPU with TLC, state invariants only |
 | `generic/everystate.toml` | everystate with TLC |
 | `generic/tlx.toml` | tlx with TLC, in `-tlc` mode with one worker |
+| `generic/ttla.toml` | ttla with TLC |
 
 Name one at `init`:
 

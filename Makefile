@@ -1,6 +1,7 @@
 MVN ?= mvn
 ARGS ?=
 TLAPM ?= tlapm
+ZIG ?= zig
 COMMUNITY_MODULES_REPO ?= https://github.com/tlaplus/CommunityModules
 COMMUNITY_MODULES_DIR ?= libraries/community-modules
 ATLAS_OUTPUT ?= target/architecture
@@ -15,6 +16,7 @@ WARPSPEC_REPO ?= https://github.com/praveenperera/warpspec
 WARPSPEC_REV ?= e9becb8b3eddc1b08e9b7204644ec5216f7d6720
 EVERYSTATE_REPO ?= https://github.com/mattzcarey/everystate
 TLX_REPO ?= https://github.com/tlaplus-x/tlx
+TTLA_REPO ?= https://github.com/voiys/tiger-tla
 # Earlier checker JARs for `fuzztla init --tool` (ADR 0032); `make clean` removes them.
 CHECKERS_DIR ?= target/checkers
 # A release tag of the tlc-build workflow, tlc-YYYYMMDD-<sha12>.
@@ -30,9 +32,11 @@ EVERYSTATE_REV ?= bebe03c3ca59a197176f4d373771cf75bcd0307e
 # The tlx revision that tlx-build builds (ADR 0033): a commit or a tag. v0.2.1 development,
 # the head of main on 2026-12-09.
 TLX_REV ?= ca9b3aebfb29bb6699545a559f4ea6a6bf24edc5
+# The ttla revision that ttla-build builds (ADR 0033): a commit or a tag. v0.10.1.
+TTLA_REV ?= a4fd43b011305afabdc19df20d3a16766910273b
 
 .PHONY: compile test package verify run clean proofs community-modules tlc-build apalache-release \
-	manyan-build tla-rs-build everystate-build tlx-build warpspec-build architecture user-manual
+	manyan-build tla-rs-build everystate-build tlx-build ttla-build warpspec-build architecture user-manual
 
 compile:
 	$(MVN) compile
@@ -167,6 +171,17 @@ everystate-build:
 # (ADR 0033). Needs git, cargo and a C compiler.
 tlx-build:
 	$(call build-rust-checker,tlx,$(TLX_REPO),$(TLX_REV),tlx)
+
+# Builds ttla at TTLA_REV from a clone in $(CHECKERS_DIR)/ttla-src, as
+# $(CHECKERS_DIR)/ttla-<rev12>, for the generic checker (ADR 0033). Zero external dependencies.
+# Needs git and Zig 0.16.0.
+ttla-build:
+	@set -eu; \
+	$(call checkout-checker,ttla,$(TTLA_REPO),$(TTLA_REV)) \
+	(cd $$src && $(ZIG) build -Doptimize=ReleaseSafe); \
+	binary=$(CHECKERS_DIR)/ttla-$$(printf %.12s $$rev); \
+	cp $$src/zig-out/bin/ttla $$binary; \
+	echo "ttla $$rev in $$binary"
 
 # Builds the WarpSpec executable, which has the generator built in since v0.3.0, as a
 # portable bundle for the generic checker.

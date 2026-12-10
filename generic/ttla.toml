@@ -1,0 +1,18 @@
+# ttla (tiger-tla), compared with TLC as the generic checker (ADR 0033). Build it, then name
+# this file at init:
+#
+#   make ttla-build
+#   ./bin/fuzztla init --how=pbt --corpus corpus-ttla --generic generic/ttla.toml
+#
+# ttla follows TLC's command line, configuration file, exit statuses and statistics line. It
+# checks temporal properties and fairness, and it parses the bundled Apalache.tla and
+# Variants.tla, so the template keeps the defaults of errors, fairness, apalache and properties.
+#
+# init copies the executable into the corpus's tools/. The executable is relative to this file;
+# keep its revision in step with TTLA_REV in the Makefile.
+
+[generic]
+name = "ttla"
+compatibility = "tlc"
+executable = "../target/checkers/ttla-a4fd43b01130"
+arguments = ["-workers", "1", "-deadlock", "-config", "{config}", "{module}"]
