@@ -1,5 +1,5 @@
-# ttla (tiger-tla), compared with TLC as the generic checker (ADR 0033). Stage the release
-# binary, then name this file at init:
+# ttla (tiger-tla), compared with TLC as the generic checker (ADR 0033). Build it, then name
+# this file at init:
 #
 #   make ttla-build
 #   ./bin/fuzztla init --how=pbt --corpus corpus-ttla --generic generic/ttla.toml
@@ -9,10 +9,10 @@
 # Variants.tla, so the template keeps the defaults of errors, fairness, apalache and properties.
 #
 # init copies the executable into the corpus's tools/. The executable is relative to this file;
-# keep its version in step with TTLA_VERSION in the Makefile.
+# keep its revision in step with TTLA_REV in the Makefile.
 
 [generic]
 name = "ttla"
 compatibility = "tlc"
-executable = "../target/checkers/ttla-0.10.1"
+executable = "../target/checkers/ttla-a4fd43b01130"
 arguments = ["-workers", "1", "-deadlock", "-config", "{config}", "{module}"]

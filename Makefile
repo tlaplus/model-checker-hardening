@@ -1,6 +1,7 @@
 MVN ?= mvn
 ARGS ?=
 TLAPM ?= tlapm
+ZIG ?= zig
 COMMUNITY_MODULES_REPO ?= https://github.com/tlaplus/CommunityModules
 COMMUNITY_MODULES_DIR ?= libraries/community-modules
 ATLAS_OUTPUT ?= target/architecture
@@ -31,8 +32,8 @@ EVERYSTATE_REV ?= bebe03c3ca59a197176f4d373771cf75bcd0307e
 # The tlx revision that tlx-build builds (ADR 0033): a commit or a tag. v0.2.1 development,
 # the head of main on 2026-12-09.
 TLX_REV ?= ca9b3aebfb29bb6699545a559f4ea6a6bf24edc5
-# The ttla release that ttla-build downloads (ADR 0033): a release version. 0.10.1 is a4fd43b1.
-TTLA_VERSION ?= 0.10.1
+# The ttla revision that ttla-build builds (ADR 0033): a commit or a tag. v0.10.1.
+TTLA_REV ?= a4fd43b011305afabdc19df20d3a16766910273b
 
 .PHONY: compile test package verify run clean proofs community-modules tlc-build apalache-release \
 	manyan-build tla-rs-build everystate-build tlx-build ttla-build warpspec-build architecture user-manual
@@ -171,34 +172,16 @@ everystate-build:
 tlx-build:
 	$(call build-rust-checker,tlx,$(TLX_REPO),$(TLX_REV),tlx)
 
-# Downloads the ttla release TTLA_VERSION for this platform and stages its executable as
-# $(CHECKERS_DIR)/ttla-$(TTLA_VERSION), for the generic checker (ADR 0033). Verifies the archive
-# against the release's SHA256SUMS.txt and keeps it beside the executable. ttla is written in Zig;
-# the release binary needs no toolchain. Needs curl and tar.
+# Builds ttla at TTLA_REV from a clone in $(CHECKERS_DIR)/ttla-src, as
+# $(CHECKERS_DIR)/ttla-<rev12>, for the generic checker (ADR 0033). Zero external dependencies.
+# Needs git and Zig 0.16.0.
 ttla-build:
 	@set -eu; \
-	case "$$(uname -s)/$$(uname -m)" in \
-	Linux/x86_64) target=x86_64-linux-musl ;; \
-	Linux/aarch64|Linux/arm64) target=aarch64-linux-musl ;; \
-	Darwin/arm64) target=aarch64-macos ;; \
-	Darwin/x86_64) target=x86_64-macos ;; \
-	*) echo "no ttla release for $$(uname -s)/$$(uname -m)" >&2; exit 1 ;; \
-	esac; \
-	name=tiger-tla-$$target.tar.gz; \
-	url=$(TTLA_REPO)/releases/download/v$(TTLA_VERSION); \
-	archive=$(CHECKERS_DIR)/ttla-$(TTLA_VERSION)-$$name; \
-	binary=$(CHECKERS_DIR)/ttla-$(TTLA_VERSION); \
-	mkdir -p $(CHECKERS_DIR); \
-	curl -fsSL -o $$archive.part $$url/$$name; \
-	expected=$$(curl -fsSL $$url/SHA256SUMS.txt | awk -v a=$$name '$$2 == a || $$2 == "*" a { print $$1 }'); \
-	actual=$$( (sha256sum $$archive.part 2>/dev/null || shasum -a 256 $$archive.part) | cut -d ' ' -f 1); \
-	test -n "$$expected" && test "$$expected" = "$$actual" \
-		|| { echo "checksum mismatch for $$name: expected $$expected, got $$actual" >&2; exit 1; }; \
-	mv $$archive.part $$archive; \
-	tar -xzOf $$archive tiger-tla-$$target/ttla > $$binary.part; \
-	chmod 755 $$binary.part; \
-	mv $$binary.part $$binary; \
-	echo "ttla $(TTLA_VERSION) in $$binary"
+	$(call checkout-checker,ttla,$(TTLA_REPO),$(TTLA_REV)) \
+	(cd $$src && $(ZIG) build -Doptimize=ReleaseSafe); \
+	binary=$(CHECKERS_DIR)/ttla-$$(printf %.12s $$rev); \
+	cp $$src/zig-out/bin/ttla $$binary; \
+	echo "ttla $$rev in $$binary"
 
 # Builds the WarpSpec executable, which has the generator built in since v0.3.0, as a
 # portable bundle for the generic checker.
