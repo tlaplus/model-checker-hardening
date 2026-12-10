@@ -56,6 +56,8 @@ class InitialConfigTest {
         assertEquals(Optional.of(new RuleLibraryConfig.RuleModule("Rewrites", List.of(PROJECT.resolve("libraries/rewrites")))),
                 config.metamorphic().rules().module());
         assertEquals(List.of(SHIPPED, METAMORPHIC), config.workflow().inputs().knownDefects());
+        assertEquals(Map.of("AssignViaCtor", 0, "ExceptGetLazy", 0), config.metamorphic().rules().weights(),
+                "Apalache rejects a function over Int (ADR 0035)");
         assertEquals(config, inside.forTechnique(config, Technique.MT), "applying the settings twice changes nothing");
     }
 
@@ -95,7 +97,9 @@ class InitialConfigTest {
         var pbt = inside.create(Technique.PBT);
         var tlcOnly = pbt.withWorkflow(pbt.workflow().withEnabledCheckers(CheckerSet.of(CorpusStage.TLC)));
 
-        assertEquals(List.of(SHIPPED), inside.forTechnique(tlcOnly, Technique.MT).workflow().inputs().knownDefects());
+        var config = inside.forTechnique(tlcOnly, Technique.MT);
+        assertEquals(List.of(SHIPPED), config.workflow().inputs().knownDefects());
+        assertEquals(Map.of(), config.metamorphic().rules().weights());
     }
 
     /**

@@ -6,6 +6,7 @@ import io.github.tlaplus.hardening.config.RuleLibraryConfig;
 import io.github.tlaplus.hardening.config.SeedConfig;
 import io.github.tlaplus.hardening.corpus.CorpusStage;
 import io.github.tlaplus.hardening.corpus.Technique;
+import io.github.tlaplus.hardening.gen.rewrite.RuleFamily;
 import io.github.tlaplus.hardening.signature.KnownDefectDatabase;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -32,10 +33,13 @@ final class InitialConfig {
             new RuleLibraryConfig.RuleModule("TemporalRewrites", List.of(Path.of("libraries", "rewrites")));
 
     /**
-     * The temporal rule weights with Apalache among the checkers (ADR 0029 §3): the rules that
-     * expand {@code WF} and {@code SF} by {@code ENABLED}, which Apalache does not support, are off.
+     * The rule weights, by rule module, with Apalache among the checkers: rules whose replacement
+     * Apalache does not support are off. Those that expand {@code WF} and {@code SF} by {@code
+     * ENABLED} (ADR 0029 §3), and those that build a function over {@code Int} (ADR 0035).
      */
-    static final Map<String, Integer> APALACHE_TEMPORAL_WEIGHTS = Map.of("WFDef", 0, "SFDef", 0);
+    static final Map<RuleFamily, Map<String, Integer>> APALACHE_WEIGHTS = Map.of(
+            RuleFamily.REWRITES, Map.of("AssignViaCtor", 0, "ExceptGetLazy", 0),
+            RuleFamily.TEMPORAL_REWRITES, Map.of("WFDef", 0, "SFDef", 0));
 
     private final Path corpus;
     private final Optional<Path> project;
@@ -102,8 +106,9 @@ final class InitialConfig {
         if (metamorphic.rules().isEmpty()) {
             // Absolute, since init copies the rules into the corpus (ADR 0025 §2).
             var classpath = SHIPPED_RULES.classpath().stream().map(project.orElseThrow()::resolve).toList();
-            result = result.withMetamorphic(metamorphic.withRules(
-                    RuleLibraryConfig.of(new RuleLibraryConfig.RuleModule(SHIPPED_RULES.module(), classpath))));
+            result = result.withMetamorphic(metamorphic.withRules(new RuleLibraryConfig(
+                    Optional.of(new RuleLibraryConfig.RuleModule(SHIPPED_RULES.module(), classpath)),
+                    apalacheWeights(result, RuleFamily.REWRITES))));
         }
         var signatures = shipped(KnownDefectDatabase.METAMORPHIC);
         var databases = result.workflow().inputs().knownDefects();
@@ -130,9 +135,9 @@ final class InitialConfig {
         // Absolute, since init copies the rules into the corpus (ADR 0025 §2).
         var classpath = SHIPPED_TEMPORAL_RULES.classpath().stream().map(root::resolve).toList();
         var apalache = config.workflow().enabledCheckers().contains(CorpusStage.APALACHE);
-        var weights = apalache ? APALACHE_TEMPORAL_WEIGHTS : Map.<String, Integer>of();
         var result = config.withMetamorphic(config.metamorphic().withTemporalRules(new RuleLibraryConfig(
-                Optional.of(new RuleLibraryConfig.RuleModule(SHIPPED_TEMPORAL_RULES.module(), classpath)), weights)));
+                Optional.of(new RuleLibraryConfig.RuleModule(SHIPPED_TEMPORAL_RULES.module(), classpath)),
+                apalacheWeights(config, RuleFamily.TEMPORAL_REWRITES))));
         var metamorphic = shipped(KnownDefectDatabase.METAMORPHIC);
         var databases = new ArrayList<>(result.workflow().inputs().knownDefects());
         if (!apalache) {
@@ -145,6 +150,13 @@ final class InitialConfig {
             }
         }
         return result.withKnownDefects(databases);
+    }
+
+    /** The weights of {@code family}'s shipped rules: those of {@link #APALACHE_WEIGHTS} when {@code config} checks with Apalache. */
+    private static Map<String, Integer> apalacheWeights(FuzzTlaConfig config, RuleFamily family) {
+        return config.workflow().enabledCheckers().contains(CorpusStage.APALACHE)
+                ? APALACHE_WEIGHTS.get(family)
+                : Map.of();
     }
 
     /** Names a file of the project as this corpus's configuration should. */

@@ -38,6 +38,16 @@ UnionSelf(S) == S = S \union S
 \* @weight: 8;
 UnchangedPrime(x) == (UNCHANGED x) = (x' = x)
 
+\* An assignment followed by a primed constructor applied outside the prime (ADR 0035 §2).
+\* TLC evaluates a Boolean function application in an action by its own path, which must
+\* evaluate the body in the successor state. The domain is Int, so the rule applies to
+\* integer variables; Apalache rejects the function, and init turns the rule off for it.
+\* @weight: 8;
+AssignViaCtor(x, y) == (x' = y) = (x' = y /\ ([e \in Int |-> x = e])'[y])
+
+\* @weight: 8;
+EnabledOr(A, B) == (ENABLED (A \/ B)) = (ENABLED A \/ ENABLED B)
+
 \* @weight: 8;
 ForallNotExists(S, P(_)) == (\A e \in S : P(e)) = ~(\E e \in S : ~P(e))
 
@@ -311,6 +321,17 @@ ExceptAsCtor(f, x, y) ==
 \* @type: (a -> b, a, b) => Bool;
 \* @weight: 8;
 DomainExcept(f, x, y) == (DOMAIN [f EXCEPT ![x] = y]) = DOMAIN f
+
+\* An EXCEPT applied at the key it replaces and beside it (ADR 0035 §1). In an action or an
+\* initial predicate, TLC evaluates a Boolean function application by its own path, which must
+\* apply the EXCEPT. Over Int the function stays lazy in TLC; Apalache rejects it, and init
+\* turns ExceptGetLazy off for it. Like FunApplyCtor, these redexes match every value, so they
+\* pad at weight 1.
+ExceptGetHit(x, y, k) == x = [[e \in {k} |-> y] EXCEPT ![k] = x][k]
+
+ExceptGetMiss(x, y, k) == x = [[e \in {k, k + 1} |-> x] EXCEPT ![k + 1] = y][k]
+
+ExceptGetLazy(x, y, k) == x = [[e \in Int |-> y] EXCEPT ![k] = x][k]
 
 \* Sequences
 ConcatEmpty(s) == s = s \o <<>>
