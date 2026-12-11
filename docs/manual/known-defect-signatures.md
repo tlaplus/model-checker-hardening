@@ -656,6 +656,24 @@ are skipped. `irontla-006` is the constant formulas of `constant-false-invariant
 `irontla-014` need an evaluation error at run time, and `irontla-015` a definition of `:=`,
 which generated modules do not contain.
 
+### 7.9. ttla
+
+Of the findings from corpus105-ttla, found with ttla `a4fd43b`,
+[`ttla-007`](../../findings/ttla/ttla-007.md), `IsFiniteSet` of `Nat` or `Int`, is a reference
+of the `infinite-integer-set` signature. The other nine,
+[`ttla-001`](../../findings/ttla/ttla-001.md) to [`ttla-006`](../../findings/ttla/ttla-006.md)
+and [`ttla-008`](../../findings/ttla/ttla-008.md) to
+[`ttla-010`](../../findings/ttla/ttla-010.md), have no signature, and no ttla database exists
+yet. Four depend on the configured property, which signatures do not see: a liveness property
+beside a failing invariant (`ttla-001`), a property's value or level (`ttla-002`, `ttla-008`) and
+the order in which its predicates are evaluated (`ttla-005`). `ttla-003` and `ttla-006` depend on
+values: a fold whose operator filters a set taken from the accumulator, and a variant whose value
+fails. `ttla-004`, `ttla-009` and `ttla-010` need an evaluation error at run time in a later
+disjunct of a recursive operator, in the bound of an `\E` with a false body, or in a later
+successor. ttla `v0.11.0` (`26669a8`) fixes `ttla-001`, `ttla-007` and `ttla-009`, and the
+state-level property cases of `ttla-002`; `ttla-002` for constant formulas of an instantiated
+module, `ttla-003` to `ttla-006`, `ttla-008` and `ttla-010` still reproduce on it.
+
 ## Background
 
 [ADR 0006](../decisions/0006-known-defect-signatures.md) records the design and its
