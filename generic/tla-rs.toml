@@ -10,7 +10,7 @@
 [generic]
 name = "tla-rs"
 compatibility = "tlc"
-executable = "../target/checkers/tla-rs-9438572f8278"
+executable = "../target/checkers/tla-rs-3d9db21cd3fb"
 arguments = ["--allow-deadlock", "--config", "{config}", "{module}"]
 errors = "nonzero"
 apalache = false
