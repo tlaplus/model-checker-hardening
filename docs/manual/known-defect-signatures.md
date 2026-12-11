@@ -567,6 +567,12 @@ exit status of every evaluation error. everystate `v0.4.7` fixes all four.
 [`everystate-005`](../../findings/everystate/everystate-005.md), found with `v0.4.7` in
 corpus102-everystate, has no signature either: it depends on an evaluation error in a property
 on two or more initial states.
+[`everystate-006`](../../findings/everystate/everystate-006.md) to
+[`everystate-008`](../../findings/everystate/everystate-008.md), found with `v0.4.7` in
+corpus103-everystate and still in `fa1dad3`, have none: `everystate-006`, a fingerprint shared by
+two sets of integers, depends on the values of a state; `everystate-007` needs a function
+constructor whose body fails at run time; `everystate-008` is the exit status of a violated
+property with `<>FALSE`, a shape that no signature has been measured for.
 
 ### 7.5. WarpSpec
 
