@@ -1,6 +1,6 @@
 # `TransitionRecovery`
 
-`io.github.tlaplus.hardening.corpus` · class · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/5ee5d98a143c3dd51aad112ee925d4fdeced4782/src/main/java/io/github/tlaplus/hardening/corpus/TransitionRecovery.java#L19) · module [corpus](../modules/corpus.md)
+`io.github.tlaplus.hardening.corpus` · class · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/af44a4bcff0b5d947052fb9821d0f24ec931a09a/src/main/java/io/github/tlaplus/hardening/corpus/TransitionRecovery.java#L19) · module [corpus](../modules/corpus.md)
 
 The first pass of startup recovery: finishes the durable transitions an interrupted run left behind.
 

@@ -1189,6 +1189,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#77-tla-rs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.7. tla-rs
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1689,6 +1700,17 @@
     <span class="md-ellipsis">
       
         7.6. tlx
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#77-tla-rs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.7. tla-rs
       
     </span>
   </a>
@@ -2472,6 +2494,20 @@ outside its domain under <code>ENABLED</code>, which depends on run-time values;
 <code>ENABLED</code> formula, occurred once and is fixed in tlx <code>ca9b3ae</code>; <code>tlx-009</code> depends on whether
 tlx's interpreter evaluates the <code>IsFiniteSet</code>; <code>tlx-010</code> is a memory limit reached by values that
 grow at run time.</p>
+<h3 id="77-tla-rs">7.7. tla-rs<a class="headerlink" href="#77-tla-rs" title="Permanent link">&para;</a></h3>
+<p>Of the findings from corpus104-tls-rs, found with tla-rs <code>3d9db21</code> and still in <code>8713e0b</code>,
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/tla-rs/tla-rs-003.md"><code>tla-rs-003</code></a>, a comparison of <code>Int</code> or <code>Nat</code> with a
+finite set or either held in a state, is a reference of the <code>infinite-integer-set</code> signature.
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/tla-rs/tla-rs-001.md"><code>tla-rs-001</code></a>,
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/tla-rs/tla-rs-002.md"><code>tla-rs-002</code></a>,
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/tla-rs/tla-rs-004.md"><code>tla-rs-004</code></a> to
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/tla-rs/tla-rs-007.md"><code>tla-rs-007</code></a> have no signature, and no tla-rs database
+exists yet. <code>tla-rs-001</code> needs an <code>EXCEPT</code> path outside the function's domain, and <code>tla-rs-004</code>
+<code>0^0</code> or a result outside TLC's range, both at run time; <code>tla-rs-002</code>, <code>ENABLED</code> in an initial
+assignment, cannot be anchored to <code>Init</code>, as <code>tlx-002</code>. <code>tla-rs-005</code>, <code>tla-rs-006</code> and
+<code>tla-rs-007</code> need an evaluation error that TLC never meets: in <code>A</code> of a property <code>[][A]_v</code> on a
+step that leaves <code>v</code> unchanged, in the consequent of <code>FALSE ~&gt;</code>, as <code>tlx-006</code>, and in a fairness
+condition under a property without a liveness part.</p>
 <h2 id="background">Background<a class="headerlink" href="#background" title="Permanent link">&para;</a></h2>
 <p><a href="https://github.com/tlaplus/model-checker-hardening/blob/main/docs/decisions/0006-known-defect-signatures.md">ADR 0006</a> records the design and its
 rationale.</p>
