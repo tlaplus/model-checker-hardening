@@ -1200,6 +1200,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#78-irontla" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.8. IronTLA
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1711,6 +1722,17 @@
     <span class="md-ellipsis">
       
         7.7. tla-rs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#78-irontla" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.8. IronTLA
       
     </span>
   </a>
@@ -2508,6 +2530,23 @@ assignment, cannot be anchored to <code>Init</code>, as <code>tlx-002</code>. <c
 <code>tla-rs-007</code> need an evaluation error that TLC never meets: in <code>A</code> of a property <code>[][A]_v</code> on a
 step that leaves <code>v</code> unchanged, in the consequent of <code>FALSE ~&gt;</code>, as <code>tlx-006</code>, and in a fairness
 condition under a property without a liveness part.</p>
+<h3 id="78-irontla">7.8. IronTLA<a class="headerlink" href="#78-irontla" title="Permanent link">&para;</a></h3>
+<p>Of the findings from corpus105-irontla, found with IronTLA <code>5b91dac</code>,
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/irontla/irontla-008.md"><code>irontla-008</code></a>, <code>Nat</code> or <code>Int</code> used as a value, is a
+reference of the <code>infinite-integer-set</code> signature. The other fourteen,
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/irontla/irontla-001.md"><code>irontla-001</code></a> to
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/irontla/irontla-007.md"><code>irontla-007</code></a> and
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/irontla/irontla-009.md"><code>irontla-009</code></a> to
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/irontla/irontla-015.md"><code>irontla-015</code></a>, have no signature, and no IronTLA
+database exists yet. Three depend on the configured property, which signatures do not see:
+its state-level part (<code>irontla-002</code>), <code>A</code> of <code>[][A]_v</code> (<code>irontla-012</code>) and the order of
+liveness checking (<code>irontla-013</code>). <code>irontla-001</code> needs a constant subscript, which a pattern
+cannot tell from a variable. <code>irontla-003</code> and <code>irontla-005</code> depend on a whole action under
+<code>ENABLED</code> and on a whole temporal formula. <code>irontla-004</code> is a label with parameters, and labels
+are skipped. <code>irontla-006</code> is the constant formulas of <code>constant-false-invariant</code> and
+<code>constant-property-tlc-rejects</code>. <code>irontla-007</code> and <code>irontla-009</code> to <code>irontla-011</code> and
+<code>irontla-014</code> need an evaluation error at run time, and <code>irontla-015</code> a definition of <code>:=</code>,
+which generated modules do not contain.</p>
 <h2 id="background">Background<a class="headerlink" href="#background" title="Permanent link">&para;</a></h2>
 <p><a href="https://github.com/tlaplus/model-checker-hardening/blob/main/docs/decisions/0006-known-defect-signatures.md">ADR 0006</a> records the design and its
 rationale.</p>

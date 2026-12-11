@@ -1,6 +1,6 @@
 # `CborReader`
 
-`io.github.tlaplus.hardening.corpus` · class · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/91a90292fd42f2d0c76f004a43dfaa70a037b2aa/src/main/java/io/github/tlaplus/hardening/corpus/CborReader.java#L30) · module [corpus](../modules/corpus.md)
+`io.github.tlaplus.hardening.corpus` · class · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/295b13e07f143d976e48ae86a6a455db2c7a7a66/src/main/java/io/github/tlaplus/hardening/corpus/CborReader.java#L30) · module [corpus](../modules/corpus.md)
 
 Reads one CBOR document of a corpus, checking its shape as it goes.
 
