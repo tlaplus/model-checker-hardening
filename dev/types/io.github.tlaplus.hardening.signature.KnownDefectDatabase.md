@@ -1,6 +1,6 @@
 # `KnownDefectDatabase`
 
-`io.github.tlaplus.hardening.signature` · class · facade · key · [source](https://github.com/tlaplus/model-checker-hardening/blob/84debf755824a51797bf5afdf207ccbfef52c981/src/main/java/io/github/tlaplus/hardening/signature/KnownDefectDatabase.java#L21) · module [signature](../modules/signature.md)
+`io.github.tlaplus.hardening.signature` · class · facade · key · [source](https://github.com/tlaplus/model-checker-hardening/blob/5ee5d98a143c3dd51aad112ee925d4fdeced4782/src/main/java/io/github/tlaplus/hardening/signature/KnownDefectDatabase.java#L21) · module [signature](../modules/signature.md)
 
 The known-defect signatures of one invocation, in database order.
 

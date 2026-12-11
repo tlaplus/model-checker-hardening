@@ -1,6 +1,6 @@
 # `GenericParallelism`
 
-`io.github.tlaplus.hardening.config` · enum · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/84debf755824a51797bf5afdf207ccbfef52c981/src/main/java/io/github/tlaplus/hardening/config/GenericParallelism.java#L4) · module [config](../modules/config.md)
+`io.github.tlaplus.hardening.config` · enum · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/5ee5d98a143c3dd51aad112ee925d4fdeced4782/src/main/java/io/github/tlaplus/hardening/config/GenericParallelism.java#L4) · module [config](../modules/config.md)
 
 Whether stage workers count concurrent processes or threads within each invocation.
 

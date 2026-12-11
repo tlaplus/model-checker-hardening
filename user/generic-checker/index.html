@@ -1562,6 +1562,10 @@ by the <code>[generic]</code> table of <code>config.toml</code>.</p>
 <p>Each checker is staged under <code>target/checkers/&lt;checker&gt;-&lt;rev12&gt;</code>: a binary for
 Manyan, tla-rs, everystate, tlx and ttla, or a bundle directory for WarpSpec. To build another
 revision, pass the variable, as in <code>make manyan-build MANYAN_REV=&lt;sha-or-tag&gt;</code>.</p>
+<p>The <code>Generic checkers</code> workflow (<code>.github/workflows/generic-checkers.yml</code>) builds every
+checker at its pinned revision, one per job, and runs <code>init --generic</code> on every preset of
+section 2. It runs on changes to the <code>Makefile</code> or <code>generic/</code>, and weekly. A new checker
+gets an entry in its matrix.</p>
 <h2 id="2-initializing-a-corpus">2. Initializing a corpus<a class="headerlink" href="#2-initializing-a-corpus" title="Permanent link">&para;</a></h2>
 <p>A file with a <code>[generic]</code> table describes the checker. The repository ships these:</p>
 <table>
