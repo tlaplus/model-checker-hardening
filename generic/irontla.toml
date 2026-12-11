@@ -1,0 +1,23 @@
+# IronTLA, compared with TLC as the generic checker (ADR 0033). Build it, then name this file
+# at init:
+#
+#   make irontla-build
+#   ./bin/fuzztla init --how=pbt --corpus corpus-irontla --generic generic/irontla.toml
+#
+# IronTLA follows TLC's command line, configuration file, exit statuses and statistics line, and
+# it checks temporal properties and fairness. It cannot parse the bundled Apalache.tla, which
+# defines the infix operator :=, so the corpus generates no Apalache operators.
+#
+# --no-aot and --no-gpu keep every check in IronTLA's interpreter. Otherwise a search past 4096
+# states is compiled with the llc found on PATH, or silently stays interpreted without one, and
+# a host with a Vulkan GPU may move it there, so the tool under test would depend on the host.
+#
+# init copies the executable into the corpus's tools/. The executable is relative to this file;
+# keep its revision in step with IRONTLA_REV in the Makefile.
+
+[generic]
+name = "IronTLA"
+compatibility = "tlc"
+executable = "../target/checkers/irontla-5b91dac5f619"
+arguments = ["--no-aot", "--no-gpu", "-workers", "1", "-deadlock", "-config", "{config}", "{module}"]
+apalache = false

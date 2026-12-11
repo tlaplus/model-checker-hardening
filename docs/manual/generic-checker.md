@@ -11,7 +11,7 @@ by the `[generic]` table of `config.toml`.
 
 ## 1. Building a checker
 
-The repository builds six checkers at pinned revisions:
+The repository builds seven checkers at pinned revisions:
 
 | checker | target | revision variable | needs |
 | --- | --- | --- | --- |
@@ -21,10 +21,16 @@ The repository builds six checkers at pinned revisions:
 | [everystate](https://github.com/mattzcarey/everystate), in Rust | `make everystate-build` | `EVERYSTATE_REV` | cargo |
 | [tlx](https://github.com/tlaplus-x/tlx), in Rust | `make tlx-build` | `TLX_REV` | cargo and a C compiler |
 | [ttla](https://github.com/voiys/tiger-tla), in Zig | `make ttla-build` | `TTLA_REV` | Zig 0.16.0 |
+| [IronTLA](https://github.com/miolini/irontla), in LLVM IR | `make irontla-build` | `IRONTLA_REV` | LLVM 18 or later with lld |
 
 Each checker is staged under `target/checkers/<checker>-<rev12>`: a binary for
-Manyan, tla-rs, everystate, tlx and ttla, or a bundle directory for WarpSpec. To build another
-revision, pass the variable, as in `make manyan-build MANYAN_REV=<sha-or-tag>`.
+Manyan, tla-rs, everystate, tlx, ttla and IronTLA, or a bundle directory for WarpSpec. To
+build another revision, pass the variable, as in `make manyan-build MANYAN_REV=<sha-or-tag>`.
+
+IronTLA has no aarch64 Linux target: `make irontla-build` builds its static x86-64 ELF on
+any host, which needs AVX2 to run. The ELF calls no libc, so on an arm64 Linux host it runs
+under Rosetta or `qemu-x86_64` without an x86-64 sysroot. Set `IRONTLA_LLVM_BIN` to the
+directory of `llvm-link`, `opt`, `llc` and `ld.lld` if they are not in `/usr/bin`.
 
 The `Generic checkers` workflow (`.github/workflows/generic-checkers.yml`) builds every
 checker at its pinned revision, one per job, and runs `init --generic` on every preset of
@@ -45,6 +51,7 @@ A file with a `[generic]` table describes the checker. The repository ships thes
 | `generic/everystate.toml` | everystate with TLC |
 | `generic/tlx.toml` | tlx with TLC, in `-tlc` mode with one worker |
 | `generic/ttla.toml` | ttla with TLC |
+| `generic/irontla.toml` | IronTLA with TLC, in its interpreter |
 
 Name one at `init`:
 
@@ -184,6 +191,15 @@ tla-rs checks a subset of TLA<sup>+</sup>. `generic/tla-rs.toml` sets `apalache 
 because tla-rs cannot parse the bundled `Apalache.tla`. Since `3d9db21cd3fb` it parses labels
 and the printer's `UNCHANGED (<<x>>)` and `[]([Next]_(<<x>>))`, and a pbt corpus of 1000
 entries agrees with TLC on about four entries in five.
+
+IronTLA follows TLC's exit statuses and statistics line, so `generic/irontla.toml` keeps
+`errors = "exact"` and the state-count agreement. It sets `apalache = false`, because
+IronTLA rejects the definition `__x := __e` in the bundled `Apalache.tla`. It passes
+`--no-aot` and `--no-gpu`: by default a search past 4096 states compiles itself with the
+`llc` on `PATH`, or silently stays interpreted without one, and a host with a Vulkan GPU may
+move it there, so the code under test would depend on the host. In a pbt corpus of 200
+entries with `5b91dac5f619`, IronTLA agreed with TLC on 164 entries; 21 of the 28
+deviations were TLC's [constant-level `FALSE` invariant](../../conformance/constant-false-invariant.md).
 
 Findings cite the tool's revision, together with the FuzzTLA, TLC and Apalache versions.
 

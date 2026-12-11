@@ -17,6 +17,7 @@ WARPSPEC_REV ?= e9becb8b3eddc1b08e9b7204644ec5216f7d6720
 EVERYSTATE_REPO ?= https://github.com/mattzcarey/everystate
 TLX_REPO ?= https://github.com/tlaplus-x/tlx
 TTLA_REPO ?= https://github.com/voiys/tiger-tla
+IRONTLA_REPO ?= https://github.com/miolini/irontla
 # Earlier checker JARs for `fuzztla init --tool` (ADR 0032); `make clean` removes them.
 CHECKERS_DIR ?= target/checkers
 # A release tag of the tlc-build workflow, tlc-YYYYMMDD-<sha12>.
@@ -35,9 +36,15 @@ EVERYSTATE_REV ?= bebe03c3ca59a197176f4d373771cf75bcd0307e
 TLX_REV ?= ca9b3aebfb29bb6699545a559f4ea6a6bf24edc5
 # The ttla revision that ttla-build builds (ADR 0033): a commit or a tag. v0.10.1.
 TTLA_REV ?= a4fd43b011305afabdc19df20d3a16766910273b
+# The IronTLA revision that irontla-build builds (ADR 0033): a commit or a tag. v0.17.1.
+IRONTLA_REV ?= 5b91dac5f619cbd7f8817953617c332ed7201331
+# The directory of llvm-link, opt, llc and ld.lld for irontla-build. Ubuntu's llvm and lld
+# packages install them in /usr/bin.
+IRONTLA_LLVM_BIN ?= /usr/bin
 
 .PHONY: compile test package verify run clean proofs community-modules tlc-build apalache-release \
-	manyan-build tla-rs-build everystate-build tlx-build ttla-build warpspec-build architecture user-manual
+	manyan-build tla-rs-build everystate-build tlx-build ttla-build irontla-build warpspec-build \
+	architecture user-manual
 
 compile:
 	$(MVN) compile
@@ -183,6 +190,20 @@ ttla-build:
 	binary=$(CHECKERS_DIR)/ttla-$$(printf %.12s $$rev); \
 	cp $$src/zig-out/bin/ttla $$binary; \
 	echo "ttla $$rev in $$binary"
+
+# Builds IronTLA at IRONTLA_REV from a clone in $(CHECKERS_DIR)/irontla-src, as
+# $(CHECKERS_DIR)/irontla-<rev12>, for the generic checker (ADR 0033). IronTLA is LLVM IR
+# without libc, and its only Linux targets are x86-64 and RISC-V, so this builds the static
+# x86-64 ELF on any host; it needs AVX2 to run. Needs git, and LLVM 18 or later with lld in
+# IRONTLA_LLVM_BIN.
+irontla-build:
+	@set -eu; \
+	$(call checkout-checker,irontla,$(IRONTLA_REPO),$(IRONTLA_REV)) \
+	$(MAKE) -C $$src TARGET=x86_64-linux LLVM_BIN=$(abspath $(IRONTLA_LLVM_BIN)) \
+		LD_LLD=$(abspath $(IRONTLA_LLVM_BIN))/ld.lld check-nostd; \
+	binary=$(CHECKERS_DIR)/irontla-$$(printf %.12s $$rev); \
+	cp $$src/build/irontla-x86_64-linux $$binary; \
+	echo "IronTLA $$rev in $$binary"
 
 # Builds the WarpSpec executable, which has the generator built in since v0.3.0, as a
 # portable bundle for the generic checker.
