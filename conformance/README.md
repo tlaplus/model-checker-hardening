@@ -1680,6 +1680,27 @@ The other 28,423 are entries whose module instantiates `RecursionTLC`, which the
 did not copy beside the module; everystate stopped with "Cannot find source file for module
 RecursionTLC". Of 400 of them rerun with the module present, everystate agreed with TLC on all.
 
+corpus103-everystate (`v0.4.7`, TLC `ee917f6`, 500,000 entries) adds no document; the report is
+[corpus103-everystate](../docs/reports/corpus103-everystate-pbt.md). Every deviation was rerun on
+everystate `fa1dad3`, the head of `main` on 2026-12-11. These rows explain the 41,285 aggregator
+deviations:
+
+| Deviations (of 41,285) | TLC | everystate | Short title | Assessment |
+|---:|---|---|---|---|
+| 40,805 | 🔴 Fail | 🟢 Counterexample or pass | [Constant-level `FALSE` invariant](constant-false-invariant.md), [constant property](constant-property-tlc-rejects.md) | Restriction of TLC; everystate `3e5ba2b` follows it |
+| 205 | 🔴 Fail | 🟢 Counterexample or pass | [A property error reported after the search](../findings/everystate/everystate-005.md) | everystate defect |
+| 170 | 🔴 Fail or 🟢 pass | 🟢 Pass or 🔴 fail | [Different deferred subexpressions](lazy-function-constructor.md) | everystate defect, [`everystate-007`](../findings/everystate/everystate-007.md) |
+| 40 | 🔴 Fail | 🟢 Counterexample or pass | [Finite set containing an infinite set](finite-set-containing-infinite-set.md#everystate) | Representation limit; everystate `2376fbf` follows TLC |
+| 32 | 🔴 Fail | 🟢 Counterexample or pass | [`<>FALSE` simplified](../findings/everystate/everystate-008.md) | everystate defect |
+| 30 | 🔴 Fail | 🟢 Counterexample or pass | [Filtering `Nat`](filter-over-infinite-set.md#everystate) | Restriction of TLC; everystate `2376fbf` follows it |
+| 2 | 🟢 Pass | 🟢 Pass, fewer states | [Two sets with one fingerprint](../findings/everystate/everystate-006.md) | everystate defect |
+| 1 | 🔴 Fail | 🟢 Counterexample | `CHOOSE` without a witness (`b3491f2d`) | `v0.4.7` only; `2376fbf` gives TLC's result |
+
+The 41 crashes of TLC on [temporal formulas it cannot check](tlc-temporal-formula-limits.md),
+where everystate checks the property, are rows of that document and were not checked one by one;
+on `07cdd046`, `[]([IF FALSE THEN FALSE ELSE FALSE]_FALSE)`, which is `TRUE`, everystate's pass is
+correct.
+
 ## WarpSpec
 
 [WarpSpec](https://github.com/praveenperera/warpspec) runs as the generic checker

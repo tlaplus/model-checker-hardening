@@ -17,8 +17,9 @@ never evaluates stops the other one:
   defers the value under `VariantTag` and `VariantGetOrElse`.
 
 FuzzTLA's `Variants` module defines `Variant(tag, v)` as `[t \in {tag} |-> v]`, so every
-generated variant is such a constructor in TLC. Neither tool is wrong: an undefined value has
-no specified result, and each tool's output is the outcome of its evaluation order.
+generated variant is such a constructor in TLC. An undefined value has no specified result,
+and each tool's output is the outcome of its evaluation order; everystate, which follows TLC,
+should follow TLC's order ([`everystate-007`](../findings/everystate/everystate-007.md)).
 
 Observed with everystate `v0.4.6` (mattzcarey/everystate
 `d29a5f40b0c0f05a664d0fda877342ef8fb05564`) and unchanged at `d3cbb45b5521`, against TLC
@@ -63,6 +64,12 @@ TLC exits 0 and everystate 76.
 Rechecked on 2026-12-09 with everystate `v0.4.7` (mattzcarey/everystate `bebe03c3ca59`) against
 TLC `ee917f6`: every row and the `ENABLED` reduction give the same results, except that
 everystate now exits 75 where it fails, as TLC does for an evaluation error.
+
+everystate claims TLC compatibility, so the difference is filed as
+[`everystate-007`](../findings/everystate/everystate-007.md). corpus103-everystate adds about 178
+entries, all still differing on everystate `fa1dad3` (mattzcarey/everystate `fa1dad38bf6f`,
+2026-12-11), and one more row: `VariantGetOrElse("U", Variant("T", f["ZH"]), 0) = 0`, an error in
+TLC and none in everystate.
 
 ## WarpSpec
 

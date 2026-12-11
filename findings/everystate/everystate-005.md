@@ -136,3 +136,24 @@ and `1a8fb5b0` (`[][]P`), and 6 entries where everystate reported an invariant v
 successor instead, such as `1331c0ff`. TLC stopped at its second initial state in all 130. A user
 gets a crash status, or a counterexample to an invariant, for a specification whose property
 TLC reports as undefined in the initial state.
+
+## corpus103-everystate
+
+corpus103-everystate (TLC `ee917f6` against everystate `v0.4.7`, 500,000 entries) has about
+1,680 such entries, and all of them reproduce on everystate `fa1dad3`
+(mattzcarey/everystate `fa1dad38bf6fcbd4fb44690d7b485adc8315cbbe`, 2026-12-11). Each was rerun
+without its `PROPERTY`, and then TLC and everystate agree. TLC exits 75 and everystate 255 on
+1,452, such as `000051d8`; everystate reports a violation (12 or 13) on 191, such as `015d9192`,
+or passes on 6, such as `39d4ac5c`. On 32 TLC stops with "the identifier `x` is either undefined
+or not an operator", error 2280, which TLC maps to exit 151 ([`tlc-015`](../TLC/tlc-015.md)), and
+everystate exits 255 or reports a violation.
+
+Error 2280 also comes from `ENABLED` of a primed variable that no conjunct assigns, which TLC
+cannot evaluate. With `Init == x \in {TRUE, FALSE}`, `Next == x' = ~x` and
+`Prop == <>(ENABLED (x'))`, TLC exits 75 and everystate 255. With `INVARIANT Inv`,
+`Inv == x` added, TLC exits 151 and everystate reports `Inv` violated, exit 12. With a single
+initial state, TLC exits 151 and everystate 255.
+
+everystate's CONFORMANCE.md lists this class among its known differences from TLC, at `fa1dad3`:
+"An error in a predicate of a temporal property is met when the temporal properties are checked
+... and a violation that the search finds first is reported instead". FuzzTLA `603c7f92`.
