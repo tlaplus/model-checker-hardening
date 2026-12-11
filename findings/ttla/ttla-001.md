@@ -1,5 +1,5 @@
 ---
-state: open
+state: closed
 labels: [ttla]
 ---
 
@@ -21,6 +21,9 @@ the campaign and as the aarch64 build of `make ttla-build`. The head of `main`, 
 reference is TLC `308bdb6` (tlaplus/tlaplus `308bdb6df1b3f4e3cea97d274c9624d41c70d884`,
 tla2tools 2026-12-11) on OpenJDK 25.0.5.1. Apalache (`0.63.0`, `67b8ec69`) is not involved.
 FuzzTLA `af44a4bc`. No issue of voiys/tiger-tla covers it on 2026-12-11.
+
+Fixed in ttla by `9970937`, released in `v0.11.0`, which gives TLC's exit status on the
+reproduction and every variant row.
 
 ## Reproduction
 
@@ -95,3 +98,23 @@ domain (10) or an integer outside its range (3); on 4 it crashed on one
 whose invariant `IsFiniteSet((CHOOSE b \in {{1}, {2}, {3}} : var0))` fails once `var0` becomes
 `FALSE`, with `Prop == []var0 ~> <<FALSE>>[1]`. A crash hides the error message and the trace
 from the user, and a script that reads TLC's exit statuses sees a status TLC never gives.
+
+## Resolution
+
+ttla fixed this in
+[`9970937`](https://github.com/voiys/tiger-tla/commit/99709379872860ddf7cacf0ee87f2f0f75638a28),
+"fix(conformance): close all 7 FuzzTLA leaderboard misses and sibling bugs" (`6f373fcf` on the
+author's branch in [PR #515](https://github.com/tlaplus/model-checker-hardening/pull/515)),
+released in `v0.11.0`. Its parent `1844d2b0` still panics on the reproduction and the
+`x ~> FALSE`, `[]<>x` and `<>[]x` rows, and `9970937` exits 76 on them. Both were built with
+`make ttla-build` (`zig build -Doptimize=ReleaseSafe`, Zig 0.16.0) on aarch64 Linux.
+
+Rechecked on 2026-12-11 with ttla `v0.11.0` (voiys/tiger-tla
+`26669a81f0df46769bec3d304581ce70db44f7a8`), which
+[PR #515](https://github.com/tlaplus/model-checker-hardening/pull/515) pins, against TLC
+`308bdb6` (tlaplus/tlaplus `308bdb6df1b3f4e3cea97d274c9624d41c70d884`, tla2tools 2026-12-11) on
+OpenJDK 25.0.5.1, with `-workers 1 -deadlock`: the reproduction and every variant row give
+TLC's exit status, 76. All 57 corpus105-ttla entries of `02gen-crash` that panicked on
+`a4fd43b` and `1844d2b0`, including `cd966fa0`, now exit 76 with the invariant's evaluation
+error: TLC reports that error on 53 of them and crashes on it on the other 4
+([`tlc-002`](../TLC/tlc-002.md), [`tlc-009`](../TLC/tlc-009.md)). FuzzTLA `b255991e`.

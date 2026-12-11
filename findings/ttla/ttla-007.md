@@ -1,5 +1,5 @@
 ---
-state: open
+state: closed
 labels: [ttla]
 ---
 
@@ -21,6 +21,9 @@ the campaign and as the aarch64 build of `make ttla-build`. The head of `main`, 
 reference is TLC `308bdb6` (tlaplus/tlaplus `308bdb6df1b3f4e3cea97d274c9624d41c70d884`,
 tla2tools 2026-12-11) on OpenJDK 25.0.5.1. Apalache (`0.63.0`, `67b8ec69`) is not involved.
 FuzzTLA `af44a4bc`. No issue of voiys/tiger-tla covers it on 2026-12-11.
+
+Fixed in ttla by `9970937`, released in `v0.11.0`, which gives TLC's exit status on the
+reproduction, every variant row and the constant property `IsFiniteSet(Int)`.
 
 ## Reproduction
 
@@ -85,3 +88,24 @@ violation. In 2 more, `IsFiniteSet(Int)` makes TLC reject a constant formula wit
 ttla reports a violation or passes: `c3e4c31a` has `Prop == IsFiniteSet(Int)`. The generator rarely
 writes it; a hand-written specification may use `IsFiniteSet` in an assumption or type
 invariant over a parameter set that a model sets to `Nat`.
+
+## Resolution
+
+ttla fixed this in
+[`9970937`](https://github.com/voiys/tiger-tla/commit/99709379872860ddf7cacf0ee87f2f0f75638a28),
+"fix(conformance): close all 7 FuzzTLA leaderboard misses and sibling bugs" (`6e23ca84` on the
+author's branch in [PR #515](https://github.com/tlaplus/model-checker-hardening/pull/515)),
+released in `v0.11.0`, which separates `IsFiniteSet` from `Cardinality` on infinite sets while
+keeping `Cardinality(Nat)` an error. Its parent `1844d2b0` still exits 75 on the reproduction,
+the five other infinite-set rows and `Prop == IsFiniteSet(Int)`, and `9970937` gives TLC's
+exit status. Both were built with `make ttla-build` (`zig build -Doptimize=ReleaseSafe`, Zig
+0.16.0) on aarch64 Linux.
+
+Rechecked on 2026-12-11 with ttla `v0.11.0` (voiys/tiger-tla
+`26669a81f0df46769bec3d304581ce70db44f7a8`), which
+[PR #515](https://github.com/tlaplus/model-checker-hardening/pull/515) pins, against TLC
+`308bdb6` (tlaplus/tlaplus `308bdb6df1b3f4e3cea97d274c9624d41c70d884`, tla2tools 2026-12-11) on
+OpenJDK 25.0.5.1, with `-workers 1 -deadlock`: the reproduction and every variant row exit 0,
+as TLC does, and `Prop == IsFiniteSet(Int)` exits 151 with "The property of Prop is equal to
+FALSE", as TLC does. In corpus105-ttla, `7b50f938`, `6bff5042` and `c3e4c31a` now give TLC's
+exit status (0, 13 and 151). FuzzTLA `b255991e`.

@@ -32,6 +32,11 @@ reference is TLC `308bdb6` (tlaplus/tlaplus `308bdb6df1b3f4e3cea97d274c9624d41c7
 tla2tools 2026-12-11) on OpenJDK 25.0.5.1. Apalache (`0.63.0`, `67b8ec69`) is not involved.
 FuzzTLA `af44a4bc`. No issue of voiys/tiger-tla covers it on 2026-12-11.
 
+ttla `9970937`, released in `v0.11.0`, fixes the state-level property cases (the first six
+variant rows below give TLC's exit status), but still rejects a constant formula that applies
+an operator of an instantiated module, such as `R!SetSum({1}) = 5`, with exit 151 where TLC
+checks it on the initial states; see [Partial fix](#partial-fix).
+
 ## Reproduction
 
 `FoldedProperty.tla`:
@@ -86,6 +91,25 @@ rows' changes. "Inv" adds `INVARIANT Inv` to the configuration.
 | `Init == x = FALSE`, `Inv == x`, `Prop == IF (CHOOSE b \in BOOLEAN : FALSE) THEN FALSE ELSE x` | 12, `Inv` violated by the initial state | 75, `CHOOSE` without a witness, 0 states |
 | `Inv == IF 1 = 1 THEN FALSE ELSE x`, no `PROPERTY` | 12, violated by the initial state | 12, violated by the initial state |
 | `R == INSTANCE RecursionTLC`, `Inv == R!SetSum({1}) = 5`, no `PROPERTY` | 12, violated by the initial state | 151, "The invariant of Inv is equal to FALSE" |
+
+## Partial fix
+
+ttla [`9970937`](https://github.com/voiys/tiger-tla/commit/99709379872860ddf7cacf0ee87f2f0f75638a28),
+released in `v0.11.0` (`26669a81f0df46769bec3d304581ce70db44f7a8`, pinned by
+[PR #515](https://github.com/tlaplus/model-checker-hardening/pull/515)), fixes the state-level
+`IF-THEN-ELSE` and `VariantGetOrElse` properties and the error in a constant property before
+the search: rows 1 to 6 of the table above give TLC's exit status (13, 13, 151, 0, 12 and 12),
+and the corpus105-ttla example `fa7943ef` now exits 12 as TLC does. Its parent `1844d2b0`
+still exits 151 or 75 on rows 1, 2, 4 and 5.
+
+The instantiated-module row is not fixed. With `R == INSTANCE RecursionTLC`,
+`Inv == R!SetSum({1}) = 5` still exits 151 ("The invariant of Inv is equal to FALSE") where
+TLC `308bdb6` exits 12, and `Prop == R!SetSum({1}) = 5` exits 151 where TLC exits 13. The same
+holds for `R!SetSumLetRec({1}) = 5` and `R!SetSumFun({1}) = 5` (151 against TLC's 12), so the
+remaining difference is not specific to a module-level `RECURSIVE` definition: a
+module-local `RECURSIVE` operator with `LET` is rejected with 151 by TLC too. Rechecked on
+2026-12-11 on aarch64 Linux with `make ttla-build` (`zig build -Doptimize=ReleaseSafe`, Zig
+0.16.0) against TLC `308bdb6` on OpenJDK 25.0.5.1. FuzzTLA `b255991e`.
 
 ## Expected behavior
 

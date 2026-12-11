@@ -147,7 +147,9 @@
 #   accumulator, and ttla-006 a variant whose value fails at run time; both depend on values.
 #   ttla-004, ttla-009 and ttla-010 need an evaluation error in a later disjunct of a recursive
 #   operator, in the bound of an \E with a false body, or in a later successor, all at run time.
-#   ttla-007 is a reference of infinite-integer-set.
+#   ttla-007 is a reference of infinite-integer-set. ttla v0.11.0 (26669a8) fixes ttla-001,
+#   ttla-007 and ttla-009, and the state-level property cases of ttla-002; ttla-002 for
+#   instantiated modules, ttla-003 to ttla-006, ttla-008 and ttla-010 still reproduce on it.
 # - tlc-026: the exit status depends on what TLC's diagnostic replay meets after an evaluation
 #   error in a property on an initial state, which no structural signature expresses.
 # - lazy-function-constructor: TLC and everystate defer different subexpressions; any function
@@ -341,7 +343,7 @@ references = [
   "../findings/ttla/ttla-007.md",
   "../findings/warpspec/warpspec-004.md",
 ]
-description = "TLC cannot enumerate or represent Int and Nat in most positions, Apalache mishandles them in filters, quantifiers, unions, IsFiniteSet and function domains, WarpSpec and tla-rs compare them with finite sets where TLC stops, IronTLA reads them as undefined identifiers when used as values, and ttla fails on IsFiniteSet of them."
+description = "TLC cannot enumerate or represent Int and Nat in most positions, Apalache mishandles them in filters, quantifiers, unions, IsFiniteSet and function domains, WarpSpec and tla-rs compare them with finite sets where TLC stops, IronTLA reads them as undefined identifiers when used as values, and ttla before v0.11.0 fails on IsFiniteSet of them."
 status = "open"
 match = [
   'Int',

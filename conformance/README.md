@@ -1840,6 +1840,11 @@ ttla also panics when an invariant fails in a successor beside a liveness proper
 ([`ttla-001`](../findings/ttla/ttla-001.md)), on 57 entries where TLC failed or crashed, which
 the aggregator does not compare.
 
+ttla `v0.11.0` (`26669a8`, [PR #515](https://github.com/tlaplus/model-checker-hardening/pull/515))
+gives TLC's result on `ttla-001`, `ttla-007` and `ttla-009` and on the state-level property
+cases of `ttla-002`: 134 of the 437 deviations above now agree with TLC. The instantiated-module
+case of `ttla-002`, `ttla-003` to `ttla-006`, `ttla-008` and `ttla-010` remain.
+
 ## Reproducing a corpus entry
 
 `fuzztla print` renders an entry with the generator settings it is given, so
