@@ -25,8 +25,9 @@ TLC_BUILD ?=
 APALACHE_VERSION ?=
 # The Manyan revision that manyan-build builds (ADR 0033): a commit or a tag. v0.21.0.
 MANYAN_REV ?= 7d0b682d6bd24f41be4978c804870354f64b9996
-# The tla-rs revision that tla-rs-build builds (ADR 0033 §7): a commit or a tag. v0.24.11.
-TLA_RS_REV ?= 9438572f8278df75427460597ca48b0e0026684c
+# The tla-rs revision that tla-rs-build builds (ADR 0033 §7): a commit or a tag. Main after
+# v0.24.12, the first to track Cargo.lock, which the --locked build needs.
+TLA_RS_REV ?= 3d9db21cd3fb171e175f7ca89f7e4cacd15c782b
 # The everystate revision that everystate-build builds (ADR 0033): a commit or a tag. v0.4.7.
 EVERYSTATE_REV ?= bebe03c3ca59a197176f4d373771cf75bcd0307e
 # The tlx revision that tlx-build builds (ADR 0033): a commit or a tag. v0.2.1 development,

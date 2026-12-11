@@ -175,14 +175,10 @@ Expect Manyan to differ from TLC on about one pbt entry in five on parsing alone
 example on `[A]_FALSE` ([ADR 0033](../decisions/0033-generic-checker.md#probe), P2).
 Known-defect signatures filter these out of the aggregator's failures.
 
-tla-rs `v0.24.11` checks a subset of TLA<sup>+</sup>. `generic/tla-rs.toml` sets
-`apalache = false`, because tla-rs cannot parse the bundled `Apalache.tla`. tla-rs still
-rejects two constructs of generated modules:
-- labels, which `[generator] ignore` can exclude with `label`;
-- `UNCHANGED (<<x>>)` and `[]([Next]_(<<x>>))`, the printer's forms, although it parses
-  `UNCHANGED <<x>>` and `[][Next]_<<x>>`.
-
-Until the second is resolved, tla-rs reports an error on almost every input.
+tla-rs checks a subset of TLA<sup>+</sup>. `generic/tla-rs.toml` sets `apalache = false`,
+because tla-rs cannot parse the bundled `Apalache.tla`. Since `3d9db21cd3fb` it parses labels
+and the printer's `UNCHANGED (<<x>>)` and `[]([Next]_(<<x>>))`, and a pbt corpus of 1000
+entries agrees with TLC on about four entries in five.
 
 Findings cite the tool's revision, together with the FuzzTLA, TLC and Apalache versions.
 
