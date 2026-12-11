@@ -1812,6 +1812,34 @@ changes only documentation. These rows explain the 4,397 aggregator deviations:
 IronTLA also rejects a definition of `:=`, so it cannot read `Apalache.tla`
 ([`irontla-015`](../findings/irontla/irontla-015.md)); the preset sets `apalache = false`.
 
+## ttla
+
+[ttla](https://github.com/voiys/tiger-tla) runs as the generic checker
+([ADR 0033](../docs/decisions/0033-generic-checker.md)) with `generic/ttla.toml`, and accepts
+TLC's command-line flags and exit codes, so every deviation it could avoid is a finding.
+corpus105-ttla (`a4fd43b`, TLC `308bdb6`, 256,751 entries with the recursion library, folds and
+variants) adds no conformance document; the report is
+[corpus105-ttla](../docs/reports/corpus105-ttla-pbt.md). ttla's `main` at `402143f` changes
+only documentation, benchmarks, packaging and the agent skill text. These rows explain the 437
+aggregator deviations:
+
+| Deviations (of 437) | TLC | ttla | Cause | Assessment |
+|---:|---|---|---|---|
+| 135 | 🟡 Counterexample, 🟢 Pass | 🔴 Fail | A state-level property evaluated before the search, as a constant | [`ttla-002`](../findings/ttla/ttla-002.md) |
+| 72 | 🔴 Fail | 🟡 Counterexample, 🟢 Pass | A property's state predicates evaluated after TLC does | [`ttla-005`](../findings/ttla/ttla-005.md) |
+| 41 | 🔴 Fail | 🟢 Pass, 🟡 Counterexample | A `RECURSIVE` operator's disjunction in an action stops at the first true disjunct | [`ttla-004`](../findings/ttla/ttla-004.md) |
+| 28 | 🔴 Fail | 🟢 Pass, 🟡 Counterexample | A property over an empty or constant set, which TLC rejects | [`ttla-008`](../findings/ttla/ttla-008.md) |
+| 19 | 🟡 Counterexample | 🔴 Fail | Every successor computed before any is checked | [`ttla-010`](../findings/ttla/ttla-010.md) |
+| 16 | 🔴 Fail | 🟡 Counterexample | The bound of `\E` with a false body is not evaluated | [`ttla-009`](../findings/ttla/ttla-009.md) |
+| 5 | 🟢 Pass, 🟡 Counterexample | 🔴 Fail | A filter over a fold's accumulator is not enumerable | [`ttla-003`](../findings/ttla/ttla-003.md) |
+| 4 | 🟢 Pass, 🟡 Counterexample | 🔴 Fail | The value of a variant is evaluated where TLC defers it | [`ttla-006`](../findings/ttla/ttla-006.md) |
+| 4 | mixed | mixed | `IsFiniteSet` of an infinite set fails | [`ttla-007`](../findings/ttla/ttla-007.md) |
+| 113 | 🟡 Counterexample, 🟢 Pass, 🔴 Fail | 🔴 Fail, 🟡 Counterexample, 🟢 Pass | 19 errors while checking liveness, and 94 mostly evaluation errors that TLC does not reach | Not examined further |
+
+ttla also panics when an invariant fails in a successor beside a liveness property
+([`ttla-001`](../findings/ttla/ttla-001.md)), on 57 entries where TLC failed or crashed, which
+the aggregator does not compare.
+
 ## Reproducing a corpus entry
 
 `fuzztla print` renders an entry with the generator settings it is given, so
