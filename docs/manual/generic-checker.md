@@ -26,6 +26,11 @@ Each checker is staged under `target/checkers/<checker>-<rev12>`: a binary for
 Manyan, tla-rs, everystate, tlx and ttla, or a bundle directory for WarpSpec. To build another
 revision, pass the variable, as in `make manyan-build MANYAN_REV=<sha-or-tag>`.
 
+The `Generic checkers` workflow (`.github/workflows/generic-checkers.yml`) builds every
+checker at its pinned revision, one per job, and runs `init --generic` on every preset of
+section 2. It runs on changes to the `Makefile` or `generic/`, and weekly. A new checker
+gets an entry in its matrix.
+
 ## 2. Initializing a corpus
 
 A file with a `[generic]` table describes the checker. The repository ships these:
