@@ -125,6 +125,20 @@
 #   property [][A]_v on a step that leaves v unchanged, tla-rs-006 a consequent of FALSE ~> that
 #   fails at run time, as tlx-006, and tla-rs-007 a fairness condition that fails at run time
 #   under a property without a liveness part. tla-rs-003 is a reference of infinite-integer-set.
+# - irontla-001 to irontla-007 and irontla-009 to irontla-015: defects of IronTLA 5b91dac, found
+#   in corpus105-irontla on inputs that SANY and TLC accept, so a corpus that does not run IronTLA
+#   must keep them. irontla-001 needs a constant subscript, which a pattern cannot tell from a
+#   variable, and irontla-002, irontla-012 and irontla-013 depend on the configured PROPERTY,
+#   which signatures do not see. irontla-003 needs an ENABLED or fairness condition whose action
+#   leaves a variable unassigned, and irontla-005 a nesting of temporal operators that IronTLA's
+#   checker does not support; both depend on the whole formula. irontla-004 and irontla-015 are
+#   parse errors at labels with parameters, which signatures skip, and at a definition of :=,
+#   which generated modules do not contain. irontla-006 is constant-false-invariant and
+#   constant-property-tlc-rejects, which no pattern expresses. irontla-007 needs 0^0, a negative
+#   exponent or a result outside TLC's range at run time, as tla-rs-004. irontla-009 to
+#   irontla-011 and irontla-014 need an evaluation error in an unused argument, a later
+#   disjunct, a CASE without a true arm, or the right operand of {} \subseteq, all at run time.
+#   irontla-008 is a reference of infinite-integer-set.
 # - tlc-026: the exit status depends on what TLC's diagnostic replay meets after an evaluation
 #   error in a property on an initial state, which no structural signature expresses.
 # - lazy-function-constructor: TLC and everystate defer different subexpressions; any function
@@ -312,11 +326,12 @@ references = [
   "../findings/apalache-bmc/apalache-bmc-015.md",
   "../findings/apalache-bmc/apalache-bmc-016.md",
   "../findings/apalache-cli/apalache-cli-001.md",
+  "../findings/irontla/irontla-008.md",
   "../findings/tla-rs/tla-rs-003.md",
   "../findings/TLC/tlc-021.md",
   "../findings/warpspec/warpspec-004.md",
 ]
-description = "TLC cannot enumerate or represent Int and Nat in most positions, Apalache mishandles them in filters, quantifiers, unions, IsFiniteSet and function domains, and WarpSpec and tla-rs compare them with finite sets where TLC stops."
+description = "TLC cannot enumerate or represent Int and Nat in most positions, Apalache mishandles them in filters, quantifiers, unions, IsFiniteSet and function domains, WarpSpec and tla-rs compare them with finite sets where TLC stops, and IronTLA reads them as undefined identifiers when used as values."
 status = "open"
 match = [
   'Int',

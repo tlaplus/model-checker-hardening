@@ -12,6 +12,7 @@ const LABEL_CATALOG = new Map([
   ["warpspec", { color: "5319e7", description: "A finding affecting WarpSpec" }],
   ["tlx", { color: "bfd4f2", description: "A finding affecting tlx" }],
   ["tla-rs", { color: "d4c5f9", description: "A finding affecting tla-rs" }],
+  ["irontla", { color: "e99695", description: "A finding affecting IronTLA" }],
 ]);
 const TOOL_LABELS = new Set([...LABEL_CATALOG.keys()].filter((label) => label !== FINDING_LABEL));
 const FINDING_ID_PATTERN = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*-[0-9]{3}$/;

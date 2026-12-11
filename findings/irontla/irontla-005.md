@@ -1,0 +1,87 @@
+---
+state: open
+labels: [irontla]
+---
+
+# IronTLA rejects properties with nested temporal operators
+
+## Summary
+
+IronTLA checks a property only if it matches the forms its liveness checker knows, such as
+`[]P`, `<>P`, `<>[]P`, `[]<>P` and `P ~> Q` for state predicates `P` and `Q`. Other properties
+stop it with "Temporal property not checked: unsupported node" and exit 75, among them
+`<>(<>P)`, `[]([]P)`, `<>(P ~> Q)`, `(P ~> Q) ~> R`, `[]P ~> Q` and `<>[]<>P`. TLC checks all of
+them. IronTLA's README states that its checker handles "arbitrary `K`-stage nested `<>` chains".
+
+Observed with IronTLA `5b91dac` (miolini/irontla `5b91dac5f619cbd7f8817953617c332ed7201331`,
+v0.17.1, 2026-12-09) in corpus105-irontla, as the static x86-64 build of `make irontla-build`
+(LLVM 18.1.3) run on aarch64 Linux with `--no-aot --no-gpu -workers 1 -deadlock`. The head of
+`main`, `8909a10` (2026-12-10), changes only `README.md` and `PROGRESS.md`. The reference is TLC
+`308bdb6` (tlaplus/tlaplus `308bdb6df1b3f4e3cea97d274c9624d41c70d884`, tla2tools 2026-12-11) on
+OpenJDK 25.0.5.1. Apalache (`0.63.0`, `67b8ec69`) is not involved. FuzzTLA `91a90292`. No issue
+of miolini/irontla covers it on 2026-12-11.
+
+## Reproduction
+
+`NestedTemporal.tla`:
+
+```tla
+---- MODULE NestedTemporal ----
+EXTENDS Integers
+VARIABLE x
+Init == x = 0
+Next == x < 2 /\ x' = x + 1
+Spec == Init /\ [][Next]_x /\ WF_x(Next)
+Prop == <>(<>(x = 2))
+====
+```
+
+`NestedTemporal.cfg`:
+
+```text
+SPECIFICATION Spec
+PROPERTY Prop
+```
+
+```sh
+irontla --no-aot --no-gpu -workers 1 -deadlock -config NestedTemporal.cfg NestedTemporal.tla
+```
+
+IronTLA exits 75:
+
+```text
+Error: Temporal property not checked: unsupported node (line 7)
+```
+
+`java -cp tla2tools.jar tlc2.TLC -workers 1 -deadlock -config NestedTemporal.cfg NestedTemporal`
+reports "Model checking completed. No error has been found." and exits 0.
+
+### Variants
+
+Each row replaces `Prop`.
+
+| `Prop` | TLC | IronTLA |
+| --- | --- | --- |
+| `<>(<>(x = 2))` | 0 | 75, unsupported node |
+| `[]([](x < 5))` | 0 | 75, unsupported node |
+| `<>(x = 0 ~> x = 2)` | 0 | 75, unsupported node |
+| `(x = 0 ~> x = 1) ~> x = 2` | 0 | 75, unsupported node |
+| `[](x < 5) ~> x = 2` | 0 | 75, unsupported node |
+| `[](<>([](x = 2)))` | 0 | 75, unsupported node |
+| `<>[]<>(x = 2)` | 0 | 75, unsupported node |
+| `<>(<>FALSE)` | 13, violated | 75, unsupported node |
+| `<>[](x = 2)` | 0 | 0 |
+| `<>([](x = 2))` | 0 | 0 |
+| `[]<>(x = 2)` | 0 | 0 |
+
+## Expected behavior
+
+IronTLA should check every property that TLC checks, for example by translating the negated
+property into a tableau as TLC does, or reject it with a message that names the unsupported
+form.
+
+## Impact
+
+In corpus105-irontla, 402 of the 4,397 aggregator deviations stop IronTLA with "unsupported
+node": TLC found a counterexample on 253 and passed on 149, such as `1af8a240`,
+`Prop == []([](\E q3 \in { TRUE, FALSE }: q3)) ~> FALSE`. 174 more occur where TLC crashed.
