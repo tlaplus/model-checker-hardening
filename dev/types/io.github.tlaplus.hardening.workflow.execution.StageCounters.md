@@ -1,6 +1,6 @@
 # `StageCounters`
 
-`io.github.tlaplus.hardening.workflow.execution` · class · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/e357f409c99de69fe3320a9ca90b0da353582a43/src/main/java/io/github/tlaplus/hardening/workflow/execution/StageCounters.java#L14) · module [workflow](../modules/workflow.md)
+`io.github.tlaplus.hardening.workflow.execution` · class · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/56a916e94c8ff74d95304141fa70e688a44e13ef/src/main/java/io/github/tlaplus/hardening/workflow/execution/StageCounters.java#L14) · module [workflow](../modules/workflow.md)
 
 Verdict counters for one stage, seeded from the corpus and updated by its workers.
 

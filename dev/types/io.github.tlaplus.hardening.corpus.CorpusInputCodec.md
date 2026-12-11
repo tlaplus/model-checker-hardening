@@ -1,6 +1,6 @@
 # `CorpusInputCodec`
 
-`io.github.tlaplus.hardening.corpus` · class · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/e357f409c99de69fe3320a9ca90b0da353582a43/src/main/java/io/github/tlaplus/hardening/corpus/CorpusInputCodec.java#L23) · module [corpus](../modules/corpus.md)
+`io.github.tlaplus.hardening.corpus` · class · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/56a916e94c8ff74d95304141fa70e688a44e13ef/src/main/java/io/github/tlaplus/hardening/corpus/CorpusInputCodec.java#L23) · module [corpus](../modules/corpus.md)
 
 Encodes and decodes an input's kind, generator payload, and admission metadata.
 

@@ -1211,6 +1211,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#79-ttla" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.9. ttla
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1733,6 +1744,17 @@
     <span class="md-ellipsis">
       
         7.8. IronTLA
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#79-ttla" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.9. ttla
       
     </span>
   </a>
@@ -2547,6 +2569,22 @@ are skipped. <code>irontla-006</code> is the constant formulas of <code>constant
 <code>constant-property-tlc-rejects</code>. <code>irontla-007</code> and <code>irontla-009</code> to <code>irontla-011</code> and
 <code>irontla-014</code> need an evaluation error at run time, and <code>irontla-015</code> a definition of <code>:=</code>,
 which generated modules do not contain.</p>
+<h3 id="79-ttla">7.9. ttla<a class="headerlink" href="#79-ttla" title="Permanent link">&para;</a></h3>
+<p>Of the findings from corpus105-ttla, found with ttla <code>a4fd43b</code>,
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/ttla/ttla-007.md"><code>ttla-007</code></a>, <code>IsFiniteSet</code> of <code>Nat</code> or <code>Int</code>, is a reference
+of the <code>infinite-integer-set</code> signature. The other nine,
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/ttla/ttla-001.md"><code>ttla-001</code></a> to <a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/ttla/ttla-006.md"><code>ttla-006</code></a>
+and <a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/ttla/ttla-008.md"><code>ttla-008</code></a> to
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/ttla/ttla-010.md"><code>ttla-010</code></a>, have no signature, and no ttla database exists
+yet. Four depend on the configured property, which signatures do not see: a liveness property
+beside a failing invariant (<code>ttla-001</code>), a property's value or level (<code>ttla-002</code>, <code>ttla-008</code>) and
+the order in which its predicates are evaluated (<code>ttla-005</code>). <code>ttla-003</code> and <code>ttla-006</code> depend on
+values: a fold whose operator filters a set taken from the accumulator, and a variant whose value
+fails. <code>ttla-004</code>, <code>ttla-009</code> and <code>ttla-010</code> need an evaluation error at run time in a later
+disjunct of a recursive operator, in the bound of an <code>\E</code> with a false body, or in a later
+successor. ttla <code>v0.11.0</code> (<code>26669a8</code>) fixes <code>ttla-001</code>, <code>ttla-007</code> and <code>ttla-009</code>, and the
+state-level property cases of <code>ttla-002</code>; <code>ttla-002</code> for constant formulas of an instantiated
+module, <code>ttla-003</code> to <code>ttla-006</code>, <code>ttla-008</code> and <code>ttla-010</code> still reproduce on it.</p>
 <h2 id="background">Background<a class="headerlink" href="#background" title="Permanent link">&para;</a></h2>
 <p><a href="https://github.com/tlaplus/model-checker-hardening/blob/main/docs/decisions/0006-known-defect-signatures.md">ADR 0006</a> records the design and its
 rationale.</p>
