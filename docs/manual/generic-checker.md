@@ -253,8 +253,8 @@ prepare phase, `check --build-only`, and keeps the GPU to one run at a time with
 left after TLC.
 Install a compatible NVIDIA driver. WarpSpec emits PTX directly; for a model that direct
 PTX declines, it needs NVRTC, which `check --install-nvrtc` downloads into the cache. Follow
-the [pinned upstream instructions](https://github.com/praveenperera/warpspec/blob/e9becb8b3eddc1b08e9b7204644ec5216f7d6720/docs/cli.md).
-The GPU preset has not been run with `e9becb8b`. The host-memory limit covers the invocation's
+the [pinned upstream instructions](https://github.com/praveenperera/warpspec/blob/67b6b00dcc2d50fd059a29d8ca277471787706e9/docs/cli.md).
+The GPU preset has not been run with `67b6b00d`. The host-memory limit covers the invocation's
 processes, including compilation; it does not limit device memory. WarpSpec's table
 and frontier options control device allocations.
 
