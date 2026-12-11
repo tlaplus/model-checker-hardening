@@ -1,0 +1,103 @@
+# Builds every generic checker at the revision the Makefile pins (ADR 0033) and checks that
+# `fuzztla init --generic` accepts each preset in generic/, which fails when a preset names
+# another revision than the Makefile builds. Runs no campaign.
+#
+# Disk: the tlx and WarpSpec build trees take 1-2 GB each. One checker per job keeps every
+# runner far below its free space, and the job deletes the sources and the cargo registry
+# once the binary is staged. Build trees are not cached: they would fill the repository's
+# Actions cache and evict the Maven caches of the other workflows.
+name: Generic checkers
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - Makefile
+      - generic/**
+      - .github/workflows/generic-checkers.yml
+  pull_request:
+    branches: [main]
+    paths:
+      - Makefile
+      - generic/**
+      - .github/workflows/generic-checkers.yml
+  # Weekly, to catch upstream repositories and toolchains that moved under the pins.
+  schedule:
+    - cron: "17 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: generic-checkers-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: ${{ matrix.checker }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - checker: manyan
+            presets: manyan manyan-symbolic
+          - checker: tla-rs
+            presets: tla-rs
+          - checker: everystate
+            presets: everystate
+          - checker: tlx
+            presets: tlx
+          - checker: warpspec
+            presets: warpspec warpspec-gpu
+          - checker: ttla
+            presets: ttla
+    env:
+      CARGO_INCREMENTAL: "0"
+      CARGO_PROFILE_RELEASE_DEBUG: "0"
+      CARGO_TERM_COLOR: never
+    steps:
+      - uses: actions/checkout@v7
+      # gcc, make and stable Rust come with the runner; ttla needs the Zig of its
+      # build.zig.zon minimum_zig_version.
+      - if: matrix.checker == 'ttla'
+        uses: mlugg/setup-zig@v2
+        with:
+          version: 0.16.0
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: maven
+      - name: Build ${{ matrix.checker }}
+        env:
+          CHECKER: ${{ matrix.checker }}
+        run: |
+          before=$(df -h --output=used,avail / | tail -1)
+          make "$CHECKER-build"
+          built=$(df -h --output=used,avail / | tail -1)
+          # Keep the staged binary, target/checkers/<checker>-<rev12>, and nothing else.
+          rm -rf target/checkers/*-src ~/.cargo/registry ~/.cargo/git
+          after=$(df -h --output=used,avail / | tail -1)
+          {
+            echo "### Disk of / for $CHECKER (used, available)"
+            echo
+            echo "| before | after the build | after cleanup |"
+            echo "| --- | --- | --- |"
+            echo "| $before | $built | $after |"
+          } >> "$GITHUB_STEP_SUMMARY"
+          ls -l target/checkers
+      - name: Package FuzzTLA
+        run: mvn --batch-mode --no-transfer-progress -DskipTests package
+      - name: Initialize a corpus with each preset
+        env:
+          PRESETS: ${{ matrix.presets }}
+        run: |
+          for preset in $PRESETS; do
+            echo "::group::generic/$preset.toml"
+            ./bin/fuzztla init --how=pbt --corpus "$RUNNER_TEMP/corpus-$preset" \
+              --generic "generic/$preset.toml"
+            echo "::endgroup::"
+          done
