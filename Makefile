@@ -34,8 +34,8 @@ EVERYSTATE_REV ?= bebe03c3ca59a197176f4d373771cf75bcd0307e
 # The tlx revision that tlx-build builds (ADR 0033): a commit or a tag. v0.2.1 development,
 # the head of main on 2026-12-09.
 TLX_REV ?= ca9b3aebfb29bb6699545a559f4ea6a6bf24edc5
-# The ttla revision that ttla-build builds (ADR 0033): a commit or a tag. v0.10.1.
-TTLA_REV ?= a4fd43b011305afabdc19df20d3a16766910273b
+# The ttla revision that ttla-build builds (ADR 0033): a commit or a tag. v0.11.0.
+TTLA_REV ?= 26669a81f0df46769bec3d304581ce70db44f7a8
 # The IronTLA revision that irontla-build builds (ADR 0033): a commit or a tag. v0.17.1.
 IRONTLA_REV ?= 5b91dac5f619cbd7f8817953617c332ed7201331
 # The directory of llvm-link, opt, llc and ld.lld for irontla-build. Ubuntu's llvm and lld
