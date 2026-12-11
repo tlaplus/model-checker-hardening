@@ -1782,6 +1782,36 @@ crashed and tla-rs passed, which the aggregator does not compare, 4 more are `tl
 more `tla-rs-004`. The upstream issues were opened by the tla-rs maintainer, several from earlier
 FuzzTLA runs.
 
+## IronTLA
+
+[IronTLA](https://github.com/miolini/irontla) runs as the generic checker
+([ADR 0033](../docs/decisions/0033-generic-checker.md)) with `generic/irontla.toml`, in its
+interpreter, and states that it follows TLC's exit statuses, so every deviation it could avoid
+is a finding. corpus105-irontla (`5b91dac`, TLC `308bdb6`, 50,000 entries with the recursion
+library) adds no conformance document; the report is
+[corpus105-irontla](../docs/reports/corpus105-irontla-pbt.md). IronTLA's `main` at `8909a10`
+changes only documentation. These rows explain the 4,397 aggregator deviations:
+
+| Deviations (of 4,397) | TLC | IronTLA | Cause | Assessment |
+|---:|---|---|---|---|
+| 2,317 | 🔴 Fail | 🟡 Counterexample, 🟢 Pass | Constant `FALSE` invariant or property, or a tautology, which TLC rejects | [`irontla-006`](../findings/irontla/irontla-006.md) |
+| 884 | 🟡 Counterexample, 🟢 Pass | 🔴 Fail | A label with parameters does not parse | [`irontla-004`](../findings/irontla/irontla-004.md) |
+| 402 | 🟡 Counterexample, 🟢 Pass | 🔴 Fail | Nested temporal operators are unsupported | [`irontla-005`](../findings/irontla/irontla-005.md) |
+| 395 | 🟡 Counterexample, 🔴 Fail | 🟢 Pass, 🟡 Counterexample, 🔴 Fail | The state-level part of a property is not checked | [`irontla-002`](../findings/irontla/irontla-002.md) |
+| 148 | 🟡 Counterexample, 🟢 Pass | 🔴 Fail | `ENABLED A` with a variable that `A` leaves unassigned | [`irontla-003`](../findings/irontla/irontla-003.md) |
+| 83 | 🔴 Fail | 🟡 Counterexample, 🟢 Pass | `0^0`, a negative exponent or an integer outside TLC's range | [`irontla-007`](../findings/irontla/irontla-007.md) |
+| 42 | 🟡 Counterexample, 🟢 Pass | 🔴 Fail | An unused operator argument is evaluated | [`irontla-009`](../findings/irontla/irontla-009.md) |
+| 19 | 🔴 Fail | 🟡 Counterexample | Liveness checked after the search | [`irontla-013`](../findings/irontla/irontla-013.md) |
+| 18 | 🔴 Fail | 🟢 Pass, 🟡 Counterexample | `A` of `[][A]_v` not evaluated on steps that leave `v` unchanged | [`irontla-012`](../findings/irontla/irontla-012.md) |
+| 16 | 🔴 Fail | 🟢 Pass, 🟡 Counterexample | A `CASE` without a true arm in an action is `FALSE` | [`irontla-011`](../findings/irontla/irontla-011.md) |
+| 13 | 🟡 Counterexample, 🟢 Pass | 🔴 Fail | `Nat` or `Int` as a value is undefined | [`irontla-008`](../findings/irontla/irontla-008.md) |
+| 9 | 🔴 Fail | 🟡 Counterexample, 🟢 Pass | `{} \subseteq S` does not evaluate `S` | [`irontla-014`](../findings/irontla/irontla-014.md) |
+| 3 | 🟢 Pass | 🟢 Pass, fewer states | `[A]_c` with a constant `c` is `FALSE` in an action | [`irontla-001`](../findings/irontla/irontla-001.md) |
+| 48 | mixed | mixed | A `CASE` without a true arm that IronTLA does not reach (8), and 40 not attributed to one class, 33 of them with constructs of the rows above or of [`irontla-010`](../findings/irontla/irontla-010.md) | Not examined further |
+
+IronTLA also rejects a definition of `:=`, so it cannot read `Apalache.tla`
+([`irontla-015`](../findings/irontla/irontla-015.md)); the preset sets `apalache = false`.
+
 ## Reproducing a corpus entry
 
 `fuzztla print` renders an entry with the generator settings it is given, so
