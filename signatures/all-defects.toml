@@ -116,6 +116,15 @@
 #   tlx-008, a primed ENABLED formula, occurred in one entry; tlx ca9b3ae fixes it. tlx-009
 #   depends on whether tlx's interpreter evaluates the IsFiniteSet. tlx-010 is a resource limit
 #   reached by values that grow at run time.
+# - tla-rs-001, tla-rs-002 and tla-rs-004 to tla-rs-007: defects of tla-rs 3d9db21, still in
+#   8713e0b, found in corpus104-tls-rs on inputs that SANY and TLC accept, so a corpus that does
+#   not run tla-rs must keep them. tla-rs-001 needs an EXCEPT path outside the function's domain
+#   at run time. tla-rs-002, ENABLED in an initial assignment, cannot be anchored to Init, as
+#   tlx-002. tla-rs-004 needs 0^0 or a result outside TLC's range at run time; integer literals
+#   outside it are integer-literal-outside-tlc-range. tla-rs-005 needs an error in A of a
+#   property [][A]_v on a step that leaves v unchanged, tla-rs-006 a consequent of FALSE ~> that
+#   fails at run time, as tlx-006, and tla-rs-007 a fairness condition that fails at run time
+#   under a property without a liveness part. tla-rs-003 is a reference of infinite-integer-set.
 # - tlc-026: the exit status depends on what TLC's diagnostic replay meets after an evaluation
 #   error in a property on an initial state, which no structural signature expresses.
 # - lazy-function-constructor: TLC and everystate defer different subexpressions; any function
@@ -303,10 +312,11 @@ references = [
   "../findings/apalache-bmc/apalache-bmc-015.md",
   "../findings/apalache-bmc/apalache-bmc-016.md",
   "../findings/apalache-cli/apalache-cli-001.md",
+  "../findings/tla-rs/tla-rs-003.md",
   "../findings/TLC/tlc-021.md",
   "../findings/warpspec/warpspec-004.md",
 ]
-description = "TLC cannot enumerate or represent Int and Nat in most positions, Apalache mishandles them in filters, quantifiers, unions, IsFiniteSet and function domains, and WarpSpec compares them with finite sets where TLC stops."
+description = "TLC cannot enumerate or represent Int and Nat in most positions, Apalache mishandles them in filters, quantifiers, unions, IsFiniteSet and function domains, and WarpSpec and tla-rs compare them with finite sets where TLC stops."
 status = "open"
 match = [
   'Int',

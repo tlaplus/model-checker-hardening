@@ -621,6 +621,22 @@ outside its domain under `ENABLED`, which depends on run-time values; `tlx-008`,
 tlx's interpreter evaluates the `IsFiniteSet`; `tlx-010` is a memory limit reached by values that
 grow at run time.
 
+### 7.7. tla-rs
+
+Of the findings from corpus104-tls-rs, found with tla-rs `3d9db21` and still in `8713e0b`,
+[`tla-rs-003`](../../findings/tla-rs/tla-rs-003.md), a comparison of `Int` or `Nat` with a
+finite set or either held in a state, is a reference of the `infinite-integer-set` signature.
+[`tla-rs-001`](../../findings/tla-rs/tla-rs-001.md),
+[`tla-rs-002`](../../findings/tla-rs/tla-rs-002.md),
+[`tla-rs-004`](../../findings/tla-rs/tla-rs-004.md) to
+[`tla-rs-007`](../../findings/tla-rs/tla-rs-007.md) have no signature, and no tla-rs database
+exists yet. `tla-rs-001` needs an `EXCEPT` path outside the function's domain, and `tla-rs-004`
+`0^0` or a result outside TLC's range, both at run time; `tla-rs-002`, `ENABLED` in an initial
+assignment, cannot be anchored to `Init`, as `tlx-002`. `tla-rs-005`, `tla-rs-006` and
+`tla-rs-007` need an evaluation error that TLC never meets: in `A` of a property `[][A]_v` on a
+step that leaves `v` unchanged, in the consequent of `FALSE ~>`, as `tlx-006`, and in a fairness
+condition under a property without a liveness part.
+
 ## Background
 
 [ADR 0006](../decisions/0006-known-defect-signatures.md) records the design and its

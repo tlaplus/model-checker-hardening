@@ -1745,6 +1745,43 @@ WarpSpec section, on `CHOOSE`, and the findings `warpspec-003` to `warpspec-005`
 The other 306 are [`warpspec-002`](../findings/warpspec/warpspec-002.md) (292) and
 [`warpspec-001`](../findings/warpspec/warpspec-001.md) (14).
 
+## tla-rs
+
+[tla-rs](https://github.com/fabracht/tla-rs) runs as the generic checker
+([ADR 0033](../docs/decisions/0033-generic-checker.md)) with `errors = "nonzero"`, so the
+aggregator compares only whether it exits 0. corpus104-tls-rs (`3d9db21`, TLC `308bdb6`, 200,000
+entries) adds no conformance document; the report is
+[corpus104-tls-rs](../docs/reports/corpus104-tls-rs-pbt.md). Every deviation was rerun on tla-rs
+`8713e0b`, the head of `main` on 2026-12-11, with the same results. These rows
+explain the 10,238 aggregator deviations:
+
+| Deviations (of 10,238) | TLC | tla-rs | Cause | Assessment |
+|---:|---|---|---|---|
+| 8,259 | 🟢 Pass | 🔴 Fail | `Any`, defined in `RecursionTLC.tla`, is a keyword in every module | tla-rs defect, fabracht/tla-rs#401 |
+| 995 | 🟢 Pass | 🔴 Fail | An `Init` that no state satisfies is an error | tla-rs defect, fabracht/tla-rs#424 |
+| 425 | 🟢 Pass | 🔴 Fail | A `LET` operator with an operator parameter does not parse | tla-rs defect, fabracht/tla-rs#423 |
+| 113 | 🟢 Pass | 🔴 Fail | `EXCEPT` outside the domain | [`tla-rs-001`](../findings/tla-rs/tla-rs-001.md) |
+| 107 | 🟢 Pass | 🔴 Fail | `FALSE` as a subscript of `WF_`, `SF_` or `[A]_` | tla-rs defect, fabracht/tla-rs#429 |
+| 92 | 🟢 Pass | 🔴 Fail | `UNCHANGED e` for an `e` that is not a variable does not parse | tla-rs defect, fabracht/tla-rs#357 and #367 |
+| 87 | 🟢 Pass | 🔴 Fail | An unused `LET` definition or operator argument is evaluated | tla-rs defect, fabracht/tla-rs#296 |
+| 61 | 🟢 Pass | 🔴 Fail | `ENABLED` in an initial assignment | [`tla-rs-002`](../findings/tla-rs/tla-rs-002.md) |
+| 5 | 🟢 Pass | 🔴 Fail | `<<A>>_v` inside an action | tla-rs defect, fabracht/tla-rs#188 |
+| 5 | 🟢 Pass | 🔴 Fail | Fairness evaluated for a property without a liveness part | [`tla-rs-007`](../findings/tla-rs/tla-rs-007.md) |
+| 3 | 🟢 Pass | 🔴 Fail | `Q` of `FALSE ~> Q` evaluated | [`tla-rs-006`](../findings/tla-rs/tla-rs-006.md) |
+| 7 | 🟢 Pass | 🔴 Fail | `ENABLED` or a subscript in a fairness condition or a property, 3 of them related to fabracht/tla-rs#436 | Not examined |
+| 36 | 🔴 Fail | 🟢 Pass | `Int` or `Nat` compared with a finite set or held in a state | [`tla-rs-003`](../findings/tla-rs/tla-rs-003.md) |
+| 19 | 🔴 Fail | 🟢 Pass | `Int` or `Nat` enumerated as `-100..100` or `0..100` | Preset: `--symbolic-integers` follows TLC |
+| 14 | 🔴 Fail | 🟢 Pass | `0^0`, and an integer literal outside TLC's range | [`tla-rs-004`](../findings/tla-rs/tla-rs-004.md) |
+| 5 | 🔴 Fail | 🟢 Pass | An error in `A` of `[][A]_v` on a step that leaves `v` unchanged | [`tla-rs-005`](../findings/tla-rs/tla-rs-005.md) |
+| 4 | 🔴 Fail | 🟢 Pass | A constant `FALSE` invariant or a tautology, which TLC rejects | tla-rs defect, fabracht/tla-rs#438 and #439 |
+| 1 | 🔴 Counterexample | 🟢 Pass | `<>IsFiniteSet(Int)`: `Int` is `-100..100` | Preset: `--symbolic-integers` follows TLC |
+
+The first twelve rows are the 10,159 deviations where TLC passed and tla-rs exited 1, the others
+the 79 where TLC failed or found a counterexample and tla-rs passed. Of the 11 entries where TLC
+crashed and tla-rs passed, which the aggregator does not compare, 4 more are `tla-rs-003` and 3
+more `tla-rs-004`. The upstream issues were opened by the tla-rs maintainer, several from earlier
+FuzzTLA runs.
+
 ## Reproducing a corpus entry
 
 `fuzztla print` renders an entry with the generator settings it is given, so
