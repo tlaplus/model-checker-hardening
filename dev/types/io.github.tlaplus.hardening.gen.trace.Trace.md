@@ -1,10 +1,10 @@
 # `Trace`
 
-`io.github.tlaplus.hardening.gen.trace` · record · model · key · [source](https://github.com/tlaplus/model-checker-hardening/blob/ff253bfcae05974782a3fbdb9c299c9cbcee6693/src/main/java/io/github/tlaplus/hardening/gen/trace/Trace.java#L22) · module [gen](../modules/gen.md)
+`io.github.tlaplus.hardening.gen.trace` · record · model · key · [source](https://github.com/tlaplus/model-checker-hardening/blob/84debf755824a51797bf5afdf207ccbfef52c981/src/main/java/io/github/tlaplus/hardening/gen/trace/Trace.java#L22) · module [gen](../modules/gen.md)
 
 The states of one recorded counterexample and what its last state claims (ADR 0034 §1, §2).
 
-**Decisions:** [ADR 0034: Replaying counterexamples as corpus inputs](https://github.com/tlaplus/model-checker-hardening/blob/ff253bfcae05974782a3fbdb9c299c9cbcee6693/docs/decisions/0034-counterexample-replay.md)
+**Decisions:** [ADR 0034: Replaying counterexamples as corpus inputs](https://github.com/tlaplus/model-checker-hardening/blob/84debf755824a51797bf5afdf207ccbfef52c981/docs/decisions/0034-counterexample-replay.md)
 
 ```mermaid
 classDiagram

@@ -1,10 +1,10 @@
 # `TracePayload`
 
-`io.github.tlaplus.hardening.gen.trace` · record · codec · key · [source](https://github.com/tlaplus/model-checker-hardening/blob/ff253bfcae05974782a3fbdb9c299c9cbcee6693/src/main/java/io/github/tlaplus/hardening/gen/trace/TracePayload.java#L35) · module [gen](../modules/gen.md)
+`io.github.tlaplus.hardening.gen.trace` · record · codec · key · [source](https://github.com/tlaplus/model-checker-hardening/blob/84debf755824a51797bf5afdf207ccbfef52c981/src/main/java/io/github/tlaplus/hardening/gen/trace/TracePayload.java#L35) · module [gen](../modules/gen.md)
 
 The payload of a `trace` input (ADR 0034 §2), a CBOR array in deterministic encoding:
 
-**Decisions:** [ADR 0034: Replaying counterexamples as corpus inputs](https://github.com/tlaplus/model-checker-hardening/blob/ff253bfcae05974782a3fbdb9c299c9cbcee6693/docs/decisions/0034-counterexample-replay.md)
+**Decisions:** [ADR 0034: Replaying counterexamples as corpus inputs](https://github.com/tlaplus/model-checker-hardening/blob/84debf755824a51797bf5afdf207ccbfef52c981/docs/decisions/0034-counterexample-replay.md)
 
 ```mermaid
 classDiagram

@@ -1763,13 +1763,10 @@ empty.</p>
 <p>Expect Manyan to differ from TLC on about one pbt entry in five on parsing alone, for
 example on <code>[A]_FALSE</code> (<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/docs/decisions/0033-generic-checker.md#probe">ADR 0033</a>, P2).
 Known-defect signatures filter these out of the aggregator's failures.</p>
-<p>tla-rs <code>v0.24.11</code> checks a subset of TLA<sup>+</sup>. <code>generic/tla-rs.toml</code> sets
-<code>apalache = false</code>, because tla-rs cannot parse the bundled <code>Apalache.tla</code>. tla-rs still
-rejects two constructs of generated modules:
-- labels, which <code>[generator] ignore</code> can exclude with <code>label</code>;
-- <code>UNCHANGED (&lt;&lt;x&gt;&gt;)</code> and <code>[]([Next]_(&lt;&lt;x&gt;&gt;))</code>, the printer's forms, although it parses
-  <code>UNCHANGED &lt;&lt;x&gt;&gt;</code> and <code>[][Next]_&lt;&lt;x&gt;&gt;</code>.</p>
-<p>Until the second is resolved, tla-rs reports an error on almost every input.</p>
+<p>tla-rs checks a subset of TLA<sup>+</sup>. <code>generic/tla-rs.toml</code> sets <code>apalache = false</code>,
+because tla-rs cannot parse the bundled <code>Apalache.tla</code>. Since <code>3d9db21cd3fb</code> it parses labels
+and the printer's <code>UNCHANGED (&lt;&lt;x&gt;&gt;)</code> and <code>[]([Next]_(&lt;&lt;x&gt;&gt;))</code>, and a pbt corpus of 1000
+entries agrees with TLC on about four entries in five.</p>
 <p>Findings cite the tool's revision, together with the FuzzTLA, TLC and Apalache versions.</p>
 <h2 id="5-warpspec-cpu-and-nvidia-gpu">5. WarpSpec CPU and NVIDIA GPU<a class="headerlink" href="#5-warpspec-cpu-and-nvidia-gpu" title="Permanent link">&para;</a></h2>
 <p><code>make warpspec-build</code> builds <code>warpspec</code> from the pinned <code>WARPSPEC_REV</code>; since v0.3.0 the
