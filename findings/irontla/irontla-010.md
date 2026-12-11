@@ -1,0 +1,87 @@
+---
+state: open
+labels: [irontla]
+---
+
+# IronTLA evaluates every disjunct of a state-level disjunction in `Init` and `Next`
+
+## Summary
+
+A disjunction in the initial predicate or the next-state action splits the search only when its
+disjuncts assign variables. A disjunction of state-level formulas, such as `TRUE \/ P`, is a
+Boolean condition: TLC evaluates it from left to right and stops at the first true disjunct, so
+an error in `P` is never reached. IronTLA evaluates every disjunct in `Init` and `Next` and stops
+with the first error among them, exit 75. In an invariant it stops at the first true disjunct,
+as TLC does. Recursive operators written as `base \/ step` are affected: `SetAllPositive(S) ==
+S = {} \/ (LET x == Any(S) IN ...)` of the recursion library evaluates `Any({})`, a `CHOOSE`
+without a witness, when it is used in `Next`.
+
+Observed with IronTLA `5b91dac` (miolini/irontla `5b91dac5f619cbd7f8817953617c332ed7201331`,
+v0.17.1, 2026-12-09) in corpus105-irontla, as the static x86-64 build of `make irontla-build`
+(LLVM 18.1.3) run on aarch64 Linux with `--no-aot --no-gpu -workers 1 -deadlock`. The head of
+`main`, `8909a10` (2026-12-10), changes only `README.md` and `PROGRESS.md`. The reference is TLC
+`308bdb6` (tlaplus/tlaplus `308bdb6df1b3f4e3cea97d274c9624d41c70d884`, tla2tools 2026-12-11) on
+OpenJDK 25.0.5.1. Apalache (`0.63.0`, `67b8ec69`) is not involved. FuzzTLA `91a90292`. No issue
+of miolini/irontla covers it on 2026-12-11.
+
+## Reproduction
+
+`ActionDisjunction.tla`:
+
+```tla
+---- MODULE ActionDisjunction ----
+EXTENDS Integers, Sequences
+VARIABLE x
+RECURSIVE AllPositive(_)
+AllPositive(S) == S = {} \/ (LET y == CHOOSE e \in S : TRUE IN y > 0 /\ AllPositive(S \ {y}))
+Init == x = 0
+Next == x < 2 /\ x' = x + 1 /\ AllPositive({1, 2})
+Inv == TRUE
+====
+```
+
+`ActionDisjunction.cfg`:
+
+```text
+INIT Init
+NEXT Next
+INVARIANT Inv
+```
+
+```sh
+irontla --no-aot --no-gpu -workers 1 -deadlock -config ActionDisjunction.cfg ActionDisjunction.tla
+```
+
+IronTLA exits 75:
+
+```text
+Error: CHOOSE failed to find value (line 5)
+Error: Failed to evaluate next states.
+```
+
+`java -cp tla2tools.jar tlc2.TLC -workers 1 -deadlock -config ActionDisjunction.cfg ActionDisjunction`
+reports "Model checking completed. No error has been found." and exits 0.
+
+### Variants
+
+| Definitions | TLC | IronTLA |
+| --- | --- | --- |
+| `Next == x < 2 /\ x' = x + 1 /\ (TRUE \/ <<1>>[2] = 1)` | 0 | 75, "Function applied off-dom" |
+| `Init == x = 0 /\ (TRUE \/ <<1>>[2] = 1)` | 0 | 75, "Function applied off-dom" |
+| `Inv == TRUE \/ <<1>>[2] = 1` | 0 | 0 |
+| `Inv == AllPositive({1, 2})` | 0 | 0 |
+| `Next == x < 2 /\ x' = x + 1 /\ AllPositive({1, 2})` | 0 | 75, "CHOOSE failed to find value" |
+
+## Expected behavior
+
+IronTLA should evaluate a disjunction whose disjuncts assign no variable as a Boolean formula
+from left to right, as it does in invariants and as TLC does in actions.
+
+## Impact
+
+In corpus105-irontla, `1897365b` stops IronTLA where TLC passes: its `Next` has the conjunct
+`Head(<<TRUE, FALSE>>) \/ SetAllPositive({} \union { 1, 2, 3 })`, and IronTLA reports "CHOOSE
+failed to find value" at `Any` in `RecursionTLC.tla`. A recursion operator with a disjunction,
+`SetAllPositive` or `SeqIsSorted`, occurs in 12 of the 40 deviations that were not attributed to
+one class. Specifications that call such a recursive operator from an action fail in IronTLA
+whenever the recursion reaches its base case.

@@ -637,6 +637,25 @@ assignment, cannot be anchored to `Init`, as `tlx-002`. `tla-rs-005`, `tla-rs-00
 step that leaves `v` unchanged, in the consequent of `FALSE ~>`, as `tlx-006`, and in a fairness
 condition under a property without a liveness part.
 
+### 7.8. IronTLA
+
+Of the findings from corpus105-irontla, found with IronTLA `5b91dac`,
+[`irontla-008`](../../findings/irontla/irontla-008.md), `Nat` or `Int` used as a value, is a
+reference of the `infinite-integer-set` signature. The other fourteen,
+[`irontla-001`](../../findings/irontla/irontla-001.md) to
+[`irontla-007`](../../findings/irontla/irontla-007.md) and
+[`irontla-009`](../../findings/irontla/irontla-009.md) to
+[`irontla-015`](../../findings/irontla/irontla-015.md), have no signature, and no IronTLA
+database exists yet. Three depend on the configured property, which signatures do not see:
+its state-level part (`irontla-002`), `A` of `[][A]_v` (`irontla-012`) and the order of
+liveness checking (`irontla-013`). `irontla-001` needs a constant subscript, which a pattern
+cannot tell from a variable. `irontla-003` and `irontla-005` depend on a whole action under
+`ENABLED` and on a whole temporal formula. `irontla-004` is a label with parameters, and labels
+are skipped. `irontla-006` is the constant formulas of `constant-false-invariant` and
+`constant-property-tlc-rejects`. `irontla-007` and `irontla-009` to `irontla-011` and
+`irontla-014` need an evaluation error at run time, and `irontla-015` a definition of `:=`,
+which generated modules do not contain.
+
 ## Background
 
 [ADR 0006](../decisions/0006-known-defect-signatures.md) records the design and its
