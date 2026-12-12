@@ -11,9 +11,8 @@ APALACHE_REPO ?= https://github.com/apalache-mc/apalache
 MANYAN_REPO ?= https://github.com/soasme/manyan
 TLA_RS_REPO ?= https://github.com/fabracht/tla-rs
 WARPSPEC_REPO ?= https://github.com/praveenperera/warpspec
-# The WarpSpec revision that warpspec-build builds (ADR 0033): a commit or a tag. v0.3.2
-# development, the head of master on 2026-12-09.
-WARPSPEC_REV ?= e9becb8b3eddc1b08e9b7204644ec5216f7d6720
+# The WarpSpec revision that warpspec-build builds (ADR 0033): a commit or a tag. v0.4.0.
+WARPSPEC_REV ?= 67b6b00dcc2d50fd059a29d8ca277471787706e9
 EVERYSTATE_REPO ?= https://github.com/mattzcarey/everystate
 TLX_REPO ?= https://github.com/tlaplus-x/tlx
 TTLA_REPO ?= https://github.com/voiys/tiger-tla
