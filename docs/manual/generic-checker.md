@@ -23,9 +23,12 @@ The repository builds seven checkers at pinned revisions:
 | [ttla](https://github.com/voiys/tiger-tla), in Zig | `make ttla-build` | `TTLA_REV` | Zig 0.16.0 |
 | [IronTLA](https://github.com/miolini/irontla), in LLVM IR | `make irontla-build` | `IRONTLA_REV` | LLVM 18 or later with lld |
 
-Each checker is staged under `target/checkers/<checker>-<rev12>`: a binary for
-Manyan, tla-rs, everystate, tlx, ttla and IronTLA, or a bundle directory for WarpSpec. To
-build another revision, pass the variable, as in `make manyan-build MANYAN_REV=<sha-or-tag>`.
+Each checker is staged in `target/checkers/<checker>/`: the executable `<checker>` and a
+`VERSION` file with the tag at the revision, if there is one, and the full commit. The path
+carries no revision, so the presets in `generic/` stay valid when a pin moves, and a bump
+edits only the revision variable. To build another revision, pass the variable, as in
+`make manyan-build MANYAN_REV=<sha-or-tag>`. That build replaces the staged copy; a corpus
+keeps its own.
 
 IronTLA has no aarch64 Linux target: `make irontla-build` builds its static x86-64 ELF on
 any host, which needs AVX2 to run. The ELF calls no libc, so on an arm64 Linux host it runs
@@ -67,15 +70,17 @@ code at runtime; without one, the default build can use its JIT.
 After initialization, set `[workflow] checkers = ["tlc", "generic"]` in the corpus's
 `config.toml`.
 
-`init` copies the executable into the corpus's `tools/` directory, like the checker
-JARs, and writes the table into `config.toml` with the copied path. Without
+`init` copies the executable and its `VERSION` into the corpus's `tools/` directory, like
+the checker JARs, and writes the table into `config.toml` with the copied paths. Findings
+take the checker's revision from `tools/VERSION`. Without
 `--generic`, `config.toml` shows the table commented out. `generic/manyan.toml` reads:
 
 ```toml
 [generic]
 name = "Manyan"
 compatibility = "tlc"
-executable = "../target/checkers/manyan-1079cc73fed3"
+executable = "../target/checkers/manyan/manyan"
+files = ["../target/checkers/manyan/VERSION"]
 arguments = ["-workers", "1", "-deadlock", "-config", "{config}", "{module}"]
 ```
 
@@ -206,9 +211,8 @@ Findings cite the tool's revision, together with the FuzzTLA, TLC and Apalache v
 ## 5. WarpSpec CPU and NVIDIA GPU
 
 `make warpspec-build` builds `warpspec` from the pinned `WARPSPEC_REV`; since v0.3.0 the
-generator, formerly `tla-gpu-gen`, is built into it. The bundle lives in
-`target/checkers/warpspec-<rev12>/`; its `VERSION` records the full commit. Both presets
-install the executable and `VERSION` into the corpus, so running it needs no source
+generator, formerly `tla-gpu-gen`, is built into it. Both presets install the executable
+and `VERSION` into the corpus, so running it needs no source
 checkout. The CPU preset needs no Rust toolchain at run time: with the default
 `--cpu-backend auto`, WarpSpec's interpreter answers cold checks, which every corpus entry
 is, and hands a model it cannot check as TLC does to its Cranelift JIT.

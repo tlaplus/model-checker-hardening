@@ -141,6 +141,18 @@ git -C $$src checkout -q --detach $(3); \
 rev=$$(git -C $$src rev-parse HEAD);
 endef
 
+# Stages the executable $(2), built in src at rev, as $(CHECKERS_DIR)/$(1)/$(1), beside a VERSION
+# file with the tag at rev, if any, and the commit. The path carries no revision, so the presets in
+# generic/ name it and a pin bump changes only the *_REV variable (#518).
+define stage-checker
+dir=$(CHECKERS_DIR)/$(1); \
+mkdir -p $$dir; \
+cp $(2) $$dir/$(1); \
+{ if tag=$$(git -C $$src describe --tags --exact-match 2>/dev/null); then echo "tag $$tag"; fi; \
+	echo "commit $$rev"; } > $$dir/VERSION; \
+echo "$(1) $$rev in $$dir"
+endef
+
 RUST_CHECKER_BUILD = cargo build --release --locked --manifest-path $$src/Cargo.toml
 
 # Builds and stages a single Rust executable with the shared checkout protocol.
@@ -148,50 +160,44 @@ define build-rust-checker
 @set -eu; \
 $(call checkout-checker,$(1),$(2),$(3)) \
 $(RUST_CHECKER_BUILD) --bin $(4); \
-binary=$(CHECKERS_DIR)/$(1)-$$(printf %.12s $$rev); \
-cp $$src/target/release/$(4) $$binary; \
-echo "$(1) $$rev in $$binary"
+$(call stage-checker,$(1),$$src/target/release/$(4))
 endef
 
-# Builds Manyan at MANYAN_REV from a clone in $(CHECKERS_DIR)/manyan-src, as
-# $(CHECKERS_DIR)/manyan-<rev12>, for the generic checker (ADR 0033). A plain build: Manyan's
+# Builds Manyan at MANYAN_REV from a clone in $(CHECKERS_DIR)/manyan-src, and stages it in
+# $(CHECKERS_DIR)/manyan/, for the generic checker (ADR 0033). A plain build: Manyan's
 # profile-guided build would run its test suites. Needs git and a C11 compiler.
 manyan-build:
 	@set -eu; \
 	$(call checkout-checker,manyan,$(MANYAN_REPO),$(MANYAN_REV)) \
 	$(MAKE) -B -C $$src manyan PGO_TOOLS=; \
-	binary=$(CHECKERS_DIR)/manyan-$$(printf %.12s $$rev); \
-	cp $$src/manyan $$binary; \
-	echo "Manyan $$rev in $$binary"
+	$(call stage-checker,manyan,$$src/manyan)
 
-# Builds tla-rs at TLA_RS_REV from a clone in $(CHECKERS_DIR)/tla-rs-src, as
-# $(CHECKERS_DIR)/tla-rs-<rev12>, for the generic checker (ADR 0033 §7). Needs git and cargo.
+# Builds tla-rs at TLA_RS_REV from a clone in $(CHECKERS_DIR)/tla-rs-src, and stages it in
+# $(CHECKERS_DIR)/tla-rs/, for the generic checker (ADR 0033 §7). Needs git and cargo.
 tla-rs-build:
 	$(call build-rust-checker,tla-rs,$(TLA_RS_REPO),$(TLA_RS_REV),tla)
 
-# Builds everystate at EVERYSTATE_REV from a clone in $(CHECKERS_DIR)/everystate-src, as
-# $(CHECKERS_DIR)/everystate-<rev12>, for the generic checker (ADR 0033). Needs git and cargo.
+# Builds everystate at EVERYSTATE_REV from a clone in $(CHECKERS_DIR)/everystate-src, and stages
+# it in $(CHECKERS_DIR)/everystate/, for the generic checker (ADR 0033). Needs git and cargo.
 everystate-build:
 	$(call build-rust-checker,everystate,$(EVERYSTATE_REPO),$(EVERYSTATE_REV),everystate)
 
-# Builds tlx at TLX_REV as $(CHECKERS_DIR)/tlx-<rev12>, for the generic checker
+# Builds tlx at TLX_REV, and stages it in $(CHECKERS_DIR)/tlx/, for the generic checker
 # (ADR 0033). Needs git, cargo and a C compiler.
 tlx-build:
 	$(call build-rust-checker,tlx,$(TLX_REPO),$(TLX_REV),tlx)
 
-# Builds ttla at TTLA_REV from a clone in $(CHECKERS_DIR)/ttla-src, as
-# $(CHECKERS_DIR)/ttla-<rev12>, for the generic checker (ADR 0033). Zero external dependencies.
+# Builds ttla at TTLA_REV from a clone in $(CHECKERS_DIR)/ttla-src, and stages it in
+# $(CHECKERS_DIR)/ttla/, for the generic checker (ADR 0033). Zero external dependencies.
 # Needs git and Zig 0.16.0.
 ttla-build:
 	@set -eu; \
 	$(call checkout-checker,ttla,$(TTLA_REPO),$(TTLA_REV)) \
 	(cd $$src && $(ZIG) build -Doptimize=ReleaseSafe); \
-	binary=$(CHECKERS_DIR)/ttla-$$(printf %.12s $$rev); \
-	cp $$src/zig-out/bin/ttla $$binary; \
-	echo "ttla $$rev in $$binary"
+	$(call stage-checker,ttla,$$src/zig-out/bin/ttla)
 
-# Builds IronTLA at IRONTLA_REV from a clone in $(CHECKERS_DIR)/irontla-src, as
-# $(CHECKERS_DIR)/irontla-<rev12>, for the generic checker (ADR 0033). IronTLA is LLVM IR
+# Builds IronTLA at IRONTLA_REV from a clone in $(CHECKERS_DIR)/irontla-src, and stages it in
+# $(CHECKERS_DIR)/irontla/, for the generic checker (ADR 0033). IronTLA is LLVM IR
 # without libc, and its only Linux targets are x86-64 and RISC-V, so this builds the static
 # x86-64 ELF on any host; it needs AVX2 to run. Needs git, and LLVM 18 or later with lld in
 # IRONTLA_LLVM_BIN.
@@ -200,18 +206,12 @@ irontla-build:
 	$(call checkout-checker,irontla,$(IRONTLA_REPO),$(IRONTLA_REV)) \
 	$(MAKE) -C $$src TARGET=x86_64-linux LLVM_BIN=$(abspath $(IRONTLA_LLVM_BIN)) \
 		LD_LLD=$(abspath $(IRONTLA_LLVM_BIN))/ld.lld check-nostd; \
-	binary=$(CHECKERS_DIR)/irontla-$$(printf %.12s $$rev); \
-	cp $$src/build/irontla-x86_64-linux $$binary; \
-	echo "IronTLA $$rev in $$binary"
+	$(call stage-checker,irontla,$$src/build/irontla-x86_64-linux)
 
-# Builds the WarpSpec executable, which has the generator built in since v0.3.0, as a
-# portable bundle for the generic checker.
+# Builds the WarpSpec executable, which has the generator built in since v0.3.0, and stages it in
+# $(CHECKERS_DIR)/warpspec/, for the generic checker.
 warpspec-build:
 	@set -eu; \
 	$(call checkout-checker,warpspec,$(WARPSPEC_REPO),$(WARPSPEC_REV)) \
 	$(RUST_CHECKER_BUILD) -p warpspec; \
-	bundle=$(CHECKERS_DIR)/warpspec-$$(printf %.12s $$rev); \
-	mkdir -p $$bundle; \
-	cp $$src/target/release/warpspec $$bundle/; \
-	printf 'commit %s\n' $$rev > $$bundle/VERSION; \
-	echo "WarpSpec $$rev in $$bundle"
+	$(call stage-checker,warpspec,$$src/target/release/warpspec)

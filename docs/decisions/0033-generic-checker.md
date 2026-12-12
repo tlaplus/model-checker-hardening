@@ -299,23 +299,31 @@ needs TLC in the checker set, as it does now.
 `make manyan-build` clones `MANYAN_REPO` at the pinned `MANYAN_REV` into
 `target/checkers/manyan-src` and builds it with `make manyan PGO_TOOLS=`. This is a
 plain build: no profile-guided training run, and none of Manyan's own test suites. The
-target stages the result as `target/checkers/manyan-<rev12>`. Findings cite the
-revision, as they cite TLC's and Apalache's commits.
+target stages the result as `target/checkers/manyan/manyan`, beside a `VERSION` file with
+the tag at the revision, if any, and the full commit. Findings cite the revision, as they
+cite TLC's and Apalache's commits.
+
+Amendment ([#518](https://github.com/tlaplus/model-checker-hardening/issues/518)): the
+staged path first carried the revision, `target/checkers/manyan-<rev12>`, which every preset,
+the configuration example and this record repeated, so a pin bump touched eight files. The
+revision now lives only in `MANYAN_REV` and in the staged `VERSION`, and every checker the
+Makefile builds follows the same layout.
 
 The repository ships two files for `init --generic`, pre-filled for Manyan:
 - `generic/manyan.toml` compares it with TLC;
 - `generic/manyan-symbolic.toml` compares its bounded mode with Apalache, which rejects
   most modules (probe P4).
 
-Their `executable` is the staged binary, `../target/checkers/manyan-1079cc73fed3`, and
-follows `MANYAN_REV`. A `config.toml` without a generic checker shows the table
-commented out, as Manyan in TLC mode:
+Their `executable` is the staged binary, `../target/checkers/manyan/manyan`, and their
+`files` name its `VERSION`, which `init` copies into the corpus's `tools/` with it. A
+`config.toml` without a generic checker shows the table commented out, as Manyan in TLC
+mode:
 
 ```toml
 [generic]
 # name = "Manyan"
 # compatibility = "tlc"
-# executable = "tools/manyan-1079cc73fed3"
+# executable = "tools/manyan"
 # arguments = ["-workers", "1", "-deadlock", "-config", "{config}", "{module}"]
 ```
 
