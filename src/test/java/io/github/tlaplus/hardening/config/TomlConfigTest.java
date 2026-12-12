@@ -162,7 +162,7 @@ class TomlConfigTest {
     @Test
     void readsTheGenericChecker(@TempDir Path directory) throws Exception {
         var defaults = TomlConfig.render(FuzzTlaConfig.defaults());
-        assertTrue(defaults.contains("\n# executable = \"tools/manyan-1079cc73fed3\"\n"), defaults);
+        assertTrue(defaults.contains("\n# executable = \"tools/manyan\"\n"), defaults);
         assertEquals(Optional.empty(), readConfig(directory, defaults).tools().generic());
 
         var checker = new GenericCheckerConfig("Manyan", GenericCompatibility.APALACHE, Path.of("tools/manyan"),
