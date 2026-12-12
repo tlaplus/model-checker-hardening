@@ -24,8 +24,8 @@ CHECKERS_DIR ?= target/checkers
 TLC_BUILD ?=
 # An Apalache release version, such as 0.62.0.
 APALACHE_VERSION ?=
-# The Manyan revision that manyan-build builds (ADR 0033): a commit or a tag. v0.21.0.
-MANYAN_REV ?= 7d0b682d6bd24f41be4978c804870354f64b9996
+# The Manyan revision that manyan-build builds (ADR 0033): a commit or a tag. v0.25.2.
+MANYAN_REV ?= 1079cc73fed3ce2768e0c59d15ead30983f7755c
 # The tla-rs revision that tla-rs-build builds (ADR 0033 §7): a commit or a tag. Main after
 # v0.24.12, the first to track Cargo.lock, which the --locked build needs.
 TLA_RS_REV ?= 3d9db21cd3fb171e175f7ca89f7e4cacd15c782b

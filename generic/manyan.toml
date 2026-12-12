@@ -10,5 +10,5 @@
 [generic]
 name = "Manyan"
 compatibility = "tlc"
-executable = "../target/checkers/manyan-7d0b682d6bd2"
+executable = "../target/checkers/manyan-1079cc73fed3"
 arguments = ["-workers", "1", "-deadlock", "-config", "{config}", "{module}"]
