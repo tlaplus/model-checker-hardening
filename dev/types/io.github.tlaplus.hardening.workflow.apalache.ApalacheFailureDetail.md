@@ -1,6 +1,6 @@
 # `ApalacheFailureDetail`
 
-`io.github.tlaplus.hardening.workflow.apalache` · class · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/56a916e94c8ff74d95304141fa70e688a44e13ef/src/main/java/io/github/tlaplus/hardening/workflow/apalache/ApalacheFailureDetail.java#L8) · module [workflow](../modules/workflow.md)
+`io.github.tlaplus.hardening.workflow.apalache` · class · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/314b0e0646ab844393dfb5b1b23205ff30f540db/src/main/java/io/github/tlaplus/hardening/workflow/apalache/ApalacheFailureDetail.java#L8) · module [workflow](../modules/workflow.md)
 
 Extracts bounded human-readable context from Apalache diagnostics.
 

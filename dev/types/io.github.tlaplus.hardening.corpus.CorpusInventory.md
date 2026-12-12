@@ -1,6 +1,6 @@
 # `CorpusInventory`
 
-`io.github.tlaplus.hardening.corpus` · record · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/56a916e94c8ff74d95304141fa70e688a44e13ef/src/main/java/io/github/tlaplus/hardening/corpus/CorpusInventory.java#L24) · module [corpus](../modules/corpus.md)
+`io.github.tlaplus.hardening.corpus` · record · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/314b0e0646ab844393dfb5b1b23205ff30f540db/src/main/java/io/github/tlaplus/hardening/corpus/CorpusInventory.java#L24) · module [corpus](../modules/corpus.md)
 
 Immutable startup inventory used to seed stage queues and capacities.
 
