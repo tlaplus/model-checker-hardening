@@ -1,6 +1,6 @@
 # `BoundedTextOutputStream`
 
-`io.github.tlaplus.hardening.workflow.worker` · class · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/314b0e0646ab844393dfb5b1b23205ff30f540db/src/main/java/io/github/tlaplus/hardening/workflow/worker/BoundedTextOutputStream.java#L10) · module [workflow](../modules/workflow.md)
+`io.github.tlaplus.hardening.workflow.worker` · class · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/b8386c43d615a6643b97a0659125737e83ed0faf/src/main/java/io/github/tlaplus/hardening/workflow/worker/BoundedTextOutputStream.java#L10) · module [workflow](../modules/workflow.md)
 
 Retains a bounded UTF-8 byte prefix while discarding subsequent output.
 

@@ -1,6 +1,6 @@
 # `LibraryPreparation`
 
-`io.github.tlaplus.hardening.workflow.library` · class · facade · key · [source](https://github.com/tlaplus/model-checker-hardening/blob/314b0e0646ab844393dfb5b1b23205ff30f540db/src/main/java/io/github/tlaplus/hardening/workflow/library/LibraryPreparation.java#L23) · module [workflow](../modules/workflow.md)
+`io.github.tlaplus.hardening.workflow.library` · class · facade · key · [source](https://github.com/tlaplus/model-checker-hardening/blob/b8386c43d615a6643b97a0659125737e83ed0faf/src/main/java/io/github/tlaplus/hardening/workflow/library/LibraryPreparation.java#L23) · module [workflow](../modules/workflow.md)
 
 Prepares custom libraries once before decoding; no importer/typechecker Maven dependency.
 

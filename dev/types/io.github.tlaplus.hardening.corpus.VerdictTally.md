@@ -1,6 +1,6 @@
 # `VerdictTally`
 
-`io.github.tlaplus.hardening.corpus` · class · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/314b0e0646ab844393dfb5b1b23205ff30f540db/src/main/java/io/github/tlaplus/hardening/corpus/VerdictTally.java#L7) · module [corpus](../modules/corpus.md)
+`io.github.tlaplus.hardening.corpus` · class · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/b8386c43d615a6643b97a0659125737e83ed0faf/src/main/java/io/github/tlaplus/hardening/corpus/VerdictTally.java#L7) · module [corpus](../modules/corpus.md)
 
 A mutable per-verdict count, built up while scanning a corpus and read as `StageEntryCounts`.
 
