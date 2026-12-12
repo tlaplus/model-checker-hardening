@@ -324,7 +324,9 @@ class TomlConfigTest {
         var examples = Path.of("generic").toAbsolutePath();
         var manyan = TomlConfig.readGeneric(examples.resolve("manyan.toml"));
         assertEquals(GenericCompatibility.TLC, manyan.compatibility());
-        assertEquals(examples.resolveSibling("target/checkers/manyan-1079cc73fed3").normalize(), manyan.executable());
+        var staged = examples.resolveSibling("target/checkers/manyan").normalize();
+        assertEquals(staged.resolve("manyan"), manyan.executable());
+        assertEquals(List.of(staged.resolve("VERSION")), manyan.command().files());
         assertEquals(GenericCompatibility.APALACHE,
                 TomlConfig.readGeneric(examples.resolve("manyan-symbolic.toml")).compatibility());
         assertEquals(GenericCapabilities.FULL, manyan.capabilities());

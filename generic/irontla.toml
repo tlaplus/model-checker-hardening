@@ -12,12 +12,13 @@
 # states is compiled with the llc found on PATH, or silently stays interpreted without one, and
 # a host with a Vulkan GPU may move it there, so the tool under test would depend on the host.
 #
-# init copies the executable into the corpus's tools/. The executable is relative to this file;
-# keep its revision in step with IRONTLA_REV in the Makefile.
+# init copies the executable and its VERSION, which records the revision, into the corpus's
+# tools/. Both are relative to this file; IRONTLA_REV in the Makefile pins the revision.
 
 [generic]
 name = "IronTLA"
 compatibility = "tlc"
-executable = "../target/checkers/irontla-5b91dac5f619"
+executable = "../target/checkers/irontla/irontla"
+files = ["../target/checkers/irontla/VERSION"]
 arguments = ["--no-aot", "--no-gpu", "-workers", "1", "-deadlock", "-config", "{config}", "{module}"]
 apalache = false
