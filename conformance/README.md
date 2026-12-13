@@ -1745,6 +1745,20 @@ WarpSpec section, on `CHOOSE`, and the findings `warpspec-003` to `warpspec-005`
 The other 306 are [`warpspec-002`](../findings/warpspec/warpspec-002.md) (292) and
 [`warpspec-001`](../findings/warpspec/warpspec-001.md) (14).
 
+corpus106-warpspec-gpu ran WarpSpec v0.4.0 (`67b6b00`) on the GPU against TLC `308bdb6`, with
+the recursion library; the report is
+[corpus106-warpspec-gpu](../docs/reports/corpus106-warpspec-gpu-pbt.md). It adds no conformance
+document, and the findings `warpspec-009` to `warpspec-012`:
+
+| Deviations (of 487) | TLC | WarpSpec | Short title | Assessment |
+|---:|---|---|---|---|
+| 150 | 🔴 Fail | 🟢 Pass | [Integer outside TLC's supported range](integer-outside-tlc-range.md#warpspec) | Value range; `--tlc-ints` follows TLC |
+| 140 | 🔴 Fail | 🟢 Counterexample | [Integer outside TLC's supported range](integer-outside-tlc-range.md#warpspec) | As above |
+| 145 | 🟢 Pass | 🔴 Fail | [A failing constant invariant evaluated without an initial state](../findings/warpspec/warpspec-009.md) | WarpSpec defect |
+| 50 | 🔴 Fail | 🟢 Counterexample | [A constant `FALSE` invariant over a set of functions not rejected](../findings/warpspec/warpspec-010.md) | WarpSpec defect |
+| 1 | 🟢 Counterexample | 🔴 Fail | [A constructor's body under `DOMAIN` evaluated](../findings/warpspec/warpspec-011.md) | WarpSpec defect |
+| 1 | 🔴 Fail | 🟢 Pass | [The first true disjunct of a `RECURSIVE` operator in an action](../findings/warpspec/warpspec-012.md) | WarpSpec defect, compiled pipeline |
+
 ## tla-rs
 
 [tla-rs](https://github.com/fabracht/tla-rs) runs as the generic checker

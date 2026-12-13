@@ -600,6 +600,14 @@ with `e9becb8b`, have no signature. `warpspec-007`, the phase in which a labeled
 `warpspec-008` needs an `IF` whose branches fold to the same constant temporal formula and
 whose condition fails at run time.
 
+[`warpspec-009`](../../findings/warpspec/warpspec-009.md) to
+[`warpspec-012`](../../findings/warpspec/warpspec-012.md), found with WarpSpec v0.4.0
+(`67b6b00`) in corpus106-warpspec-gpu, have none. `warpspec-009` needs an unsatisfiable `Init`
+and a constant invariant that fails, `warpspec-010` a constant `FALSE` invariant over a set of
+functions, which no structural pattern tells from a `TRUE` one, `warpspec-011` a function
+constructor whose body fails under `DOMAIN` in a tuple, and `warpspec-012` an evaluation error in
+a later disjunct of a recursive operator in an action.
+
 ### 7.6. tlx
 
 [`tlx-001`](../../findings/tlx/tlx-001.md) to [`tlx-006`](../../findings/tlx/tlx-006.md), found

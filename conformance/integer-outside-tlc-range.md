@@ -56,3 +56,9 @@ asked: with `--tlc-ints`, and always under `warpspec tlc`, its TLC-compatible co
 exits as TLC does, with TLC's message. `warpspec check` without the flag still exits 0 on the
 first two rows, 1 on the third and 75 on the last; it exits 75 on the fourth and fifth, as TLC
 does. TLC `5073dc5`.
+
+corpus106-warpspec-gpu ran WarpSpec v0.4.0 (`67b6b00dcc2d50fd059a29d8ca277471787706e9`) as
+`warpspec check --gpu` without `--tlc-ints`, against TLC `308bdb6`: 290 aggregator deviations,
+150 passes and 140 counterexamples, hold a literal such as `2147483648`. Rerun on the CPU with
+`--cpu-backend jit --tlc-ints`, WarpSpec exits 255 on all 290 with "TLC can't handle a number
+this big", as TLC does.
