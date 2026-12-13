@@ -1,6 +1,6 @@
 # `WeightedSlices`
 
-`io.github.tlaplus.hardening.gen.engine` · class · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/f052c7bbf646b8d8c144160ec01602c03632fc3f/src/main/java/io/github/tlaplus/hardening/gen/engine/WeightedSlices.java#L18) · module [gen](../modules/gen.md)
+`io.github.tlaplus.hardening.gen.engine` · class · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/683c7b3f41e2c8508bb3d110d4bf8f20c5f54a66/src/main/java/io/github/tlaplus/hardening/gen/engine/WeightedSlices.java#L18) · module [gen](../modules/gen.md)
 
 Divides the remaining bytes of a cursor into contiguous slices of proportional length.
 
