@@ -573,6 +573,9 @@ corpus103-everystate and still in `fa1dad3`, have none: `everystate-006`, a fing
 two sets of integers, depends on the values of a state; `everystate-007` needs a function
 constructor whose body fails at run time; `everystate-008` is the exit status of a violated
 property with `<>FALSE`, a shape that no signature has been measured for.
+[`everystate-009`](../../findings/everystate/everystate-009.md), found with `v0.4.7` in
+corpus107-everystate and still in `v0.4.11`, has none either: whether `UNION S` fails depends on
+which elements of `S` TLC can enumerate, and the campaign has one entry of it.
 
 ### 7.5. WarpSpec
 

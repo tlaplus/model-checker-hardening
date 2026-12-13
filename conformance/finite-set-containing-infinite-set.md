@@ -76,6 +76,12 @@ compare and test [D -> R] over an infinite D as TLC does", #170) gives TLC's sta
 its parent `3e5ba2b` does not. `e25c2a6`, the head of `main` on 2026-12-10, keeps it. FuzzTLA
 `68911d65`.
 
+`UNION` of a set that mixes `Int` or `Nat` with finite sets still differs on `v0.4.11`
+(`7c0442b`): `<<1, UNION {Int, {1}}>>[1] = 1` fails in everystate and passes in TLC `308bdb6`, and
+`<<1, UNION {{Int, {1}}}>>[1] = 1` the other way round. It is filed as
+[`everystate-009`](../findings/everystate/everystate-009.md), found in corpus107-everystate
+(`4c8713b9`). FuzzTLA `b8386c43`.
+
 ## WarpSpec
 
 WarpSpec evaluates these comparisons and gives a verdict where TLC stops with exit 75; this is

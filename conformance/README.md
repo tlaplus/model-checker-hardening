@@ -1701,6 +1701,22 @@ where everystate checks the property, are rows of that document and were not che
 on `07cdd046`, `[]([IF FALSE THEN FALSE ELSE FALSE]_FALSE)`, which is `TRUE`, everystate's pass is
 correct.
 
+corpus107-everystate (`v0.4.7`, TLC `308bdb6`, 500,000 entries) adds no document; the report is
+[corpus107-everystate](../docs/reports/corpus107-everystate-pbt.md). Every deviation outside the
+constant-level rows, and 300 sampled constant-level deviations, were rerun on everystate
+`v0.4.11` (`7c0442b`), the head of `main` on 2026-12-13. These rows explain the 41,621 aggregator
+deviations:
+
+| Deviations (of 41,621) | TLC | everystate | Short title | Assessment |
+|---:|---|---|---|---|
+| 41,280 | 🔴 Fail | 🟢 Counterexample or pass | [Constant-level `FALSE` invariant](constant-false-invariant.md), [constant property](constant-property-tlc-rejects.md) | Restriction of TLC; everystate `3e5ba2b` follows it (300 of 300 sampled) |
+| 174 | 🔴 Fail or 🟢 pass | 🟢 Pass or 🔴 fail | [Different deferred subexpressions](lazy-function-constructor.md) | everystate defect, [`everystate-007`](../findings/everystate/everystate-007.md) |
+| 102 | 🔴 Fail | 🟢 Counterexample | [A property error reported after the search](../findings/everystate/everystate-005.md) | everystate defect; 7 are error 2280 under `ENABLED` |
+| 12 | 🔴 Fail | 🟢 Counterexample | [A state variable under `*` in a `RECURSIVE` operator's argument](../findings/TLC/tlc-015.md) | TLC defect |
+| 42 | 🔴 Fail | 🟢 Counterexample or pass | [Finite set containing an infinite set](finite-set-containing-infinite-set.md#everystate) (36), [filtering `Nat`](filter-over-infinite-set.md#everystate) (3), [difference with an infinite set](difference-with-infinite-set.md) (2), an index into `<<>>` (`77ba76a1`) | Representation limit; everystate `2376fbf` gives TLC's result on all 42 |
+| 10 | 🔴 Fail | 🟢 Counterexample or pass | [`<>FALSE` simplified](../findings/everystate/everystate-008.md) | everystate defect |
+| 1 | 🔴 Fail | 🟢 Pass | [`UNION` of a set holding `Int`](../findings/everystate/everystate-009.md) | everystate defect |
+
 ## WarpSpec
 
 [WarpSpec](https://github.com/praveenperera/warpspec) runs as the generic checker

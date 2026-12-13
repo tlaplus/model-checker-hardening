@@ -101,3 +101,10 @@ everystate 952,114. The 8 missing states are those at step 5 whose `var0` contai
 which collide with the same states with `{178, 398}` in its place. Neither entry's invariant
 depends on those states, so only the state count differs. FuzzTLA's aggregator compares
 distinct-state counts, which is how it caught them.
+
+## v0.4.11
+
+The reproduction above still exits 0 on everystate `v0.4.11` (mattzcarey/everystate
+`7c0442bc8422ff7484bd244442d81718d417c407`, 2026-12-12), and TLC `308bdb6` exits 12.
+corpus107-everystate, which ran `v0.4.7`, has no entry on which both tools passed with different
+state counts. FuzzTLA `b8386c43`.
