@@ -1,6 +1,6 @@
 # `RunTable`
 
-`io.github.tlaplus.hardening.cli` · class · view · key · [source](https://github.com/tlaplus/model-checker-hardening/blob/683c7b3f41e2c8508bb3d110d4bf8f20c5f54a66/src/main/java/io/github/tlaplus/hardening/cli/RunTable.java#L14) · module [cli](../modules/cli.md)
+`io.github.tlaplus.hardening.cli` · class · view · key · [source](https://github.com/tlaplus/model-checker-hardening/blob/c0b8b53354ef50cf088839e6829a424451845e76/src/main/java/io/github/tlaplus/hardening/cli/RunTable.java#L14) · module [cli](../modules/cli.md)
 
 Complete, exact statistics grouped by stage; suitable for scrollback and redirected output.
 

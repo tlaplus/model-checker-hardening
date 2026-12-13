@@ -1,6 +1,6 @@
 # `ApalacheIrJson`
 
-`io.github.tlaplus.hardening.workflow.apalache` · class · codec · key · [source](https://github.com/tlaplus/model-checker-hardening/blob/683c7b3f41e2c8508bb3d110d4bf8f20c5f54a66/src/main/java/io/github/tlaplus/hardening/workflow/apalache/ApalacheIrJson.java#L19) · module [workflow](../modules/workflow.md)
+`io.github.tlaplus.hardening.workflow.apalache` · class · codec · key · [source](https://github.com/tlaplus/model-checker-hardening/blob/c0b8b53354ef50cf088839e6829a424451845e76/src/main/java/io/github/tlaplus/hardening/workflow/apalache/ApalacheIrJson.java#L19) · module [workflow](../modules/workflow.md)
 
 Renders an assembled module as the typed Apalache IR JSON that Apalache consumes.
 
