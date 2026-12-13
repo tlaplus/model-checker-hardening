@@ -103,3 +103,21 @@ under `IsFiniteSet`) or passes (16, such as `167d3a2f`, and `514a57a2`, `Variant
 property). The counts come from where each tool's error lies, inside a `Variant` or a function
 constructor, and were checked by hand on a sample, so they are approximate. A user who relies on
 everystate to report an undefined value as TLC does gets a different verdict.
+
+## corpus107-everystate
+
+Every row of the table above gives the same result on everystate `v0.4.11`
+(mattzcarey/everystate `7c0442bc8422ff7484bd244442d81718d417c407`, 2026-12-12) against TLC
+`308bdb6` (tlaplus/tlaplus `308bdb6df1b3f4e3cea97d274c9624d41c70d884`). corpus107-everystate (TLC
+`308bdb6` against everystate `v0.4.7`, 500,000 entries, FuzzTLA `b8386c43`) has about 178
+entries of this finding, all on `v0.4.11` as on `v0.4.7`. TLC reports the error and everystate
+does not on 119: everystate reports an invariant violation in an initial state (93, such as
+`004b95f4`, a `Variant` under `VariantGetOrElse` in `Init`), passes (17, such as `09a79327`),
+reports another violation (7) or decides a constant invariant `FALSE` and exits 151 (2, such as
+`7b146d48`). everystate reports the error and TLC does not on 55: TLC passes (33, such as
+`014edbb4`, a primed variable in a constructor's body under `ENABLED`) or reports a violation
+(22). On 4 both fail on different errors or with different statuses, such as `7d523e1a`, where
+TLC reports `Head(<<>>)` in a `Variant` body as "TLC was unable to fingerprint", exit 75, and
+everystate exits 255 on the same error. The counts come from where each tool's error lies, from a
+rerun without the `PROPERTY`, and from a hand check of the errors that everystate prints without
+a position, so they are approximate. Apalache (`0.63.0`, `67b8ec69`) is not involved.

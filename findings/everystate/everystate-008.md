@@ -127,3 +127,37 @@ explains 32: everystate reports `Prop` violated, exit 12, where TLC reports an e
 that it meets first (19, such as `03d7130e`), and everystate passes
 `<>[]FALSE ~> Q` where TLC reports an error in `Q` (13, such as `03f7addd`). A user who reads the
 exit status to tell a safety violation from a liveness violation gets the wrong one.
+
+## corpus107-everystate and v0.4.11
+
+Every row of the table above gives the same statuses on everystate `v0.4.11`
+(mattzcarey/everystate `7c0442bc8422ff7484bd244442d81718d417c407`, 2026-12-12) against TLC
+`308bdb6` (tlaplus/tlaplus `308bdb6df1b3f4e3cea97d274c9624d41c70d884`, tla2tools 2026-12-11).
+corpus107-everystate adds a nested leads-to, in which everystate evaluates the left side of
+`P ~> FALSE` where TLC does not:
+
+```tla
+---- MODULE NestedLeadsTo ----
+EXTENDS Integers, Sequences
+VARIABLES x, y
+Init == x = 0 /\ y = TRUE
+Next == x < 2 /\ x' = x + 1 /\ UNCHANGED y
+Spec == Init /\ [][Next]_<<x, y>>
+Prop == ((<<1>>[x + 2] = 1) ~> FALSE) ~> y
+====
+```
+
+With `SPECIFICATION Spec` and `PROPERTY Prop`, TLC exits 0, as `y` holds in every state.
+everystate `v0.4.7` and `v0.4.11` report the out-of-bounds index and exit 255. With
+`~> (x = 7)` in place of `~> FALSE`, both exit 0; with `Init == x = 0 /\ y = FALSE`, both exit 255.
+
+corpus107-everystate (TLC `308bdb6` against everystate `v0.4.7`, 500,000 entries, FuzzTLA
+`b8386c43`) has 16 deviations of this finding, all on `v0.4.11` as on `v0.4.7`: everystate reports
+`Prop` violated where TLC reports an evaluation error (7, such as `026308c9`), passes where TLC
+reports an error (3, such as `14d97a2b`, `[](<>FALSE ~> ...)`), or exits 255 on an error that
+TLC does not report because it passes (2, such as `d5bb7a18`, the shape above) or finds a
+liveness violation (4, such as `0b91f45b`). Of 400 entries sampled from the 118,197 where both
+tools found a counterexample, 13 differ in exit status: TLC 13 and everystate 12 on 12, each with
+`P ~> FALSE`, such as `fcfabefd`; TLC 12 and everystate 13 on 1, `75482f43`, a constant formula
+under `[]~<><>`. That is 3.3% (1.9% to 5.5% at 95% confidence), or 2,300 to 6,500 entries of the
+campaign. Apalache (`0.63.0`, `67b8ec69`) is not involved.

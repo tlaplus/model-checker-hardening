@@ -73,6 +73,7 @@ class AllDefectsTest {
             "findings/everystate/everystate-006.md",
             "findings/everystate/everystate-007.md",
             "findings/everystate/everystate-008.md",
+            "findings/everystate/everystate-009.md",
             "findings/irontla/irontla-001.md",
             "findings/irontla/irontla-002.md",
             "findings/irontla/irontla-003.md",

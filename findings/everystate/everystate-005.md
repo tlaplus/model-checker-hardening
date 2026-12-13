@@ -157,3 +157,48 @@ initial state, TLC exits 151 and everystate 255.
 everystate's CONFORMANCE.md lists this class among its known differences from TLC, at `fa1dad3`:
 "An error in a predicate of a temporal property is met when the temporal properties are checked
 ... and a violation that the search finds first is reported instead". FuzzTLA `603c7f92`.
+
+## corpus107-everystate and v0.4.11
+
+everystate `v0.4.11` (mattzcarey/everystate `7c0442bc8422ff7484bd244442d81718d417c407`,
+2026-12-12, the head of `main` on 2026-12-13) fixes part of this finding with `95e5922` (#213),
+"Stop at a temporal predicate that cannot be evaluated, as TLC does". everystate now evaluates the
+predicates of a tableau property on the initial states, and stops at an error there before it
+explores successors. It stops with exit 255, the status of TLC's
+[`tlc-010`](../TLC/tlc-010.md), which TLC gives when one initial state raises the error. Where
+two or more do, TLC exits 75, and the deviation remains. Each row below uses `PropError.tla`
+with the given `Init`, `Prop` and `Inv`, `Next == (x < 2 /\ x' = x + 1) \/ UNCHANGED x` and
+`INVARIANT Inv`. The last four rows use `Next == x' = ~x`. The reference is TLC `308bdb6`
+(tlaplus/tlaplus `308bdb6df1b3f4e3cea97d274c9624d41c70d884`, tla2tools 2026-12-11).
+
+| `Init` | `Prop` | `Inv` | TLC | `v0.4.7` | `v0.4.11` |
+| --- | --- | --- | ---: | ---: | ---: |
+| `x \in {0, 1}` | `<>(<<1>>[x + 2] = 1)` | `TRUE` | 75 | 255 | 255 |
+| `x \in {0, 1}` | `[][](<<1>>[x + 2] = 1)` | `TRUE` | 75 | 255 | 255 |
+| `x \in {0, 1}` | `<>(<<1>>[x + 2] = 1)` | `x < 2` | 75 | 12 | 255 |
+| `x \in {0, 1}` | `<>(<<1>>[x + 2] = 1)` | `x < 1` | 75 | 12 | 12 |
+| `x = 0` | `<>(<<1>>[x + 2] = 1)` | `x < 2` | 255 | 12 | 255 |
+| `x \in {TRUE, FALSE}` | `<>(ENABLED (x'))` | `TRUE` | 75 | 255 | 255 |
+| `x \in {TRUE, FALSE}` | `<>(ENABLED (x'))` | `x` | 151 | 12 | 12 |
+| `x = TRUE` | `<>(ENABLED (x'))` | `TRUE` | 151 | 255 | 255 |
+| `x = TRUE` | `<>(ENABLED (x'))` | `~x` | 151 | 12 | 12 |
+
+In the third and fifth rows the invariant fails only in a successor, and `v0.4.11` reports the
+error first, as TLC does. In the fourth row `Inv` fails in the initial state `x = 1`, and
+everystate reports that violation before the error in `Prop`, which TLC meets first on `x = 0`.
+The rows with `ENABLED` are error 2280: TLC exits 151, and `v0.4.11` still exits 255 or reports
+the invariant.
+
+corpus107-everystate (TLC `308bdb6` against everystate `v0.4.7`, 500,000 entries, FuzzTLA
+`b8386c43`) has 1,108 entries of this finding that remain on `v0.4.11`. Each was rerun without its
+`PROPERTY`, and then TLC and `v0.4.11` agree. TLC exits 75 and everystate 255 on 1,071, such as
+`000391b1`. On 27 TLC exits 75 and everystate reports an invariant violation: in an initial state
+on 8, such as `1b6968ba`, and in a successor on 19, such as `061106df`. The 19 are not reduced;
+`061106df` exits 255 on `v0.4.11` without its `INVARIANT`. On 10, each with `ENABLED` in the
+property, TLC exits 151 with error 2280 and everystate reports an invariant violation in an
+initial state (7, such as `13cc03f1`) or exits 255 (3). Twelve more entries with error 2280 have
+no `ENABLED`; they are TLC's [`tlc-015`](../TLC/tlc-015.md), a `*` over a state variable in an
+operator passed to `ApaFoldSet`. With `v * e` rewritten to `v * e + (e - e)`, which SANY sees as
+state-level, TLC reports a violation on 11 of the 12, as everystate does. On 68 of the 1,108,
+`v0.4.7` reported a violation (12 or 13) where `v0.4.11` exits 255. Apalache (`0.63.0`,
+`67b8ec69`) is not involved.
