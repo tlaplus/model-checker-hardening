@@ -7,10 +7,15 @@
 # tla-rs reads TLC's configuration file but exits 0 or 1, so the aggregator compares only
 # whether it exits 0. --allow-deadlock matches TLC's -deadlock, which the other checkers get.
 # tla-rs cannot parse the bundled Apalache.tla, so the corpus generates no Apalache operators.
+#
+# init copies the executable and its VERSION, which records the revision, into the corpus's
+# tools/. Both are relative to this file; TLA_RS_REV in the Makefile pins the revision.
+
 [generic]
 name = "tla-rs"
 compatibility = "tlc"
-executable = "../target/checkers/tla-rs-3d9db21cd3fb"
+executable = "../target/checkers/tla-rs/tla-rs"
+files = ["../target/checkers/tla-rs/VERSION"]
 arguments = ["--allow-deadlock", "--config", "{config}", "{module}"]
 errors = "nonzero"
 apalache = false

@@ -8,11 +8,12 @@
 # checks temporal properties and fairness, and it parses the bundled Apalache.tla and
 # Variants.tla, so the template keeps the defaults of errors, fairness, apalache and properties.
 #
-# init copies the executable into the corpus's tools/. The executable is relative to this file;
-# keep its revision in step with TTLA_REV in the Makefile.
+# init copies the executable and its VERSION, which records the revision, into the corpus's
+# tools/. Both are relative to this file; TTLA_REV in the Makefile pins the revision.
 
 [generic]
 name = "ttla"
 compatibility = "tlc"
-executable = "../target/checkers/ttla-26669a81f0df"
+executable = "../target/checkers/ttla/ttla"
+files = ["../target/checkers/ttla/VERSION"]
 arguments = ["-workers", "1", "-deadlock", "-config", "{config}", "{module}"]

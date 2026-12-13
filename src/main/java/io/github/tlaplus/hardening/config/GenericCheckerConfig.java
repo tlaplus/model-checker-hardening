@@ -24,7 +24,7 @@ public record GenericCheckerConfig(
         GenericCapabilities capabilities, List<String> configLines) {
     /** The table a configuration without a generic checker shows, commented out: Manyan, against TLC. */
     static final GenericCheckerConfig EXAMPLE = new GenericCheckerConfig(
-            "Manyan", GenericCompatibility.TLC, ToolsConfig.DIRECTORY.resolve("manyan-1079cc73fed3"),
+            "Manyan", GenericCompatibility.TLC, ToolsConfig.DIRECTORY.resolve("manyan"),
             List.of("-workers", "1", "-deadlock", "-config", GenericPlaceholder.CONFIG.token(),
                     GenericPlaceholder.MODULE.token()), GenericCapabilities.FULL);
 

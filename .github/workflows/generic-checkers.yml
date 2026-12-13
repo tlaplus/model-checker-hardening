@@ -1,6 +1,6 @@
 # Builds every generic checker at the revision the Makefile pins (ADR 0033) and checks that
 # `fuzztla init --generic` accepts each preset in generic/, which fails when a preset names
-# another revision than the Makefile builds. Runs no campaign.
+# another path than the Makefile stages. Runs no campaign.
 #
 # Disk: the tlx and WarpSpec build trees take 1-2 GB each. One checker per job keeps every
 # runner far below its free space, and the job deletes the sources and the cargo registry
@@ -84,7 +84,7 @@ jobs:
           before=$(df -h --output=used,avail / | tail -1)
           make "$CHECKER-build"
           built=$(df -h --output=used,avail / | tail -1)
-          # Keep the staged binary, target/checkers/<checker>-<rev12>, and nothing else.
+          # Keep the staged directory, target/checkers/<checker>/, and nothing else.
           rm -rf target/checkers/*-src ~/.cargo/registry ~/.cargo/git
           after=$(df -h --output=used,avail / | tail -1)
           {
@@ -94,7 +94,8 @@ jobs:
             echo "| --- | --- | --- |"
             echo "| $before | $built | $after |"
           } >> "$GITHUB_STEP_SUMMARY"
-          ls -l target/checkers
+          ls -l "target/checkers/$CHECKER"
+          cat "target/checkers/$CHECKER/VERSION"
       - name: Package FuzzTLA
         run: mvn --batch-mode --no-transfer-progress -DskipTests package
       - name: Initialize a corpus with each preset

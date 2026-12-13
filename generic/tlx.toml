@@ -8,11 +8,12 @@
 # One worker preserves TLC-compatible search semantics; -deadlock disables deadlock checking.
 # tlx supports temporal properties, fairness, and the bundled Apalache and Variants modules.
 #
-# init copies the executable into the corpus's tools/. The executable is relative to this file;
-# keep its revision in step with TLX_REV in the Makefile.
+# init copies the executable and its VERSION, which records the revision, into the corpus's
+# tools/. Both are relative to this file; TLX_REV in the Makefile pins the revision.
 
 [generic]
 name = "tlx"
 compatibility = "tlc"
-executable = "../target/checkers/tlx-ca9b3aebfb29"
+executable = "../target/checkers/tlx/tlx"
+files = ["../target/checkers/tlx/VERSION"]
 arguments = ["check", "-tlc", "-workers", "1", "-deadlock", "-config", "{config}", "{module}"]

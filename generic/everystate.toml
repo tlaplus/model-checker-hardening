@@ -8,11 +8,12 @@
 # and it parses the bundled Apalache.tla and Variants.tla, so the template keeps the defaults of
 # errors, fairness and apalache.
 #
-# init copies the executable into the corpus's tools/. The executable is relative to this file;
-# keep its revision in step with EVERYSTATE_REV in the Makefile.
+# init copies the executable and its VERSION, which records the revision, into the corpus's
+# tools/. Both are relative to this file; EVERYSTATE_REV in the Makefile pins the revision.
 
 [generic]
 name = "everystate"
 compatibility = "tlc"
-executable = "../target/checkers/everystate-bebe03c3ca59"
+executable = "../target/checkers/everystate/everystate"
+files = ["../target/checkers/everystate/VERSION"]
 arguments = ["-workers", "1", "-deadlock", "-config", "{config}", "{module}"]

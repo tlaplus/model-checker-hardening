@@ -2,8 +2,8 @@
 [generic]
 name = "WarpSpec"
 compatibility = "tlc"
-executable = "../target/checkers/warpspec-67b6b00dcc2d/warpspec"
-files = ["../target/checkers/warpspec-67b6b00dcc2d/VERSION"]
+executable = "../target/checkers/warpspec/warpspec"
+files = ["../target/checkers/warpspec/VERSION"]
 arguments = ["check", "--cpu", "--cache-dir", "{cache}", "--threads", "{workers}", "{module}", "{config}"]
 parallelism = "threads"
 config_lines = ["CHECK_DEADLOCK FALSE"]
