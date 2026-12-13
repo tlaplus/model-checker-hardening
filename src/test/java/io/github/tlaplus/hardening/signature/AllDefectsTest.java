@@ -149,7 +149,11 @@ class AllDefectsTest {
             "findings/warpspec/warpspec-005.md",
             "findings/warpspec/warpspec-006.md",
             "findings/warpspec/warpspec-007.md",
-            "findings/warpspec/warpspec-008.md");
+            "findings/warpspec/warpspec-008.md",
+            "findings/warpspec/warpspec-009.md",
+            "findings/warpspec/warpspec-010.md",
+            "findings/warpspec/warpspec-011.md",
+            "findings/warpspec/warpspec-012.md");
 
     private final SignatureShapes shapes = new SignatureShapes();
     private final TlaTypedScopeUncheckedBuilder builder = shapes.builder;
