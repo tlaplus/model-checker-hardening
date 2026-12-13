@@ -2520,6 +2520,13 @@ with <code>e9becb8b</code>, have no signature. <code>warpspec-007</code>, the ph
 <code>[]~&lt;&gt;P</code> property is checked, changes the outcome only when the search meets another failure.
 <code>warpspec-008</code> needs an <code>IF</code> whose branches fold to the same constant temporal formula and
 whose condition fails at run time.</p>
+<p><a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/warpspec/warpspec-009.md"><code>warpspec-009</code></a> to
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/warpspec/warpspec-012.md"><code>warpspec-012</code></a>, found with WarpSpec v0.4.0
+(<code>67b6b00</code>) in corpus106-warpspec-gpu, have none. <code>warpspec-009</code> needs an unsatisfiable <code>Init</code>
+and a constant invariant that fails, <code>warpspec-010</code> a constant <code>FALSE</code> invariant over a set of
+functions, which no structural pattern tells from a <code>TRUE</code> one, <code>warpspec-011</code> a function
+constructor whose body fails under <code>DOMAIN</code> in a tuple, and <code>warpspec-012</code> an evaluation error in
+a later disjunct of a recursive operator in an action.</p>
 <h3 id="76-tlx">7.6. tlx<a class="headerlink" href="#76-tlx" title="Permanent link">&para;</a></h3>
 <p><a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/tlx/tlx-001.md"><code>tlx-001</code></a> to <a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/tlx/tlx-006.md"><code>tlx-006</code></a>, found
 with tlx 0.2.1 (build <code>1140ecb59284</code>) in corpus100-tlx, have no signature, and no tlx database

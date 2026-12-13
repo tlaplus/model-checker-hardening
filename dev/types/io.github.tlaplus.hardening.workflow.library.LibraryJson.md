@@ -1,6 +1,6 @@
 # `LibraryJson`
 
-`io.github.tlaplus.hardening.workflow.library` · class · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/b8386c43d615a6643b97a0659125737e83ed0faf/src/main/java/io/github/tlaplus/hardening/workflow/library/LibraryJson.java#L22) · module [workflow](../modules/workflow.md)
+`io.github.tlaplus.hardening.workflow.library` · class · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/f052c7bbf646b8d8c144160ec01602c03632fc3f/src/main/java/io/github/tlaplus/hardening/workflow/library/LibraryJson.java#L22) · module [workflow](../modules/workflow.md)
 
 Prunes typechecker JSON to the operator declarations reachable from the selected operators.
 
