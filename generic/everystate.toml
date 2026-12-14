@@ -9,7 +9,7 @@
 # errors, fairness and apalache.
 #
 # init copies the executable and its VERSION, which records the revision, into the corpus's
-# tools/. Both are relative to this file; EVERYSTATE_REV in the Makefile pins the revision.
+# tools/. Both are relative to this file; the submodule checkers/everystate pins the revision.
 
 [generic]
 name = "everystate"

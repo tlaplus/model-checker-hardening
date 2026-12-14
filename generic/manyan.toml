@@ -5,7 +5,7 @@
 #   ./bin/fuzztla init --how=pbt --corpus corpus-manyan --generic generic/manyan.toml
 #
 # init copies the executable and its VERSION, which records the revision, into the corpus's
-# tools/. Both are relative to this file; MANYAN_REV in the Makefile pins the revision.
+# tools/. Both are relative to this file; the submodule checkers/manyan pins the revision.
 
 [generic]
 name = "Manyan"
