@@ -1,6 +1,6 @@
 # `IrGenerators`
 
-`io.github.tlaplus.hardening.gen` · class · facade · key · [source](https://github.com/tlaplus/model-checker-hardening/blob/5be28e197570ef7fbc90071d57ec157af84617c5/src/main/java/io/github/tlaplus/hardening/gen/IrGenerators.java#L69) · module [gen](../modules/gen.md)
+`io.github.tlaplus.hardening.gen` · class · facade · key · [source](https://github.com/tlaplus/model-checker-hardening/blob/a765138dae934a4ec2528e59c17014f9b7e65f0b/src/main/java/io/github/tlaplus/hardening/gen/IrGenerators.java#L69) · module [gen](../modules/gen.md)
 
 Factory methods for deterministic generators of type-checked Apalache IR expressions.
 

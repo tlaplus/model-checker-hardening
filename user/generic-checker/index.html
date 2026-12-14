@@ -1516,7 +1516,8 @@ by the <code>[generic]</code> table of <code>config.toml</code>.</p>
 <tr>
 <th>checker</th>
 <th>target</th>
-<th>revision variable</th>
+<th>submodule</th>
+<th>override</th>
 <th>needs</th>
 </tr>
 </thead>
@@ -1524,51 +1525,62 @@ by the <code>[generic]</code> table of <code>config.toml</code>.</p>
 <tr>
 <td><a href="https://github.com/soasme/manyan">Manyan</a>, in C</td>
 <td><code>make manyan-build</code></td>
+<td><code>checkers/manyan</code></td>
 <td><code>MANYAN_REV</code></td>
 <td>a C11 compiler</td>
 </tr>
 <tr>
 <td><a href="https://github.com/fabracht/tla-rs">tla-rs</a>, in Rust</td>
 <td><code>make tla-rs-build</code></td>
+<td><code>checkers/tla-rs</code></td>
 <td><code>TLA_RS_REV</code></td>
 <td>cargo</td>
 </tr>
 <tr>
 <td><a href="https://github.com/praveenperera/warpspec">WarpSpec</a>, in Rust</td>
 <td><code>make warpspec-build</code></td>
+<td><code>checkers/warpspec</code></td>
 <td><code>WARPSPEC_REV</code></td>
 <td>cargo and a C compiler</td>
 </tr>
 <tr>
 <td><a href="https://github.com/mattzcarey/everystate">everystate</a>, in Rust</td>
 <td><code>make everystate-build</code></td>
+<td><code>checkers/everystate</code></td>
 <td><code>EVERYSTATE_REV</code></td>
 <td>cargo</td>
 </tr>
 <tr>
 <td><a href="https://github.com/tlaplus-x/tlx">tlx</a>, in Rust</td>
 <td><code>make tlx-build</code></td>
+<td><code>checkers/tlx</code></td>
 <td><code>TLX_REV</code></td>
 <td>cargo and a C compiler</td>
 </tr>
 <tr>
 <td><a href="https://github.com/voiys/tiger-tla">ttla</a>, in Zig</td>
 <td><code>make ttla-build</code></td>
+<td><code>checkers/ttla</code></td>
 <td><code>TTLA_REV</code></td>
 <td>Zig 0.16.0</td>
 </tr>
 <tr>
 <td><a href="https://github.com/miolini/irontla">IronTLA</a>, in LLVM IR</td>
 <td><code>make irontla-build</code></td>
+<td><code>checkers/irontla</code></td>
 <td><code>IRONTLA_REV</code></td>
 <td>LLVM 18 or later with lld</td>
 </tr>
 </tbody>
 </table>
-<p>Each checker is staged in <code>target/checkers/&lt;checker&gt;/</code>: the executable <code>&lt;checker&gt;</code> and a
-<code>VERSION</code> file with the tag at the revision, if there is one, and the full commit. The path
-carries no revision, so the presets in <code>generic/</code> stay valid when a pin moves, and a bump
-edits only the revision variable. To build another revision, pass the variable, as in
+<p>Each checker is pinned as a git submodule under <code>checkers/&lt;checker&gt;</code> (<code>.gitmodules</code>),
+which Dependabot tracks (<code>.github/dependabot.yml</code>); a normal checkout does not clone the
+submodules. <code>make &lt;checker&gt;-build</code> reads the repository URL and pinned commit from the
+submodule, clones it into <code>target/checkers/&lt;checker&gt;-src</code>, and stages the executable
+<code>&lt;checker&gt;</code> and a <code>VERSION</code> file (with the tag at the revision, if there is one, and the
+full commit) in <code>target/checkers/&lt;checker&gt;/</code>. The path carries no revision, so the presets
+in <code>generic/</code> stay valid when a pin moves, and a bump edits only the submodule. To build
+another revision without touching the pin, pass the override variable, as in
 <code>make manyan-build MANYAN_REV=&lt;sha-or-tag&gt;</code>. That build replaces the staged copy; a corpus
 keeps its own.</p>
 <p>IronTLA has no aarch64 Linux target: <code>make irontla-build</code> builds its static x86-64 ELF on
@@ -1577,8 +1589,8 @@ under Rosetta or <code>qemu-x86_64</code> without an x86-64 sysroot. Set <code>I
 directory of <code>llvm-link</code>, <code>opt</code>, <code>llc</code> and <code>ld.lld</code> if they are not in <code>/usr/bin</code>.</p>
 <p>The <code>Generic checkers</code> workflow (<code>.github/workflows/generic-checkers.yml</code>) builds every
 checker at its pinned revision, one per job, and runs <code>init --generic</code> on every preset of
-section 2. It runs on changes to the <code>Makefile</code> or <code>generic/</code>, and weekly. A new checker
-gets an entry in its matrix.</p>
+section 2. It runs on changes to <code>.gitmodules</code>, <code>checkers/</code>, the <code>Makefile</code> or <code>generic/</code>,
+and weekly. A new checker gets a submodule in <code>.gitmodules</code> and an entry in its matrix.</p>
 <h2 id="2-initializing-a-corpus">2. Initializing a corpus<a class="headerlink" href="#2-initializing-a-corpus" title="Permanent link">&para;</a></h2>
 <p>A file with a <code>[generic]</code> table describes the checker. The repository ships these:</p>
 <table>
@@ -1800,7 +1812,7 @@ entries with <code>5b91dac5f619</code>, IronTLA agreed with TLC on 164 entries; 
 deviations were TLC's <a href="https://github.com/tlaplus/model-checker-hardening/blob/main/conformance/constant-false-invariant.md">constant-level <code>FALSE</code> invariant</a>.</p>
 <p>Findings cite the tool's revision, together with the FuzzTLA, TLC and Apalache versions.</p>
 <h2 id="5-warpspec-cpu-and-nvidia-gpu">5. WarpSpec CPU and NVIDIA GPU<a class="headerlink" href="#5-warpspec-cpu-and-nvidia-gpu" title="Permanent link">&para;</a></h2>
-<p><code>make warpspec-build</code> builds <code>warpspec</code> from the pinned <code>WARPSPEC_REV</code>; since v0.3.0 the
+<p><code>make warpspec-build</code> builds <code>warpspec</code> from the pinned <code>checkers/warpspec</code> submodule; since v0.3.0 the
 generator, formerly <code>tla-gpu-gen</code>, is built into it. Both presets install the executable
 and <code>VERSION</code> into the corpus, so running it needs no source
 checkout. The CPU preset needs no Rust toolchain at run time: with the default
