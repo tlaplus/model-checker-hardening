@@ -13,20 +13,24 @@ by the `[generic]` table of `config.toml`.
 
 The repository builds seven checkers at pinned revisions:
 
-| checker | target | revision variable | needs |
-| --- | --- | --- | --- |
-| [Manyan](https://github.com/soasme/manyan), in C | `make manyan-build` | `MANYAN_REV` | a C11 compiler |
-| [tla-rs](https://github.com/fabracht/tla-rs), in Rust | `make tla-rs-build` | `TLA_RS_REV` | cargo |
-| [WarpSpec](https://github.com/praveenperera/warpspec), in Rust | `make warpspec-build` | `WARPSPEC_REV` | cargo and a C compiler |
-| [everystate](https://github.com/mattzcarey/everystate), in Rust | `make everystate-build` | `EVERYSTATE_REV` | cargo |
-| [tlx](https://github.com/tlaplus-x/tlx), in Rust | `make tlx-build` | `TLX_REV` | cargo and a C compiler |
-| [ttla](https://github.com/voiys/tiger-tla), in Zig | `make ttla-build` | `TTLA_REV` | Zig 0.16.0 |
-| [IronTLA](https://github.com/miolini/irontla), in LLVM IR | `make irontla-build` | `IRONTLA_REV` | LLVM 18 or later with lld |
+| checker | target | submodule | override | needs |
+| --- | --- | --- | --- | --- |
+| [Manyan](https://github.com/soasme/manyan), in C | `make manyan-build` | `checkers/manyan` | `MANYAN_REV` | a C11 compiler |
+| [tla-rs](https://github.com/fabracht/tla-rs), in Rust | `make tla-rs-build` | `checkers/tla-rs` | `TLA_RS_REV` | cargo |
+| [WarpSpec](https://github.com/praveenperera/warpspec), in Rust | `make warpspec-build` | `checkers/warpspec` | `WARPSPEC_REV` | cargo and a C compiler |
+| [everystate](https://github.com/mattzcarey/everystate), in Rust | `make everystate-build` | `checkers/everystate` | `EVERYSTATE_REV` | cargo |
+| [tlx](https://github.com/tlaplus-x/tlx), in Rust | `make tlx-build` | `checkers/tlx` | `TLX_REV` | cargo and a C compiler |
+| [ttla](https://github.com/voiys/tiger-tla), in Zig | `make ttla-build` | `checkers/ttla` | `TTLA_REV` | Zig 0.16.0 |
+| [IronTLA](https://github.com/miolini/irontla), in LLVM IR | `make irontla-build` | `checkers/irontla` | `IRONTLA_REV` | LLVM 18 or later with lld |
 
-Each checker is staged in `target/checkers/<checker>/`: the executable `<checker>` and a
-`VERSION` file with the tag at the revision, if there is one, and the full commit. The path
-carries no revision, so the presets in `generic/` stay valid when a pin moves, and a bump
-edits only the revision variable. To build another revision, pass the variable, as in
+Each checker is pinned as a git submodule under `checkers/<checker>` (`.gitmodules`),
+which Dependabot tracks (`.github/dependabot.yml`); a normal checkout does not clone the
+submodules. `make <checker>-build` reads the repository URL and pinned commit from the
+submodule, clones it into `target/checkers/<checker>-src`, and stages the executable
+`<checker>` and a `VERSION` file (with the tag at the revision, if there is one, and the
+full commit) in `target/checkers/<checker>/`. The path carries no revision, so the presets
+in `generic/` stay valid when a pin moves, and a bump edits only the submodule. To build
+another revision without touching the pin, pass the override variable, as in
 `make manyan-build MANYAN_REV=<sha-or-tag>`. That build replaces the staged copy; a corpus
 keeps its own.
 
@@ -37,8 +41,8 @@ directory of `llvm-link`, `opt`, `llc` and `ld.lld` if they are not in `/usr/bin
 
 The `Generic checkers` workflow (`.github/workflows/generic-checkers.yml`) builds every
 checker at its pinned revision, one per job, and runs `init --generic` on every preset of
-section 2. It runs on changes to the `Makefile` or `generic/`, and weekly. A new checker
-gets an entry in its matrix.
+section 2. It runs on changes to `.gitmodules`, `checkers/`, the `Makefile` or `generic/`,
+and weekly. A new checker gets a submodule in `.gitmodules` and an entry in its matrix.
 
 ## 2. Initializing a corpus
 
@@ -210,7 +214,7 @@ Findings cite the tool's revision, together with the FuzzTLA, TLC and Apalache v
 
 ## 5. WarpSpec CPU and NVIDIA GPU
 
-`make warpspec-build` builds `warpspec` from the pinned `WARPSPEC_REV`; since v0.3.0 the
+`make warpspec-build` builds `warpspec` from the pinned `checkers/warpspec` submodule; since v0.3.0 the
 generator, formerly `tla-gpu-gen`, is built into it. Both presets install the executable
 and `VERSION` into the corpus, so running it needs no source
 checkout. The CPU preset needs no Rust toolchain at run time: with the default
