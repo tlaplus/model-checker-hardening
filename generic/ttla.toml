@@ -9,7 +9,7 @@
 # Variants.tla, so the template keeps the defaults of errors, fairness, apalache and properties.
 #
 # init copies the executable and its VERSION, which records the revision, into the corpus's
-# tools/. Both are relative to this file; TTLA_REV in the Makefile pins the revision.
+# tools/. Both are relative to this file; the submodule checkers/ttla pins the revision.
 
 [generic]
 name = "ttla"

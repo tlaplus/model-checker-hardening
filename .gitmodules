@@ -1,0 +1,28 @@
+[submodule "checkers/manyan"]
+	path = checkers/manyan
+	url = https://github.com/soasme/manyan.git
+	branch = main
+[submodule "checkers/tla-rs"]
+	path = checkers/tla-rs
+	url = https://github.com/fabracht/tla-rs.git
+	branch = main
+[submodule "checkers/warpspec"]
+	path = checkers/warpspec
+	url = https://github.com/praveenperera/warpspec.git
+	branch = master
+[submodule "checkers/everystate"]
+	path = checkers/everystate
+	url = https://github.com/mattzcarey/everystate.git
+	branch = main
+[submodule "checkers/tlx"]
+	path = checkers/tlx
+	url = https://github.com/tlaplus-x/tlx.git
+	branch = main
+[submodule "checkers/ttla"]
+	path = checkers/ttla
+	url = https://github.com/voiys/tiger-tla.git
+	branch = main
+[submodule "checkers/irontla"]
+	path = checkers/irontla
+	url = https://github.com/miolini/irontla.git
+	branch = main

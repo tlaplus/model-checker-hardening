@@ -296,18 +296,21 @@ needs TLC in the checker set, as it does now.
 
 ### 6. Building Manyan
 
-`make manyan-build` clones `MANYAN_REPO` at the pinned `MANYAN_REV` into
-`target/checkers/manyan-src` and builds it with `make manyan PGO_TOOLS=`. This is a
-plain build: no profile-guided training run, and none of Manyan's own test suites. The
-target stages the result as `target/checkers/manyan/manyan`, beside a `VERSION` file with
-the tag at the revision, if any, and the full commit. Findings cite the revision, as they
-cite TLC's and Apalache's commits.
+`make manyan-build` clones the repository pinned by the `checkers/manyan` submodule (or
+`MANYAN_REPO` / `MANYAN_REV` when overridden) into `target/checkers/manyan-src` and builds
+it with `make manyan PGO_TOOLS=`. This is a plain build: no profile-guided training run,
+and none of Manyan's own test suites. The target stages the result as
+`target/checkers/manyan/manyan`, beside a `VERSION` file with the tag at the revision, if
+any, and the full commit. Findings cite the revision, as they cite TLC's and Apalache's
+commits.
 
 Amendment ([#518](https://github.com/tlaplus/model-checker-hardening/issues/518)): the
 staged path first carried the revision, `target/checkers/manyan-<rev12>`, which every preset,
 the configuration example and this record repeated, so a pin bump touched eight files. The
-revision now lives only in `MANYAN_REV` and in the staged `VERSION`, and every checker the
-Makefile builds follows the same layout.
+revision now lives only in the git submodule `checkers/<name>` (`.gitmodules`, tracked by
+Dependabot's `gitsubmodule` ecosystem in `.github/dependabot.yml`) and in the staged
+`VERSION`, with `<NAME>_REV` kept as a command-line override. Every checker the Makefile
+builds follows the same layout, and a normal checkout needs no initialized submodules.
 
 The repository ships two files for `init --generic`, pre-filled for Manyan:
 - `generic/manyan.toml` compares it with TLC;

@@ -1,4 +1,4 @@
-# Builds every generic checker at the revision the Makefile pins (ADR 0033) and checks that
+# Builds every generic checker at the revision its submodule pins (ADR 0033) and checks that
 # `fuzztla init --generic` accepts each preset in generic/, which fails when a preset names
 # another path than the Makefile stages. Runs no campaign.
 #
@@ -12,12 +12,16 @@ on:
   push:
     branches: [main]
     paths:
+      - .gitmodules
+      - checkers/**
       - Makefile
       - generic/**
       - .github/workflows/generic-checkers.yml
   pull_request:
     branches: [main]
     paths:
+      - .gitmodules
+      - checkers/**
       - Makefile
       - generic/**
       - .github/workflows/generic-checkers.yml

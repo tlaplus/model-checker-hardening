@@ -8,35 +8,15 @@ ATLAS_OUTPUT ?= target/architecture
 MKDOCS ?= mkdocs
 HARDENING_REPO ?= https://github.com/tlaplus/model-checker-hardening
 APALACHE_REPO ?= https://github.com/apalache-mc/apalache
-MANYAN_REPO ?= https://github.com/soasme/manyan
-TLA_RS_REPO ?= https://github.com/fabracht/tla-rs
-WARPSPEC_REPO ?= https://github.com/praveenperera/warpspec
-# The WarpSpec revision that warpspec-build builds (ADR 0033): a commit or a tag. v0.4.0.
-WARPSPEC_REV ?= 67b6b00dcc2d50fd059a29d8ca277471787706e9
-EVERYSTATE_REPO ?= https://github.com/mattzcarey/everystate
-TLX_REPO ?= https://github.com/tlaplus-x/tlx
-TTLA_REPO ?= https://github.com/voiys/tiger-tla
-IRONTLA_REPO ?= https://github.com/miolini/irontla
 # Earlier checker JARs for `fuzztla init --tool` (ADR 0032); `make clean` removes them.
 CHECKERS_DIR ?= target/checkers
 # A release tag of the tlc-build workflow, tlc-YYYYMMDD-<sha12>.
 TLC_BUILD ?=
 # An Apalache release version, such as 0.62.0.
 APALACHE_VERSION ?=
-# The Manyan revision that manyan-build builds (ADR 0033): a commit or a tag. v0.25.2.
-MANYAN_REV ?= 1079cc73fed3ce2768e0c59d15ead30983f7755c
-# The tla-rs revision that tla-rs-build builds (ADR 0033 §7): a commit or a tag. Main after
-# v0.24.12, the first to track Cargo.lock, which the --locked build needs.
-TLA_RS_REV ?= 3d9db21cd3fb171e175f7ca89f7e4cacd15c782b
-# The everystate revision that everystate-build builds (ADR 0033): a commit or a tag. v0.4.7.
-EVERYSTATE_REV ?= bebe03c3ca59a197176f4d373771cf75bcd0307e
-# The tlx revision that tlx-build builds (ADR 0033): a commit or a tag. v0.2.1 development,
-# the head of main on 2026-12-09.
-TLX_REV ?= ca9b3aebfb29bb6699545a559f4ea6a6bf24edc5
-# The ttla revision that ttla-build builds (ADR 0033): a commit or a tag. v0.12.1.
-TTLA_REV ?= 21b9ac6f0030e3a14edbbe885f3fce9e6a54294b
-# The IronTLA revision that irontla-build builds (ADR 0033): a commit or a tag. v0.17.1.
-IRONTLA_REV ?= 5b91dac5f619cbd7f8817953617c332ed7201331
+# Pinned native checkers (ADR 0033) live as git submodules under checkers/<name> (.gitmodules) so
+# Dependabot can track them. Pass <NAME>_REV (or <NAME>_REPO), such as MANYAN_REV=<sha-or-tag>,
+# to override the pin for a local build.
 # The directory of llvm-link, opt, llc and ld.lld for irontla-build. Ubuntu's llvm and lld
 # packages install them in /usr/bin.
 IRONTLA_LLVM_BIN ?= /usr/bin
@@ -131,19 +111,36 @@ apalache-release:
 	mv $$jar.part $$jar; \
 	echo "Apalache $(APALACHE_VERSION) in $$jar"
 
-# Shared checkout protocol for pinned native checker builds. Leaves src and rev in the recipe shell.
+# Shared checkout protocol for pinned native checker builds. Reads the repository URL from
+# .gitmodules and the pinned commit from checkers/$(1) unless $(2) / $(3) override them.
+# Clones into $(CHECKERS_DIR)/$(1)-src so a normal checkout needs no initialized submodules
+# and `make clean` removes the build trees. Leaves src and rev in the recipe shell.
 define checkout-checker
+url="$(2)"; \
+if [ -z "$$url" ]; then \
+	url=$$(git config -f .gitmodules --get submodule.checkers/$(1).url || true); \
+fi; \
+pin="$(3)"; \
+if [ -z "$$pin" ]; then \
+	pin=$$(git submodule status -- checkers/$(1) | awk '{ if (substr($$1, 1, 1) == "U") exit 1; sub(/^[-+]/, "", $$1); print $$1 }'); \
+fi; \
+test -n "$$url" || { echo "no submodule URL for checkers/$(1) in .gitmodules" >&2; exit 1; }; \
+test -n "$$pin" || { echo "no pinned commit for checkers/$(1)" >&2; exit 1; }; \
 src=$(CHECKERS_DIR)/$(1)-src; \
 mkdir -p $(CHECKERS_DIR); \
-test -d $$src/.git || git clone -q $(2) $$src; \
+if [ -d $$src/.git ]; then \
+	git -C $$src remote set-url origin "$$url"; \
+else \
+	git clone -q "$$url" $$src; \
+fi; \
 git -C $$src fetch -q --tags origin; \
-git -C $$src checkout -q --detach $(3); \
+git -C $$src checkout -q --detach "$$pin"; \
 rev=$$(git -C $$src rev-parse HEAD);
 endef
 
 # Stages the executable $(2), built in src at rev, as $(CHECKERS_DIR)/$(1)/$(1), beside a VERSION
 # file with the tag at rev, if any, and the commit. The path carries no revision, so the presets in
-# generic/ name it and a pin bump changes only the *_REV variable (#518).
+# generic/ name it and a pin bump changes only the submodule (#518).
 define stage-checker
 dir=$(CHECKERS_DIR)/$(1); \
 mkdir -p $$dir; \
@@ -163,32 +160,34 @@ $(RUST_CHECKER_BUILD) --bin $(4); \
 $(call stage-checker,$(1),$$src/target/release/$(4))
 endef
 
-# Builds Manyan at MANYAN_REV from a clone in $(CHECKERS_DIR)/manyan-src, and stages it in
-# $(CHECKERS_DIR)/manyan/, for the generic checker (ADR 0033). A plain build: Manyan's
-# profile-guided build would run its test suites. Needs git and a C11 compiler.
+# Builds Manyan at checkers/manyan (or MANYAN_REV) from a clone in $(CHECKERS_DIR)/manyan-src,
+# and stages it in $(CHECKERS_DIR)/manyan/, for the generic checker (ADR 0033). A plain build:
+# Manyan's profile-guided build would run its test suites. Needs git and a C11 compiler.
 manyan-build:
 	@set -eu; \
 	$(call checkout-checker,manyan,$(MANYAN_REPO),$(MANYAN_REV)) \
 	$(MAKE) -B -C $$src manyan PGO_TOOLS=; \
 	$(call stage-checker,manyan,$$src/manyan)
 
-# Builds tla-rs at TLA_RS_REV from a clone in $(CHECKERS_DIR)/tla-rs-src, and stages it in
-# $(CHECKERS_DIR)/tla-rs/, for the generic checker (ADR 0033 §7). Needs git and cargo.
+# Builds tla-rs at checkers/tla-rs (or TLA_RS_REV) from a clone in $(CHECKERS_DIR)/tla-rs-src,
+# and stages it in $(CHECKERS_DIR)/tla-rs/, for the generic checker (ADR 0033 §7). Needs git
+# and cargo.
 tla-rs-build:
 	$(call build-rust-checker,tla-rs,$(TLA_RS_REPO),$(TLA_RS_REV),tla)
 
-# Builds everystate at EVERYSTATE_REV from a clone in $(CHECKERS_DIR)/everystate-src, and stages
-# it in $(CHECKERS_DIR)/everystate/, for the generic checker (ADR 0033). Needs git and cargo.
+# Builds everystate at checkers/everystate (or EVERYSTATE_REV) from a clone in
+# $(CHECKERS_DIR)/everystate-src, and stages it in $(CHECKERS_DIR)/everystate/, for the generic
+# checker (ADR 0033). Needs git and cargo.
 everystate-build:
 	$(call build-rust-checker,everystate,$(EVERYSTATE_REPO),$(EVERYSTATE_REV),everystate)
 
-# Builds tlx at TLX_REV, and stages it in $(CHECKERS_DIR)/tlx/, for the generic checker
-# (ADR 0033). Needs git, cargo and a C compiler.
+# Builds tlx at checkers/tlx (or TLX_REV), and stages it in $(CHECKERS_DIR)/tlx/, for the generic
+# checker (ADR 0033). Needs git, cargo and a C compiler.
 tlx-build:
 	$(call build-rust-checker,tlx,$(TLX_REPO),$(TLX_REV),tlx)
 
-# Builds ttla at TTLA_REV from a clone in $(CHECKERS_DIR)/ttla-src, and stages it in
-# $(CHECKERS_DIR)/ttla/, for the generic checker (ADR 0033). Zero external dependencies.
+# Builds ttla at checkers/ttla (or TTLA_REV) from a clone in $(CHECKERS_DIR)/ttla-src, and stages
+# it in $(CHECKERS_DIR)/ttla/, for the generic checker (ADR 0033). Zero external dependencies.
 # Needs git and Zig 0.17.1.
 ttla-build:
 	@set -eu; \
@@ -196,8 +195,8 @@ ttla-build:
 	(cd $$src && $(ZIG) build -Doptimize=safe); \
 	$(call stage-checker,ttla,$$src/zig-out/bin/ttla)
 
-# Builds IronTLA at IRONTLA_REV from a clone in $(CHECKERS_DIR)/irontla-src, and stages it in
-# $(CHECKERS_DIR)/irontla/, for the generic checker (ADR 0033). IronTLA is LLVM IR
+# Builds IronTLA at checkers/irontla (or IRONTLA_REV) from a clone in $(CHECKERS_DIR)/irontla-src,
+# and stages it in $(CHECKERS_DIR)/irontla/, for the generic checker (ADR 0033). IronTLA is LLVM IR
 # without libc, and its only Linux targets are x86-64 and RISC-V, so this builds the static
 # x86-64 ELF on any host; it needs AVX2 to run. Needs git, and LLVM 18 or later with lld in
 # IRONTLA_LLVM_BIN.
@@ -208,8 +207,8 @@ irontla-build:
 		LD_LLD=$(abspath $(IRONTLA_LLVM_BIN))/ld.lld check-nostd; \
 	$(call stage-checker,irontla,$$src/build/irontla-x86_64-linux)
 
-# Builds the WarpSpec executable, which has the generator built in since v0.3.0, and stages it in
-# $(CHECKERS_DIR)/warpspec/, for the generic checker.
+# Builds the WarpSpec executable at checkers/warpspec (or WARPSPEC_REV), which has the generator
+# built in since v0.3.0, and stages it in $(CHECKERS_DIR)/warpspec/, for the generic checker.
 warpspec-build:
 	@set -eu; \
 	$(call checkout-checker,warpspec,$(WARPSPEC_REPO),$(WARPSPEC_REV)) \

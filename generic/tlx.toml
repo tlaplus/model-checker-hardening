@@ -9,7 +9,7 @@
 # tlx supports temporal properties, fairness, and the bundled Apalache and Variants modules.
 #
 # init copies the executable and its VERSION, which records the revision, into the corpus's
-# tools/. Both are relative to this file; TLX_REV in the Makefile pins the revision.
+# tools/. Both are relative to this file; the submodule checkers/tlx pins the revision.
 
 [generic]
 name = "tlx"

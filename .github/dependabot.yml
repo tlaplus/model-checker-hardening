@@ -1,0 +1,13 @@
+# Tracks the pinned model checkers under checkers/ (ADR 0033). Each checker gets its own PR so
+# its campaign can be run before the pin moves. Dependabot follows the branch each submodule
+# names in .gitmodules, not release tags: a PR proposes the branch head, and pinning a release
+# still means moving the submodule to the release's commit by hand.
+version: 2
+updates:
+  - package-ecosystem: "gitsubmodule"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 15
+    commit-message:
+      prefix: "checkers"
