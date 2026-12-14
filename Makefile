@@ -33,8 +33,8 @@ EVERYSTATE_REV ?= bebe03c3ca59a197176f4d373771cf75bcd0307e
 # The tlx revision that tlx-build builds (ADR 0033): a commit or a tag. v0.2.1 development,
 # the head of main on 2026-12-09.
 TLX_REV ?= ca9b3aebfb29bb6699545a559f4ea6a6bf24edc5
-# The ttla revision that ttla-build builds (ADR 0033): a commit or a tag. v0.11.0.
-TTLA_REV ?= 26669a81f0df46769bec3d304581ce70db44f7a8
+# The ttla revision that ttla-build builds (ADR 0033): a commit or a tag. v0.12.1.
+TTLA_REV ?= 21b9ac6f0030e3a14edbbe885f3fce9e6a54294b
 # The IronTLA revision that irontla-build builds (ADR 0033): a commit or a tag. v0.17.1.
 IRONTLA_REV ?= 5b91dac5f619cbd7f8817953617c332ed7201331
 # The directory of llvm-link, opt, llc and ld.lld for irontla-build. Ubuntu's llvm and lld
@@ -189,11 +189,11 @@ tlx-build:
 
 # Builds ttla at TTLA_REV from a clone in $(CHECKERS_DIR)/ttla-src, and stages it in
 # $(CHECKERS_DIR)/ttla/, for the generic checker (ADR 0033). Zero external dependencies.
-# Needs git and Zig 0.16.0.
+# Needs git and Zig 0.17.1.
 ttla-build:
 	@set -eu; \
 	$(call checkout-checker,ttla,$(TTLA_REPO),$(TTLA_REV)) \
-	(cd $$src && $(ZIG) build -Doptimize=ReleaseSafe); \
+	(cd $$src && $(ZIG) build -Doptimize=safe); \
 	$(call stage-checker,ttla,$$src/zig-out/bin/ttla)
 
 # Builds IronTLA at IRONTLA_REV from a clone in $(CHECKERS_DIR)/irontla-src, and stages it in
