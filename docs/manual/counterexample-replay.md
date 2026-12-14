@@ -54,6 +54,49 @@ property.
 A generic checker checks every `trace` entry, but its own counterexamples are not
 recorded.
 
+### A closed loop can still be unfair
+
+Consider two paths. One starts at 0 and alternates between 1 and 2 forever. The
+other starts at 0, reaches 1 and stutters there forever. Both loops close with a
+legal step of `[Next]_x`. Both miss recurring visits to 0. Only the first is fair:
+at 1, `Next` remains enabled and weak fairness requires progress.
+
+To check the distinction separately from replay, save this as `LoopCheck.tla`:
+
+```tla
+---- MODULE LoopCheck ----
+EXTENDS Naturals
+CONSTANT Stall
+VARIABLE x
+Next == x' = IF x = 2 THEN 1 ELSE x + 1
+Step == IF Stall /\ x = 1 THEN UNCHANGED x ELSE Next
+Play == x = 0 /\ [][Step]_x /\ WF_x(Step)
+Original == x = 0 /\ [][Next]_x /\ WF_x(Next)
+Home == []<>(x = 0)
+VisitOne == []<>(x = 1)
+====
+```
+
+Run `tlc2.TLC LoopCheck` with the following `LoopCheck.cfg`. Change `Stall` and
+check one property at a time. The fairness condition on `Step` forces progress
+along the chosen path until it stalls. The condition on `Next` belongs to the
+original specification and still requires progress at 1.
+
+```text
+CONSTANT Stall = FALSE
+SPECIFICATION Play
+PROPERTY Original
+CHECK_DEADLOCK FALSE
+```
+
+| Stall | Original | Home | VisitOne |
+| --- | --- | --- | --- |
+| FALSE | holds | violated | holds |
+| TRUE | violated | violated | holds |
+
+Only the first path witnesses a violation of `Home` under `Original`. Neither
+path witnesses a violation of `VisitOne`.
+
 ## 3. Results
 
 Every checker must report a counterexample of exactly the replayed length, or fail on a
