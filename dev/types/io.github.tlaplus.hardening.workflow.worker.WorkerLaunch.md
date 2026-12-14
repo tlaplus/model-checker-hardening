@@ -1,6 +1,6 @@
 # `WorkerLaunch`
 
-`io.github.tlaplus.hardening.workflow.worker` · class · process · key · [source](https://github.com/tlaplus/model-checker-hardening/blob/c0b8b53354ef50cf088839e6829a424451845e76/src/main/java/io/github/tlaplus/hardening/workflow/worker/WorkerLaunch.java#L38) · module [workflow](../modules/workflow.md)
+`io.github.tlaplus.hardening.workflow.worker` · class · process · key · [source](https://github.com/tlaplus/model-checker-hardening/blob/5be28e197570ef7fbc90071d57ec157af84617c5/src/main/java/io/github/tlaplus/hardening/workflow/worker/WorkerLaunch.java#L38) · module [workflow](../modules/workflow.md)
 
 Brings one isolated worker up: private scratch storage, a private loopback listener, the child JVM, and an authenticated control connection.
 

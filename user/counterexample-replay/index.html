@@ -872,6 +872,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="2. What is replayed">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-closed-loop-can-still-be-unfair" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A closed loop can still be unfair
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1355,6 +1372,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="2. What is replayed">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-closed-loop-can-still-be-unfair" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A closed loop can still be unfair
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1460,6 +1494,59 @@ checkers' verdicts, not whether they agree that this particular lasso violates t
 property.</p>
 <p>A generic checker checks every <code>trace</code> entry, but its own counterexamples are not
 recorded.</p>
+<h3 id="a-closed-loop-can-still-be-unfair">A closed loop can still be unfair<a class="headerlink" href="#a-closed-loop-can-still-be-unfair" title="Permanent link">&para;</a></h3>
+<p>Consider two paths. One starts at 0 and alternates between 1 and 2 forever. The
+other starts at 0, reaches 1 and stutters there forever. Both loops close with a
+legal step of <code>[Next]_x</code>. Both miss recurring visits to 0. Only the first is fair:
+at 1, <code>Next</code> remains enabled and weak fairness requires progress.</p>
+<p>To check the distinction separately from replay, save this as <code>LoopCheck.tla</code>:</p>
+<div class="highlight"><pre><span></span><code>---- MODULE LoopCheck ----
+EXTENDS Naturals
+CONSTANT Stall
+VARIABLE x
+Next == x' = IF x = 2 THEN 1 ELSE x + 1
+Step == IF Stall /\ x = 1 THEN UNCHANGED x ELSE Next
+Play == x = 0 /\ [][Step]_x /\ WF_x(Step)
+Original == x = 0 /\ [][Next]_x /\ WF_x(Next)
+Home == []&lt;&gt;(x = 0)
+VisitOne == []&lt;&gt;(x = 1)
+====
+</code></pre></div>
+<p>Run <code>tlc2.TLC LoopCheck</code> with the following <code>LoopCheck.cfg</code>. Change <code>Stall</code> and
+check one property at a time. The fairness condition on <code>Step</code> forces progress
+along the chosen path until it stalls. The condition on <code>Next</code> belongs to the
+original specification and still requires progress at 1.</p>
+<div class="highlight"><pre><span></span><code>CONSTANT Stall = FALSE
+SPECIFICATION Play
+PROPERTY Original
+CHECK_DEADLOCK FALSE
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Stall</th>
+<th>Original</th>
+<th>Home</th>
+<th>VisitOne</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FALSE</td>
+<td>holds</td>
+<td>violated</td>
+<td>holds</td>
+</tr>
+<tr>
+<td>TRUE</td>
+<td>violated</td>
+<td>violated</td>
+<td>holds</td>
+</tr>
+</tbody>
+</table>
+<p>Only the first path witnesses a violation of <code>Home</code> under <code>Original</code>. Neither
+path witnesses a violation of <code>VisitOne</code>.</p>
 <h2 id="3-results">3. Results<a class="headerlink" href="#3-results" title="Permanent link">&para;</a></h2>
 <p>Every checker must report a counterexample of exactly the replayed length, or fail on a
 partial term as it may on any input. Otherwise the <code>trace</code> entry moves to
