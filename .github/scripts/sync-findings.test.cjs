@@ -146,6 +146,61 @@ test("plans an idempotent create followed by no changes", () => {
   assert.deepEqual(secondPlan.map((operation) => operation.kind), ["unchanged"]);
 });
 
+test("mentions the maintainers of a new open finding, and only then", () => {
+  const parse = (labels, state = "open") =>
+    syncFindings.parseFinding("findings/tool/tool-001.md", findingText({ labels, state }));
+  const mentionOfCreate = (finding) =>
+    syncFindings.planReconciliation([finding], [], RENDER_OPTIONS)[0].mention;
+
+  assert.equal(mentionOfCreate(parse(["tlx"])), "cc @kylezh");
+  assert.equal(mentionOfCreate(parse(["ttla", "tlx"])), "cc @voiys @kylezh");
+  assert.equal(mentionOfCreate(parse(["apalache"])), null);
+  assert.equal(mentionOfCreate(parse(["tlx"], "closed")), null);
+
+  const finding = parse(["tlx"]);
+  const update = syncFindings.planReconciliation(
+    [finding],
+    [remoteIssue(finding, { title: "Old title" })],
+    RENDER_OPTIONS,
+  );
+  assert.deepEqual(update.map((operation) => operation.kind), ["update"]);
+  assert.equal(update[0].mention, undefined);
+});
+
+test("mentions each maintainer once", () => {
+  assert.equal(syncFindings.maintainerMention(["tlx", "tlx"]), "cc @kylezh");
+  assert.equal(syncFindings.maintainerMention(["finding", "tlc", "sany"]), null);
+});
+
+test("creates missing labels with only their color and description", async () => {
+  const created = [];
+  const github = {
+    rest: {
+      issues: {
+        getLabel: async ({ name }) => {
+          if (name === "tlx") {
+            throw Object.assign(new Error("Not Found"), { status: 404 });
+          }
+        },
+        createLabel: async (request) => {
+          created.push(request);
+        },
+      },
+    },
+  };
+
+  await syncFindings.ensureLabels(github, "owner", "repo");
+  assert.equal(created.length, 1);
+  const { headers, ...label } = created[0];
+  assert.deepEqual(label, {
+    owner: "owner",
+    repo: "repo",
+    name: "tlx",
+    color: "bfd4f2",
+    description: "A finding affecting tlx",
+  });
+});
+
 test("plans content, state, and managed-label repairs without removing other labels", () => {
   const finding = syncFindings.parseFinding(
     "findings/tool/tool-001.md",
@@ -268,6 +323,9 @@ test("executes planned mutations through Octokit", async () => {
           calls.push(["create", request]);
           return { data: { number: 11 } };
         },
+        createComment: async (request) => {
+          calls.push(["createComment", request]);
+        },
         update: async (request) => {
           calls.push(["update", request]);
         },
@@ -283,6 +341,13 @@ test("executes planned mutations through Octokit", async () => {
       kind: "create",
       id: "new-001",
       desired: { title: "New", body: "Body", state: "closed", labels: ["finding", "tlc"] },
+      mention: null,
+    },
+    {
+      kind: "create",
+      id: "new-002",
+      desired: { title: "Newer", body: "Body", state: "open", labels: ["finding", "tlx"] },
+      mention: "cc @kylezh",
     },
     {
       kind: "update",
@@ -297,12 +362,16 @@ test("executes planned mutations through Octokit", async () => {
   const counts = await syncFindings.executePlan(github, "owner", "repo", operations, core);
   assert.deepEqual(
     calls.map(([method]) => method),
-    ["create", "update", "update", "setLabels"],
+    ["create", "update", "create", "createComment", "update", "setLabels"],
+  );
+  assert.deepEqual(
+    calls.filter(([method]) => method === "createComment").map(([, request]) => [request.issue_number, request.body]),
+    [[11, "cc @kylezh"]],
   );
   assert.ok(
     calls.every(
       ([, request]) => request.headers["X-GitHub-Api-Version"] === "2026-03-10",
     ),
   );
-  assert.deepEqual(counts, { created: 1, updated: 1, reopened: 1, closed: 1, unchanged: 0 });
+  assert.deepEqual(counts, { created: 2, updated: 1, reopened: 1, closed: 1, unchanged: 0 });
 });
