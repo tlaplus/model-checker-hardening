@@ -1,6 +1,6 @@
 # `NameScope`
 
-`io.github.tlaplus.hardening.gen.engine` · class · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/121421101050e72ab659e0a31d37b478afe45b55/src/main/java/io/github/tlaplus/hardening/gen/engine/NameScope.java#L47) · module [gen](../modules/gen.md)
+`io.github.tlaplus.hardening.gen.engine` · class · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/79b72755583a20fc84e87486f771ab5055eaf130/src/main/java/io/github/tlaplus/hardening/gen/engine/NameScope.java#L47) · module [gen](../modules/gen.md)
 
 Exception-safe dynamic view over a persistent lexical-scope list.
 

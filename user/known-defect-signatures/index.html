@@ -2547,7 +2547,8 @@ in corpus101-tlx, have no signature either. <code>tlx-007</code> needs a functio
 outside its domain under <code>ENABLED</code>, which depends on run-time values; <code>tlx-008</code>, a primed
 <code>ENABLED</code> formula, occurred once and is fixed in tlx <code>ca9b3ae</code>; <code>tlx-009</code> depends on whether
 tlx's interpreter evaluates the <code>IsFiniteSet</code>; <code>tlx-010</code> is a memory limit reached by values that
-grow at run time.</p>
+grow at run time. tlx 0.3.0 (<code>e5efd88</code>) fixes <code>tlx-004</code> in function constructors too, and
+<code>tlx-007</code>, <code>tlx-009</code> and <code>tlx-010</code>, so every tlx finding is closed.</p>
 <h3 id="77-tla-rs">7.7. tla-rs<a class="headerlink" href="#77-tla-rs" title="Permanent link">&para;</a></h3>
 <p>Of the findings from corpus104-tls-rs, found with tla-rs <code>3d9db21</code> and still in <code>8713e0b</code>,
 <a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/tla-rs/tla-rs-003.md"><code>tla-rs-003</code></a>, a comparison of <code>Int</code> or <code>Nat</code> with a
@@ -2593,8 +2594,8 @@ values: a fold whose operator filters a set taken from the accumulator, and a va
 fails. <code>ttla-004</code>, <code>ttla-009</code> and <code>ttla-010</code> need an evaluation error at run time in a later
 disjunct of a recursive operator, in the bound of an <code>\E</code> with a false body, or in a later
 successor. ttla <code>v0.11.0</code> (<code>26669a8</code>) fixes <code>ttla-001</code>, <code>ttla-007</code> and <code>ttla-009</code>, and the
-state-level property cases of <code>ttla-002</code>; <code>ttla-002</code> for constant formulas of an instantiated
-module, <code>ttla-003</code> to <code>ttla-006</code>, <code>ttla-008</code> and <code>ttla-010</code> still reproduce on it.</p>
+state-level property cases of <code>ttla-002</code>; ttla <code>v0.12.1</code> (<code>21b9ac6</code>) fixes the rest of
+<code>ttla-002</code>, <code>ttla-003</code> to <code>ttla-006</code>, <code>ttla-008</code> and <code>ttla-010</code>, so every ttla finding is closed.</p>
 <h2 id="background">Background<a class="headerlink" href="#background" title="Permanent link">&para;</a></h2>
 <p><a href="https://github.com/tlaplus/model-checker-hardening/blob/main/docs/decisions/0006-known-defect-signatures.md">ADR 0006</a> records the design and its
 rationale.</p>

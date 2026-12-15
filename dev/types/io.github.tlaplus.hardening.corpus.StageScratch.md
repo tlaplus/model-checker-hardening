@@ -1,6 +1,6 @@
 # `StageScratch`
 
-`io.github.tlaplus.hardening.corpus` · class · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/121421101050e72ab659e0a31d37b478afe45b55/src/main/java/io/github/tlaplus/hardening/corpus/StageScratch.java#L10) · module [corpus](../modules/corpus.md)
+`io.github.tlaplus.hardening.corpus` · class · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/79b72755583a20fc84e87486f771ab5055eaf130/src/main/java/io/github/tlaplus/hardening/corpus/StageScratch.java#L10) · module [corpus](../modules/corpus.md)
 
 Corpus-owned transient storage for one stage during one workflow invocation.
 
