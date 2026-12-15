@@ -71,7 +71,7 @@ jobs:
       - if: matrix.checker == 'ttla'
         uses: mlugg/setup-zig@v2
         with:
-          version: 0.16.0
+          version: 0.17.1
       # IronTLA links its LLVM IR with llvm-link, opt, llc and ld.lld, which the Makefile
       # expects in /usr/bin.
       - if: matrix.checker == 'irontla'

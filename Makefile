@@ -188,11 +188,11 @@ tlx-build:
 
 # Builds ttla at checkers/ttla (or TTLA_REV) from a clone in $(CHECKERS_DIR)/ttla-src, and stages
 # it in $(CHECKERS_DIR)/ttla/, for the generic checker (ADR 0033). Zero external dependencies.
-# Needs git and Zig 0.16.0.
+# Needs git and Zig 0.17.1.
 ttla-build:
 	@set -eu; \
 	$(call checkout-checker,ttla,$(TTLA_REPO),$(TTLA_REV)) \
-	(cd $$src && $(ZIG) build -Doptimize=ReleaseSafe); \
+	(cd $$src && $(ZIG) build -Doptimize=safe); \
 	$(call stage-checker,ttla,$$src/zig-out/bin/ttla)
 
 # Builds IronTLA at checkers/irontla (or IRONTLA_REV) from a clone in $(CHECKERS_DIR)/irontla-src,

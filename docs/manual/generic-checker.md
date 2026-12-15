@@ -20,7 +20,7 @@ The repository builds seven checkers at pinned revisions:
 | [WarpSpec](https://github.com/praveenperera/warpspec), in Rust | `make warpspec-build` | `checkers/warpspec` | `WARPSPEC_REV` | cargo and a C compiler |
 | [everystate](https://github.com/mattzcarey/everystate), in Rust | `make everystate-build` | `checkers/everystate` | `EVERYSTATE_REV` | cargo |
 | [tlx](https://github.com/tlaplus-x/tlx), in Rust | `make tlx-build` | `checkers/tlx` | `TLX_REV` | cargo and a C compiler |
-| [ttla](https://github.com/voiys/tiger-tla), in Zig | `make ttla-build` | `checkers/ttla` | `TTLA_REV` | Zig 0.16.0 |
+| [ttla](https://github.com/voiys/tiger-tla), in Zig | `make ttla-build` | `checkers/ttla` | `TTLA_REV` | Zig 0.17.1 |
 | [IronTLA](https://github.com/miolini/irontla), in LLVM IR | `make irontla-build` | `checkers/irontla` | `IRONTLA_REV` | LLVM 18 or later with lld |
 
 Each checker is pinned as a git submodule under `checkers/<checker>` (`.gitmodules`),
