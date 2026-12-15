@@ -1,5 +1,5 @@
 ---
-state: open
+state: closed
 labels: [ttla]
 ---
 
@@ -23,6 +23,9 @@ the campaign and as the aarch64 build of `make ttla-build`. The head of `main`, 
 reference is TLC `308bdb6` (tlaplus/tlaplus `308bdb6df1b3f4e3cea97d274c9624d41c70d884`,
 tla2tools 2026-12-11) on OpenJDK 25.0.5.1. Apalache (`0.63.0`, `67b8ec69`) is not involved.
 FuzzTLA `af44a4bc`. No issue of voiys/tiger-tla covers it on 2026-12-11.
+
+Fixed in ttla by `b0cd45b`, released in `v0.12.1`, which gives TLC's exit status on the reproduction
+and every variant row.
 
 ## Reproduction
 
@@ -85,3 +88,19 @@ invariant (17) or of a property (2), with a trace one state longer than the one 
 reports an error in the next-state action. An example is `2174db2c`, where ttla stops on
 `<<>>[1]` in `Next`. More of the 94 deviations that were not attributed show ttla failing where
 TLC reports a violation at the same depth; their order of states was not compared.
+
+## Resolution
+
+ttla fixed this in
+[`b0cd45b`](https://github.com/voiys/tiger-tla/commit/b0cd45b0318410a6557ed30596ab2a9a46f65c8c),
+"fix(conformance,ci): resolve FuzzTLA findings, CI regressions, and add --perf-report", released in
+`v0.12.1` (`21b9ac6f0030e3a14edbbe885f3fce9e6a54294b`), which [PR
+#542](https://github.com/tlaplus/model-checker-hardening/pull/542) pins. Its parent `9ce8731` still
+exits 75 on the reproduction and the second variant row, and `b0cd45b` exits 12 on them, as TLC
+does. Both were built with `zig build -Doptimize=safe`, Zig 0.17.1, on aarch64 Linux.
+
+Rechecked on 2026-12-15 with ttla `v0.12.1` against TLC `3ebc60c` (tlaplus/tlaplus
+`3ebc60cede06482dd9cd5e5718c759a0d95cea3d`, tla2tools 2026-12-12) on OpenJDK 25.0.5.1, with
+`-workers 1 -deadlock`: the reproduction and every variant row give TLC's exit status. In
+corpus105-ttla, `2174db2c` now exits 12, as TLC `308bdb6` does; the campaign's `a4fd43b` exits 75.
+FuzzTLA `12142110`.
