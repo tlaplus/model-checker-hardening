@@ -125,7 +125,8 @@
 #   tlx-007 needs a function constructor applied outside its domain at run time under ENABLED.
 #   tlx-008, a primed ENABLED formula, occurred in one entry; tlx ca9b3ae fixes it. tlx-009
 #   depends on whether tlx's interpreter evaluates the IsFiniteSet. tlx-010 is a resource limit
-#   reached by values that grow at run time.
+#   reached by values that grow at run time. tlx 0.3.0 (e5efd88) fixes tlx-004 in function
+#   constructors too, and tlx-007, tlx-009 and tlx-010.
 # - tla-rs-001, tla-rs-002 and tla-rs-004 to tla-rs-007: defects of tla-rs 3d9db21, still in
 #   8713e0b, found in corpus104-tls-rs on inputs that SANY and TLC accept, so a corpus that does
 #   not run tla-rs must keep them. tla-rs-001 needs an EXCEPT path outside the function's domain
@@ -158,8 +159,8 @@
 #   ttla-004, ttla-009 and ttla-010 need an evaluation error in a later disjunct of a recursive
 #   operator, in the bound of an \E with a false body, or in a later successor, all at run time.
 #   ttla-007 is a reference of infinite-integer-set. ttla v0.11.0 (26669a8) fixes ttla-001,
-#   ttla-007 and ttla-009, and the state-level property cases of ttla-002; ttla-002 for
-#   instantiated modules, ttla-003 to ttla-006, ttla-008 and ttla-010 still reproduce on it.
+#   ttla-007 and ttla-009, and the state-level property cases of ttla-002; ttla v0.12.1
+#   (21b9ac6) fixes the rest of ttla-002, ttla-003 to ttla-006, ttla-008 and ttla-010.
 # - tlc-026: the exit status depends on what TLC's diagnostic replay meets after an evaluation
 #   error in a property on an initial state, which no structural signature expresses.
 # - lazy-function-constructor: TLC and everystate defer different subexpressions; any function

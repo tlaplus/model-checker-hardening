@@ -630,7 +630,8 @@ in corpus101-tlx, have no signature either. `tlx-007` needs a function construct
 outside its domain under `ENABLED`, which depends on run-time values; `tlx-008`, a primed
 `ENABLED` formula, occurred once and is fixed in tlx `ca9b3ae`; `tlx-009` depends on whether
 tlx's interpreter evaluates the `IsFiniteSet`; `tlx-010` is a memory limit reached by values that
-grow at run time.
+grow at run time. tlx 0.3.0 (`e5efd88`) fixes `tlx-004` in function constructors too, and
+`tlx-007`, `tlx-009` and `tlx-010`, so every tlx finding is closed.
 
 ### 7.7. tla-rs
 
@@ -682,8 +683,8 @@ values: a fold whose operator filters a set taken from the accumulator, and a va
 fails. `ttla-004`, `ttla-009` and `ttla-010` need an evaluation error at run time in a later
 disjunct of a recursive operator, in the bound of an `\E` with a false body, or in a later
 successor. ttla `v0.11.0` (`26669a8`) fixes `ttla-001`, `ttla-007` and `ttla-009`, and the
-state-level property cases of `ttla-002`; `ttla-002` for constant formulas of an instantiated
-module, `ttla-003` to `ttla-006`, `ttla-008` and `ttla-010` still reproduce on it.
+state-level property cases of `ttla-002`; ttla `v0.12.1` (`21b9ac6`) fixes the rest of
+`ttla-002`, `ttla-003` to `ttla-006`, `ttla-008` and `ttla-010`, so every ttla finding is closed.
 
 ## Background
 
