@@ -1,6 +1,6 @@
 # `CorpusFormatException`
 
-`io.github.tlaplus.hardening.corpus` · class · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/f869815e9ad4c841e30dfcdb6db690985bdd2304/src/main/java/io/github/tlaplus/hardening/corpus/CorpusFormatException.java#L11) · module [corpus](../modules/corpus.md)
+`io.github.tlaplus.hardening.corpus` · class · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/121421101050e72ab659e0a31d37b478afe45b55/src/main/java/io/github/tlaplus/hardening/corpus/CorpusFormatException.java#L11) · module [corpus](../modules/corpus.md)
 
 Reports stored corpus data that does not follow the documented CBOR format.
 
