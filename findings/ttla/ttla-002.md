@@ -1,5 +1,5 @@
 ---
-state: open
+state: closed
 labels: [ttla]
 ---
 
@@ -36,6 +36,9 @@ ttla `9970937`, released in `v0.11.0`, fixes the state-level property cases (the
 variant rows below give TLC's exit status), but still rejects a constant formula that applies
 an operator of an instantiated module, such as `R!SetSum({1}) = 5`, with exit 151 where TLC
 checks it on the initial states; see [Partial fix](#partial-fix).
+
+Fixed in ttla by `b0cd45b`, released in `v0.12.1`, which also gives TLC's exit status on the
+instantiated-module case.
 
 ## Reproduction
 
@@ -126,3 +129,20 @@ invariant that TLC checks. An example is `fa7943ef`, `Prop == VariantGetOrElse("
 Variant("Tag0", FALSE), var0)`, on which TLC reports the invariant violated by an initial state
 and ttla stops with exit 151. A user sees a configuration error where TLC shows a
 counterexample.
+
+## Resolution
+
+ttla fixed this in
+[`b0cd45b`](https://github.com/voiys/tiger-tla/commit/b0cd45b0318410a6557ed30596ab2a9a46f65c8c),
+"fix(conformance,ci): resolve FuzzTLA findings, CI regressions, and add --perf-report", released in
+`v0.12.1` (`21b9ac6f0030e3a14edbbe885f3fce9e6a54294b`), which [PR
+#542](https://github.com/tlaplus/model-checker-hardening/pull/542) pins. Its parent `9ce8731` still
+exits 151 on `Inv == R!SetSum({1}) = 5`, `Prop == R!SetSum({1}) = 5`, `Inv == R!SetSumLetRec({1}) =
+5` and `Inv == R!SetSumFun({1}) = 5`, and `b0cd45b` exits 12, 13, 12 and 12, as TLC does. Both were
+built with `zig build -Doptimize=safe`, Zig 0.17.1, on aarch64 Linux.
+
+Rechecked on 2026-12-15 with ttla `v0.12.1` against TLC `3ebc60c` (tlaplus/tlaplus
+`3ebc60cede06482dd9cd5e5718c759a0d95cea3d`, tla2tools 2026-12-12) on OpenJDK 25.0.5.1, with
+`-workers 1 -deadlock`: the reproduction and every variant row give TLC's exit status. So do the
+four instantiated-module formulas of [Partial fix](#partial-fix). In corpus105-ttla, `fa7943ef` now
+exits 12, as TLC `308bdb6` does; the campaign's `a4fd43b` exits 151. FuzzTLA `12142110`.
