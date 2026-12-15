@@ -1,6 +1,6 @@
 # `Generator`
 
-`io.github.tlaplus.hardening.gen` · interface · contract · key · [source](https://github.com/tlaplus/model-checker-hardening/blob/b7edc5f0178d1aa4c3e9bf1a26e7ebe828529cf1/src/main/java/io/github/tlaplus/hardening/gen/Generator.java#L39) · module [gen](../modules/gen.md)
+`io.github.tlaplus.hardening.gen` · interface · contract · key · [source](https://github.com/tlaplus/model-checker-hardening/blob/f869815e9ad4c841e30dfcdb6db690985bdd2304/src/main/java/io/github/tlaplus/hardening/gen/Generator.java#L39) · module [gen](../modules/gen.md)
 
 A composable recipe for decoding a value from a shared `Draw` cursor.
 
