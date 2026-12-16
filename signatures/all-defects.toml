@@ -127,6 +127,18 @@
 #   depends on whether tlx's interpreter evaluates the IsFiniteSet. tlx-010 is a resource limit
 #   reached by values that grow at run time. tlx 0.3.0 (e5efd88) fixes tlx-004 in function
 #   constructors too, and tlx-007, tlx-009 and tlx-010.
+# - tlx-011 to tlx-017: defects of tlx 0.3.0 (e5efd88), still in 0.3.1 (6a309fe), found in
+#   corpus108-tlx. tlx-011 cannot be anchored to Prop, as constant-property-tlc-rejects, and its
+#   quantifier form depends on whether a domain evaluates without a state. tlx-012 needs a
+#   constant temporal subformula that fails at run time. tlx-013 needs an invariant that fails on
+#   an element of the enumerable operand of a union. tlx-014 needs a variant whose value fails at
+#   run time, as lazy-function-constructor. tlx-015 and tlx-016 depend on the nesting of recursive
+#   definitions under ApaFoldSet and on the cost of constants in Next, which no pattern measures.
+#   tlx-017 needs a fairness action that fails at run time and an invariant that fails first.
+# - tlc-027: needs a definition or parameter of an instantiated module that shares a state
+#   variable's name; generated modules name variables var0 to var2 and step, and the recursion
+#   library's TransitiveClosure defines step, but the signature language has no name patterns.
+# - tlc-028: labels are skipped by signatures.
 # - tla-rs-001, tla-rs-002 and tla-rs-004 to tla-rs-007: defects of tla-rs 3d9db21, still in
 #   8713e0b, found in corpus104-tls-rs on inputs that SANY and TLC accept, so a corpus that does
 #   not run tla-rs must keep them. tla-rs-001 needs an EXCEPT path outside the function's domain
