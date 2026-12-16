@@ -21,34 +21,57 @@ import java.util.regex.Pattern;
 public final class TlcCommandLineMetrics {
     /** TLC's statistics line; a run prints it with its progress reports and once at the end. */
     private static final Pattern STATISTICS = Pattern.compile(
-            "^(\\d+) states? generated, (\\d+) distinct states? found, (\\d+) states? left on queue\\.$",
+            "^([\\d,]+) states? generated, ([\\d,]+) distinct states? found, ([\\d,]+) states? left on queue\\.$",
             Pattern.MULTILINE);
+
+    /** TLC's closing search-depth line; 1-based (initial states are at depth 1, empty init at 0). */
+    private static final Pattern DEPTH = Pattern.compile(
+            "^The depth of the complete state graph search is ([\\d,]+)\\.$", Pattern.MULTILINE);
 
     private TlcCommandLineMetrics() {}
 
     /**
-     * Returns {@code result} with the distinct-state count of a completed search: a pass whose last
-     * statistics line leaves no state on the queue. Any other result, and output without the line,
-     * is returned unchanged, so a tool that prints no statistics records no metrics.
+     * Returns {@code result} with the exploration counts of a completed search: a pass whose last
+     * statistics line leaves no state on the queue. Records {@link ExplorationCount#GENERATED_STATES}
+     * and {@link ExplorationCount#DISTINCT_STATES}, and {@link ExplorationCount#DEPTH} (converted
+     * from TLC's 1-based depth to 0-based) when the closing depth line is present. Any other result,
+     * and output without the statistics line, is returned unchanged, so a tool that prints no
+     * statistics records no metrics.
      */
     public static ToolResult attach(ToolResult result) {
         Objects.requireNonNull(result, "result");
         if (result.outcome() != StageOutcome.PASS) {
             return result;
         }
-        var matcher = STATISTICS.matcher(result.diagnostic());
+        var output = result.diagnostic();
+        var matcher = STATISTICS.matcher(output);
+        String generated = null;
         String distinct = null;
         String queued = null;
         while (matcher.find()) {
+            generated = matcher.group(1);
             distinct = matcher.group(2);
             queued = matcher.group(3);
         }
-        if (distinct == null || Long.parseLong(queued) != 0) {
+        if (distinct == null || parseCount(queued) != 0) {
             return result;
         }
-        return result.withMetrics(ExplorationMetrics.builder()
+        var metrics = ExplorationMetrics.builder()
                 .phase(ExplorationPhase.COMPLETE)
-                .count(ExplorationCount.DISTINCT_STATES, Long.parseLong(distinct))
-                .build());
+                .count(ExplorationCount.GENERATED_STATES, parseCount(generated))
+                .count(ExplorationCount.DISTINCT_STATES, parseCount(distinct));
+        var depthMatcher = DEPTH.matcher(output);
+        String depth = null;
+        while (depthMatcher.find()) {
+            depth = depthMatcher.group(1);
+        }
+        if (depth != null) {
+            metrics.count(ExplorationCount.DEPTH, Math.max(0L, parseCount(depth) - 1));
+        }
+        return result.withMetrics(metrics.build());
+    }
+
+    private static long parseCount(String value) {
+        return Long.parseLong(value.replace(",", ""));
     }
 }

@@ -27,8 +27,9 @@ class TlcCommandLineMetricsTest {
 
         var metrics = result.metrics().orElseThrow();
         assertEquals(Optional.of(ExplorationPhase.COMPLETE), metrics.phase());
+        assertEquals(OptionalLong.of(7), metrics.count(ExplorationCount.GENERATED_STATES));
         assertEquals(OptionalLong.of(5), metrics.count(ExplorationCount.DISTINCT_STATES));
-        assertEquals(OptionalLong.empty(), metrics.count(ExplorationCount.GENERATED_STATES));
+        assertEquals(OptionalLong.of(3), metrics.count(ExplorationCount.DEPTH));
     }
 
     @Test
@@ -36,8 +37,34 @@ class TlcCommandLineMetricsTest {
         var result = TlcCommandLineMetrics.attach(new ToolResult(StageOutcome.PASS,
                 "1 states generated, 1 distinct states found, 0 states left on queue.\n"));
 
-        assertEquals(OptionalLong.of(1),
-                result.metrics().orElseThrow().count(ExplorationCount.DISTINCT_STATES));
+        var metrics = result.metrics().orElseThrow();
+        assertEquals(OptionalLong.of(1), metrics.count(ExplorationCount.GENERATED_STATES));
+        assertEquals(OptionalLong.of(1), metrics.count(ExplorationCount.DISTINCT_STATES));
+        assertEquals(OptionalLong.empty(), metrics.count(ExplorationCount.DEPTH));
+    }
+
+    @Test
+    void convertsOneBasedTlcDepthToZeroBasedAndAcceptsCommas() {
+        var vacuous = """
+                0 states generated, 0 distinct states found, 0 states left on queue.
+                The depth of the complete state graph search is 0.
+                """;
+        assertEquals(OptionalLong.of(0),
+                TlcCommandLineMetrics.attach(new ToolResult(StageOutcome.PASS, vacuous))
+                        .metrics()
+                        .orElseThrow()
+                        .count(ExplorationCount.DEPTH));
+
+        var initOnly = """
+                1,234 states generated, 567 distinct states found, 0 states left on queue.
+                The depth of the complete state graph search is 1.
+                """;
+        var metrics = TlcCommandLineMetrics.attach(new ToolResult(StageOutcome.PASS, initOnly))
+                .metrics()
+                .orElseThrow();
+        assertEquals(OptionalLong.of(1234), metrics.count(ExplorationCount.GENERATED_STATES));
+        assertEquals(OptionalLong.of(567), metrics.count(ExplorationCount.DISTINCT_STATES));
+        assertEquals(OptionalLong.of(0), metrics.count(ExplorationCount.DEPTH));
     }
 
     /** A counterexample or a failure stopped the search, so its count depends on the search order. */
