@@ -696,6 +696,15 @@ successor. ttla `v0.11.0` (`26669a8`) fixes `ttla-001`, `ttla-007` and `ttla-009
 state-level property cases of `ttla-002`; ttla `v0.12.1` (`21b9ac6`) fixes the rest of
 `ttla-002`, `ttla-003` to `ttla-006`, `ttla-008` and `ttla-010`, so every ttla finding is closed.
 
+[`ttla-011`](../../findings/ttla/ttla-011.md) to [`ttla-016`](../../findings/ttla/ttla-016.md),
+found with ttla 0.12.1 (`21b9ac6`) in corpus109-ttla, have no signature. `ttla-011`, closed by
+ttla 0.12.2 (`a8d4568`), and `ttla-013`, `ttla-014` and `ttla-016` depend on the configured
+property: the state predicates of its tableau, `A` of `[][A]_v`, a nested box, and a disjunct
+that evaluates to `TRUE` or a label. `ttla-012` needs a constant `\E` bound that fails at run time
+on a value built from `Int` or `Nat` by a recursive definition, and `ttla-015` a function
+constructor in a primed record or tuple whose primed variables have no value yet; both depend on
+run-time values.
+
 ## Background
 
 [ADR 0006](../decisions/0006-known-defect-signatures.md) records the design and its
