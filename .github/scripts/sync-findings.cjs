@@ -2,18 +2,20 @@ const fs = require("node:fs");
 const path = require("node:path");
 
 const FINDING_LABEL = "finding";
+// maintainers: the GitHub logins mentioned, once, in a comment on each issue created for an
+// open finding with the label.
 const LABEL_CATALOG = new Map([
-  [FINDING_LABEL, { color: "f9d0c4", description: "An issue found by the testing framework" }],
-  ["apalache", { color: "7057ff", description: "A finding affecting Apalache" }],
-  ["sany", { color: "1d76db", description: "A finding affecting SANY" }],
-  ["tlc", { color: "0e8a16", description: "A finding affecting TLC" }],
-  ["manyan", { color: "fbca04", description: "A finding affecting Manyan" }],
-  ["everystate", { color: "c5def5", description: "A finding affecting everystate" }],
-  ["warpspec", { color: "5319e7", description: "A finding affecting WarpSpec" }],
-  ["tlx", { color: "bfd4f2", description: "A finding affecting tlx" }],
-  ["tla-rs", { color: "d4c5f9", description: "A finding affecting tla-rs" }],
-  ["ttla", { color: "c2e0c6", description: "A finding affecting ttla" }],
-  ["irontla", { color: "e99695", description: "A finding affecting IronTLA" }],
+  [FINDING_LABEL, { color: "f9d0c4", description: "An issue found by the testing framework", maintainers: [] }],
+  ["apalache", { color: "7057ff", description: "A finding affecting Apalache", maintainers: [] }],
+  ["sany", { color: "1d76db", description: "A finding affecting SANY", maintainers: [] }],
+  ["tlc", { color: "0e8a16", description: "A finding affecting TLC", maintainers: [] }],
+  ["manyan", { color: "fbca04", description: "A finding affecting Manyan", maintainers: ["soasme"] }],
+  ["everystate", { color: "c5def5", description: "A finding affecting everystate", maintainers: ["mattzcarey"] }],
+  ["warpspec", { color: "5319e7", description: "A finding affecting WarpSpec", maintainers: ["praveenperera"] }],
+  ["tlx", { color: "bfd4f2", description: "A finding affecting tlx", maintainers: ["kylezh"] }],
+  ["tla-rs", { color: "d4c5f9", description: "A finding affecting tla-rs", maintainers: ["fabracht"] }],
+  ["ttla", { color: "c2e0c6", description: "A finding affecting ttla", maintainers: ["voiys"] }],
+  ["irontla", { color: "e99695", description: "A finding affecting IronTLA", maintainers: ["miolini"] }],
 ]);
 const TOOL_LABELS = new Set([...LABEL_CATALOG.keys()].filter((label) => label !== FINDING_LABEL));
 const FINDING_ID_PATTERN = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*-[0-9]{3}$/;
@@ -369,6 +371,12 @@ function managedMarker(id) {
   return `${MANAGED_MARKER_PREFIX}${id} -->`;
 }
 
+// Returns the comment mentioning the maintainers of the labels, or null when there are none.
+function maintainerMention(labels) {
+  const logins = [...new Set(labels.flatMap((label) => LABEL_CATALOG.get(label).maintainers))];
+  return logins.length === 0 ? null : `cc ${logins.map((login) => `@${login}`).join(" ")}`;
+}
+
 function renderIssue(finding, options) {
   const sourceUrl = repositoryUrl(options, finding.sourcePath);
   const summary = rewriteRelativeLinks(finding.summary, finding.sourcePath, options);
@@ -447,7 +455,9 @@ function planReconciliation(findings, issues, renderOptions) {
     };
     const issue = managed.get(finding.id);
     if (!issue) {
-      operations.push({ kind: "create", id: finding.id, desired });
+      // A finding added as closed is history: its issue mentions nobody.
+      const mention = finding.state === "open" ? maintainerMention(finding.labels) : null;
+      operations.push({ kind: "create", id: finding.id, desired, mention });
       continue;
     }
 
@@ -520,7 +530,7 @@ function enforceCreateLimit(operations, maxCreates) {
 }
 
 async function ensureLabels(github, owner, repo) {
-  for (const [name, properties] of LABEL_CATALOG) {
+  for (const [name, { color, description }] of LABEL_CATALOG) {
     try {
       await github.rest.issues.getLabel(versionedRequest({ owner, repo, name }));
     } catch (error) {
@@ -528,7 +538,7 @@ async function ensureLabels(github, owner, repo) {
         throw error;
       }
       await github.rest.issues.createLabel(
-        versionedRequest({ owner, repo, name, ...properties }),
+        versionedRequest({ owner, repo, name, color, description }),
       );
     }
   }
@@ -556,6 +566,17 @@ async function executePlan(github, owner, repo, operations, core) {
       );
       counts.created += 1;
       core.info(`${operation.id}: created #${response.data.number}`);
+      if (operation.mention) {
+        await github.rest.issues.createComment(
+          versionedRequest({
+            owner,
+            repo,
+            issue_number: response.data.number,
+            body: operation.mention,
+          }),
+        );
+        core.info(`${operation.id}: ${operation.mention}`);
+      }
       if (operation.desired.state === "closed") {
         await github.rest.issues.update(
           versionedRequest({
@@ -664,9 +685,11 @@ module.exports = synchronize;
 module.exports.FindingFormatError = FindingFormatError;
 module.exports.DEFAULT_MAX_CREATES = DEFAULT_MAX_CREATES;
 module.exports.enforceCreateLimit = enforceCreateLimit;
+module.exports.ensureLabels = ensureLabels;
 module.exports.executePlan = executePlan;
 module.exports.indexManagedIssues = indexManagedIssues;
 module.exports.loadFindings = loadFindings;
+module.exports.maintainerMention = maintainerMention;
 module.exports.managedIssueId = managedIssueId;
 module.exports.managedMarker = managedMarker;
 module.exports.parseFinding = parseFinding;

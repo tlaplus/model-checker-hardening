@@ -65,6 +65,13 @@ label and the tool labels declared in the finding, and closes issues whose
 finding IDs have been removed. Changes to a managed issue's title, summary,
 state, or tool labels must be made in its Markdown source.
 
+When the workflow creates the issue of an open finding, it also comments to
+mention the maintainers of the finding's tools, such as `cc @kylezh` for `tlx`.
+It mentions them only then: updates, and findings added as closed, notify
+nobody. The `maintainers` of each label in `LABEL_CATALOG` of
+`.github/scripts/sync-findings.cjs` list their GitHub logins; Apalache, SANY and
+TLC have none.
+
 A run that would create more than 5 issues fails without changing anything. Such a
 plan most likely comes from an incomplete issue listing, which would duplicate every
 existing finding the listing missed. To populate a new repository, run the workflow
