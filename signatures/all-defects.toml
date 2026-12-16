@@ -173,6 +173,12 @@
 #   ttla-007 is a reference of infinite-integer-set. ttla v0.11.0 (26669a8) fixes ttla-001,
 #   ttla-007 and ttla-009, and the state-level property cases of ttla-002; ttla v0.12.1
 #   (21b9ac6) fixes the rest of ttla-002, ttla-003 to ttla-006, ttla-008 and ttla-010.
+# - ttla-011 to ttla-016: defects of ttla 0.12.1 (21b9ac6), found in corpus109-ttla; ttla 0.12.2
+#   (a8d4568) fixes ttla-011 and keeps the others. ttla-011, ttla-013, ttla-014 and ttla-016
+#   depend on the configured PROPERTY: the state predicates of its tableau, A of [][A]_v, a
+#   nested box, and a constant TRUE disjunct or a label. ttla-012 needs a constant \E bound that
+#   fails on a value built from Int or Nat by a recursive definition, and ttla-015 a function
+#   constructor in a primed record or tuple; both depend on run-time values.
 # - tlc-026: the exit status depends on what TLC's diagnostic replay meets after an evaluation
 #   error in a property on an initial state, which no structural signature expresses.
 # - lazy-function-constructor: TLC and everystate defer different subexpressions; any function
