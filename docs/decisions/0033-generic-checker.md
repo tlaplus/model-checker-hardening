@@ -263,8 +263,10 @@ corpus with a native tool runs only on the platform that built the tool.
 A generic checker records a verdict and a failure code. A `tlc`-compatible checker also
 records the size of a completed search. When it passes and the last statistics line of
 its output reads `N states generated, M distinct states found, 0 states left on queue.`,
-as TLC's command line prints it, the stage records `phase = complete` and
-`distinctStates = M`. `TlcCommandLineMetrics` reads the line, and `GenericConvention`
+as TLC's command line prints it, the stage records `phase = complete`,
+`generatedStates = N`, and `distinctStates = M`, plus `depth = max(0, D - 1)` (0-based,
+matching `TlcStateMetrics`) when `The depth of the complete state graph search is D.` is
+printed. `TlcCommandLineMetrics` reads the lines, and `GenericConvention`
 keys the reader by compatibility. An `apalache`-compatible checker records no metrics,
 as Apalache counts no states. A tool that does not print the line, such as tla-rs,
 records none either.

@@ -97,7 +97,9 @@ records in `03aggregator-pass` and `03aggregator-fail`.
 | Field | Meaning |
 | --- | --- |
 | `phase` | `complete`, present only for a `tlc`-compatible tool that passes and prints TLC's statistics line with no state left on the queue ([ADR 0033](../decisions/0033-generic-checker.md) §5). |
-| `distinctStates` | The `M` of the tool's last `N states generated, M distinct states found, 0 states left on queue.` line. |
+| `generatedStates` | The `N` of the tool's last `N states generated, M distinct states found, 0 states left on queue.` line. |
+| `distinctStates` | The `M` of that line. |
+| `depth` | `max(0, D - 1)` from the tool's last `The depth of the complete state graph search is D.` line, matching TLC's 0-based depth (initial states at depth 0). Absent if the tool prints no depth line. |
 
 ## 3. Reading metrics
 

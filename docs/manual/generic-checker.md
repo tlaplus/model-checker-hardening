@@ -181,7 +181,9 @@ The checker's results are stored under `02gen-*` in the corpus, and its verdicts
 part in every oracle. For a `tlc`-compatible checker that passes, FuzzTLA also reads
 TLC's statistics line from its output,
 `N states generated, M distinct states found, 0 states left on queue.`, and records
-`phase = complete` and `distinctStates = M`. The
+`phase = complete`, `generatedStates = N`, and `distinctStates = M`, plus
+`depth = max(0, D - 1)` (0-based, matching TLC) when the closing line
+`The depth of the complete state graph search is D.` is present. The
 [state-count agreement](exploration-metrics.md) then compares that count with TLC's: an
 entry whose completed searches reach different numbers of states fails, and the triager
 labels it `STATE_COUNT`. A tool that does not print the line records no count, and an
