@@ -2605,6 +2605,14 @@ disjunct of a recursive operator, in the bound of an <code>\E</code> with a fals
 successor. ttla <code>v0.11.0</code> (<code>26669a8</code>) fixes <code>ttla-001</code>, <code>ttla-007</code> and <code>ttla-009</code>, and the
 state-level property cases of <code>ttla-002</code>; ttla <code>v0.12.1</code> (<code>21b9ac6</code>) fixes the rest of
 <code>ttla-002</code>, <code>ttla-003</code> to <code>ttla-006</code>, <code>ttla-008</code> and <code>ttla-010</code>, so every ttla finding is closed.</p>
+<p><a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/ttla/ttla-011.md"><code>ttla-011</code></a> to <a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/ttla/ttla-016.md"><code>ttla-016</code></a>,
+found with ttla 0.12.1 (<code>21b9ac6</code>) in corpus109-ttla, have no signature. <code>ttla-011</code>, closed by
+ttla 0.12.2 (<code>a8d4568</code>), and <code>ttla-013</code>, <code>ttla-014</code> and <code>ttla-016</code> depend on the configured
+property: the state predicates of its tableau, <code>A</code> of <code>[][A]_v</code>, a nested box, and a disjunct
+that evaluates to <code>TRUE</code> or a label. <code>ttla-012</code> needs a constant <code>\E</code> bound that fails at run time
+on a value built from <code>Int</code> or <code>Nat</code> by a recursive definition, and <code>ttla-015</code> a function
+constructor in a primed record or tuple whose primed variables have no value yet; both depend on
+run-time values.</p>
 <h2 id="background">Background<a class="headerlink" href="#background" title="Permanent link">&para;</a></h2>
 <p><a href="https://github.com/tlaplus/model-checker-hardening/blob/main/docs/decisions/0006-known-defect-signatures.md">ADR 0006</a> records the design and its
 rationale.</p>
