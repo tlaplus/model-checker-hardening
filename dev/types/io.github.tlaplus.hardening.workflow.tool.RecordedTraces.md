@@ -1,10 +1,10 @@
 # `RecordedTraces`
 
-`io.github.tlaplus.hardening.workflow.tool` · class · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/f57e7a06e49734d225fa4c39f32fcb109d1e28c9/src/main/java/io/github/tlaplus/hardening/workflow/tool/RecordedTraces.java#L15) · module [workflow](../modules/workflow.md)
+`io.github.tlaplus.hardening.workflow.tool` · class · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/672869693f5c1af44f342e48eb3058c1a558da0e/src/main/java/io/github/tlaplus/hardening/workflow/tool/RecordedTraces.java#L15) · module [workflow](../modules/workflow.md)
 
 Turns the trace a checker worker recorded into what its stage stores (ADR 0034 §5): read at the types of the module's variables, then encoded canonically.
 
-**Decisions:** [ADR 0034: Replaying counterexamples as corpus inputs](https://github.com/tlaplus/model-checker-hardening/blob/f57e7a06e49734d225fa4c39f32fcb109d1e28c9/docs/decisions/0034-counterexample-replay.md)
+**Decisions:** [ADR 0034: Replaying counterexamples as corpus inputs](https://github.com/tlaplus/model-checker-hardening/blob/672869693f5c1af44f342e48eb3058c1a558da0e/docs/decisions/0034-counterexample-replay.md)
 
 ```mermaid
 classDiagram

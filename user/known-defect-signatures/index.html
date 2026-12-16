@@ -2549,6 +2549,15 @@ outside its domain under <code>ENABLED</code>, which depends on run-time values;
 tlx's interpreter evaluates the <code>IsFiniteSet</code>; <code>tlx-010</code> is a memory limit reached by values that
 grow at run time. tlx 0.3.0 (<code>e5efd88</code>) fixes <code>tlx-004</code> in function constructors too, and
 <code>tlx-007</code>, <code>tlx-009</code> and <code>tlx-010</code>, so every tlx finding is closed.</p>
+<p><a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/tlx/tlx-011.md"><code>tlx-011</code></a> to <a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/tlx/tlx-017.md"><code>tlx-017</code></a>, found
+with tlx 0.3.0 in corpus108-tlx and still in 0.3.1 (<code>6a309fe</code>), have no signature. <code>tlx-011</code>, a
+property that TLC reduces to a constant <code>FALSE</code> through an operator or a quantifier, cannot be
+anchored to <code>Prop</code>. <code>tlx-012</code>, <code>tlx-013</code>, <code>tlx-014</code> and <code>tlx-017</code> need a value that fails or an
+invariant that fails at run time. <code>tlx-015</code> and <code>tlx-016</code> depend on the nesting of recursive
+definitions under <code>ApaFoldSet</code> and on the cost of constants in <code>Next</code>, which no pattern measures.
+The TLC findings of the same campaign have no signature either:
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/TLC/tlc-027.md"><code>tlc-027</code></a> needs a definition of an instantiated module named like
+a state variable, and <a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/TLC/tlc-028.md"><code>tlc-028</code></a> a label, which signatures skip.</p>
 <h3 id="77-tla-rs">7.7. tla-rs<a class="headerlink" href="#77-tla-rs" title="Permanent link">&para;</a></h3>
 <p>Of the findings from corpus104-tls-rs, found with tla-rs <code>3d9db21</code> and still in <code>8713e0b</code>,
 <a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/tla-rs/tla-rs-003.md"><code>tla-rs-003</code></a>, a comparison of <code>Int</code> or <code>Nat</code> with a
