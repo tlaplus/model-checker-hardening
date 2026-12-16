@@ -1,10 +1,10 @@
 # `StageEnvironment`
 
-`io.github.tlaplus.hardening.workflow.execution` · record · model · key · [source](https://github.com/tlaplus/model-checker-hardening/blob/0a17c54075856f9355be4d0fb8a48a3ef4b23928/src/main/java/io/github/tlaplus/hardening/workflow/execution/StageEnvironment.java#L16) · module [workflow](../modules/workflow.md)
+`io.github.tlaplus.hardening.workflow.execution` · record · model · key · [source](https://github.com/tlaplus/model-checker-hardening/blob/45df2d4ab6cad271dba915a05204703e00165f37/src/main/java/io/github/tlaplus/hardening/workflow/execution/StageEnvironment.java#L16) · module [workflow](../modules/workflow.md)
 
 The collaborators every stage of one workflow invocation shares: the corpus it reads and writes, the decoder each stored input kind is regenerated through, the CPU budget it competes for, the stop state it observes and reports to, and whether its checkers record their counterexamples for replay (ADR 0034 §5).
 
-**Decisions:** [ADR 0034: Replaying counterexamples as corpus inputs](https://github.com/tlaplus/model-checker-hardening/blob/0a17c54075856f9355be4d0fb8a48a3ef4b23928/docs/decisions/0034-counterexample-replay.md)
+**Decisions:** [ADR 0034: Replaying counterexamples as corpus inputs](https://github.com/tlaplus/model-checker-hardening/blob/45df2d4ab6cad271dba915a05204703e00165f37/docs/decisions/0034-counterexample-replay.md)
 
 ```mermaid
 classDiagram
