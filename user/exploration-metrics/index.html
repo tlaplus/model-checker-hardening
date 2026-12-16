@@ -1682,8 +1682,16 @@ records in <code>03aggregator-pass</code> and <code>03aggregator-fail</code>.</p
 <td><code>complete</code>, present only for a <code>tlc</code>-compatible tool that passes and prints TLC's statistics line with no state left on the queue (<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/docs/decisions/0033-generic-checker.md">ADR 0033</a> §5).</td>
 </tr>
 <tr>
+<td><code>generatedStates</code></td>
+<td>The <code>N</code> of the tool's last <code>N states generated, M distinct states found, 0 states left on queue.</code> line.</td>
+</tr>
+<tr>
 <td><code>distinctStates</code></td>
-<td>The <code>M</code> of the tool's last <code>N states generated, M distinct states found, 0 states left on queue.</code> line.</td>
+<td>The <code>M</code> of that line.</td>
+</tr>
+<tr>
+<td><code>depth</code></td>
+<td><code>max(0, D - 1)</code> from the tool's last <code>The depth of the complete state graph search is D.</code> line, matching TLC's 0-based depth (initial states at depth 0). Absent if the tool prints no depth line.</td>
 </tr>
 </tbody>
 </table>

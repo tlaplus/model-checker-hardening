@@ -1786,7 +1786,9 @@ P4). A tool that reads Apalache's JSON IR can use <code>{ir}</code> instead of <
 part in every oracle. For a <code>tlc</code>-compatible checker that passes, FuzzTLA also reads
 TLC's statistics line from its output,
 <code>N states generated, M distinct states found, 0 states left on queue.</code>, and records
-<code>phase = complete</code> and <code>distinctStates = M</code>. The
+<code>phase = complete</code>, <code>generatedStates = N</code>, and <code>distinctStates = M</code>, plus
+<code>depth = max(0, D - 1)</code> (0-based, matching TLC) when the closing line
+<code>The depth of the complete state graph search is D.</code> is present. The
 <a href="../exploration-metrics/">state-count agreement</a> then compares that count with TLC's: an
 entry whose completed searches reach different numbers of states fails, and the triager
 labels it <code>STATE_COUNT</code>. A tool that does not print the line records no count, and an

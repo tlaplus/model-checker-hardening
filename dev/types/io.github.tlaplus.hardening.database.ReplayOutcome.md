@@ -1,6 +1,6 @@
 # `ReplayOutcome`
 
-`io.github.tlaplus.hardening.database` · interface · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/2fffa132d03ed6caf544828c0a41ee500a997bca/src/main/java/io/github/tlaplus/hardening/database/ReplayOutcome.java#L11) · module [database](../modules/database.md)
+`io.github.tlaplus.hardening.database` · interface · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/f57e7a06e49734d225fa4c39f32fcb109d1e28c9/src/main/java/io/github/tlaplus/hardening/database/ReplayOutcome.java#L11) · module [database](../modules/database.md)
 
 The result of analysing one input: what its replay shows, or why it could not be replayed.
 
