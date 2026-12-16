@@ -633,6 +633,16 @@ tlx's interpreter evaluates the `IsFiniteSet`; `tlx-010` is a memory limit reach
 grow at run time. tlx 0.3.0 (`e5efd88`) fixes `tlx-004` in function constructors too, and
 `tlx-007`, `tlx-009` and `tlx-010`, so every tlx finding is closed.
 
+[`tlx-011`](../../findings/tlx/tlx-011.md) to [`tlx-017`](../../findings/tlx/tlx-017.md), found
+with tlx 0.3.0 in corpus108-tlx and still in 0.3.1 (`6a309fe`), have no signature. `tlx-011`, a
+property that TLC reduces to a constant `FALSE` through an operator or a quantifier, cannot be
+anchored to `Prop`. `tlx-012`, `tlx-013`, `tlx-014` and `tlx-017` need a value that fails or an
+invariant that fails at run time. `tlx-015` and `tlx-016` depend on the nesting of recursive
+definitions under `ApaFoldSet` and on the cost of constants in `Next`, which no pattern measures.
+The TLC findings of the same campaign have no signature either:
+[`tlc-027`](../../findings/TLC/tlc-027.md) needs a definition of an instantiated module named like
+a state variable, and [`tlc-028`](../../findings/TLC/tlc-028.md) a label, which signatures skip.
+
 ### 7.7. tla-rs
 
 Of the findings from corpus104-tls-rs, found with tla-rs `3d9db21` and still in `8713e0b`,
