@@ -1,6 +1,6 @@
 # `EntryName`
 
-`io.github.tlaplus.hardening.corpus` · record · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/79b72755583a20fc84e87486f771ab5055eaf130/src/main/java/io/github/tlaplus/hardening/corpus/EntryName.java#L15) · module [corpus](../modules/corpus.md)
+`io.github.tlaplus.hardening.corpus` · record · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/2fffa132d03ed6caf544828c0a41ee500a997bca/src/main/java/io/github/tlaplus/hardening/corpus/EntryName.java#L15) · module [corpus](../modules/corpus.md)
 
 The identity of one logical corpus entry: the file name it keeps in every stage directory it passes through.
 

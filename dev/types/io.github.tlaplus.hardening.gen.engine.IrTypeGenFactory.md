@@ -1,6 +1,6 @@
 # `IrTypeGenFactory`
 
-`io.github.tlaplus.hardening.gen.engine` · class · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/79b72755583a20fc84e87486f771ab5055eaf130/src/main/java/io/github/tlaplus/hardening/gen/engine/IrTypeGenFactory.java#L26) · module [gen](../modules/gen.md)
+`io.github.tlaplus.hardening.gen.engine` · class · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/2fffa132d03ed6caf544828c0a41ee500a997bca/src/main/java/io/github/tlaplus/hardening/gen/engine/IrTypeGenFactory.java#L26) · module [gen](../modules/gen.md)
 
 Factory for deferred generators of internal types within the configured remaining-depth budget.
 
