@@ -1,6 +1,6 @@
 # `WorkflowRunSummary`
 
-`io.github.tlaplus.hardening.workflow` · record · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/96ba31194489778cef002b927904b0666cb14dcd/src/main/java/io/github/tlaplus/hardening/workflow/WorkflowRunSummary.java#L14) · module [workflow](../modules/workflow.md)
+`io.github.tlaplus.hardening.workflow` · record · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/f70b400667be1a6c6555e3b429a8f0ca3a6127b5/src/main/java/io/github/tlaplus/hardening/workflow/WorkflowRunSummary.java#L14) · module [workflow](../modules/workflow.md)
 
 Cumulative corpus statistics and stopping reason after one complete workflow invocation.
 
