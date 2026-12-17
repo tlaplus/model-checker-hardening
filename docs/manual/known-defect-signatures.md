@@ -659,6 +659,14 @@ assignment, cannot be anchored to `Init`, as `tlx-002`. `tla-rs-005`, `tla-rs-00
 step that leaves `v` unchanged, in the consequent of `FALSE ~>`, as `tlx-006`, and in a fairness
 condition under a property without a liveness part.
 
+[`tla-rs-008`](../../findings/tla-rs/tla-rs-008.md) to
+[`tla-rs-010`](../../findings/tla-rs/tla-rs-010.md), found with tla-rs `74717cf` in
+corpus112-tla-rs and still in `cf09881`, have no signature either. Each needs an evaluation
+error at run time that TLC never meets or that only TLC meets: in the subscript `v` of
+`WF_v(A)` or `ENABLED <<A>>_v` where `A` has no step, in a later bound of a quantifier or set map
+whose earlier bound is empty, and in the body of a function constructor, as
+`lazy-function-constructor`.
+
 ### 7.8. IronTLA
 
 Of the findings from corpus105-irontla, found with IronTLA `5b91dac`,
