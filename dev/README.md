@@ -1,6 +1,6 @@
 # FuzzTLA architecture atlas
 
-Generated from commit [`45df2d4`](https://github.com/tlaplus/model-checker-hardening/commit/45df2d4ab6cad271dba915a05204703e00165f37) by `make architecture` ([ADR 0022](https://github.com/tlaplus/model-checker-hardening/blob/45df2d4ab6cad271dba915a05204703e00165f37/docs/decisions/0022-architecture-atlas.md)). The [interactive explorer](https://tlaplus.github.io/model-checker-hardening/dev/) draws the same model.
+Generated from commit [`f6e81f6`](https://github.com/tlaplus/model-checker-hardening/commit/f6e81f6308059906fb4f873aa7eb2047349f6299) by `make architecture` ([ADR 0022](https://github.com/tlaplus/model-checker-hardening/blob/f6e81f6308059906fb4f873aa7eb2047349f6299/docs/decisions/0022-architecture-atlas.md)). The [interactive explorer](https://tlaplus.github.io/model-checker-hardening/dev/) draws the same model.
 
 ## Modules
 

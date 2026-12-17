@@ -2572,6 +2572,13 @@ assignment, cannot be anchored to <code>Init</code>, as <code>tlx-002</code>. <c
 <code>tla-rs-007</code> need an evaluation error that TLC never meets: in <code>A</code> of a property <code>[][A]_v</code> on a
 step that leaves <code>v</code> unchanged, in the consequent of <code>FALSE ~&gt;</code>, as <code>tlx-006</code>, and in a fairness
 condition under a property without a liveness part.</p>
+<p><a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/tla-rs/tla-rs-008.md"><code>tla-rs-008</code></a> to
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/tla-rs/tla-rs-010.md"><code>tla-rs-010</code></a>, found with tla-rs <code>74717cf</code> in
+corpus112-tla-rs and still in <code>cf09881</code>, have no signature either. Each needs an evaluation
+error at run time that TLC never meets or that only TLC meets: in the subscript <code>v</code> of
+<code>WF_v(A)</code> or <code>ENABLED &lt;&lt;A&gt;&gt;_v</code> where <code>A</code> has no step, in a later bound of a quantifier or set map
+whose earlier bound is empty, and in the body of a function constructor, as
+<code>lazy-function-constructor</code>.</p>
 <h3 id="78-irontla">7.8. IronTLA<a class="headerlink" href="#78-irontla" title="Permanent link">&para;</a></h3>
 <p>Of the findings from corpus105-irontla, found with IronTLA <code>5b91dac</code>,
 <a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/irontla/irontla-008.md"><code>irontla-008</code></a>, <code>Nat</code> or <code>Int</code> used as a value, is a
