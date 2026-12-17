@@ -148,6 +148,11 @@
 #   property [][A]_v on a step that leaves v unchanged, tla-rs-006 a consequent of FALSE ~> that
 #   fails at run time, as tlx-006, and tla-rs-007 a fairness condition that fails at run time
 #   under a property without a liveness part. tla-rs-003 is a reference of infinite-integer-set.
+# - tla-rs-008 to tla-rs-010: defects of tla-rs 74717cf, still in cf09881, found in
+#   corpus112-tla-rs. tla-rs-008 needs a subscript of WF_v(A) or ENABLED <<A>>_v that fails at
+#   run time where A has no step, tla-rs-009 an empty earlier bound and a later bound of a
+#   quantifier or set map that fails at run time, and tla-rs-010 a function constructor whose
+#   body fails at run time, as lazy-function-constructor.
 # - irontla-001 to irontla-007 and irontla-009 to irontla-015: defects of IronTLA 5b91dac, found
 #   in corpus105-irontla on inputs that SANY and TLC accept, so a corpus that does not run IronTLA
 #   must keep them. irontla-001 needs a constant subscript, which a pattern cannot tell from a
