@@ -6,6 +6,7 @@ import io.github.tlaplus.hardening.common.Role;
 import io.github.tlaplus.hardening.config.ConfigException;
 import io.github.tlaplus.hardening.config.FuzzTlaConfig;
 import io.github.tlaplus.hardening.config.TomlConfig;
+import io.github.tlaplus.hardening.corpus.CheckerSet;
 import io.github.tlaplus.hardening.corpus.CorpusDirectory;
 import io.github.tlaplus.hardening.corpus.CorpusException;
 import io.github.tlaplus.hardening.corpus.CorpusPath;
@@ -89,7 +90,8 @@ final class InitCommand implements Callable<Integer> {
             names = "--generic",
             paramLabel = "FILE",
             description = "File whose [generic] table names a TLC- or Apalache-compatible checker (ADR 0033);"
-                    + " the table goes into the corpus's configuration and its executable into tools/.")
+                    + " the table goes into the corpus's configuration and its executable into tools/. The default"
+                    + " checkers become tlc and generic.")
     private Path generic;
 
     @Spec private CommandSpec spec;
@@ -158,6 +160,13 @@ final class InitCommand implements Callable<Integer> {
             } catch (IOException | ConfigException exception) {
                 CommandDiagnostic.print(spec.commandLine().getErr(), "cannot read generic checker", generic, exception);
                 return CommandLine.ExitCode.USAGE;
+            }
+            if (config.workflow().enabledCheckers().equals(CheckerSet.DEFAULT)) {
+                try {
+                    config = config.withWorkflow(config.workflow().withEnabledCheckers(CheckerSet.DEFAULT_GENERIC));
+                } catch (IllegalArgumentException exception) {
+                    return usage("cannot run the generic checker of " + generic + ": " + exception.getMessage());
+                }
             }
         }
         config = ToolOverride.apply(config, tools);
