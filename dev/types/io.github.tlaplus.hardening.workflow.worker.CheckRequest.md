@@ -1,10 +1,10 @@
 # `CheckRequest`
 
-`io.github.tlaplus.hardening.workflow.worker` · record · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/f6e81f6308059906fb4f873aa7eb2047349f6299/src/main/java/io/github/tlaplus/hardening/workflow/worker/CheckRequest.java#L24) · module [workflow](../modules/workflow.md)
+`io.github.tlaplus.hardening.workflow.worker` · record · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/96ba31194489778cef002b927904b0666cb14dcd/src/main/java/io/github/tlaplus/hardening/workflow/worker/CheckRequest.java#L24) · module [workflow](../modules/workflow.md)
 
 What a checker is asked about one assembled module.
 
-**Decisions:** [ADR 0024: Action coverage in the selection of graph entries](https://github.com/tlaplus/model-checker-hardening/blob/f6e81f6308059906fb4f873aa7eb2047349f6299/docs/decisions/0024-graph-action-coverage.md)
+**Decisions:** [ADR 0024: Action coverage in the selection of graph entries](https://github.com/tlaplus/model-checker-hardening/blob/96ba31194489778cef002b927904b0666cb14dcd/docs/decisions/0024-graph-action-coverage.md)
 
 ```mermaid
 classDiagram

@@ -1,10 +1,10 @@
 # `GenericCapabilities`
 
-`io.github.tlaplus.hardening.config` · record · config · [source](https://github.com/tlaplus/model-checker-hardening/blob/f6e81f6308059906fb4f873aa7eb2047349f6299/src/main/java/io/github/tlaplus/hardening/config/GenericCapabilities.java#L24) · module [config](../modules/config.md)
+`io.github.tlaplus.hardening.config` · record · config · [source](https://github.com/tlaplus/model-checker-hardening/blob/96ba31194489778cef002b927904b0666cb14dcd/src/main/java/io/github/tlaplus/hardening/config/GenericCapabilities.java#L24) · module [config](../modules/config.md)
 
 What a generic checker supports of the reference checker's conventions (ADR 0033 §7, §8).
 
-**Decisions:** [ADR 0033: A generic checker for TLC- and Apalache-compatible tools](https://github.com/tlaplus/model-checker-hardening/blob/f6e81f6308059906fb4f873aa7eb2047349f6299/docs/decisions/0033-generic-checker.md)
+**Decisions:** [ADR 0033: A generic checker for TLC- and Apalache-compatible tools](https://github.com/tlaplus/model-checker-hardening/blob/96ba31194489778cef002b927904b0666cb14dcd/docs/decisions/0033-generic-checker.md)
 
 ```mermaid
 classDiagram

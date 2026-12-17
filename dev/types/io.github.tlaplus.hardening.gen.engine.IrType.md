@@ -1,6 +1,6 @@
 # `IrType`
 
-`io.github.tlaplus.hardening.gen.engine` · interface · model · key · [source](https://github.com/tlaplus/model-checker-hardening/blob/f6e81f6308059906fb4f873aa7eb2047349f6299/src/main/java/io/github/tlaplus/hardening/gen/engine/IrType.java#L13) · module [gen](../modules/gen.md)
+`io.github.tlaplus.hardening.gen.engine` · interface · model · key · [source](https://github.com/tlaplus/model-checker-hardening/blob/96ba31194489778cef002b927904b0666cb14dcd/src/main/java/io/github/tlaplus/hardening/gen/engine/IrType.java#L13) · module [gen](../modules/gen.md)
 
 Internal type model used to direct checked expression construction.
 

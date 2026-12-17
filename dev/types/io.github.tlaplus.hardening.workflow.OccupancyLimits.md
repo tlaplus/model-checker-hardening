@@ -1,6 +1,6 @@
 # `OccupancyLimits`
 
-`io.github.tlaplus.hardening.workflow` · class · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/f6e81f6308059906fb4f873aa7eb2047349f6299/src/main/java/io/github/tlaplus/hardening/workflow/OccupancyLimits.java#L10) · module [workflow](../modules/workflow.md)
+`io.github.tlaplus.hardening.workflow` · class · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/96ba31194489778cef002b927904b0666cb14dcd/src/main/java/io/github/tlaplus/hardening/workflow/OccupancyLimits.java#L10) · module [workflow](../modules/workflow.md)
 
 Checks an invocation and a recovered corpus against the configured capacity limits.
 

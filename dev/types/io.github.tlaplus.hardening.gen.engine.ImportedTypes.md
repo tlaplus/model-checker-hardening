@@ -1,6 +1,6 @@
 # `ImportedTypes`
 
-`io.github.tlaplus.hardening.gen.engine` · class · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/f6e81f6308059906fb4f873aa7eb2047349f6299/src/main/java/io/github/tlaplus/hardening/gen/engine/ImportedTypes.java#L8) · module [gen](../modules/gen.md)
+`io.github.tlaplus.hardening.gen.engine` · class · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/96ba31194489778cef002b927904b0666cb14dcd/src/main/java/io/github/tlaplus/hardening/gen/engine/ImportedTypes.java#L8) · module [gen](../modules/gen.md)
 
 Converts concrete imported type terms at the private generator boundary.
 

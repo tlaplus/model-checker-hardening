@@ -1647,8 +1647,8 @@ and weekly. A new checker gets a submodule in <code>.gitmodules</code> and an en
 keeps the default compiled execution tier, and supports temporal properties, fairness,
 and the bundled Apalache and Variants modules. A C compiler builds generated native
 code at runtime; without one, the default build can use its JIT.
-After initialization, set <code>[workflow] checkers = ["tlc", "generic"]</code> in the corpus's
-<code>config.toml</code>.</p>
+With <code>--generic</code>, <code>init</code> writes <code>[workflow] checkers = ["tlc", "generic"]</code> in place of the
+default <code>["tlc", "apalache"]</code>; a base corpus that lists other checkers keeps them.</p>
 <p><code>init</code> copies the executable and its <code>VERSION</code> into the corpus's <code>tools/</code> directory, like
 the checker JARs, and writes the table into <code>config.toml</code> with the copied paths. Findings
 take the checker's revision from <code>tools/VERSION</code>. Without
@@ -1688,7 +1688,7 @@ take the checker's revision from <code>tools/VERSION</code>. Without
     module does not extend <code>Apalache</code> and <code>Variants</code>
     (<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/docs/decisions/0033-generic-checker.md">ADR 0033</a> §8).</li>
 </ul>
-<p>Then add <code>generic</code> to the checker list, and list Manyan's known-defect signatures
+<p><code>init --generic</code> already lists <code>generic</code> among the checkers. Add Manyan's known-defect signatures
 (<a href="../known-defect-signatures/#73-manyan-database">Known-defect signatures</a>):</p>
 <div class="highlight"><pre><span></span><code><span class="k">[workflow]</span>
 <span class="n">checkers</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"tlc"</span><span class="p">,</span><span class="w"> </span><span class="s2">"generic"</span><span class="p">]</span>
@@ -1824,8 +1824,7 @@ is, and hands a model it cannot check as TLC does to its Cranelift JIT.</p>
 make<span class="w"> </span>package
 ./bin/fuzztla<span class="w"> </span>init<span class="w"> </span>--how<span class="o">=</span>pbt<span class="w"> </span>--corpus<span class="w"> </span>corpus-warpspec<span class="w"> </span>--generic<span class="w"> </span>generic/warpspec.toml
 </code></pre></div>
-<p>In the resulting <code>config.toml</code>, select <code>checkers = ["tlc", "generic"]</code> under
-<code>[workflow]</code>. CPU WarpSpec uses the following scheduling:</p>
+<p><code>init</code> selects <code>checkers = ["tlc", "generic"]</code> under <code>[workflow]</code>. CPU WarpSpec uses the following scheduling:</p>
 <div class="highlight"><pre><span></span><code><span class="k">[workflow.generic]</span>
 <span class="n">workers</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span>
 <span class="n">max_heap_mb</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2048</span>

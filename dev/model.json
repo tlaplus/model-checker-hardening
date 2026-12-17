@@ -1,7 +1,7 @@
 {
   "source" : {
     "repository" : "https://github.com/tlaplus/model-checker-hardening",
-    "commit" : "f6e81f6308059906fb4f873aa7eb2047349f6299"
+    "commit" : "96ba31194489778cef002b927904b0666cb14dcd"
   },
   "decisions" : [ {
     "number" : "0001",
@@ -509,7 +509,7 @@
     "key" : true,
     "summary" : "`fuzztla init`: writes the configuration of a new corpus, which names the technique every run follows (ADR 0025 §1), and copies its libraries and tool JARs into it (§2, §3).",
     "path" : "src/main/java/io/github/tlaplus/hardening/cli/InitCommand.java",
-    "line" : 34,
+    "line" : 35,
     "adrs" : [ "0025" ]
   }, {
     "name" : "io.github.tlaplus.hardening.cli.InitialConfig",
@@ -4979,6 +4979,14 @@
   }, {
     "from" : "io.github.tlaplus.hardening.cli.InitCommand",
     "to" : "io.github.tlaplus.hardening.config.ToolsConfig",
+    "kind" : "DEPENDS"
+  }, {
+    "from" : "io.github.tlaplus.hardening.cli.InitCommand",
+    "to" : "io.github.tlaplus.hardening.config.WorkflowConfig",
+    "kind" : "DEPENDS"
+  }, {
+    "from" : "io.github.tlaplus.hardening.cli.InitCommand",
+    "to" : "io.github.tlaplus.hardening.corpus.CheckerSet",
     "kind" : "DEPENDS"
   }, {
     "from" : "io.github.tlaplus.hardening.cli.InitCommand",
@@ -15008,7 +15016,7 @@
   }, {
     "from" : "cli",
     "to" : "corpus",
-    "typePairs" : 58,
+    "typePairs" : 59,
     "allowed" : true,
     "implied" : true,
     "exampleFrom" : "io.github.tlaplus.hardening.cli.ApalacheOnlySettings",
@@ -15016,7 +15024,7 @@
   }, {
     "from" : "cli",
     "to" : "config",
-    "typePairs" : 41,
+    "typePairs" : 42,
     "allowed" : true,
     "implied" : true,
     "exampleFrom" : "io.github.tlaplus.hardening.cli.ApalacheOnlySettings",
