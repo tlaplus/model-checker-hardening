@@ -18,6 +18,12 @@ public record CheckerSet(List<CorpusStage> stages) implements Iterable<CorpusSta
      */
     public static final CheckerSet DEFAULT = of(CorpusStage.TLC, CorpusStage.APALACHE);
 
+    /**
+     * The checkers {@code init --generic} writes in place of {@link #DEFAULT}: TLC and the generic
+     * checker (ADR 0033 §1).
+     */
+    public static final CheckerSet DEFAULT_GENERIC = of(CorpusStage.TLC, CorpusStage.GENERIC);
+
     public CheckerSet {
         Objects.requireNonNull(stages, "stages");
         var ordered = new TreeSet<CorpusStage>(stages);

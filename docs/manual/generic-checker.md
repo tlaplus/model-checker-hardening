@@ -71,8 +71,8 @@ For tlx, run `make tlx-build` and use `--generic generic/tlx.toml`. The preset e
 keeps the default compiled execution tier, and supports temporal properties, fairness,
 and the bundled Apalache and Variants modules. A C compiler builds generated native
 code at runtime; without one, the default build can use its JIT.
-After initialization, set `[workflow] checkers = ["tlc", "generic"]` in the corpus's
-`config.toml`.
+With `--generic`, `init` writes `[workflow] checkers = ["tlc", "generic"]` in place of the
+default `["tlc", "apalache"]`; a base corpus that lists other checkers keeps them.
 
 `init` copies the executable and its `VERSION` into the corpus's `tools/` directory, like
 the checker JARs, and writes the table into `config.toml` with the copied paths. Findings
@@ -115,7 +115,7 @@ arguments = ["-workers", "1", "-deadlock", "-config", "{config}", "{module}"]
     module does not extend `Apalache` and `Variants`
     ([ADR 0033](../decisions/0033-generic-checker.md) §8).
 
-Then add `generic` to the checker list, and list Manyan's known-defect signatures
+`init --generic` already lists `generic` among the checkers. Add Manyan's known-defect signatures
 ([Known-defect signatures](known-defect-signatures.md#73-manyan-database)):
 
 ```toml
@@ -229,8 +229,7 @@ make package
 ./bin/fuzztla init --how=pbt --corpus corpus-warpspec --generic generic/warpspec.toml
 ```
 
-In the resulting `config.toml`, select `checkers = ["tlc", "generic"]` under
-`[workflow]`. CPU WarpSpec uses the following scheduling:
+`init` selects `checkers = ["tlc", "generic"]` under `[workflow]`. CPU WarpSpec uses the following scheduling:
 
 ```toml
 [workflow.generic]

@@ -328,7 +328,7 @@ class MainTest {
                 config.tools().jar(ToolJar.TLA2TOOLS));
     }
 
-    /** init --generic writes the file's [generic] table and copies its executable into tools/ (ADR 0033). */
+    /** init --generic writes the file's [generic] table, copies its executable into tools/ and runs it with TLC (ADR 0033). */
     @Test
     void initInstallsAGenericChecker(@TempDir Path directory) throws Exception {
         var bin = Files.createDirectory(directory.resolve("bin"));
@@ -351,6 +351,7 @@ class MainTest {
         var config = TomlConfig.read(corpus.resolve(CorpusPath.CONFIG.relativePath()));
         assertEquals(Optional.of(new GenericCheckerConfig("Checker", GenericCompatibility.TLC, installed,
                 List.of("-config", "{config}", "{module}"))), config.tools().generic());
+        assertEquals(CheckerSet.DEFAULT_GENERIC, config.workflow().enabledCheckers());
 
         var missing = execute("init", "--how=pbt", "--corpus=" + directory.resolve("b"),
                 "--generic", directory.resolve("absent.toml").toString());
