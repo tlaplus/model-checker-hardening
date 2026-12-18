@@ -4,6 +4,17 @@ variant: repro
 description: The reproduction of manyan-017
 module: EagerLeads
 config: EagerLeads.cfg
+also:
+- finding: everystate-002
+  variant: repro
+- finding: everystate-002
+  variant: v1
+- finding: manyan-017
+  variant: v1
+- finding: tlx-018
+  variant: repro
+- finding: tlx-018
+  variant: v1
 results:
   tlc:
     revision: 7c00e6c

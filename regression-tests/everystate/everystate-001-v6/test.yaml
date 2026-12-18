@@ -4,6 +4,9 @@ variant: v6
 description: UNCHANGED x, LET y == x IN ENABLED UNCHANGED y
 module: UnchangedLet
 config: UnchangedLet.cfg
+also:
+- finding: irontla-021
+  variant: v5
 results:
   tlc:
     revision: 7c00e6c

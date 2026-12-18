@@ -4,6 +4,9 @@ variant: repro
 description: The reproduction of manyan-015
 module: LevelArg
 config: LevelArg.cfg
+also:
+- finding: manyan-015
+  variant: v1
 results:
   tlc:
     revision: 7c00e6c

@@ -4,6 +4,9 @@ variant: repro
 description: The reproduction of irontla-013
 module: LivenessAfterSearch
 config: LivenessAfterSearch.cfg
+also:
+- finding: irontla-013
+  variant: v1
 results:
   tlc:
     revision: 7c00e6c

@@ -21,16 +21,22 @@ regression-tests/
       ...
 ```
 
-`test.yaml` names the finding, the variant, the module and the configuration, and records the
-results:
+`test.yaml` names the finding, the variant, the module and the configuration, lists under `also`
+the other finding variants with the same inputs, and records the results:
 
 ```yaml
 finding: tlx-006
 source: findings/tlx/tlx-006.md
-variant: v2
-description: '[](FALSE ~> (<<TRUE>>[x] = TRUE))'
+variant: repro
+description: The reproduction of tlx-006
 module: FalseLeadsTo
 config: FalseLeadsTo.cfg
+also:
+- {finding: irontla-017, variant: repro}
+- {finding: irontla-017, variant: v1}
+- {finding: tla-rs-006, variant: repro}
+- {finding: tla-rs-006, variant: v1}
+- {finding: tlx-006, variant: v1}
 results:
   tlc: {revision: 7c00e6c, exit: 0}
   tlx: {revision: e5efd8880ed3, exit: 0, violation: false}
@@ -77,7 +83,8 @@ tlx-006-v2       tlx         exit 0    conforms   changed (was exit 255)
 
 The runner exits 1 if any result differs from `test.yaml`. Options: `--jobs N` (tests in parallel,
 default 4), `--timeout S` (default 120 s, unless `test.yaml` sets `timeout`) and
-`--memory-limit MB` (default 8192, through `systemd-run`; 0 lifts it). Without TLC among the
+`--memory-limit MB` (default 8192, through `systemd-run`; 0 lifts it). `--duplicates` lists the
+tests that have the same inputs. Without TLC among the
 checkers, `violation` is computed against TLC's recorded exit status.
 
 ## 4. Updating the records
@@ -98,7 +105,16 @@ show a violation is a candidate for `state: closed`.
 For a new finding, create `regression-tests/<area>/<finding>-repro/` with the modules and the
 configuration of its reproduction, and a `test.yaml` with `finding`, `source`, `variant`,
 `description`, `module` and `config`. Do the same for each variant row, as
-`<finding>-v<n>` with `n` the row's number in the `### Variants` section. Then record:
+`<finding>-v<n>` with `n` the row's number in the `### Variants` section. Then look for tests
+with the same inputs:
+
+```sh
+python3 script/regression.py --duplicates
+```
+
+A new test that repeats an existing one, such as the reproduction of another checker's finding,
+is not kept: delete it and add `{finding: <finding>, variant: <variant>}` to the `also` list of
+the test it repeats. Then record the rest:
 
 ```sh
 python3 script/regression.py --test '<finding>-*' --record

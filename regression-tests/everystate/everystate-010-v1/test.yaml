@@ -4,6 +4,13 @@ variant: v1
 description: 'x'' = CASE x = 1 -> 1, TRUE, L :: [](x = 1)'
 module: LabeledBox
 config: LabeledBox.cfg
+also:
+- finding: irontla-019
+  variant: v1
+- finding: tla-rs-018
+  variant: v1
+- finding: tlx-023
+  variant: v1
 results:
   tlc:
     revision: 7c00e6c

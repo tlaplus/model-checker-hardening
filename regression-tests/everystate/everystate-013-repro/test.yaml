@@ -4,6 +4,9 @@ variant: repro
 description: The reproduction of everystate-013
 module: LabelledFalse
 config: LabelledFalse.cfg
+also:
+- finding: everystate-013
+  variant: v1
 results:
   tlc:
     revision: 7c00e6c

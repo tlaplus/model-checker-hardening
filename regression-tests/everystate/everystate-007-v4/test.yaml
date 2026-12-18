@@ -4,6 +4,9 @@ variant: v4
 description: VariantGetOrElse("U", Variant("T", f["ZH"]), 0) = 0
 module: LazyConstructor
 config: LazyConstructor.cfg
+also:
+- finding: ttla-006
+  variant: v5
 results:
   tlc:
     revision: 7c00e6c

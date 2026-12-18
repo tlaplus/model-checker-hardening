@@ -4,6 +4,9 @@ variant: repro
 description: The reproduction of irontla-010
 module: ActionDisjunction
 config: ActionDisjunction.cfg
+also:
+- finding: irontla-010
+  variant: v5
 results:
   tlc:
     revision: 7c00e6c

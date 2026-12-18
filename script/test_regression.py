@@ -106,6 +106,11 @@ class DiscoveryTest(unittest.TestCase):
             self.assertEqual(regression.fingerprint(first), regression.fingerprint(second))
             self.assertEqual([["a", "b"]], [[t.name for t in g] for g in regression.duplicates([first, second, third])])
 
+    def test_the_suite_has_no_duplicate_tests(self):
+        groups = regression.duplicates(regression.discover([]))
+        self.assertEqual([], [[t.name for t in g] for g in groups],
+                         "merge each group into one test and list the others under 'also'")
+
     def test_a_test_without_its_module_is_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
             (Path(tmp) / "test.yaml").write_text("finding: f\nvariant: v1\nconfig: M.cfg\n")

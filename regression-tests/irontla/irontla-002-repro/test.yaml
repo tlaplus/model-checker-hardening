@@ -4,6 +4,9 @@ variant: repro
 description: The reproduction of irontla-002
 module: StatePredProp
 config: StatePredProp.cfg
+also:
+- finding: irontla-002
+  variant: v1
 results:
   tlc:
     revision: 7c00e6c

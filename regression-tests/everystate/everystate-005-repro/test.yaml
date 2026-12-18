@@ -4,6 +4,9 @@ variant: repro
 description: The reproduction of everystate-005
 module: PropError
 config: PropError.cfg
+also:
+- finding: everystate-005
+  variant: v1
 results:
   tlc:
     revision: 7c00e6c

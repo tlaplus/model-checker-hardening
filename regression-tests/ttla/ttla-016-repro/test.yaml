@@ -4,6 +4,9 @@ variant: repro
 description: The reproduction of ttla-016
 module: Taut
 config: Taut.cfg
+also:
+- finding: ttla-016
+  variant: v1
 results:
   tlc:
     revision: 7c00e6c

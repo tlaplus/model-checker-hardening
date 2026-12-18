@@ -4,6 +4,9 @@ variant: repro
 description: The reproduction of ttla-009
 module: ExistsBound
 config: ExistsBound.cfg
+also:
+- finding: ttla-009
+  variant: v1
 results:
   tlc:
     revision: 7c00e6c

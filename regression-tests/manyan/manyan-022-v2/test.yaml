@@ -5,6 +5,13 @@ description: —, x = LET r[t \in {Len(VariantGetOrElse("A", Variant("B", CASE F
   3>>))}] == t IN r[3]
 module: LetFunDomain
 config: LetFunDomain.cfg
+also:
+- finding: tla-rs-015
+  variant: v2
+- finding: ttla-018
+  variant: v2
+- finding: warpspec-016
+  variant: v2
 results:
   tlc:
     revision: 7c00e6c

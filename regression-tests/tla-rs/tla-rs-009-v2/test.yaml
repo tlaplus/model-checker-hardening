@@ -4,6 +4,11 @@ variant: v2
 description: '{ a + b : a \in {}, b \in (CASE x > 5 -> {1}) } = {}'
 module: EmptyBound
 config: EmptyBound.cfg
+also:
+- finding: irontla-016
+  variant: v2
+- finding: manyan-027
+  variant: v2
 results:
   tlc:
     revision: 7c00e6c

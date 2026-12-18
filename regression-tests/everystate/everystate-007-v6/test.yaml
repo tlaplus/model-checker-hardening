@@ -4,6 +4,11 @@ variant: v6
 description: VariantTag(<<Variant("T", f["ZH"]), "">>[1]) = "T"
 module: LazyConstructor
 config: LazyConstructor.cfg
+also:
+- finding: ttla-006
+  variant: repro
+- finding: ttla-006
+  variant: v1
 results:
   tlc:
     revision: 7c00e6c

@@ -4,6 +4,9 @@ variant: repro
 description: The reproduction of everystate-007
 module: LazyConstructor
 config: LazyConstructor.cfg
+also:
+- finding: everystate-007
+  variant: v1
 results:
   tlc:
     revision: 7c00e6c

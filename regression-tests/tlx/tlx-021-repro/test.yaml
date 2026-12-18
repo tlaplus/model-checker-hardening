@@ -4,6 +4,9 @@ variant: repro
 description: The reproduction of tlx-021
 module: LabelledFalse
 config: LabelledFalse.cfg
+also:
+- finding: tlx-021
+  variant: v1
 results:
   tlc:
     revision: 7c00e6c

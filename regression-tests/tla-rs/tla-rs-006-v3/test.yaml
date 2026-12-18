@@ -4,6 +4,9 @@ variant: v3
 description: FALSE ~> (x = 7)
 module: FalseLeadsTo
 config: FalseLeadsTo.cfg
+also:
+- finding: irontla-017
+  variant: v3
 results:
   tlc:
     revision: 7c00e6c

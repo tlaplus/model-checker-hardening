@@ -4,6 +4,13 @@ variant: repro
 description: The reproduction of everystate-010
 module: LabeledBox
 config: LabeledBox.cfg
+also:
+- finding: irontla-019
+  variant: repro
+- finding: tla-rs-018
+  variant: repro
+- finding: tlx-023
+  variant: repro
 results:
   tlc:
     revision: 7c00e6c

@@ -4,6 +4,11 @@ variant: v3
 description: '\A a \in {}, b \in <<1, 2>>[x + 3] : FALSE'
 module: EmptyBound
 config: EmptyBound.cfg
+also:
+- finding: irontla-016
+  variant: v3
+- finding: manyan-027
+  variant: v3
 results:
   tlc:
     revision: 7c00e6c

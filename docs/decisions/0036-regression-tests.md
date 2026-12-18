@@ -33,8 +33,8 @@ run needs, and a `test.yaml`:
 - `<finding>-repro` is the finding's reproduction, as written; a finding with two reproduction
   modules has `-repro` and `-repro2`.
 - `<finding>-v<n>` is row `n` of the finding's `### Variants` section, counted over all its tables
-  in document order. A row that could not be extracted (section 6) leaves a gap in the numbers, so
-  `v<n>` always names the same row.
+  in document order. A row that could not be extracted (section 6), or whose inputs another test
+  already has (section 8), leaves a gap in the numbers, so `v<n>` always names the same row.
 
 The module keeps the name it has in the finding. The modules that FuzzTLA puts beside every
 generated module, `Apalache.tla`, `Variants.tla` and `RecursionTLC.tla`, are not copied into the
@@ -64,7 +64,8 @@ results:
     violation: true
 ```
 
-`description` is the row's input cells, or "The reproduction of `<finding>`". An optional
+`description` is the row's input cells, or "The reproduction of `<finding>`". `also` lists the
+other finding variants that have the same inputs (section 8). An optional
 `timeout` overrides the runner's limit for a test that needs longer. `results` holds, per
 checker, the revision it was recorded with, its exit status, and, for every checker but TLC,
 `violation`: whether the exit status differs from TLC's. A run that times out records exit 124,
@@ -122,14 +123,27 @@ The tests were extracted once, by a script that is not part of the repository:
 Of 973 variant rows in 137 findings, 835 became tests. 121 rows describe their change in prose
 (adding a variable, changing a column the table does not name, a configuration option), and 17
 did not reproduce their TLC column. A test for a later finding is added by hand: copy the modules,
-write `test.yaml` without `results`, and run the runner with `--record`.
+write `test.yaml` without `results`, check it with `--duplicates`, and run the runner with
+`--record`.
 
 ### 7. Scope
 
 The suite holds the findings of TLC, SANY, `tlc-performance` and the seven TLC-compatible
-checkers: 177 findings, 1,015 tests; `manyan-002`, a module without a specification checked
+checkers: 177 findings, 1,015 reproductions and variant rows in 763 tests; `manyan-002`, a module without a specification checked
 with `-lint`, has none. The Apalache findings are out of scope: they run typed modules
 with `--length` bounds or Apalache's JSON IR, and Apalache's outcome is not TLC's exit status.
+
+### 8. One test per input
+
+The cross-check findings repeat the reproductions and rows of the findings they share a defect
+with, and a finding's first variant row is often its reproduction. Tests with the same inputs are
+one test. Two tests have the same inputs when their files are equal after the module's name, blank
+lines, trailing spaces, the order of configuration lines and `CHECK_DEADLOCK FALSE` are set aside;
+`script/regression.py --duplicates` lists such groups. The test that stays is the one of the
+finding committed first, its reproduction before its rows, and the others become entries
+`{finding, variant}` of its `also` list. Of the 1,015 extracted tests, 252 were merged into 160
+others, whose recorded results agreed on every checker. A unit test of the runner fails when the
+suite has a duplicate.
 
 ## Consequences
 

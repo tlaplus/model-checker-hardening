@@ -4,6 +4,13 @@ variant: repro
 description: The reproduction of warpspec-008
 module: FoldedIf
 config: FoldedIf.cfg
+also:
+- finding: everystate-011
+  variant: repro
+- finding: everystate-011
+  variant: v1
+- finding: warpspec-008
+  variant: v1
 results:
   tlc:
     revision: 7c00e6c

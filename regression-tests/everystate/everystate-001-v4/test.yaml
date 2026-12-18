@@ -4,6 +4,9 @@ variant: v4
 description: (LET y == x IN y)' = x, TRUE
 module: UnchangedLet
 config: UnchangedLet.cfg
+also:
+- finding: irontla-021
+  variant: v4
 results:
   tlc:
     revision: 7c00e6c

@@ -4,6 +4,9 @@ variant: repro
 description: The reproduction of ttla-008
 module: EmptyForall
 config: EmptyForall.cfg
+also:
+- finding: ttla-008
+  variant: v1
 results:
   tlc:
     revision: 7c00e6c

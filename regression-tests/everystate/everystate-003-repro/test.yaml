@@ -4,6 +4,17 @@ variant: repro
 description: The reproduction of everystate-003
 module: AngleStutter
 config: AngleStutter.cfg
+also:
+- finding: everystate-003
+  variant: v1
+- finding: tlx-019
+  variant: repro
+- finding: tlx-019
+  variant: v1
+- finding: ttla-019
+  variant: repro
+- finding: ttla-019
+  variant: v1
 results:
   tlc:
     revision: 7c00e6c

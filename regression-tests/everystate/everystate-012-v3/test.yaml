@@ -4,6 +4,9 @@ variant: v3
 description: Op(L) ~> WF_x(x' = x)
 module: LevelArg
 config: LevelArg.cfg
+also:
+- finding: warpspec-014
+  variant: v3
 results:
   tlc:
     revision: 7c00e6c

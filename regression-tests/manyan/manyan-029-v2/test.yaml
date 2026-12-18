@@ -4,6 +4,15 @@ variant: v2
 description: Inv == TRUE
 module: SubsetBound
 config: SubsetBound.cfg
+also:
+- finding: irontla-020
+  variant: v4
+- finding: tla-rs-017
+  variant: v4
+- finding: tlx-022
+  variant: v2
+- finding: ttla-017
+  variant: v2
 results:
   tlc:
     revision: 7c00e6c

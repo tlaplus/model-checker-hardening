@@ -4,6 +4,9 @@ variant: v8
 description: 'Next == \E s \in [(IF x THEN 1..27 ELSE {}) -> BOOLEAN] : x'' = FALSE'
 module: SubsetBound
 config: SubsetBound.cfg
+also:
+- finding: ttla-017
+  variant: v6
 results:
   tlc:
     revision: 7c00e6c

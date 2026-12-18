@@ -4,6 +4,9 @@ variant: repro
 description: The reproduction of tlx-016
 module: SplitBound
 config: SplitBound.cfg
+also:
+- finding: tlx-016
+  variant: v1
 results:
   tlc:
     revision: 7c00e6c

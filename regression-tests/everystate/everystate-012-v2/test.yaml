@@ -4,6 +4,9 @@ variant: v2
 description: 'Op(LAMBDA p : x) ~> []<><<x'' # x>>_x'
 module: LevelArg
 config: LevelArg.cfg
+also:
+- finding: warpspec-014
+  variant: v2
 results:
   tlc:
     revision: 7c00e6c

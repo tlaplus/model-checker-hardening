@@ -4,6 +4,9 @@ variant: repro
 description: The reproduction of everystate-009
 module: UnionOrder
 config: UnionOrder.cfg
+also:
+- finding: everystate-009
+  variant: v1
 results:
   tlc:
     revision: 7c00e6c

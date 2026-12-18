@@ -4,6 +4,11 @@ variant: v4
 description: b' = FALSE, []<>(<<CASE b -> FALSE>>_b)
 module: AngleStutter
 config: AngleStutter.cfg
+also:
+- finding: tlx-019
+  variant: v3
+- finding: ttla-019
+  variant: v3
 results:
   tlc:
     revision: 7c00e6c

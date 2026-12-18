@@ -4,6 +4,9 @@ variant: repro
 description: The reproduction of manyan-016
 module: InvFair
 config: InvFair.cfg
+also:
+- finding: manyan-016
+  variant: v1
 results:
   tlc:
     revision: 7c00e6c

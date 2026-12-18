@@ -4,6 +4,9 @@ variant: v7
 description: x' = [r \in {1} |-> <<1>>[2]]
 module: NextLazy
 config: NextLazy.cfg
+also:
+- finding: tlx-020
+  variant: v5
 results:
   tlc:
     revision: 7c00e6c

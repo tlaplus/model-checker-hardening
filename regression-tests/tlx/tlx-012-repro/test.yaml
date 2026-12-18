@@ -4,6 +4,9 @@ variant: repro
 description: The reproduction of tlx-012
 module: ConstantOperand
 config: ConstantOperand.cfg
+also:
+- finding: tlx-012
+  variant: v1
 results:
   tlc:
     revision: 7c00e6c

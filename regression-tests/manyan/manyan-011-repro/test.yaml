@@ -4,6 +4,13 @@ variant: repro
 description: The reproduction of manyan-011
 module: OpArgPrime
 config: OpArgPrime.cfg
+also:
+- finding: irontla-022
+  variant: repro
+- finding: irontla-022
+  variant: v1
+- finding: manyan-011
+  variant: v1
 results:
   tlc:
     revision: 7c00e6c

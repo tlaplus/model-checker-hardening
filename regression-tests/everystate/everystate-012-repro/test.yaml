@@ -4,6 +4,13 @@ variant: repro
 description: The reproduction of everystate-012
 module: LevelArg
 config: LevelArg.cfg
+also:
+- finding: everystate-012
+  variant: v1
+- finding: warpspec-014
+  variant: repro
+- finding: warpspec-014
+  variant: v1
 results:
   tlc:
     revision: 7c00e6c

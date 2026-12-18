@@ -4,6 +4,9 @@ variant: v6
 description: 'lbl :: FALSE'
 module: LabelledFalse
 config: LabelledFalse.cfg
+also:
+- finding: manyan-025
+  variant: v7
 results:
   tlc:
     revision: 7c00e6c

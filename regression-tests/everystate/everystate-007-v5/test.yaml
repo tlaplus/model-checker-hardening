@@ -4,6 +4,9 @@ variant: v5
 description: DOMAIN (<<[i \in {1} |-> f["ZH"]]>>[1]) = {1}
 module: LazyConstructor
 config: LazyConstructor.cfg
+also:
+- finding: ttla-006
+  variant: v4
 results:
   tlc:
     revision: 7c00e6c

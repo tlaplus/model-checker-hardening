@@ -4,6 +4,9 @@ variant: repro
 description: The reproduction of tlx-017
 module: FairnessFirst
 config: FairnessFirst.cfg
+also:
+- finding: tlx-017
+  variant: v1
 results:
   tlc:
     revision: 7c00e6c

@@ -4,6 +4,9 @@ variant: repro
 description: The reproduction of ttla-005
 module: PropOrder
 config: PropOrder.cfg
+also:
+- finding: ttla-005
+  variant: v1
 results:
   tlc:
     revision: 7c00e6c

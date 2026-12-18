@@ -4,6 +4,11 @@ variant: v3
 description: '[](FALSE => <>(<<TRUE>>[x] = TRUE))'
 module: FalseLeadsTo
 config: FalseLeadsTo.cfg
+also:
+- finding: irontla-017
+  variant: v2
+- finding: tla-rs-006
+  variant: v2
 results:
   tlc:
     revision: 7c00e6c
