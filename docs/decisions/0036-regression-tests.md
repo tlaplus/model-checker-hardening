@@ -7,7 +7,7 @@
 **Date:** 2026-12-18
 
 **Implementation.** Branch `regression-tests`. The suite was extracted from the findings on
-`main` at `b5e72e3a` and recorded with the checkers pinned in `checkers/` and TLC `7c00e6c`.
+`main` at `ebce4a11` and recorded with the checkers pinned in `checkers/` and TLC `7c00e6c`.
 
 ## Context
 
@@ -119,17 +119,17 @@ The tests were extracted once, by a script that is not part of the repository:
   exits N on every row". This catches a wrong substitution, and a row whose documented TLC result
   no longer holds.
 
-Of 716 variant rows in 97 findings, 582 became tests. 118 rows describe their change in prose
-(adding a variable, changing a column the table does not name, a configuration option), and 16
+Of 967 variant rows in 136 findings, 830 became tests. 120 rows describe their change in prose
+(adding a variable, changing a column the table does not name, a configuration option), and 17
 did not reproduce their TLC column. A test for a later finding is added by hand: copy the modules,
 write `test.yaml` without `results`, and run the runner with `--record`.
 
 ### 7. Scope
 
 The suite holds the findings of TLC, SANY, `tlc-performance` and the seven TLC-compatible
-checkers: 139 findings, 722 tests. The Apalache findings are out of scope: they run typed modules
-with `--length` bounds or Apalache's JSON IR, and Apalache's outcome is not TLC's exit status. The
-findings filed on branches not yet merged into `main` are added when they reach `main`.
+checkers: 176 findings, 1,009 tests; `manyan-002`, a module without a specification checked
+with `-lint`, has none. The Apalache findings are out of scope: they run typed modules
+with `--length` bounds or Apalache's JSON IR, and Apalache's outcome is not TLC's exit status.
 
 ## Consequences
 
