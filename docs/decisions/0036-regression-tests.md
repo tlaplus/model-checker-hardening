@@ -119,7 +119,7 @@ The tests were extracted once, by a script that is not part of the repository:
   exits N on every row". This catches a wrong substitution, and a row whose documented TLC result
   no longer holds.
 
-Of 967 variant rows in 136 findings, 830 became tests. 120 rows describe their change in prose
+Of 973 variant rows in 137 findings, 835 became tests. 121 rows describe their change in prose
 (adding a variable, changing a column the table does not name, a configuration option), and 17
 did not reproduce their TLC column. A test for a later finding is added by hand: copy the modules,
 write `test.yaml` without `results`, and run the runner with `--record`.
@@ -127,7 +127,7 @@ write `test.yaml` without `results`, and run the runner with `--record`.
 ### 7. Scope
 
 The suite holds the findings of TLC, SANY, `tlc-performance` and the seven TLC-compatible
-checkers: 176 findings, 1,009 tests; `manyan-002`, a module without a specification checked
+checkers: 177 findings, 1,015 tests; `manyan-002`, a module without a specification checked
 with `-lint`, has none. The Apalache findings are out of scope: they run typed modules
 with `--length` bounds or Apalache's JSON IR, and Apalache's outcome is not TLC's exit status.
 
