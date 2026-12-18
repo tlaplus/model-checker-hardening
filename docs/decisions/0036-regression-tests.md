@@ -1,0 +1,144 @@
+# 0036: A regression suite from the findings
+
+**Authors:** Igor Konnov and Claude
+
+**Status:** Implemented
+
+**Date:** 2026-12-18
+
+**Implementation.** Branch `regression-tests`. The suite was extracted from the findings on
+`main` at `b5e72e3a` and recorded with the checkers pinned in `checkers/` and TLC `7c00e6c`.
+
+## Context
+
+Every finding in [`findings/`](../../findings/) has a reproduction, a small module and
+configuration on which a checker and TLC disagree, and most have a table of variants, rows that
+change one definition of the reproduction. These modules are the most valuable inputs the project
+has: each one separates a checker from TLC. They live only in Markdown. To rerun one, a reader
+copies the module out, applies a row's change by hand and runs the checker.
+
+The [cross-check of the generic checkers](../reports/cross-check-generic-checkers.md) ran the
+reproductions of all findings on every TLC-compatible checker and found 31 more defects, each the
+shape of another checker's finding. It also showed what a by-hand cross-check costs: extracting,
+running and attributing 112 reproductions on eight tools took a day, and a new checker version
+needs the same again.
+
+## Decision
+
+### 1. A test is a directory
+
+A test is a directory `regression-tests/<area>/<finding>-<variant>/`, where `<area>` is the
+finding's directory under `findings/`. It holds the TLA+ modules and the configuration that the
+run needs, and a `test.yaml`:
+- `<finding>-repro` is the finding's reproduction, as written; a finding with two reproduction
+  modules has `-repro` and `-repro2`.
+- `<finding>-v<n>` is row `n` of the finding's `### Variants` section, counted over all its tables
+  in document order. A row that could not be extracted (section 6) leaves a gap in the numbers, so
+  `v<n>` always names the same row.
+
+The module keeps the name it has in the finding. The modules that FuzzTLA puts beside every
+generated module, `Apalache.tla`, `Variants.tla` and `RecursionTLC.tla`, are not copied into the
+tests; the runner supplies them from `src/main/resources/tla2sany/StandardModules` and
+`libraries/recursion`, as the generic stage does ([ADR 0033](0033-generic-checker.md)).
+
+### 2. `test.yaml` records the expected outcome per checker
+
+```yaml
+finding: tlx-006
+source: findings/tlx/tlx-006.md
+variant: v2
+description: '[](FALSE ~> (<<TRUE>>[x] = TRUE))'
+module: FalseLeadsTo
+config: FalseLeadsTo.cfg
+results:
+  tlc:
+    revision: 7c00e6c
+    exit: 0
+  tlx:
+    revision: e5efd8880ed3
+    exit: 0
+    violation: false
+  irontla:
+    revision: 5b91dac5f619
+    exit: 75
+    violation: true
+```
+
+`description` is the row's input cells, or "The reproduction of `<finding>`". An optional
+`timeout` overrides the runner's limit for a test that needs longer. `results` holds, per
+checker, the revision it was recorded with, its exit status, and, for every checker but TLC,
+`violation`: whether the exit status differs from TLC's. A run that times out records exit 124,
+and one killed by the memory limit 137.
+
+### 3. A conformance violation is a different outcome from TLC
+
+TLC is the reference, as in the campaigns. A checker violates conformance on a test when its exit
+status differs from TLC's on the same test. The comparison uses FuzzTLA's failure classes: 75 and
+76 are one class (an evaluation error; TLC exits 76 for one in an invariant), and 150 and 151 are
+one (a parse or semantic error). A preset with `errors = "nonzero"` (ADR 0033 §7) compares only
+whether the tool exits 0, as its campaigns do.
+
+TLC has no `violation`: where a test documents a defect of TLC itself, as the tests of
+`findings/TLC` do, the recorded TLC exit status is the evidence, and a change of it is a change of
+TLC.
+
+### 4. The checkers are TLC and the TLC-compatible presets
+
+The runner runs TLC and every preset in `generic/` that follows TLC and has no `prepare` phase,
+with the preset's executable, arguments and `config_lines`. Today these are Manyan, tlx, ttla,
+everystate, IronTLA, tla-rs and WarpSpec; `warpspec-gpu` needs a GPU and `manyan-symbolic`
+follows Apalache. A new preset joins the suite without a change to the runner.
+
+The executables are the ones `make <checker>-build` stages in `target/checkers/<checker>/`, at
+the revisions pinned in `checkers/`, and the runner reads the revision from their `VERSION` file.
+TLC is the staged `target/tla2tools.jar`; `make package` stages `mailapi.jar` and `gson.jar`
+beside it, which TLC's `main` needs when it runs as a process.
+
+### 5. The runner compares with the record and can rewrite it
+
+`script/regression.py` runs the selected tests on the selected checkers, each run in a fresh
+directory with a time limit (120 s by default) and a memory limit through a systemd user scope
+(8 GB by default), as the generic stage limits its checker (ADR 0033 §9). It runs TLC first, when
+selected, and computes `violation` against TLC's fresh exit status; otherwise against the recorded
+one. It prints one line per run and exits 1 when a result differs from `test.yaml`, so a checker
+update that fixes or reintroduces a defect shows as a changed line. With `--record` it writes the
+results into `test.yaml` instead.
+
+### 6. Extraction validates every variant against TLC
+
+The tests were extracted once, by a script that is not part of the repository:
+- A reproduction is every `tla` block of the `## Reproduction` section, with the configuration
+  block that follows a `Name.cfg` mention. Nine older findings describe their configuration in
+  prose; their configuration was written from it.
+- A variant row is materialized by replacing or adding, in the first reproduction module, the
+  definitions its input cells give: a cell `Name == body` sets `Name`, and a bare expression sets
+  the definition that the column header or the table's caption names. Helper definitions and
+  abbreviations that the caption introduces (`V` stands for ...), and the standard modules whose
+  operators the row uses, are added.
+- A row is kept only if TLC's exit status on it matches the row's TLC column, or the caption's "TLC
+  exits N on every row". This catches a wrong substitution, and a row whose documented TLC result
+  no longer holds.
+
+Of 716 variant rows in 97 findings, 582 became tests. 118 rows describe their change in prose
+(adding a variable, changing a column the table does not name, a configuration option), and 16
+did not reproduce their TLC column. A test for a later finding is added by hand: copy the modules,
+write `test.yaml` without `results`, and run the runner with `--record`.
+
+### 7. Scope
+
+The suite holds the findings of TLC, SANY, `tlc-performance` and the seven TLC-compatible
+checkers: 139 findings, 722 tests. The Apalache findings are out of scope: they run typed modules
+with `--length` bounds or Apalache's JSON IR, and Apalache's outcome is not TLC's exit status. The
+findings filed on branches not yet merged into `main` are added when they reach `main`.
+
+## Consequences
+
+- A checker release is checked against every finding in one command, and the diff of the
+  `test.yaml` files after `--record` shows which defects it fixed or introduced.
+- A finding's state (`open`, `closed`) can be read off the suite: a closed finding whose tests
+  still show a violation on its checker is reopened, or its document is wrong.
+- The suite records exit statuses, not messages or counterexamples. A checker that reports a
+  different error with TLC's exit status conforms. The findings remain the place for the details.
+- The tests are copies. A finding edited after extraction does not update its tests.
+- Timeouts (124) and memory kills (137) depend on the machine and the limits. The records were
+  made on an 8-CPU aarch64 Linux host with the default limits, 120 s and 8 GB.

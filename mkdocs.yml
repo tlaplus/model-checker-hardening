@@ -93,4 +93,5 @@ nav:
       - Exploration metrics: exploration-metrics.md
       - Timeout diagnostics: timeout-diagnostics.md
       - Results: results.md
+      - Regression tests: regression-tests.md
   - Developers: https://tlaplus.github.io/model-checker-hardening/dev/
