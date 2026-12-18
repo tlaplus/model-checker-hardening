@@ -6,6 +6,8 @@
   `<corpus>/report.md`, with plots under `<corpus>/.report`; its modules are in
   [`campaign_report`](campaign_report). See
   [the campaign-report manual](../docs/manual/campaign-report.md).
+- [`regression.py`](regression.py) runs the tests of `regression-tests/` against TLC and the
+  TLC-compatible checkers; see [the regression-test manual](../docs/manual/regression-tests.md).
 - [`source_size.py`](source_size.py) counts production source, below.
 
 Install the dependencies of all scripts with
