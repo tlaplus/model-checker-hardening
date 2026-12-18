@@ -1,6 +1,6 @@
 # `StoreResult`
 
-`io.github.tlaplus.hardening.corpus` · enum · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/f70b400667be1a6c6555e3b429a8f0ca3a6127b5/src/main/java/io/github/tlaplus/hardening/corpus/StoreResult.java#L4) · module [corpus](../modules/corpus.md)
+`io.github.tlaplus.hardening.corpus` · enum · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/b5e72e3affc430feab51cdc0ce714582065d6be1/src/main/java/io/github/tlaplus/hardening/corpus/StoreResult.java#L4) · module [corpus](../modules/corpus.md)
 
 Result of attempting to add an input to a corpus.
 

@@ -1,10 +1,10 @@
 # `FormulaLevels`
 
-`io.github.tlaplus.hardening.gen.rewrite` · class · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/f70b400667be1a6c6555e3b429a8f0ca3a6127b5/src/main/java/io/github/tlaplus/hardening/gen/rewrite/FormulaLevels.java#L22) · module [gen](../modules/gen.md)
+`io.github.tlaplus.hardening.gen.rewrite` · class · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/b5e72e3affc430feab51cdc0ce714582065d6be1/src/main/java/io/github/tlaplus/hardening/gen/rewrite/FormulaLevels.java#L22) · module [gen](../modules/gen.md)
 
 The levels of formulas, as SANY checks them, that rules depend on (ADR 0017 §5.2, ADR 0027 §1, ir-generators.md §7.1).
 
-**Decisions:** [ADR 0017: Rewrite rules as a TLA+ library](https://github.com/tlaplus/model-checker-hardening/blob/f70b400667be1a6c6555e3b429a8f0ca3a6127b5/docs/decisions/0017-rewrite-rule-library.md), [ADR 0027: Metamorphic testing of temporal properties](https://github.com/tlaplus/model-checker-hardening/blob/f70b400667be1a6c6555e3b429a8f0ca3a6127b5/docs/decisions/0027-temporal-metamorphic-testing.md)
+**Decisions:** [ADR 0017: Rewrite rules as a TLA+ library](https://github.com/tlaplus/model-checker-hardening/blob/b5e72e3affc430feab51cdc0ce714582065d6be1/docs/decisions/0017-rewrite-rule-library.md), [ADR 0027: Metamorphic testing of temporal properties](https://github.com/tlaplus/model-checker-hardening/blob/b5e72e3affc430feab51cdc0ce714582065d6be1/docs/decisions/0027-temporal-metamorphic-testing.md)
 
 | Direction | Relation | Type | Summary |
 |---|---|---|---|

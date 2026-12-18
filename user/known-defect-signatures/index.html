@@ -2579,6 +2579,13 @@ error at run time that TLC never meets or that only TLC meets: in the subscript 
 <code>WF_v(A)</code> or <code>ENABLED &lt;&lt;A&gt;&gt;_v</code> where <code>A</code> has no step, in a later bound of a quantifier or set map
 whose earlier bound is empty, and in the body of a function constructor, as
 <code>lazy-function-constructor</code>.</p>
+<p><a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/tla-rs/tla-rs-011.md"><code>tla-rs-011</code></a> to
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/tla-rs/tla-rs-013.md"><code>tla-rs-013</code></a>, found with tla-rs <code>74717cf</code> in
+corpus113-manyan and still in <code>ddadc76</code>, have no signature. <code>tla-rs-011</code> and <code>tla-rs-013</code> need an
+evaluation error at run time that TLC never meets: in the consequent of <code>[]P ~&gt; Q</code> where <code>P</code>
+never holds, as <code>manyan-017</code>, and in a function or set filter over <code>Int</code> or <code>Nat</code> that is never
+needed. <code>tla-rs-012</code> needs <code>&lt;&lt;A&gt;&gt;_c</code> with a constant <code>c</code> under <code>ENABLED</code>, which a pattern
+cannot tell from a variable subscript.</p>
 <h3 id="78-irontla">7.8. IronTLA<a class="headerlink" href="#78-irontla" title="Permanent link">&para;</a></h3>
 <p>Of the findings from corpus105-irontla, found with IronTLA <code>5b91dac</code>,
 <a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/irontla/irontla-008.md"><code>irontla-008</code></a>, <code>Nat</code> or <code>Int</code> used as a value, is a

@@ -1,6 +1,6 @@
 # `ProgressLayout`
 
-`io.github.tlaplus.hardening.cli` · class · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/f70b400667be1a6c6555e3b429a8f0ca3a6127b5/src/main/java/io/github/tlaplus/hardening/cli/ProgressLayout.java#L15) · module [cli](../modules/cli.md)
+`io.github.tlaplus.hardening.cli` · class · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/b5e72e3affc430feab51cdc0ce714582065d6be1/src/main/java/io/github/tlaplus/hardening/cli/ProgressLayout.java#L15) · module [cli](../modules/cli.md)
 
 Pure, size-bounded flow and table layouts for the same statistics and styles.
 
