@@ -1,43 +1,8 @@
 finding: tlc-028
-source: findings/TLC/tlc-028.md
 variant: v7
 description: 'lbl :: Never(x)'
 module: LabelledFalse
 config: LabelledFalse.cfg
-also:
-- finding: manyan-025
-  variant: v4
-- finding: tlx-021
-  variant: v4
-results:
-  tlc:
-    revision: 7c00e6c
-    exit: 13
-  everystate:
-    revision: 101535b901ed
-    exit: 151
-    violation: true
-  irontla:
-    revision: 5b91dac5f619
-    exit: 0
-    violation: true
-  manyan:
-    revision: faa057ba0122
-    exit: 151
-    violation: true
-  tla-rs:
-    revision: 74717cf6fdcd
-    exit: 1
-    violation: false
-  tlx:
-    revision: e5efd8880ed3
-    exit: 13
-    violation: false
-  ttla:
-    revision: e0814a683c61
-    exit: 13
-    violation: false
-  warpspec:
-    revision: 67b6b00dcc2d
-    exit: 13
-    violation: false
+also: [manyan-025-v4, tlx-021-v4]
+exit: {tlc: 13, everystate: 151, irontla: 0, manyan: 151, tla-rs: 1, tlx: 13, ttla: 13, warpspec: 13}
+violations: [everystate, irontla, manyan]

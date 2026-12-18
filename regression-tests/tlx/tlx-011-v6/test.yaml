@@ -1,41 +1,8 @@
 finding: tlx-011
-source: findings/tlx/tlx-011.md
 variant: v6
 description: '\A q \in {IF FALSE THEN x ELSE 1} \ {1} : FALSE'
 module: FalseOperator
 config: FalseOperator.cfg
-also:
-- finding: tla-rs-019
-  variant: v7
-results:
-  tlc:
-    revision: 7c00e6c
-    exit: 77
-  everystate:
-    revision: 101535b901ed
-    exit: 77
-    violation: false
-  irontla:
-    revision: 5b91dac5f619
-    exit: 0
-    violation: true
-  manyan:
-    revision: faa057ba0122
-    exit: 0
-    violation: true
-  tla-rs:
-    revision: 74717cf6fdcd
-    exit: 0
-    violation: true
-  tlx:
-    revision: e5efd8880ed3
-    exit: 0
-    violation: true
-  ttla:
-    revision: e0814a683c61
-    exit: 77
-    violation: false
-  warpspec:
-    revision: 67b6b00dcc2d
-    exit: 0
-    violation: true
+also: [tla-rs-019-v7]
+exit: {tlc: 77, everystate: 77, irontla: 0, manyan: 0, tla-rs: 0, tlx: 0, ttla: 77, warpspec: 0}
+violations: [irontla, manyan, tla-rs, tlx, warpspec]

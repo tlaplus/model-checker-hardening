@@ -1,38 +1,7 @@
 finding: manyan-015
-source: findings/manyan/manyan-015.md
 variant: v12
 description: 'OpX(L) ~> []<><<x'' # x>>_x'
 module: LevelArg
 config: LevelArg.cfg
-results:
-  tlc:
-    revision: 7c00e6c
-    exit: 255
-  everystate:
-    revision: 101535b901ed
-    exit: 255
-    violation: false
-  irontla:
-    revision: 5b91dac5f619
-    exit: 75
-    violation: true
-  manyan:
-    revision: faa057ba0122
-    exit: 255
-    violation: false
-  tla-rs:
-    revision: 74717cf6fdcd
-    exit: 1
-    violation: false
-  tlx:
-    revision: e5efd8880ed3
-    exit: 13
-    violation: true
-  ttla:
-    revision: e0814a683c61
-    exit: 255
-    violation: false
-  warpspec:
-    revision: 67b6b00dcc2d
-    exit: 255
-    violation: false
+exit: {tlc: 255, everystate: 255, irontla: 75, manyan: 255, tla-rs: 1, tlx: 13, ttla: 255, warpspec: 255}
+violations: [irontla, tlx]

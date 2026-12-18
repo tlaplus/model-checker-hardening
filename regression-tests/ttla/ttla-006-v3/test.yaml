@@ -1,38 +1,7 @@
 finding: ttla-006
-source: findings/ttla/ttla-006.md
 variant: v3
 description: VariantGetOrElse("U", Variant("T", f["ZH"]), [a |-> 0])["a"] = 0
 module: LazyVariant
 config: LazyVariant.cfg
-results:
-  tlc:
-    revision: 7c00e6c
-    exit: 0
-  everystate:
-    revision: 101535b901ed
-    exit: 0
-    violation: false
-  irontla:
-    revision: 5b91dac5f619
-    exit: 76
-    violation: true
-  manyan:
-    revision: faa057ba0122
-    exit: 0
-    violation: false
-  tla-rs:
-    revision: 74717cf6fdcd
-    exit: 1
-    violation: true
-  tlx:
-    revision: e5efd8880ed3
-    exit: 0
-    violation: false
-  ttla:
-    revision: e0814a683c61
-    exit: 0
-    violation: false
-  warpspec:
-    revision: 67b6b00dcc2d
-    exit: 75
-    violation: true
+exit: {tlc: 0, everystate: 0, irontla: 76, manyan: 0, tla-rs: 1, tlx: 0, ttla: 0, warpspec: 75}
+violations: [irontla, tla-rs, warpspec]

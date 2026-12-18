@@ -1,38 +1,7 @@
 finding: manyan-020
-source: findings/manyan/manyan-020.md
 variant: v6
 description: '\E f \in [STRING -> {}] : x'' = 1'
 module: EmptyRange
 config: EmptyRange.cfg
-results:
-  tlc:
-    revision: 7c00e6c
-    exit: 0
-  everystate:
-    revision: 101535b901ed
-    exit: 0
-    violation: false
-  irontla:
-    revision: 5b91dac5f619
-    exit: 75
-    violation: true
-  manyan:
-    revision: faa057ba0122
-    exit: 0
-    violation: false
-  tla-rs:
-    revision: 74717cf6fdcd
-    exit: 1
-    violation: true
-  tlx:
-    revision: e5efd8880ed3
-    exit: 0
-    violation: false
-  ttla:
-    revision: e0814a683c61
-    exit: 0
-    violation: false
-  warpspec:
-    revision: 67b6b00dcc2d
-    exit: 0
-    violation: false
+exit: {tlc: 0, everystate: 0, irontla: 75, manyan: 0, tla-rs: 1, tlx: 0, ttla: 0, warpspec: 0}
+violations: [irontla, tla-rs]

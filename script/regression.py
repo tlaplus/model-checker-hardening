@@ -2,8 +2,9 @@
 """Run the regression tests of regression-tests/ against TLC and the TLC-compatible checkers.
 
 A test is a directory with the TLA+ modules and the configuration of one finding's reproduction
-or variant row, and a test.yaml that records, per checker, the exit status and whether it is a
-conformance violation, that is, a different outcome from TLC's (ADR 0036).
+or variant row, and a test.yaml that records, per checker, the exit status, and lists the checkers
+whose outcome differs from TLC's, the conformance violations (ADR 0036). The revisions the results
+were recorded with are in regression-tests/checkers.yaml.
 """
 
 from __future__ import annotations
@@ -31,6 +32,8 @@ except ImportError:  # Report a useful error when the script runs.
 REPO = Path(__file__).resolve().parent.parent
 TESTS = REPO / "regression-tests"
 TEST_FILE = "test.yaml"
+REVISIONS = TESTS / "checkers.yaml"
+FINDINGS = REPO / "findings"
 REFERENCE = "tlc"
 TIMEOUT_EXIT = 124
 # Modules the generic stage copies beside every generated module; tests may extend them.
@@ -146,15 +149,44 @@ class RegressionTest:
     def name(self) -> str:
         return self.path.name
 
+    @property
+    def variants(self) -> list[str]:
+        """The finding variants this test stands for: its own and those listed under `also`."""
+        return [f"{self.data['finding']}-{self.data['variant']}", *(self.data.get("also") or [])]
+
     def recorded(self, checker: str) -> dict | None:
-        return (self.data.get("results") or {}).get(checker)
+        exits = self.data.get("exit") or {}
+        if checker not in exits:
+            return None
+        entry = {"exit": exits[checker]}
+        if checker != REFERENCE:
+            entry["violation"] = checker in (self.data.get("violations") or [])
+        return entry
 
     def record(self, checker: str, result: dict) -> None:
-        self.data.setdefault("results", {})[checker] = result
+        exits = self.data.pop("exit", None) or {}
+        violations = set(self.data.pop("violations", None) or [])
+        exits[checker] = result["exit"]
+        if result.get("violation"):
+            violations.add(checker)
+        else:
+            violations.discard(checker)
+        self.data["exit"] = exits
+        self.data["violations"] = [c for c in exits if c in violations]
 
     def save(self) -> None:
-        text = yaml.safe_dump(self.data, sort_keys=False, allow_unicode=True, width=100)
+        text = yaml.safe_dump(self.data, sort_keys=False, allow_unicode=True, width=100,
+                              default_flow_style=None)
         (self.path / TEST_FILE).write_text(text)
+
+
+def load_revisions() -> dict[str, str]:
+    return (yaml.safe_load(REVISIONS.read_text()) or {}) if REVISIONS.is_file() else {}
+
+
+def save_revisions(revisions: dict[str, str]) -> None:
+    REVISIONS.write_text("# The revisions of the checkers that the results in */*/test.yaml were recorded with.\n"
+                         + yaml.safe_dump(revisions, sort_keys=False))
 
 
 def fingerprint(test: RegressionTest) -> str:
@@ -181,11 +213,14 @@ def duplicates(tests: list[RegressionTest]) -> list[list[RegressionTest]]:
     return [group for group in groups.values() if len(group) > 1]
 
 
+def matches(name: str, patterns: list[str]) -> bool:
+    return not patterns or any(fnmatch.fnmatch(name, pattern) for pattern in patterns)
+
+
 def discover(patterns: list[str]) -> list[RegressionTest]:
-    paths = sorted(p.parent for p in TESTS.glob(f"*/*/{TEST_FILE}"))
-    if patterns:
-        paths = [p for p in paths if any(fnmatch.fnmatch(p.name, pat) for pat in patterns)]
-    return [RegressionTest.load(p) for p in paths]
+    """The tests whose name, or a finding variant they stand for under `also`, matches a pattern."""
+    tests = [RegressionTest.load(p.parent) for p in sorted(TESTS.glob(f"*/*/{TEST_FILE}"))]
+    return [t for t in tests if any(matches(v, patterns) for v in [t.name, *t.variants])]
 
 
 def memory_wrapper(limit_mb: int) -> list[str]:
@@ -245,6 +280,51 @@ def evaluate(test: RegressionTest, checkers: list[Checker], timeout: int, limit_
     return rows
 
 
+def finding_state(finding: str) -> str:
+    """The `state` of a finding's front matter, or '?' when the document is missing."""
+    document = next(FINDINGS.glob(f"*/{finding}.md"), None)
+    if document is None:
+        return "?"
+    match = re.search(r"^state:\s*(\w+)", document.read_text(), re.M)
+    return match.group(1) if match else "?"
+
+
+def summary(tests: list[RegressionTest], checkers: list[str], patterns: list[str] | None = None) -> list[str]:
+    """Violations per checker and per finding, from the records; flags a finding whose own
+    checker disagrees with its state: open without a violation, or closed with one. With
+    patterns, only the finding variants that match count."""
+    revisions = load_revisions()
+    lines = [f"{'checker':12} {'tests':>5} {'violations':>10}  revision"]
+    for checker in checkers:
+        recorded = [t for t in tests if t.recorded(checker)]
+        count = "-" if checker == REFERENCE else str(sum(t.recorded(checker)["violation"] for t in recorded))
+        lines.append(f"{checker:12} {len(recorded):5} {count:>10}  {revisions.get(checker, '?')}")
+    variants: dict[str, int] = {}
+    violating: dict[str, dict[str, int]] = {}
+    for test in tests:
+        for variant in test.variants:
+            if not matches(variant, patterns or []):
+                continue
+            finding = variant.rsplit("-", 1)[0]
+            variants[finding] = variants.get(finding, 0) + 1
+            counts = violating.setdefault(finding, {})
+            for checker in checkers:
+                if (test.recorded(checker) or {}).get("violation"):
+                    counts[checker] = counts.get(checker, 0) + 1
+    lines += ["", f"{'finding':16} {'state':7} {'variants':>8}  violations"]
+    for finding in sorted(variants):
+        counts = violating[finding]
+        state, own = finding_state(finding), finding.rsplit("-", 1)[0]
+        flag = ""
+        if own in checkers and own != REFERENCE and state == "open" and not counts.get(own):
+            flag = f"  ! open, but {own} shows no violation"
+        elif own in checkers and state == "closed" and counts.get(own):
+            flag = f"  ! closed, but {own} still violates"
+        text = ", ".join(f"{c} {n}" for c, n in counts.items()) or "none"
+        lines.append(f"{finding:16} {state:7} {variants[finding]:8}  {text}{flag}")
+    return lines
+
+
 def status(entry: dict, before: dict | None) -> str:
     if before is None:
         return "new"
@@ -264,6 +344,8 @@ def main(argv: list[str] | None = None) -> int:
                         help="memory limit per run through systemd-run; 0 for none (default 8192)")
     parser.add_argument("--list", action="store_true", help="list the checkers and their availability, and exit")
     parser.add_argument("--duplicates", action="store_true", help="list tests with the same inputs, and exit")
+    parser.add_argument("--summary", action="store_true",
+                        help="print the recorded violations per checker and per finding, and exit")
     args = parser.parse_args(argv)
     if yaml is None:
         print("regression: reading test.yaml requires PyYAML; install script/requirements.txt", file=sys.stderr)
@@ -274,6 +356,9 @@ def main(argv: list[str] | None = None) -> int:
             print(" ".join(test.name for test in group))
         return 1 if groups else 0
     checkers = all_checkers()
+    if args.summary:
+        print("\n".join(summary(discover(args.test), args.checker or list(checkers), args.test)))
+        return 0
     if args.list:
         for c in checkers.values():
             print(f"{c.name:12} {'available' if c.available() else 'missing':10} {c.revision()}")
@@ -288,6 +373,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"regression: not built: {', '.join(missing)} (see docs/manual/regression-tests.md)", file=sys.stderr)
         return 2
     tests = discover(args.test)
+    revisions = load_revisions()
     with ThreadPoolExecutor(max_workers=max(1, args.jobs)) as pool:
         results = list(pool.map(lambda t: evaluate(t, selected, args.timeout, args.memory_limit), tests))
     changed = 0
@@ -301,6 +387,12 @@ def main(argv: list[str] | None = None) -> int:
                 test.record(checker.name, entry)
         if args.record and rows:
             rows[0][0].save()
+    if args.record:
+        changed_revisions = {c.name: c.revision() for c in selected if revisions.get(c.name) != c.revision()}
+        if changed_revisions and args.test:
+            print(f"regression: {', '.join(changed_revisions)} changed revision; record all tests so that "
+                  f"{REVISIONS.name} holds for every result", file=sys.stderr)
+        save_revisions({**revisions, **{c.name: c.revision() for c in selected}})
     print(f"{len(tests)} tests, {sum(map(len, results))} runs, {changed} differ from test.yaml", file=sys.stderr)
     return 0 if args.record or changed == 0 else 1
 

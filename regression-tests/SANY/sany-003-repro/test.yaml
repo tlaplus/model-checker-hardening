@@ -1,38 +1,7 @@
 finding: sany-003
-source: findings/SANY/sany-003.md
 variant: repro
 description: The reproduction of sany-003
 module: Accounts
 config: Accounts.cfg
-results:
-  tlc:
-    revision: 7c00e6c
-    exit: 124
-  everystate:
-    revision: 101535b901ed
-    exit: 137
-    violation: true
-  irontla:
-    revision: 5b91dac5f619
-    exit: 124
-    violation: false
-  manyan:
-    revision: faa057ba0122
-    exit: 124
-    violation: false
-  tla-rs:
-    revision: 74717cf6fdcd
-    exit: 1
-    violation: false
-  tlx:
-    revision: e5efd8880ed3
-    exit: 124
-    violation: false
-  ttla:
-    revision: e0814a683c61
-    exit: 137
-    violation: true
-  warpspec:
-    revision: 67b6b00dcc2d
-    exit: 124
-    violation: false
+exit: {tlc: 124, everystate: 137, irontla: 124, manyan: 124, tla-rs: 1, tlx: 124, ttla: 137, warpspec: 124}
+violations: [everystate, ttla]

@@ -1,46 +1,9 @@
 finding: manyan-022
-source: findings/manyan/manyan-022.md
 variant: v2
 description: —, x = LET r[t \in {Len(VariantGetOrElse("A", Variant("B", CASE FALSE -> <<1>>), <<1, 2,
   3>>))}] == t IN r[3]
 module: LetFunDomain
 config: LetFunDomain.cfg
-also:
-- finding: tla-rs-015
-  variant: v2
-- finding: ttla-018
-  variant: v2
-- finding: warpspec-016
-  variant: v2
-results:
-  tlc:
-    revision: 7c00e6c
-    exit: 0
-  everystate:
-    revision: 101535b901ed
-    exit: 0
-    violation: false
-  irontla:
-    revision: 5b91dac5f619
-    exit: 0
-    violation: false
-  manyan:
-    revision: faa057ba0122
-    exit: 75
-    violation: true
-  tla-rs:
-    revision: 74717cf6fdcd
-    exit: 1
-    violation: true
-  tlx:
-    revision: e5efd8880ed3
-    exit: 0
-    violation: false
-  ttla:
-    revision: e0814a683c61
-    exit: 75
-    violation: true
-  warpspec:
-    revision: 67b6b00dcc2d
-    exit: 75
-    violation: true
+also: [tla-rs-015-v2, ttla-018-v2, warpspec-016-v2]
+exit: {tlc: 0, everystate: 0, irontla: 0, manyan: 75, tla-rs: 1, tlx: 0, ttla: 75, warpspec: 75}
+violations: [manyan, tla-rs, ttla, warpspec]

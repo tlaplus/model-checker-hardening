@@ -1,38 +1,7 @@
 finding: warpspec-007
-source: findings/warpspec/warpspec-007.md
 variant: v7
 description: 'x < 3 /\ x'' = x + 1, IF x = 1 THEN <<1>>[2] = 1 ELSE TRUE, L :: [](x = 0)'
 module: LabeledBox
 config: LabeledBox.cfg
-results:
-  tlc:
-    revision: 7c00e6c
-    exit: 76
-  everystate:
-    revision: 101535b901ed
-    exit: 76
-    violation: false
-  irontla:
-    revision: 5b91dac5f619
-    exit: 76
-    violation: false
-  manyan:
-    revision: faa057ba0122
-    exit: 76
-    violation: false
-  tla-rs:
-    revision: 74717cf6fdcd
-    exit: 1
-    violation: false
-  tlx:
-    revision: e5efd8880ed3
-    exit: 76
-    violation: false
-  ttla:
-    revision: e0814a683c61
-    exit: 76
-    violation: false
-  warpspec:
-    revision: 67b6b00dcc2d
-    exit: 76
-    violation: false
+exit: {tlc: 76, everystate: 76, irontla: 76, manyan: 76, tla-rs: 1, tlx: 76, ttla: 76, warpspec: 76}
+violations: []

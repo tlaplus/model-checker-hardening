@@ -1,47 +1,8 @@
 finding: manyan-029
-source: findings/manyan/manyan-029.md
 variant: v6
 description: 'Next == \E s \in SUBSET (IF x THEN 1..27 ELSE {}) : x'' = FALSE'
 module: SubsetBound
 config: SubsetBound.cfg
-also:
-- finding: irontla-020
-  variant: v5
-- finding: tla-rs-017
-  variant: v5
-- finding: tlx-022
-  variant: v4
-- finding: ttla-017
-  variant: v4
-results:
-  tlc:
-    revision: 7c00e6c
-    exit: 12
-  everystate:
-    revision: 101535b901ed
-    exit: 12
-    violation: false
-  irontla:
-    revision: 5b91dac5f619
-    exit: 75
-    violation: true
-  manyan:
-    revision: faa057ba0122
-    exit: 75
-    violation: true
-  tla-rs:
-    revision: 74717cf6fdcd
-    exit: 1
-    violation: false
-  tlx:
-    revision: e5efd8880ed3
-    exit: 137
-    violation: true
-  ttla:
-    revision: e0814a683c61
-    exit: 137
-    violation: true
-  warpspec:
-    revision: 67b6b00dcc2d
-    exit: 137
-    violation: true
+also: [irontla-020-v5, tla-rs-017-v5, tlx-022-v4, ttla-017-v4]
+exit: {tlc: 12, everystate: 12, irontla: 75, manyan: 75, tla-rs: 1, tlx: 137, ttla: 137, warpspec: 137}
+violations: [irontla, manyan, tlx, ttla, warpspec]
