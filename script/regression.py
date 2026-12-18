@@ -1,0 +1,277 @@
+#!/usr/bin/env python3
+"""Run the regression tests of regression-tests/ against TLC and the TLC-compatible checkers.
+
+A test is a directory with the TLA+ modules and the configuration of one finding's reproduction
+or variant row, and a test.yaml that records, per checker, the exit status and whether it is a
+conformance violation, that is, a different outcome from TLC's (ADR 0036).
+"""
+
+from __future__ import annotations
+
+import argparse
+import fnmatch
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import tomllib
+import zipfile
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass, field
+from pathlib import Path
+
+try:
+    import yaml
+except ImportError:  # Report a useful error when the script runs.
+    yaml = None
+
+REPO = Path(__file__).resolve().parent.parent
+TESTS = REPO / "regression-tests"
+TEST_FILE = "test.yaml"
+REFERENCE = "tlc"
+TIMEOUT_EXIT = 124
+# Modules the generic stage copies beside every generated module; tests may extend them.
+LIBRARY_MODULES = (
+    REPO / "src/main/resources/tla2sany/StandardModules/Apalache.tla",
+    REPO / "src/main/resources/tla2sany/StandardModules/Variants.tla",
+    REPO / "libraries/recursion/RecursionTLC.tla",
+)
+# TLC's main needs mailapi and Gson beside the staged tla2tools.jar; `make package` stages them.
+TLC_CLASSPATH = ("target/tla2tools.jar", "target/mailapi.jar", "target/gson.jar")
+# Exit statuses that FuzzTLA's failure classes treat as one: an evaluation error (TLC exits 76
+# for one in an invariant) and a parse or semantic error.
+SAME_CLASS = {76: 75, 151: 150}
+
+
+class RegressionError(Exception):
+    """Raised when a test, a preset or a checker cannot be used."""
+
+
+@dataclass(frozen=True)
+class Checker:
+    """TLC, or a TLC-compatible tool described by a preset in generic/ (ADR 0033)."""
+
+    name: str
+    executable: Path
+    arguments: tuple[str, ...]
+    config_lines: tuple[str, ...] = ()
+    nonzero_errors: bool = False
+    version_file: Path | None = None
+
+    def available(self) -> bool:
+        if self.name == REFERENCE:
+            return all((REPO / p).is_file() for p in TLC_CLASSPATH)
+        return self.executable.is_file() and os.access(self.executable, os.X_OK)
+
+    def revision(self) -> str:
+        if self.name == REFERENCE:
+            return tlc_revision()
+        if self.version_file is None or not self.version_file.is_file():
+            return "unknown"
+        lines = self.version_file.read_text().split()
+        return lines[lines.index("commit") + 1][:12] if "commit" in lines else "unknown"
+
+    def command(self, module: str, config: str, workdir: Path) -> list[str]:
+        values = {"module": f"{module}.tla", "module_name": module, "config": config,
+                  "dir": str(workdir), "cache": str(workdir / ".cache"), "workers": "1"}
+        return [str(self.executable)] + [a.format(**values) for a in self.arguments]
+
+    def outcome(self, code: int) -> int:
+        """The class of an exit status, for comparison with TLC's."""
+        if self.nonzero_errors:
+            return min(code, 1)
+        return SAME_CLASS.get(code, code)
+
+
+def tlc_checker() -> Checker:
+    classpath = os.pathsep.join(str(REPO / p) for p in TLC_CLASSPATH)
+    return Checker(REFERENCE, Path(shutil.which("java") or "java"),
+                   ("-XX:+UseParallelGC", "-cp", classpath, "tlc2.TLC", "-workers", "1", "-deadlock",
+                    "-cleanup", "-metadir", "{dir}/.meta", "-config", "{config}", "{module_name}"))
+
+
+def preset_checkers(generic: Path = REPO / "generic") -> list[Checker]:
+    """The presets that follow TLC and need no prepare phase, such as a GPU build."""
+    checkers = []
+    for preset in sorted(generic.glob("*.toml")):
+        table = tomllib.loads(preset.read_text()).get("generic", {})
+        if table.get("compatibility") != "tlc" or table.get("prepare"):
+            continue
+        files = [preset.parent / f for f in table.get("files", [])]
+        checkers.append(Checker(
+            preset.stem, (preset.parent / table["executable"]).resolve(), tuple(table["arguments"]),
+            tuple(table.get("config_lines", [])), table.get("errors") == "nonzero",
+            next((f.resolve() for f in files if f.name == "VERSION"), None)))
+    return checkers
+
+
+def all_checkers() -> dict[str, Checker]:
+    return {c.name: c for c in [tlc_checker(), *preset_checkers()]}
+
+
+def tlc_revision() -> str:
+    """The revision of the staged TLC, from the manifest of tla2tools.jar."""
+    jar = REPO / TLC_CLASSPATH[0]
+    if not jar.is_file():
+        return "unknown"
+    try:
+        with zipfile.ZipFile(jar) as archive:
+            for line in archive.read("META-INF/MANIFEST.MF").decode().splitlines():
+                if line.startswith("X-Git-ShortRevision:"):
+                    return line.split(":", 1)[1].strip()
+    except (KeyError, OSError):
+        pass
+    return "unknown"
+
+
+@dataclass
+class RegressionTest:
+    """One test directory and its test.yaml."""
+
+    path: Path
+    data: dict = field(default_factory=dict)
+
+    @classmethod
+    def load(cls, path: Path) -> RegressionTest:
+        data = yaml.safe_load((path / TEST_FILE).read_text()) or {}
+        for key in ("finding", "variant", "module", "config"):
+            if key not in data:
+                raise RegressionError(f"{path / TEST_FILE}: missing '{key}'")
+        return cls(path, data)
+
+    @property
+    def name(self) -> str:
+        return self.path.name
+
+    def recorded(self, checker: str) -> dict | None:
+        return (self.data.get("results") or {}).get(checker)
+
+    def record(self, checker: str, result: dict) -> None:
+        self.data.setdefault("results", {})[checker] = result
+
+    def save(self) -> None:
+        text = yaml.safe_dump(self.data, sort_keys=False, allow_unicode=True, width=100)
+        (self.path / TEST_FILE).write_text(text)
+
+
+def discover(patterns: list[str]) -> list[RegressionTest]:
+    paths = sorted(p.parent for p in TESTS.glob(f"*/*/{TEST_FILE}"))
+    if patterns:
+        paths = [p for p in paths if any(fnmatch.fnmatch(p.name, pat) for pat in patterns)]
+    return [RegressionTest.load(p) for p in paths]
+
+
+def memory_wrapper(limit_mb: int) -> list[str]:
+    """A systemd user scope that caps the run's memory, as the generic stage uses (ADR 0033 §9)."""
+    if limit_mb <= 0 or shutil.which("systemd-run") is None:
+        return []
+    return ["systemd-run", "--user", "--scope", "--quiet", "-p", f"MemoryMax={limit_mb}M",
+            "-p", "MemorySwapMax=0"]
+
+
+def missing_config_lines(config: str, lines: tuple[str, ...]) -> list[str]:
+    """The preset's configuration lines whose section the test's configuration does not set."""
+    sections = {line.split()[0] for line in config.splitlines() if line.split()}
+    return [line for line in lines if line.split() and line.split()[0] not in sections]
+
+
+def run(checker: Checker, test: RegressionTest, timeout: int, limit_mb: int) -> int:
+    """Runs one test on one checker in a fresh directory and returns its exit status."""
+    with tempfile.TemporaryDirectory(prefix="regression.") as tmp:
+        workdir = Path(tmp)
+        for source in LIBRARY_MODULES:
+            shutil.copy(source, workdir)
+        for source in test.path.iterdir():
+            if source.name != TEST_FILE:
+                shutil.copy(source, workdir)
+        config = workdir / test.data["config"]
+        extra = missing_config_lines(config.read_text(), checker.config_lines)
+        if extra:
+            config.write_text(config.read_text().rstrip("\n") + "\n" + "\n".join(extra) + "\n")
+        command = memory_wrapper(limit_mb) + checker.command(test.data["module"], config.name, workdir)
+        try:
+            completed = subprocess.run(command, cwd=workdir, stdout=subprocess.DEVNULL,
+                                       stderr=subprocess.DEVNULL, timeout=test.data.get("timeout", timeout))
+        except subprocess.TimeoutExpired:
+            return TIMEOUT_EXIT
+        return completed.returncode if completed.returncode >= 0 else 128 - completed.returncode
+
+
+def result_entry(checker: Checker, code: int, reference: int | None) -> dict:
+    entry = {"revision": checker.revision(), "exit": code}
+    if checker.name != REFERENCE and reference is not None:
+        entry["violation"] = checker.outcome(code) != checker.outcome(reference)
+    return entry
+
+
+def evaluate(test: RegressionTest, checkers: list[Checker], timeout: int, limit_mb: int) -> list[tuple]:
+    """Runs a test on the checkers; TLC first, whose fresh exit status is the reference."""
+    rows = []
+    reference = (test.recorded(REFERENCE) or {}).get("exit")
+    for checker in sorted(checkers, key=lambda c: c.name != REFERENCE):
+        code = run(checker, test, timeout, limit_mb)
+        if checker.name == REFERENCE:
+            reference = code
+        entry = result_entry(checker, code, reference)
+        before = test.recorded(checker.name)
+        rows.append((test, checker, entry, before))
+    return rows
+
+
+def status(entry: dict, before: dict | None) -> str:
+    if before is None:
+        return "new"
+    same = before.get("exit") == entry["exit"] and before.get("violation") == entry.get("violation")
+    return "same" if same else f"changed (was exit {before.get('exit')})"
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--checker", action="append", default=[],
+                        help="checker to run (tlc or a preset name in generic/); repeatable; default: all available")
+    parser.add_argument("--test", action="append", default=[], help="test name or glob, such as 'tlx-018-*'; repeatable")
+    parser.add_argument("--record", action="store_true", help="write the results into each test.yaml")
+    parser.add_argument("--jobs", type=int, default=4, help="tests run in parallel (default 4)")
+    parser.add_argument("--timeout", type=int, default=120, help="seconds per run unless test.yaml sets one (default 120)")
+    parser.add_argument("--memory-limit", type=int, default=8192, metavar="MB",
+                        help="memory limit per run through systemd-run; 0 for none (default 8192)")
+    parser.add_argument("--list", action="store_true", help="list the checkers and their availability, and exit")
+    args = parser.parse_args(argv)
+    if yaml is None:
+        print("regression: reading test.yaml requires PyYAML; install script/requirements.txt", file=sys.stderr)
+        return 2
+    checkers = all_checkers()
+    if args.list:
+        for c in checkers.values():
+            print(f"{c.name:12} {'available' if c.available() else 'missing':10} {c.revision()}")
+        return 0
+    unknown = [n for n in args.checker if n not in checkers]
+    if unknown:
+        print(f"regression: unknown checker {', '.join(unknown)}; choose from {', '.join(checkers)}", file=sys.stderr)
+        return 2
+    selected = [checkers[n] for n in args.checker] or [c for c in checkers.values() if c.available()]
+    missing = [c.name for c in selected if not c.available()]
+    if missing:
+        print(f"regression: not built: {', '.join(missing)} (see docs/manual/regression-tests.md)", file=sys.stderr)
+        return 2
+    tests = discover(args.test)
+    with ThreadPoolExecutor(max_workers=max(1, args.jobs)) as pool:
+        results = list(pool.map(lambda t: evaluate(t, selected, args.timeout, args.memory_limit), tests))
+    changed = 0
+    for rows in results:
+        for test, checker, entry, before in rows:
+            verdict = "reference" if checker.name == REFERENCE else ("violation" if entry.get("violation") else "conforms")
+            state = status(entry, before)
+            changed += state != "same"
+            print(f"{test.name:32} {checker.name:11} exit {entry['exit']:<4} {verdict:10} {state}")
+            if args.record:
+                test.record(checker.name, entry)
+        if args.record and rows:
+            rows[0][0].save()
+    print(f"{len(tests)} tests, {sum(map(len, results))} runs, {changed} differ from test.yaml", file=sys.stderr)
+    return 0 if args.record or changed == 0 else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
