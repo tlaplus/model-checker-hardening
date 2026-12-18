@@ -109,6 +109,8 @@ class AllDefectsTest {
             "findings/manyan/manyan-019.md",
             "findings/manyan/manyan-020.md",
             "findings/manyan/manyan-021.md",
+            "findings/manyan/manyan-022.md",
+            "findings/manyan/manyan-023.md",
             "findings/TLC/tlc-013.md",
             "findings/TLC/tlc-018.md",
             "findings/TLC/tlc-019.md",

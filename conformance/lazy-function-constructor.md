@@ -75,3 +75,10 @@ TLC and none in everystate.
 
 WarpSpec evaluates such a constructor's body where TLC does not, and fails where TLC passes;
 this is the WarpSpec defect [`warpspec-003`](../findings/warpspec/warpspec-003.md).
+
+## Manyan
+
+Manyan follows TLC on every row above. It evaluates a variant's value in the domain of an applied
+`LET` function definition, `LET r[t \in {V}] == e IN r[a]`, where TLC keeps it unevaluated; this
+is the Manyan defect [`manyan-022`](../findings/manyan/manyan-022.md), the shape of
+[`tlx-014`](../findings/tlx/tlx-014.md).

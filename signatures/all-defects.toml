@@ -69,8 +69,12 @@
 # - manyan-020 and manyan-021: defects of Manyan v0.19.1, kept by a corpus that does not run
 #   Manyan for the same reason. manyan-020, a function set with an empty range over an infinite
 #   domain, has an empty range only at run time in generated code. manyan-021 depends on the
-#   run-time value of a subscript under <>[]. Manyan v0.21.0 fixes both; every Manyan finding
-#   is closed.
+#   run-time value of a subscript under <>[]. Manyan v0.21.0 fixes both.
+# - manyan-022 and manyan-023: defects of Manyan v0.27.0 (faa057b), still in 5d72daf, found in
+#   corpus114-manyan. manyan-022 needs a function constructor, such as a variant, whose body fails
+#   at run time in the domain of an applied LET function definition, as tlx-014; manyan-023 an
+#   evaluation error in a later disjunct of a guard of Next that a following guard disables at
+#   run time, as ttla-004.
 # - everystate-001 to everystate-004: defects of everystate v0.4.6 on inputs that SANY and TLC
 #   accept, so a corpus that does not run everystate must keep them. everystate-001, UNCHANGED
 #   of an expression with a LET, is a shape that no signature has been measured for yet.

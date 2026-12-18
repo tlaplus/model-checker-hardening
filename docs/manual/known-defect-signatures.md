@@ -553,7 +553,15 @@ corpus95-manyan, have no signature either. The function set of `manyan-020` has 
 domain and a range that is empty only at run time, such as `S \ S`; a signature for
 `[STRING -> T]` would also match the inputs that TLC rejects. `manyan-021` depends on the
 run-time value of a subscript of `[A]_v` under `<>[]`.
-Manyan `v0.21.0` fixes both; with them every Manyan finding is closed.
+Manyan `v0.21.0` fixes both.
+
+[`manyan-022`](../../findings/manyan/manyan-022.md) and
+[`manyan-023`](../../findings/manyan/manyan-023.md), found with Manyan `v0.27.0` in
+corpus114-manyan and still in `5d72daf`, have no signature. `manyan-022` needs a function
+constructor, such as a variant, whose body fails at run time in the domain of an applied `LET`
+function definition, as `tlx-014`; `manyan-023` needs an evaluation error in a later disjunct of
+a guard of `Next` that a following guard disables at run time, as `ttla-004`. Both depend on
+run-time values.
 
 ### 7.4. everystate
 
