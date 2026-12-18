@@ -23,14 +23,20 @@ fixed upstream in soasme/manyan by 2026-12-18.
     guard disables, Manyan stops at the first true disjunct, where TLC's next-state enumeration
     evaluates every disjunct and fails. Reached through `SeqIsSorted`, the shape of
     [`ttla-004`](../../findings/ttla/ttla-004.md).
-- **Manyan, fixed upstream.** 5 segmentation faults of `v0.27.0`, where TLC passed, found a
-  counterexample or failed. All are soasme/manyan `38a1d5c` (2026-12-17, released in
-  `v0.29.3`), whose message credits a FuzzTLA pbt finding; they reduce to `Inv == 2 * [b \in
-  {1} |-> x][1] = 0`.
-- **No verdict disagreement is otherwise a Manyan defect.** The other 67 aggregator deviations
+- **Manyan, fixed before they were recorded.** Three defects of `v0.27.0` that later releases
+  fix, filed as closed findings:
+  - [`manyan-024`](../../findings/manyan/manyan-024.md), 5 entries: a segmentation fault on
+    `Inv == 2 * [b \in {1} |-> x][1] = 0`, fixed by soasme/manyan `38a1d5c` (`v0.29.3`);
+  - [`manyan-025`](../../findings/manyan/manyan-025.md), 1 entry: a labelled constant `FALSE`
+    property part rejected as trivially false where TLC checks it
+    ([`tlc-028`](../../findings/TLC/tlc-028.md)), fixed by `0e5b8e5` (`v0.29.2`);
+  - [`manyan-026`](../../findings/manyan/manyan-026.md), 1 entry: the body of a primed function
+    constructor read in the current state under `ENABLED`, fixed by `e5ae540` (`v0.29.0`).
+  The messages of `38a1d5c` and `0e5b8e5` credit FuzzTLA findings.
+- **No verdict disagreement is otherwise a Manyan defect.** The other 65 aggregator deviations
   are the empty-first-bound set map of corpus94/95 (24), [`tlc-012`](../../findings/TLC/tlc-012.md)
-  (22), check order (11), constant properties that TLC rejects (6), and four smaller groups
-  (§1.3).
+  (22), check order (11), constant properties that TLC rejects (6), and an unreduced variant
+  class (2) (§1.3).
 - **Manyan reproduces TLC's diagnostics.** On 7,044 of the 7,754 entries where both tools
   crashed, they print the same first error; on 492 of the 518 entries where TLC crashed and
   Manyan failed, Manyan reports TLC's error with exit 75.
@@ -97,16 +103,25 @@ address-space limit stopped.
 Manyan's error on both entries. `manyan-023` was confirmed by replacing the false guard with
 `TRUE`: Manyan then reports TLC's error on both.
 
-### 1.2. Fixed upstream
+### 1.2. Findings fixed before they were recorded
 
-| Count | Cause | `5d72daf` | Example |
-|---:|---|---|---|
-| 5 | Segmentation fault in `fr_var` from `lambda_fast`: the fast form of a lazy function evaluated without a state. TLC found a counterexample (4) or failed (1) | fixed by `38a1d5c` | `5d1d646b` |
+These defects of `v0.27.0` are fixed in later releases. Each was filed as a closed finding, with
+the fix commit named by `git bisect` between release tags.
 
-`git bisect` between `v0.27.0` and `5d72daf` on `Inv == 2 * [b \in {1} |-> x][1] = 0`, with
-`x = 1`, names soasme/manyan `38a1d5c`, "No fast form of a lazy function or filter without a
-state", released in `v0.29.3`. All 5 entries crash on its parent `fafce5f` and give TLC's exit
-status on `38a1d5c`.
+| Finding | Entries | TLC | Manyan `v0.27.0` | Fixed by |
+|---|---|---|---|---|
+| [`manyan-024`](../../findings/manyan/manyan-024.md) | 5, e.g. `5d1d646b` | counterexample (4), exit 75 (1) | exit 139, segmentation fault in `fr_var` from `lambda_fast` | `38a1d5c`, `v0.29.3` |
+| [`manyan-025`](../../findings/manyan/manyan-025.md) | `793fef45` | exit 12 | exit 151, trivially false | `0e5b8e5`, `v0.29.2` |
+| [`manyan-026`](../../findings/manyan/manyan-026.md) | `cfd9e49a` | exit 75, undefined identifier | exit 12 | `e5ae540`, `v0.29.0` |
+
+All 5 `manyan-024` entries crash on the parent of `38a1d5c`, `fafce5f`, and give TLC's exit
+status on `38a1d5c`. `5d72daf` gives TLC's result on all 7 entries.
+
+Between `v0.27.0` and `5d72daf` Manyan also changed on 16 entries the other way: TLC and
+`v0.27.0` reject the temporal formula ("must be of forms"), `5d72daf` checks it and reports a
+violation (3) or an evaluation error (13). This is a deviation from TLC introduced after the
+release, not a fix; it was not bisected and is not filed here. It may be the intent of
+soasme/manyan#131, which asks Manyan to check valid specifications that TLC rejects.
 
 ### 1.3. Differences not filed
 
@@ -117,8 +132,6 @@ status on `38a1d5c`.
 | 11 | Check order: TLC reports an invariant (5) or property (1) violation of an initial state before an error that both report without it; Manyan reports an invariant (4) or property (1) violation before an error that both report without it | `20f14164`, `21059438` |
 | 6 | A constant property ([constant-property-tlc-rejects](../../conformance/constant-property-tlc-rejects.md)): TLC rejects it as trivially false (5) or a tautology (1); Manyan checks it | `29b19c6d` |
 | 2 | TLC evaluates a variant's value that Manyan does not: redefining `Variant` to force it gives TLC's error in Manyan. Manyan follows TLC on every row of [lazy-function-constructor](../../conformance/lazy-function-constructor.md); not reduced | `2a825e3e` |
-| 1 | [`tlc-028`](../../findings/TLC/tlc-028.md): a labelled constant `FALSE` property; TLC reports the invariant violation, `v0.27.0` rejects the property as trivially false, `5d72daf` follows TLC | `793fef45` |
-| 1 | `ENABLED` over a primed variable that no conjunct binds: TLC reports "the identifier is either undefined", as in corpus94/95; the triager files it under `apalache-printer-008` | `cfd9e49a` |
 
 The Manyan crashes where TLC did not crash, other than the 5 segmentation faults:
 
@@ -177,8 +190,9 @@ The 11 `02tlc-fail` and 4 `02tlc-counterexample` entries are entries on which Ma
 
 - **Finish the campaign.** This report covers 37% of `max_entries`; a final report should
   recount every row.
-- **Rerun at Manyan head.** The 5 segmentation faults are fixed in `v0.29.3`; a campaign at
-  `v0.30.0` or later would show the remaining defects at scale without them.
+- **Rerun at Manyan head.** `manyan-024` to `manyan-026` are fixed by `v0.29.3`; a campaign at
+  `v0.30.0` or later would show the remaining defects at scale without them, and measure the
+  temporal formulas that head now checks where TLC rejects them.
 - **TLC's exit status after an error in `Next`.** The `3fa4507c` table shows TLC's exit status
   for the same error depending on the form of an unrelated property. Decide whether it is a TLC
   finding, in the family of `tlc-007` and `tlc-026`, before asking Manyan to follow it.

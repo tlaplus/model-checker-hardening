@@ -75,6 +75,12 @@
 #   at run time in the domain of an applied LET function definition, as tlx-014; manyan-023 an
 #   evaluation error in a later disjunct of a guard of Next that a following guard disables at
 #   run time, as ttla-004.
+# - manyan-024 to manyan-026: defects of Manyan v0.27.0 found in corpus114-manyan and fixed
+#   before they were recorded, in v0.29.3, v0.29.2 and v0.29.0. manyan-024 needs a product with
+#   an applied function constructor of a variable, which a pattern can match only together with
+#   the products that evaluate in a state; manyan-025 a labelled constant FALSE property part,
+#   and labels are skipped; manyan-026 a primed function constructor under ENABLED whose
+#   variable no conjunct binds, which depends on the conjuncts before it.
 # - everystate-001 to everystate-004: defects of everystate v0.4.6 on inputs that SANY and TLC
 #   accept, so a corpus that does not run everystate must keep them. everystate-001, UNCHANGED
 #   of an expression with a LET, is a shape that no signature has been measured for yet.

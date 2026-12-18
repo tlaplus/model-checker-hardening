@@ -562,6 +562,12 @@ constructor, such as a variant, whose body fails at run time in the domain of an
 function definition, as `tlx-014`; `manyan-023` needs an evaluation error in a later disjunct of
 a guard of `Next` that a following guard disables at run time, as `ttla-004`. Both depend on
 run-time values.
+[`manyan-024`](../../findings/manyan/manyan-024.md) to
+[`manyan-026`](../../findings/manyan/manyan-026.md), found in the same campaign, were fixed
+before they were recorded, in Manyan `v0.29.3`, `v0.29.2` and `v0.29.0`, and have no signature
+either: a product with an applied function constructor of a variable, a labelled constant
+`FALSE` property part (labels are skipped), and a primed function constructor under `ENABLED`
+whose variable no conjunct binds.
 
 ### 7.4. everystate
 
