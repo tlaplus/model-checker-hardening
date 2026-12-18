@@ -30,7 +30,7 @@ Some shapes recur across checkers:
 - **A labelled constant `FALSE` property part rejected as trivially false**, where TLC checks it
   ([`tlc-028`](../../findings/TLC/tlc-028.md)): tlx and everystate, and Manyan until v0.29.2.
 - **`SUBSET S` in an `\E` bound built as a whole set**, where TLC enumerates it lazily: tlx,
-  IronTLA, tla-rs, Manyan and ttla (`ttla-017`, not yet committed), each with its own size limit.
+  IronTLA, tla-rs, Manyan and ttla ([`ttla-017`](../../findings/ttla/ttla-017.md)), each with its own size limit.
 - **A variant written in the domain of an applied function**, which TLC keeps lazy under
   `KeepLazy` ([`manyan-022`](../../findings/manyan/manyan-022.md)): ttla, WarpSpec, tla-rs and
   IronTLA, each in different contexts.
@@ -76,7 +76,7 @@ Some shapes recur across checkers:
 | [`tla-rs-009`](../../findings/tla-rs/tla-rs-009.md) | 75 | 0 | [`manyan-027`](../../findings/manyan/manyan-027.md) |
 | [`tlx-014`](../../findings/tlx/tlx-014.md) | 0 | 75 | [`manyan-022`](../../findings/manyan/manyan-022.md) |
 | [`ttla-014`](../../findings/ttla/ttla-014.md) | 12 | 75 | [`manyan-028`](../../findings/manyan/manyan-028.md) |
-| `ttla-017` | 12 | 75 | [`manyan-029`](../../findings/manyan/manyan-029.md) |
+| [`ttla-017`](../../findings/ttla/ttla-017.md) | 12 | 75 | [`manyan-029`](../../findings/manyan/manyan-029.md) |
 
 #### tlx
 
@@ -92,7 +92,7 @@ Some shapes recur across checkers:
 | [`tla-rs-011`](../../findings/tla-rs/tla-rs-011.md) | 0 | 255 | [`tlx-018`](../../findings/tlx/tlx-018.md) |
 | [`ttla-005`](../../findings/ttla/ttla-005.md) | 75 | 255 | [`tlc-026`](../../findings/TLC/tlc-026.md) |
 | [`ttla-012`](../../findings/ttla/ttla-012.md) | 75 | 255 | [`tlx-024`](../../findings/tlx/tlx-024.md), new |
-| `ttla-017` | 12 | 137 | [`tlx-022`](../../findings/tlx/tlx-022.md) |
+| [`ttla-017`](../../findings/ttla/ttla-017.md) | 12 | 137 | [`tlx-022`](../../findings/tlx/tlx-022.md) |
 | [`warpspec-007`](../../findings/warpspec/warpspec-007.md) | 75 | 12 | [`tlx-023`](../../findings/tlx/tlx-023.md), new |
 
 #### ttla
@@ -102,7 +102,7 @@ Some shapes recur across checkers:
 | [`everystate-003`](../../findings/everystate/everystate-003.md) | 0 | 75 | [`ttla-019`](../../findings/ttla/ttla-019.md), new |
 | [`irontla-013`](../../findings/irontla/irontla-013.md) | 255 | 75 | TLC's exit 255 ([`tlc-010`](../../findings/TLC/tlc-010.md)); ttla reports the same error with 75 |
 | [`manyan-022`](../../findings/manyan/manyan-022.md) | 0 | 75 | [`ttla-018`](../../findings/ttla/ttla-018.md), new |
-| [`manyan-029`](../../findings/manyan/manyan-029.md) | 12 | 137 | ttla-017, the same module |
+| [`manyan-029`](../../findings/manyan/manyan-029.md) | 12 | 137 | [`ttla-017`](../../findings/ttla/ttla-017.md), the same module |
 | [`warpspec-008`](../../findings/warpspec/warpspec-008.md) | 255 | 75 | TLC's exit 255 ([`tlc-009`](../../findings/TLC/tlc-009.md)); ttla reports the same error with 75 |
 
 #### everystate
@@ -181,7 +181,7 @@ Some shapes recur across checkers:
 | [`ttla-014`](../../findings/ttla/ttla-014.md) | 12 | 75 | [`irontla-013`](../../findings/irontla/irontla-013.md) |
 | [`ttla-015`](../../findings/ttla/ttla-015.md) | 0 | 76 | [`irontla-003`](../../findings/irontla/irontla-003.md) |
 | [`ttla-016`](../../findings/ttla/ttla-016.md) | 77 | 0 | [`irontla-006`](../../findings/irontla/irontla-006.md) |
-| `ttla-017` | 12 | 75 | [`irontla-020`](../../findings/irontla/irontla-020.md) |
+| [`ttla-017`](../../findings/ttla/ttla-017.md) | 12 | 75 | [`irontla-020`](../../findings/irontla/irontla-020.md) |
 | [`warpspec-003`](../../findings/warpspec/warpspec-003.md) | 0 | 75 | [`irontla-018`](../../findings/irontla/irontla-018.md) |
 | [`warpspec-007`](../../findings/warpspec/warpspec-007.md) | 75 | 12 | [`irontla-019`](../../findings/irontla/irontla-019.md), new |
 | [`warpspec-008`](../../findings/warpspec/warpspec-008.md) | 255 | 75 | [`irontla-005`](../../findings/irontla/irontla-005.md) |
@@ -232,7 +232,7 @@ Some shapes recur across checkers:
 | [`ttla-014`](../../findings/ttla/ttla-014.md) | 12 | 75 | fabracht/tla-rs#435 |
 | [`ttla-015`](../../findings/ttla/ttla-015.md) | 0 | 75 | [`tla-rs-010`](../../findings/tla-rs/tla-rs-010.md) |
 | [`ttla-016`](../../findings/ttla/ttla-016.md) | 77 | 0 | fabracht/tla-rs#439 |
-| `ttla-017` | 12 | 75 | [`tla-rs-017`](../../findings/tla-rs/tla-rs-017.md) |
+| [`ttla-017`](../../findings/ttla/ttla-017.md) | 12 | 75 | [`tla-rs-017`](../../findings/tla-rs/tla-rs-017.md) |
 | [`warpspec-003`](../../findings/warpspec/warpspec-003.md) | 0 | 75 | [`tla-rs-010`](../../findings/tla-rs/tla-rs-010.md) |
 | [`warpspec-004`](../../findings/warpspec/warpspec-004.md) | 75 | 0 | [`tla-rs-003`](../../findings/tla-rs/tla-rs-003.md) |
 | [`warpspec-007`](../../findings/warpspec/warpspec-007.md) | 75 | 12 | [`tla-rs-018`](../../findings/tla-rs/tla-rs-018.md), new |
@@ -271,5 +271,3 @@ Some shapes recur across checkers:
   liveness reproductions with a segmentation fault; without the limit all nine give TLC's exit
   status. The matrix therefore ran without a limit, and `tlx-022` used a cgroup limit
   (`systemd-run -p MemoryMax=8G`) instead.
-- **`ttla-017` is not committed yet.** Its module, `SubsetBound`, was in the working tree; the
-  findings name it in plain text.

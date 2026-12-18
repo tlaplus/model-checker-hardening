@@ -13,7 +13,7 @@ successor after it has seen one subset. IronTLA builds the power set first and r
 "Attempted to enumerate a set of size exceeding maxSetSize", exit 75,
 where TLC reports the violation, exit 12, or passes.
 
-This is the shape of `ttla-017`, and of [`manyan-029`](../manyan/manyan-029.md) and
+This is the shape of [`ttla-017`](../ttla/ttla-017.md), and of [`manyan-029`](../manyan/manyan-029.md) and
 [`tlx-022`](../tlx/tlx-022.md).
 
 Observed with IronTLA 1.0.6 (miolini/irontla `84fb49aaed28d91351c79fed0c5fe3c4c016cb4a`, 2026-12-18,

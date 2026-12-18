@@ -33,7 +33,7 @@ fixed upstream in soasme/manyan by 2026-12-18.
   (§1.4): [`manyan-028`](../../findings/manyan/manyan-028.md), `[][]P` checked only after the
   search, as [`ttla-014`](../../findings/ttla/ttla-014.md), and
   [`manyan-029`](../../findings/manyan/manyan-029.md), `SUBSET S` of more than 24 elements in an
-  `\E` bound refused instead of enumerated lazily, as ttla-017.
+  `\E` bound refused instead of enumerated lazily, as [`ttla-017`](../../findings/ttla/ttla-017.md).
 - **Manyan, fixed before they were recorded.** Three defects of `v0.27.0` that later releases
   fix, filed as closed findings:
   - [`manyan-024`](../../findings/manyan/manyan-024.md), 5 entries: a segmentation fault on
@@ -187,7 +187,7 @@ them. Manyan gives TLC's exit status on 80. The other 4, the same on both Manyan
 | [`tlx-014`](../../findings/tlx/tlx-014.md) | 0 | 75 | [`manyan-022`](../../findings/manyan/manyan-022.md), §1.1 |
 | [`tla-rs-009`](../../findings/tla-rs/tla-rs-009.md) | 75 | 0 | [`manyan-027`](../../findings/manyan/manyan-027.md), §1.1 |
 | [`ttla-014`](../../findings/ttla/ttla-014.md) | 12 | 75 | [`manyan-028`](../../findings/manyan/manyan-028.md) |
-| ttla-017 | 12 | 75 | [`manyan-029`](../../findings/manyan/manyan-029.md) |
+| [`ttla-017`](../../findings/ttla/ttla-017.md) | 12 | 75 | [`manyan-029`](../../findings/manyan/manyan-029.md) |
 
 On the variant rows of these findings Manyan gives the other checker's result, except that it
 refuses `SUBSET` from 25 elements, where ttla does from 27, and also when the body does not
