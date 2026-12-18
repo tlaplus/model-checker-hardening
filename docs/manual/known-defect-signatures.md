@@ -568,6 +568,11 @@ before they were recorded, in Manyan `v0.29.3`, `v0.29.2` and `v0.29.0`, and hav
 either: a product with an applied function constructor of a variable, a labelled constant
 `FALSE` property part (labels are skipped), and a primed function constructor under `ENABLED`
 whose variable no conjunct binds.
+[`manyan-027`](../../findings/manyan/manyan-027.md) to
+[`manyan-029`](../../findings/manyan/manyan-029.md), the shapes of `tla-rs-009`, `ttla-014` and
+ttla-017, still in `5d72daf`, have none: a bound that is empty at run time before a bound that
+fails, an evaluation error in a successor of a state that violates `[][]P`, and `SUBSET` of more
+than 24 elements in an `\E` bound of `Next`, all at run time.
 
 ### 7.4. everystate
 

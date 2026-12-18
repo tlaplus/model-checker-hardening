@@ -13,7 +13,7 @@ fixed upstream in soasme/manyan by 2026-12-18.
 
 ## Summary
 
-- **Manyan, new.** Two defects, both still in `5d72daf`, each on 2 aggregator deviations:
+- **Manyan, new.** Five defects, all still in `5d72daf`. Three are in the corpus:
   - [`manyan-022`](../../findings/manyan/manyan-022.md): Manyan evaluates a variant's value in
     the domain of an applied `LET` function definition, `LET r[t \in {V}] == e IN r[a]`, where
     TLC keeps it lazy. TLC passes; Manyan stops on the variant's undefined value. The shape of
@@ -23,6 +23,17 @@ fixed upstream in soasme/manyan by 2026-12-18.
     guard disables, Manyan stops at the first true disjunct, where TLC's next-state enumeration
     evaluates every disjunct and fails. Reached through `SeqIsSorted`, the shape of
     [`ttla-004`](../../findings/ttla/ttla-004.md).
+  - [`manyan-027`](../../findings/manyan/manyan-027.md), 24 entries, a third of the aggregator
+    deviations: Manyan skips the later bounds of a quantifier or set map after an empty one,
+    where TLC evaluates every bound and fails. This is the empty-first-bound set map that
+    corpus89/94/95-manyan did not file, and the shape of
+    [`tla-rs-009`](../../findings/tla-rs/tla-rs-009.md).
+
+  Two more came from running the reproductions of the other checkers' 83 findings on Manyan
+  (§1.4): [`manyan-028`](../../findings/manyan/manyan-028.md), `[][]P` checked only after the
+  search, as [`ttla-014`](../../findings/ttla/ttla-014.md), and
+  [`manyan-029`](../../findings/manyan/manyan-029.md), `SUBSET S` of more than 24 elements in an
+  `\E` bound refused instead of enumerated lazily, as ttla-017.
 - **Manyan, fixed before they were recorded.** Three defects of `v0.27.0` that later releases
   fix, filed as closed findings:
   - [`manyan-024`](../../findings/manyan/manyan-024.md), 5 entries: a segmentation fault on
@@ -33,10 +44,9 @@ fixed upstream in soasme/manyan by 2026-12-18.
   - [`manyan-026`](../../findings/manyan/manyan-026.md), 1 entry: the body of a primed function
     constructor read in the current state under `ENABLED`, fixed by `e5ae540` (`v0.29.0`).
   The messages of `38a1d5c` and `0e5b8e5` credit FuzzTLA findings.
-- **No verdict disagreement is otherwise a Manyan defect.** The other 65 aggregator deviations
-  are the empty-first-bound set map of corpus94/95 (24), [`tlc-012`](../../findings/TLC/tlc-012.md)
-  (22), check order (11), constant properties that TLC rejects (6), and an unreduced variant
-  class (2) (§1.3).
+- **No verdict disagreement is otherwise a Manyan defect.** The other 41 aggregator deviations
+  are [`tlc-012`](../../findings/TLC/tlc-012.md) (22), check order (11), constant properties that
+  TLC rejects (6), and an unreduced variant class (2) (§1.3).
 - **Manyan reproduces TLC's diagnostics.** On 7,044 of the 7,754 entries where both tools
   crashed, they print the same first error; on 492 of the 518 entries where TLC crashed and
   Manyan failed, Manyan reports TLC's error with exit 75.
@@ -98,10 +108,13 @@ address-space limit stopped.
 |---|---|---|---|
 | [`manyan-022`](../../findings/manyan/manyan-022.md) | `f645a48d`, `fd5941f9` | pass | exit 75, the variant value's error |
 | [`manyan-023`](../../findings/manyan/manyan-023.md) | `20d39c64`, `ffae912c` | exit 75, `s[2]` of `<<3>>` | pass |
+| [`manyan-027`](../../findings/manyan/manyan-027.md) | 24, e.g. `2315d3c7` | exit 75, an error in a later bound | pass (19), invariant violated (5) |
 
 `manyan-022` was confirmed by redefining `Variant(t, v)` to force `v`: TLC then reports
 Manyan's error on both entries. `manyan-023` was confirmed by replacing the false guard with
-`TRUE`: Manyan then reports TLC's error on both.
+`TRUE`: Manyan then reports TLC's error on both. For `manyan-027`, replacing the empty first
+bound `{}` with `{0}` gives TLC's error in Manyan on the 23 entries that write it as `{}`; the
+24th, `9a7028c8`, writes `UNION (label :: {})`.
 
 ### 1.2. Findings fixed before they were recorded
 
@@ -127,13 +140,13 @@ soasme/manyan#131, which asks Manyan to check valid specifications that TLC reje
 
 | Count | Cause | Example |
 |---:|---|---|
-| 24 | A set map `{e : a \in {}, b \in S}` where `S` fails: Manyan does not evaluate `S` after an empty first bound, TLC does, as in corpus94/95. The empty bound may be disguised as `UNION (label :: {})`. TLC fails; Manyan passes (19) or reports an invariant violation (5). Replacing `{}` with `{0}` gives TLC's error in Manyan on 23; the 24th is the `UNION` form | `2315d3c7` |
 | 22 | [`tlc-012`](../../findings/TLC/tlc-012.md): TLC rejects `WF_v(A)` whose action leaves a variable of `v` unprimed; Manyan checks the fairness | `217a773b` |
 | 11 | Check order: TLC reports an invariant (5) or property (1) violation of an initial state before an error that both report without it; Manyan reports an invariant (4) or property (1) violation before an error that both report without it | `20f14164`, `21059438` |
 | 6 | A constant property ([constant-property-tlc-rejects](../../conformance/constant-property-tlc-rejects.md)): TLC rejects it as trivially false (5) or a tautology (1); Manyan checks it | `29b19c6d` |
 | 2 | TLC evaluates a variant's value that Manyan does not: redefining `Variant` to force it gives TLC's error in Manyan. Manyan follows TLC on every row of [lazy-function-constructor](../../conformance/lazy-function-constructor.md); not reduced | `2a825e3e` |
 
-The Manyan crashes where TLC did not crash, other than the 5 segmentation faults:
+The Manyan crashes where TLC did not crash, other than the 5 segmentation faults of
+`manyan-024`:
 
 | Count | Cause | Example |
 |---:|---|---|
@@ -161,6 +174,26 @@ follows that rule only in part, in both directions:
 The row with `IF 0 < x` holds in no behavior: TLC prints "Temporal property Prop was violated"
 after the error, and exits 75. A Manyan finding would ask it to copy a replay artifact; whether
 TLC's property-dependent status is a TLC defect is open (see Follow-ups).
+
+### 1.4. Findings of the other checkers
+
+The reproduction of every finding of tlx (17), ttla (17), tla-rs (13), everystate (9), IronTLA
+(15) and WarpSpec (12) was run on TLC and on Manyan `v0.27.0` and `5d72daf`: 84 modules, as each
+finding writes them, with FuzzTLA's `Variants.tla`, `Apalache.tla` and `RecursionTLC.tla` beside
+them. Manyan gives TLC's exit status on 80. The other 4, the same on both Manyan revisions:
+
+| Finding of | TLC | Manyan | Manyan finding |
+|---|---|---|---|
+| [`tlx-014`](../../findings/tlx/tlx-014.md) | 0 | 75 | [`manyan-022`](../../findings/manyan/manyan-022.md), §1.1 |
+| [`tla-rs-009`](../../findings/tla-rs/tla-rs-009.md) | 75 | 0 | [`manyan-027`](../../findings/manyan/manyan-027.md), §1.1 |
+| [`ttla-014`](../../findings/ttla/ttla-014.md) | 12 | 75 | [`manyan-028`](../../findings/manyan/manyan-028.md) |
+| ttla-017 | 12 | 75 | [`manyan-029`](../../findings/manyan/manyan-029.md) |
+
+On the variant rows of these findings Manyan gives the other checker's result, except that it
+refuses `SUBSET` from 25 elements, where ttla does from 27, and also when the body does not
+mention the bound variable. No corpus114-manyan entry has the shapes of `manyan-028` or
+`manyan-029`. Run under an 8 GB address-space limit, nine of the liveness reproductions crashed
+Manyan with a segmentation fault; without the limit all nine give TLC's exit status.
 
 ## 2. TLC
 
@@ -196,8 +229,9 @@ The 11 `02tlc-fail` and 4 `02tlc-counterexample` entries are entries on which Ma
 - **TLC's exit status after an error in `Next`.** The `3fa4507c` table shows TLC's exit status
   for the same error depending on the form of an unrelated property. Decide whether it is a TLC
   finding, in the family of `tlc-007` and `tlc-026`, before asking Manyan to follow it.
-- **Conformance documents.** The empty-first-bound set map recurs from corpus94/95 (24 entries,
-  a third of the deviations) and still has no document in [`conformance/`](../../conformance/).
+- **Variant rows of the other checkers' findings.** §1.4 ran each finding's reproduction, and
+  the variant rows only of the four that differ; a row of another finding may still separate
+  Manyan from TLC.
 - **Triager rules.** The triager leaves the temporal-formula limits `NEW` and has no rules for
   the generic checker.
 
