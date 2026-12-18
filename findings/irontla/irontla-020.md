@@ -1,0 +1,95 @@
+---
+state: open
+labels: [irontla]
+---
+
+# IronTLA builds `SUBSET S` in an action's `\E` bound as a whole set and refuses it beyond `maxSetSize`
+
+## Summary
+
+For `\E s \in SUBSET S : P` in a next-state action, TLC enumerates the subsets of `S` one at a
+time and checks each successor as it is generated, so it reports an invariant violated by the first
+successor after it has seen one subset. IronTLA builds the power set first and refuses it with
+"Attempted to enumerate a set of size exceeding maxSetSize", exit 75,
+where TLC reports the violation, exit 12, or passes.
+
+This is the shape of `ttla-017`, and of [`manyan-029`](../manyan/manyan-029.md) and
+[`tlx-022`](../tlx/tlx-022.md).
+
+Observed with IronTLA 1.0.6 (miolini/irontla `84fb49aaed28d91351c79fed0c5fe3c4c016cb4a`, 2026-12-18,
+the head of `main`), run with `--no-aot --no-gpu` as the static x86-64 build of `make
+irontla-build`; the pinned v0.17.1 (`5b91dac`) gives the same exit status on the reproduction. The
+reference is TLC `7c00e6c` (tlaplus/tlaplus `7c00e6c4f31e587b17fdd8a9a619ddd150d2bd6e`, tla2tools
+2026-12-16) on OpenJDK 25.0.5.1. Apalache (`0.63.0`, `67b8ec69`) is not involved. FuzzTLA
+`b5e72e3a`. No miolini/irontla issue covers it on 2026-12-18.
+
+## Reproduction
+
+`SubsetBound.tla`:
+
+```tla
+---- MODULE SubsetBound ----
+EXTENDS Integers
+VARIABLE x
+Init == x = TRUE
+Next == \E s \in SUBSET (IF x THEN 1..27 ELSE {}) : s = {} /\ x' = FALSE
+Inv == x
+====
+```
+
+`SubsetBound.cfg`:
+
+```text
+INIT Init
+NEXT Next
+INVARIANT Inv
+```
+
+```sh
+irontla --no-aot --no-gpu -workers 1 -deadlock -config SubsetBound.cfg SubsetBound.tla
+```
+
+IronTLA exits 75:
+
+```text
+Error: Attempted to enumerate a set of size exceeding maxSetSize
+Error: Failed to evaluate next states.
+```
+
+`java -cp tla2tools.jar tlc2.TLC -workers 1 -deadlock -config SubsetBound.cfg SubsetBound` exits 12:
+
+```text
+Error: Invariant Inv is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+x = TRUE
+
+State 2: <Next line 5, col 9 to line 5, col 72 of module SubsetBound>
+x = FALSE
+```
+
+### Variants
+
+Each row replaces `Next`, or `Inv` where stated; the reproduction is the first.
+
+| `Next`, or `Inv` where stated | TLC | IronTLA |
+| --- | --- | --- |
+| `Next == \E s \in SUBSET (IF x THEN 1..27 ELSE {}) : s = {} /\ x' = FALSE` | 12 | 75 |
+| `Next == \E s \in SUBSET (IF x THEN 1..20 ELSE {}) : s = {} /\ x' = FALSE` | 12 | 75 |
+| `Next == \E s \in SUBSET (IF x THEN 1..19 ELSE {}) : s = {} /\ x' = FALSE` | 12 | 12 |
+| `Inv == TRUE` | 0 | 75 |
+| `Next == \E s \in SUBSET (IF x THEN 1..27 ELSE {}) : x' = FALSE` | 12 | 75 |
+| `Next == x' = FALSE /\ \E s \in SUBSET (IF x THEN 1..27 ELSE {}) : s = {}` | 12 | 75 |
+
+IronTLA's limit is `maxSetSize`, by default TLC's 1,000,000, which the 2^20 subsets of 20 elements
+exceed. TLC applies it to the sets it builds, not to an `\E` bound it enumerates.
+
+## Expected behavior
+
+IronTLA should enumerate the subsets of an `\E` bound one at a time, as TLC does, whose `maxSetSize`
+applies to sets it must build.
+
+## Impact
+
+Found by running the reproductions of the other generic checkers' findings on IronTLA ([cross-check
+report](../../docs/reports/cross-check-generic-checkers.md)).

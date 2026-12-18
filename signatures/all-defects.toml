@@ -69,8 +69,29 @@
 # - manyan-020 and manyan-021: defects of Manyan v0.19.1, kept by a corpus that does not run
 #   Manyan for the same reason. manyan-020, a function set with an empty range over an infinite
 #   domain, has an empty range only at run time in generated code. manyan-021 depends on the
-#   run-time value of a subscript under <>[]. Manyan v0.21.0 fixes both; every Manyan finding
-#   is closed.
+#   run-time value of a subscript under <>[]. Manyan v0.21.0 fixes both.
+# - manyan-022 and manyan-023: defects of Manyan v0.27.0 (faa057b), still in 5d72daf, found in
+#   corpus114-manyan. manyan-022 needs a function constructor, such as a variant, whose body fails
+#   at run time in the domain of an applied LET function definition, as tlx-014; manyan-023 an
+#   evaluation error in a later disjunct of a guard of Next that a following guard disables at
+#   run time, as ttla-004.
+# - manyan-024 to manyan-026: defects of Manyan v0.27.0 found in corpus114-manyan and fixed
+#   before they were recorded, in v0.29.3, v0.29.2 and v0.29.0. manyan-024 needs a product with
+#   an applied function constructor of a variable, which a pattern can match only together with
+#   the products that evaluate in a state; manyan-025 a labelled constant FALSE property part,
+#   and labels are skipped; manyan-026 a primed function constructor under ENABLED whose
+#   variable no conjunct binds, which depends on the conjuncts before it.
+# - manyan-027 to manyan-029: defects of Manyan v0.27.0, still in 5d72daf, that it shares with
+#   tla-rs-009, ttla-014 and ttla-017. manyan-027 needs a bound that is empty at run time before
+#   a bound that fails; manyan-028 an evaluation error in a successor of a state that violates
+#   [][]P, and depends on the configured PROPERTY; manyan-029 SUBSET of a set of more than 24
+#   elements at run time in an \E bound of Next.
+# - tlx-018 to tlx-024, ttla-018, ttla-019, warpspec-013 to warpspec-017, everystate-010 to
+#   everystate-013, irontla-016 to irontla-022 and tla-rs-014 to tla-rs-019: found by running
+#   each generic checker's finding reproductions on the others
+#   (docs/reports/cross-check-generic-checkers.md). Each repeats the shape of another checker's
+#   finding that has no signature, for the same reasons: run-time values, the configured PROPERTY
+#   and its classification, or the order of successors and property checks.
 # - everystate-001 to everystate-004: defects of everystate v0.4.6 on inputs that SANY and TLC
 #   accept, so a corpus that does not run everystate must keep them. everystate-001, UNCHANGED
 #   of an expression with a LET, is a shape that no signature has been measured for yet.

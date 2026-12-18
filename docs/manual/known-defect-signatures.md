@@ -553,7 +553,26 @@ corpus95-manyan, have no signature either. The function set of `manyan-020` has 
 domain and a range that is empty only at run time, such as `S \ S`; a signature for
 `[STRING -> T]` would also match the inputs that TLC rejects. `manyan-021` depends on the
 run-time value of a subscript of `[A]_v` under `<>[]`.
-Manyan `v0.21.0` fixes both; with them every Manyan finding is closed.
+Manyan `v0.21.0` fixes both.
+
+[`manyan-022`](../../findings/manyan/manyan-022.md) and
+[`manyan-023`](../../findings/manyan/manyan-023.md), found with Manyan `v0.27.0` in
+corpus114-manyan and still in `5d72daf`, have no signature. `manyan-022` needs a function
+constructor, such as a variant, whose body fails at run time in the domain of an applied `LET`
+function definition, as `tlx-014`; `manyan-023` needs an evaluation error in a later disjunct of
+a guard of `Next` that a following guard disables at run time, as `ttla-004`. Both depend on
+run-time values.
+[`manyan-024`](../../findings/manyan/manyan-024.md) to
+[`manyan-026`](../../findings/manyan/manyan-026.md), found in the same campaign, were fixed
+before they were recorded, in Manyan `v0.29.3`, `v0.29.2` and `v0.29.0`, and have no signature
+either: a product with an applied function constructor of a variable, a labelled constant
+`FALSE` property part (labels are skipped), and a primed function constructor under `ENABLED`
+whose variable no conjunct binds.
+[`manyan-027`](../../findings/manyan/manyan-027.md) to
+[`manyan-029`](../../findings/manyan/manyan-029.md), the shapes of `tla-rs-009`, `ttla-014` and
+ttla-017, still in `5d72daf`, have none: a bound that is empty at run time before a bound that
+fails, an evaluation error in a successor of a state that violates `[][]P`, and `SUBSET` of more
+than 24 elements in an `\E` bound of `Next`, all at run time.
 
 ### 7.4. everystate
 
@@ -720,6 +739,26 @@ that evaluates to `TRUE` or a label. `ttla-012` needs a constant `\E` bound that
 on a value built from `Int` or `Nat` by a recursive definition, and `ttla-015` a function
 constructor in a primed record or tuple whose primed variables have no value yet; both depend on
 run-time values.
+
+### 7.10. Cross-check findings
+
+The [cross-check of the generic checkers](../reports/cross-check-generic-checkers.md) ran every
+checker's finding reproductions on every other checker and filed 31 findings, none of them from a
+campaign: [`tlx-018`](../../findings/tlx/tlx-018.md) to [`tlx-024`](../../findings/tlx/tlx-024.md),
+[`ttla-018`](../../findings/ttla/ttla-018.md) and [`ttla-019`](../../findings/ttla/ttla-019.md),
+[`warpspec-013`](../../findings/warpspec/warpspec-013.md) to
+[`warpspec-017`](../../findings/warpspec/warpspec-017.md),
+[`everystate-010`](../../findings/everystate/everystate-010.md) to
+[`everystate-013`](../../findings/everystate/everystate-013.md),
+[`irontla-016`](../../findings/irontla/irontla-016.md) to
+[`irontla-022`](../../findings/irontla/irontla-022.md) and
+[`tla-rs-014`](../../findings/tla-rs/tla-rs-014.md) to
+[`tla-rs-019`](../../findings/tla-rs/tla-rs-019.md). They have no signature. Each repeats the
+shape of an existing finding of another checker, which has none either for the same reason: the
+difference depends on run-time values (an undefined value that one tool evaluates, an empty bound,
+the size of a set), on the configured `PROPERTY` and its classification (a label, a nested box, a
+fairness condition), or on the order in which a checker evaluates a state's successors and its
+properties.
 
 ## Background
 
