@@ -86,6 +86,26 @@ class DiscoveryTest(unittest.TestCase):
             test.save()
             self.assertEqual(0, RegressionTest.load(test.path).recorded("tlc")["exit"])
 
+    def make(self, root: Path, name: str, module: str, tla: str, cfg: str) -> RegressionTest:
+        directory = root / name
+        directory.mkdir()
+        (directory / f"{module}.tla").write_text(tla)
+        (directory / f"{module}.cfg").write_text(cfg)
+        (directory / "test.yaml").write_text(f"finding: f\nvariant: {name}\nmodule: {module}\nconfig: {module}.cfg\n")
+        return RegressionTest.load(directory)
+
+    def test_the_fingerprint_ignores_what_cannot_change_a_run(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            first = self.make(root, "a", "A", "---- MODULE A ----\nInit == TRUE\n\n====\n",
+                              "INIT Init\nNEXT Next\n")
+            second = self.make(root, "b", "B", "---- MODULE B ----   \nInit == TRUE\n====\n",
+                               "NEXT Next\nCHECK_DEADLOCK FALSE\nINIT Init\n")
+            third = self.make(root, "c", "C", "---- MODULE C ----\nInit == FALSE\n====\n",
+                              "INIT Init\nNEXT Next\n")
+            self.assertEqual(regression.fingerprint(first), regression.fingerprint(second))
+            self.assertEqual([["a", "b"]], [[t.name for t in g] for g in regression.duplicates([first, second, third])])
+
     def test_a_test_without_its_module_is_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
             (Path(tmp) / "test.yaml").write_text("finding: f\nvariant: v1\nconfig: M.cfg\n")

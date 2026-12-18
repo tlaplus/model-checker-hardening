@@ -10,7 +10,9 @@ from __future__ import annotations
 
 import argparse
 import fnmatch
+import hashlib
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -155,6 +157,30 @@ class RegressionTest:
         (self.path / TEST_FILE).write_text(text)
 
 
+def fingerprint(test: RegressionTest) -> str:
+    """A hash of the test's inputs that ignores what cannot change a run: the module's name,
+    blank lines, trailing spaces, the order of configuration lines and `CHECK_DEADLOCK FALSE`,
+    which -deadlock or the preset's config_lines already give."""
+    module = test.data["module"]
+    name = re.compile(rf"\b{re.escape(module)}\b")
+    digest = hashlib.sha256()
+    for source in sorted(p for p in test.path.iterdir() if p.name != TEST_FILE):
+        text = name.sub("M", source.read_text())
+        lines = [line.rstrip() for line in text.splitlines() if line.strip()]
+        if source.suffix == ".cfg":
+            lines = sorted(line.strip() for line in lines if line.strip() != "CHECK_DEADLOCK FALSE")
+        digest.update(name.sub("M", source.name).encode() + b"\0" + "\n".join(lines).encode() + b"\0")
+    return digest.hexdigest()
+
+
+def duplicates(tests: list[RegressionTest]) -> list[list[RegressionTest]]:
+    """Groups of tests whose inputs have the same fingerprint."""
+    groups: dict[str, list[RegressionTest]] = {}
+    for test in tests:
+        groups.setdefault(fingerprint(test), []).append(test)
+    return [group for group in groups.values() if len(group) > 1]
+
+
 def discover(patterns: list[str]) -> list[RegressionTest]:
     paths = sorted(p.parent for p in TESTS.glob(f"*/*/{TEST_FILE}"))
     if patterns:
@@ -237,10 +263,16 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--memory-limit", type=int, default=8192, metavar="MB",
                         help="memory limit per run through systemd-run; 0 for none (default 8192)")
     parser.add_argument("--list", action="store_true", help="list the checkers and their availability, and exit")
+    parser.add_argument("--duplicates", action="store_true", help="list tests with the same inputs, and exit")
     args = parser.parse_args(argv)
     if yaml is None:
         print("regression: reading test.yaml requires PyYAML; install script/requirements.txt", file=sys.stderr)
         return 2
+    if args.duplicates:
+        groups = duplicates(discover(args.test))
+        for group in groups:
+            print(" ".join(test.name for test in group))
+        return 1 if groups else 0
     checkers = all_checkers()
     if args.list:
         for c in checkers.values():
