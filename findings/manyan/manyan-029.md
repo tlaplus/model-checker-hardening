@@ -16,7 +16,7 @@ power set before it enumerates it. For `S` of more than 24 elements it stops at 
 TLC reports the violation, exit 12, or passes. Unlike ttla, Manyan fails also when `P` does not
 mention `s`, and when the bound follows the assignment.
 
-ttla has the same defect for `S` of more than 26 elements (ttla-017). A set of functions `[S ->
+ttla has the same defect for `S` of more than 26 elements ([`ttla-017`](../ttla/ttla-017.md)). A set of functions `[S ->
 T]` is built as a whole in both tools, and both fail on one with 2^27 elements.
 
 Observed with Manyan `v0.27.0` (soasme/manyan `faa057ba01223cb2b23511bc136f6e598b12036e`,
@@ -34,7 +34,8 @@ Fixed in [Manyan v0.30.1](https://github.com/soasme/manyan/releases/tag/v0.30.1)
 
 ## Reproduction
 
-`SubsetBound.tla`, the reproduction of ttla-017:
+`SubsetBound.tla`, the reproduction of
+[`ttla-017`](../ttla/ttla-017.md):
 
 ```tla
 ---- MODULE SubsetBound ----

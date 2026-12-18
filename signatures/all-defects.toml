@@ -218,6 +218,8 @@
 #   nested box, and a constant TRUE disjunct or a label. ttla-012 needs a constant \E bound that
 #   fails on a value built from Int or Nat by a recursive definition, and ttla-015 a function
 #   constructor in a primed record or tuple; both depend on run-time values.
+# - ttla-017: a defect of ttla 0.12.1, still in 0.14.0, found in corpus109-ttla. It needs SUBSET
+#   of a set of more than 26 elements at run time in an \E bound of Next.
 # - tlc-026: the exit status depends on what TLC's diagnostic replay meets after an evaluation
 #   error in a property on an initial state, which no structural signature expresses.
 # - lazy-function-constructor: TLC and everystate defer different subexpressions; any function

@@ -13,7 +13,7 @@ successor after it has seen one subset. tla-rs builds the power set first and re
 than 20 elements, with "SUBSET of set with 27 elements is too large (max 20)", exit 75,
 where TLC reports the violation, exit 12, or passes.
 
-This is the shape of `ttla-017`, and of [`manyan-029`](../manyan/manyan-029.md) and
+This is the shape of [`ttla-017`](../ttla/ttla-017.md), and of [`manyan-029`](../manyan/manyan-029.md) and
 [`tlx-022`](../tlx/tlx-022.md).
 
 Observed with tla-rs `ddadc76` (fabracht/tla-rs `ddadc76ad31db8bb522819be0ab6a232f83c281a`,

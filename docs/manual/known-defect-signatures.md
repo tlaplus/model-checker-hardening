@@ -570,7 +570,7 @@ either: a product with an applied function constructor of a variable, a labelled
 whose variable no conjunct binds.
 [`manyan-027`](../../findings/manyan/manyan-027.md) to
 [`manyan-029`](../../findings/manyan/manyan-029.md), the shapes of `tla-rs-009`, `ttla-014` and
-ttla-017, still in `5d72daf`, have none: a bound that is empty at run time before a bound that
+[`ttla-017`](../../findings/ttla/ttla-017.md), still in `5d72daf`, have none: a bound that is empty at run time before a bound that
 fails, an evaluation error in a successor of a state that violates `[][]P`, and `SUBSET` of more
 than 24 elements in an `\E` bound of `Next`, all at run time. Manyan `v0.30.1` fixes `manyan-028` and
 `manyan-029`, and keeps `manyan-027` on purpose.
@@ -745,7 +745,9 @@ property: the state predicates of its tableau, `A` of `[][A]_v`, a nested box, a
 that evaluates to `TRUE` or a label. `ttla-012` needs a constant `\E` bound that fails at run time
 on a value built from `Int` or `Nat` by a recursive definition, and `ttla-015` a function
 constructor in a primed record or tuple whose primed variables have no value yet; both depend on
-run-time values.
+run-time values. [`ttla-017`](../../findings/ttla/ttla-017.md), found in the same campaign and
+still in ttla 0.14.0, has none either: it needs `SUBSET` of more than 26 elements at run time in
+an `\E` bound of `Next`.
 
 ### 7.10. Cross-check findings
 

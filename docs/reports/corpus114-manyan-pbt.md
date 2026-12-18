@@ -193,7 +193,7 @@ them. Manyan gives TLC's exit status on 80. The other 4, the same on both Manyan
 | [`tlx-014`](../../findings/tlx/tlx-014.md) | 0 | 75 | [`manyan-022`](../../findings/manyan/manyan-022.md), §1.2 |
 | [`tla-rs-009`](../../findings/tla-rs/tla-rs-009.md) | 75 | 0 | [`manyan-027`](../../findings/manyan/manyan-027.md), §1.2 |
 | [`ttla-014`](../../findings/ttla/ttla-014.md) | 12 | 75 | [`manyan-028`](../../findings/manyan/manyan-028.md) |
-| ttla-017 | 12 | 75 | [`manyan-029`](../../findings/manyan/manyan-029.md) |
+| [`ttla-017`](../../findings/ttla/ttla-017.md) | 12 | 75 | [`manyan-029`](../../findings/manyan/manyan-029.md) |
 
 On the variant rows of these findings Manyan gives the other checker's result, except that it
 refuses `SUBSET` from 25 elements, where ttla does from 27, and also when the body does not
