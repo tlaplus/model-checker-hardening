@@ -1,10 +1,10 @@
 # `AdoptableBase`
 
-`io.github.tlaplus.hardening.workflow` · class · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/b5e72e3affc430feab51cdc0ce714582065d6be1/src/main/java/io/github/tlaplus/hardening/workflow/AdoptableBase.java#L25) · module [workflow](../modules/workflow.md)
+`io.github.tlaplus.hardening.workflow` · class · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/ebce4a110c1aebb1f2726defc2257297d9e3a7c8/src/main/java/io/github/tlaplus/hardening/workflow/AdoptableBase.java#L25) · module [workflow](../modules/workflow.md)
 
 The base corpus of a metamorphic run (ADR 0016 §6).
 
-**Decisions:** [ADR 0016: Metamorphic testing](https://github.com/tlaplus/model-checker-hardening/blob/b5e72e3affc430feab51cdc0ce714582065d6be1/docs/decisions/0016-metamorphic-testing.md), [ADR 0025: Self-contained corpora, chosen at `init`](https://github.com/tlaplus/model-checker-hardening/blob/b5e72e3affc430feab51cdc0ce714582065d6be1/docs/decisions/0025-self-contained-corpora.md)
+**Decisions:** [ADR 0016: Metamorphic testing](https://github.com/tlaplus/model-checker-hardening/blob/ebce4a110c1aebb1f2726defc2257297d9e3a7c8/docs/decisions/0016-metamorphic-testing.md), [ADR 0025: Self-contained corpora, chosen at `init`](https://github.com/tlaplus/model-checker-hardening/blob/ebce4a110c1aebb1f2726defc2257297d9e3a7c8/docs/decisions/0025-self-contained-corpora.md)
 
 ```mermaid
 classDiagram

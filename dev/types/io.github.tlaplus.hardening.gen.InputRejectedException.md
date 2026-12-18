@@ -1,6 +1,6 @@
 # `InputRejectedException`
 
-`io.github.tlaplus.hardening.gen` · class · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/b5e72e3affc430feab51cdc0ce714582065d6be1/src/main/java/io/github/tlaplus/hardening/gen/InputRejectedException.java#L10) · module [gen](../modules/gen.md)
+`io.github.tlaplus.hardening.gen` · class · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/ebce4a110c1aebb1f2726defc2257297d9e3a7c8/src/main/java/io/github/tlaplus/hardening/gen/InputRejectedException.java#L10) · module [gen](../modules/gen.md)
 
 Indicates that the current input cannot be decoded into a valid value.
 

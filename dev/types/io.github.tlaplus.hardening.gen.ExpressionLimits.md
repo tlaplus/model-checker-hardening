@@ -1,6 +1,6 @@
 # `ExpressionLimits`
 
-`io.github.tlaplus.hardening.gen` · record · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/b5e72e3affc430feab51cdc0ce714582065d6be1/src/main/java/io/github/tlaplus/hardening/gen/ExpressionLimits.java#L20) · module [gen](../modules/gen.md)
+`io.github.tlaplus.hardening.gen` · record · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/ebce4a110c1aebb1f2726defc2257297d9e3a7c8/src/main/java/io/github/tlaplus/hardening/gen/ExpressionLimits.java#L20) · module [gen](../modules/gen.md)
 
 Bounds on recursive construction and variable-size payloads within one expression.
 

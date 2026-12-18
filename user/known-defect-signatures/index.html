@@ -1222,6 +1222,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#710-cross-check-findings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.10. Cross-check findings
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1755,6 +1766,17 @@
     <span class="md-ellipsis">
       
         7.9. ttla
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#710-cross-check-findings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.10. Cross-check findings
       
     </span>
   </a>
@@ -2480,7 +2502,25 @@ corpus95-manyan, have no signature either. The function set of <code>manyan-020<
 domain and a range that is empty only at run time, such as <code>S \ S</code>; a signature for
 <code>[STRING -&gt; T]</code> would also match the inputs that TLC rejects. <code>manyan-021</code> depends on the
 run-time value of a subscript of <code>[A]_v</code> under <code>&lt;&gt;[]</code>.
-Manyan <code>v0.21.0</code> fixes both; with them every Manyan finding is closed.</p>
+Manyan <code>v0.21.0</code> fixes both.</p>
+<p><a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/manyan/manyan-022.md"><code>manyan-022</code></a> and
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/manyan/manyan-023.md"><code>manyan-023</code></a>, found with Manyan <code>v0.27.0</code> in
+corpus114-manyan and still in <code>5d72daf</code>, have no signature. <code>manyan-022</code> needs a function
+constructor, such as a variant, whose body fails at run time in the domain of an applied <code>LET</code>
+function definition, as <code>tlx-014</code>; <code>manyan-023</code> needs an evaluation error in a later disjunct of
+a guard of <code>Next</code> that a following guard disables at run time, as <code>ttla-004</code>. Both depend on
+run-time values.
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/manyan/manyan-024.md"><code>manyan-024</code></a> to
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/manyan/manyan-026.md"><code>manyan-026</code></a>, found in the same campaign, were fixed
+before they were recorded, in Manyan <code>v0.29.3</code>, <code>v0.29.2</code> and <code>v0.29.0</code>, and have no signature
+either: a product with an applied function constructor of a variable, a labelled constant
+<code>FALSE</code> property part (labels are skipped), and a primed function constructor under <code>ENABLED</code>
+whose variable no conjunct binds.
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/manyan/manyan-027.md"><code>manyan-027</code></a> to
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/manyan/manyan-029.md"><code>manyan-029</code></a>, the shapes of <code>tla-rs-009</code>, <code>ttla-014</code> and
+ttla-017, still in <code>5d72daf</code>, have none: a bound that is empty at run time before a bound that
+fails, an evaluation error in a successor of a state that violates <code>[][]P</code>, and <code>SUBSET</code> of more
+than 24 elements in an <code>\E</code> bound of <code>Next</code>, all at run time.</p>
 <h3 id="74-everystate">7.4. everystate<a class="headerlink" href="#74-everystate" title="Permanent link">&para;</a></h3>
 <p><a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/everystate/everystate-001.md"><code>everystate-001</code></a> to
 <a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/everystate/everystate-004.md"><code>everystate-004</code></a>, found with everystate
@@ -2627,6 +2667,24 @@ that evaluates to <code>TRUE</code> or a label. <code>ttla-012</code> needs a co
 on a value built from <code>Int</code> or <code>Nat</code> by a recursive definition, and <code>ttla-015</code> a function
 constructor in a primed record or tuple whose primed variables have no value yet; both depend on
 run-time values.</p>
+<h3 id="710-cross-check-findings">7.10. Cross-check findings<a class="headerlink" href="#710-cross-check-findings" title="Permanent link">&para;</a></h3>
+<p>The <a href="https://github.com/tlaplus/model-checker-hardening/blob/main/docs/reports/cross-check-generic-checkers.md">cross-check of the generic checkers</a> ran every
+checker's finding reproductions on every other checker and filed 31 findings, none of them from a
+campaign: <a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/tlx/tlx-018.md"><code>tlx-018</code></a> to <a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/tlx/tlx-024.md"><code>tlx-024</code></a>,
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/ttla/ttla-018.md"><code>ttla-018</code></a> and <a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/ttla/ttla-019.md"><code>ttla-019</code></a>,
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/warpspec/warpspec-013.md"><code>warpspec-013</code></a> to
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/warpspec/warpspec-017.md"><code>warpspec-017</code></a>,
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/everystate/everystate-010.md"><code>everystate-010</code></a> to
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/everystate/everystate-013.md"><code>everystate-013</code></a>,
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/irontla/irontla-016.md"><code>irontla-016</code></a> to
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/irontla/irontla-022.md"><code>irontla-022</code></a> and
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/tla-rs/tla-rs-014.md"><code>tla-rs-014</code></a> to
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/tla-rs/tla-rs-019.md"><code>tla-rs-019</code></a>. They have no signature. Each repeats the
+shape of an existing finding of another checker, which has none either for the same reason: the
+difference depends on run-time values (an undefined value that one tool evaluates, an empty bound,
+the size of a set), on the configured <code>PROPERTY</code> and its classification (a label, a nested box, a
+fairness condition), or on the order in which a checker evaluates a state's successors and its
+properties.</p>
 <h2 id="background">Background<a class="headerlink" href="#background" title="Permanent link">&para;</a></h2>
 <p><a href="https://github.com/tlaplus/model-checker-hardening/blob/main/docs/decisions/0006-known-defect-signatures.md">ADR 0006</a> records the design and its
 rationale.</p>
