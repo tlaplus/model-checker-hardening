@@ -4,6 +4,13 @@ variant: v3
 description: 'x < 3 /\ x'' = x + 1, TRUE, L :: [](x = 0)'
 module: LabeledBox
 config: LabeledBox.cfg
+also:
+- finding: irontla-019
+  variant: v3
+- finding: tla-rs-018
+  variant: v3
+- finding: tlx-023
+  variant: v3
 results:
   tlc:
     revision: 7c00e6c

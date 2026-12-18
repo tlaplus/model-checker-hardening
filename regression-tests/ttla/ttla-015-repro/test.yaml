@@ -4,6 +4,9 @@ variant: repro
 description: The reproduction of ttla-015
 module: PrimedLazy
 config: PrimedLazy.cfg
+also:
+- finding: ttla-015
+  variant: v1
 results:
   tlc:
     revision: 7c00e6c

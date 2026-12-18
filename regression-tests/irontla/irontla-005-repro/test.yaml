@@ -4,6 +4,9 @@ variant: repro
 description: The reproduction of irontla-005
 module: NestedTemporal
 config: NestedTemporal.cfg
+also:
+- finding: irontla-005
+  variant: v1
 results:
   tlc:
     revision: 7c00e6c

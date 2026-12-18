@@ -4,6 +4,13 @@ variant: repro
 description: The reproduction of manyan-019
 module: NextLazy
 config: NextLazy.cfg
+also:
+- finding: manyan-019
+  variant: v1
+- finding: tlx-020
+  variant: repro
+- finding: tlx-020
+  variant: v1
 results:
   tlc:
     revision: 7c00e6c

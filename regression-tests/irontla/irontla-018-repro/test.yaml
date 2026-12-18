@@ -4,6 +4,9 @@ variant: repro
 description: The reproduction of irontla-018
 module: LazyConstructor
 config: LazyConstructor.cfg
+also:
+- finding: irontla-018
+  variant: v1
 results:
   tlc:
     revision: 7c00e6c

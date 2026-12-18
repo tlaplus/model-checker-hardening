@@ -4,6 +4,9 @@ variant: repro
 description: The reproduction of manyan-004
 module: ExceptApply
 config: ExceptApply.cfg
+also:
+- finding: manyan-004
+  variant: v1
 results:
   tlc:
     revision: 7c00e6c

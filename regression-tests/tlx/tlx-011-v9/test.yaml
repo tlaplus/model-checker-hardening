@@ -4,6 +4,9 @@ variant: v9
 description: '\A q \in {x} : FALSE'
 module: FalseOperator
 config: FalseOperator.cfg
+also:
+- finding: tla-rs-019
+  variant: v8
 results:
   tlc:
     revision: 7c00e6c

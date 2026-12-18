@@ -4,6 +4,9 @@ variant: v4
 description: LET y == x IN FALSE
 module: LabelledFalse
 config: LabelledFalse.cfg
+also:
+- finding: manyan-025
+  variant: v5
 results:
   tlc:
     revision: 7c00e6c

@@ -4,6 +4,9 @@ variant: v4
 description: (x = 5) ~> (<<TRUE>>[x] = TRUE)
 module: FalseLeadsTo
 config: FalseLeadsTo.cfg
+also:
+- finding: irontla-017
+  variant: v4
 results:
   tlc:
     revision: 7c00e6c

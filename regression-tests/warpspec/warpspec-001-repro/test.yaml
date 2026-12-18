@@ -4,6 +4,9 @@ variant: repro
 description: The reproduction of warpspec-001
 module: ConstantTail
 config: ConstantTail.cfg
+also:
+- finding: warpspec-001
+  variant: v1
 results:
   tlc:
     revision: 7c00e6c

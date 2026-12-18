@@ -4,6 +4,9 @@ variant: v2
 description: '[]b ~> [](Head(<<>>) = x)'
 module: EagerLeads
 config: EagerLeads.cfg
+also:
+- finding: everystate-002
+  variant: v2
 results:
   tlc:
     revision: 7c00e6c

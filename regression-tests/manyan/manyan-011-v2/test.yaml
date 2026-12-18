@@ -4,6 +4,9 @@ variant: v2
 description: Next == Id(x' = 1 - x)
 module: OpArgPrime
 config: OpArgPrime.cfg
+also:
+- finding: irontla-022
+  variant: v2
 results:
   tlc:
     revision: 7c00e6c

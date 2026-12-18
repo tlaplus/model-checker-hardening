@@ -4,6 +4,9 @@ variant: v4
 description: Pick(x, FALSE)
 module: FalseOperator
 config: FalseOperator.cfg
+also:
+- finding: warpspec-017
+  variant: v4
 results:
   tlc:
     revision: 7c00e6c

@@ -4,6 +4,11 @@ variant: repro
 description: The reproduction of tlx-008
 module: EnabledPrime
 config: EnabledPrime.cfg
+also:
+- finding: tla-rs-016
+  variant: repro
+- finding: tla-rs-016
+  variant: v1
 results:
   tlc:
     revision: 7c00e6c

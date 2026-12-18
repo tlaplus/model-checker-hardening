@@ -4,6 +4,9 @@ variant: repro
 description: The reproduction of warpspec-012
 module: RecursiveDisjunct
 config: RecursiveDisjunct.cfg
+also:
+- finding: warpspec-012
+  variant: v1
 results:
   tlc:
     revision: 7c00e6c

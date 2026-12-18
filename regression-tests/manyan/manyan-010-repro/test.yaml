@@ -4,6 +4,9 @@ variant: repro
 description: The reproduction of manyan-010
 module: LetTemporal
 config: LetTemporal.cfg
+also:
+- finding: manyan-010
+  variant: v4
 results:
   tlc:
     revision: 7c00e6c

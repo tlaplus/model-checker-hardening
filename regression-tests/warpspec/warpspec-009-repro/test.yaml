@@ -4,6 +4,9 @@ variant: repro
 description: The reproduction of warpspec-009
 module: ConstInvNoInit
 config: ConstInvNoInit.cfg
+also:
+- finding: warpspec-009
+  variant: v1
 results:
   tlc:
     revision: 7c00e6c

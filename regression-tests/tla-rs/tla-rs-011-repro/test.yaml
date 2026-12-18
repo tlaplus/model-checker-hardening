@@ -4,6 +4,11 @@ variant: repro
 description: The reproduction of tla-rs-011
 module: BoxLeads
 config: BoxLeads.cfg
+also:
+- finding: tla-rs-011
+  variant: v1
+- finding: tlx-018
+  variant: v2
 results:
   tlc:
     revision: 7c00e6c

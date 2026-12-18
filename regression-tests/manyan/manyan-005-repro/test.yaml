@@ -4,6 +4,9 @@ variant: repro
 description: The reproduction of manyan-005
 module: NextDomain
 config: NextDomain.cfg
+also:
+- finding: manyan-005
+  variant: v1
 results:
   tlc:
     revision: 7c00e6c

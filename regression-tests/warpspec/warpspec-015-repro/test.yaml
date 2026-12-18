@@ -4,6 +4,9 @@ variant: repro
 description: The reproduction of warpspec-015
 module: WfSub
 config: WfSub.cfg
+also:
+- finding: warpspec-015
+  variant: v1
 results:
   tlc:
     revision: 7c00e6c

@@ -4,6 +4,9 @@ variant: repro
 description: The reproduction of warpspec-011
 module: DomainInTuple
 config: DomainInTuple.cfg
+also:
+- finding: warpspec-011
+  variant: v1
 results:
   tlc:
     revision: 7c00e6c

@@ -4,6 +4,9 @@ variant: repro
 description: The reproduction of tla-rs-013
 module: LazyIntElement
 config: LazyIntElement.cfg
+also:
+- finding: tla-rs-013
+  variant: v1
 results:
   tlc:
     revision: 7c00e6c

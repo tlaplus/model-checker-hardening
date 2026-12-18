@@ -4,6 +4,9 @@ variant: v6
 description: Op(L) ~> []<>(x = 1)
 module: LevelArg
 config: LevelArg.cfg
+also:
+- finding: warpspec-014
+  variant: v6
 results:
   tlc:
     revision: 7c00e6c

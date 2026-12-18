@@ -4,6 +4,9 @@ variant: repro
 description: The reproduction of tla-rs-005
 module: StepProperty
 config: StepProperty.cfg
+also:
+- finding: tla-rs-005
+  variant: v1
 results:
   tlc:
     revision: 7c00e6c

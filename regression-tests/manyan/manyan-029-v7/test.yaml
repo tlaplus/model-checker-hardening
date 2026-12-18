@@ -4,6 +4,15 @@ variant: v7
 description: 'Next == x'' = FALSE /\ \E s \in SUBSET (IF x THEN 1..27 ELSE {}) : s = {}'
 module: SubsetBound
 config: SubsetBound.cfg
+also:
+- finding: irontla-020
+  variant: v6
+- finding: tla-rs-017
+  variant: v6
+- finding: tlx-022
+  variant: v5
+- finding: ttla-017
+  variant: v5
 results:
   tlc:
     revision: 7c00e6c

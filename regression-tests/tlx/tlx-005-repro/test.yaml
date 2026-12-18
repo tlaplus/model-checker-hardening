@@ -4,6 +4,13 @@ variant: repro
 description: The reproduction of tlx-005
 module: FalseConjunct
 config: FalseConjunct.cfg
+also:
+- finding: manyan-025
+  variant: v6
+- finding: tlc-028
+  variant: v5
+- finding: tlx-005
+  variant: v1
 results:
   tlc:
     revision: 7c00e6c

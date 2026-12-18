@@ -4,6 +4,13 @@ variant: v4
 description: 'x < 3 /\ x'' = x + 1, IF x = 1 THEN <<1>>[2] = 1 ELSE TRUE, L :: [](x = 0)'
 module: LabeledBox
 config: LabeledBox.cfg
+also:
+- finding: irontla-019
+  variant: v4
+- finding: tla-rs-018
+  variant: v4
+- finding: tlx-023
+  variant: v4
 results:
   tlc:
     revision: 7c00e6c

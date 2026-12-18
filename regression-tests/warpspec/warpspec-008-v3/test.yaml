@@ -4,6 +4,9 @@ variant: v3
 description: ~(IF 1 = x % x THEN []FALSE ELSE <>FALSE)
 module: FoldedIf
 config: FoldedIf.cfg
+also:
+- finding: everystate-011
+  variant: v3
 results:
   tlc:
     revision: 7c00e6c

@@ -4,6 +4,9 @@ variant: v3
 description: 'lbl :: (LET y == x IN FALSE)'
 module: LabelledFalse
 config: LabelledFalse.cfg
+also:
+- finding: manyan-025
+  variant: v3
 results:
   tlc:
     revision: 7c00e6c

@@ -4,6 +4,21 @@ variant: repro
 description: The reproduction of manyan-029
 module: SubsetBound
 config: SubsetBound.cfg
+also:
+- finding: irontla-020
+  variant: repro
+- finding: irontla-020
+  variant: v1
+- finding: tla-rs-017
+  variant: repro
+- finding: tla-rs-017
+  variant: v1
+- finding: tlx-022
+  variant: repro
+- finding: tlx-022
+  variant: v1
+- finding: ttla-017
+  variant: repro
 results:
   tlc:
     revision: 7c00e6c

@@ -4,6 +4,13 @@ variant: v2
 description: 'Next == \E s \in SUBSET (IF x THEN 1..20 ELSE {}) : s = {} /\ x'' = FALSE'
 module: SubsetBound
 config: SubsetBound.cfg
+also:
+- finding: tla-rs-017
+  variant: v3
+- finding: tlx-022
+  variant: v3
+- finding: ttla-017
+  variant: v3
 results:
   tlc:
     revision: 7c00e6c

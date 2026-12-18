@@ -4,6 +4,9 @@ variant: v8
 description: '{ a + b : a \in {1}, b \in <<1, 2>>[x + 3] } = {}'
 module: EmptyBound
 config: EmptyBound.cfg
+also:
+- finding: irontla-016
+  variant: v6
 results:
   tlc:
     revision: 7c00e6c

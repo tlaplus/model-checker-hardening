@@ -4,6 +4,9 @@ variant: repro
 description: The reproduction of warpspec-010
 module: ConstFalseFun
 config: ConstFalseFun.cfg
+also:
+- finding: warpspec-010
+  variant: v1
 results:
   tlc:
     revision: 7c00e6c

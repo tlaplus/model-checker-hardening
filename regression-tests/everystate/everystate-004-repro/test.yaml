@@ -4,6 +4,9 @@ variant: repro
 description: The reproduction of everystate-004
 module: InitError
 config: InitError.cfg
+also:
+- finding: everystate-004
+  variant: v1
 results:
   tlc:
     revision: 7c00e6c

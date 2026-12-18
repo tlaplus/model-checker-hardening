@@ -4,6 +4,9 @@ variant: v5
 description: '[][](x < 1), Next == x < 2 /\ x'' = x + 1'
 module: BoxBox
 config: BoxBox.cfg
+also:
+- finding: manyan-028
+  variant: v8
 results:
   tlc:
     revision: 7c00e6c

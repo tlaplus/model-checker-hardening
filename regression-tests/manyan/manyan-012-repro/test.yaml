@@ -4,6 +4,9 @@ variant: repro
 description: The reproduction of manyan-012
 module: ConstTuple
 config: ConstTuple.cfg
+also:
+- finding: manyan-012
+  variant: v1
 results:
   tlc:
     revision: 7c00e6c

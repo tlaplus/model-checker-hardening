@@ -4,6 +4,9 @@ variant: v3
 description: LET N(v) == FALSE IN N(x)
 module: FalseOperator
 config: FalseOperator.cfg
+also:
+- finding: tla-rs-019
+  variant: v6
 results:
   tlc:
     revision: 7c00e6c

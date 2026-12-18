@@ -4,6 +4,9 @@ variant: v2
 description: 'lbl :: ([](x >= 0) /\ FALSE)'
 module: LabelledFalse
 config: LabelledFalse.cfg
+also:
+- finding: manyan-025
+  variant: v2
 results:
   tlc:
     revision: 7c00e6c

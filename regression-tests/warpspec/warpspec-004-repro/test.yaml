@@ -4,6 +4,9 @@ variant: repro
 description: The reproduction of warpspec-004
 module: NatMember
 config: NatMember.cfg
+also:
+- finding: warpspec-004
+  variant: v1
 results:
   tlc:
     revision: 7c00e6c

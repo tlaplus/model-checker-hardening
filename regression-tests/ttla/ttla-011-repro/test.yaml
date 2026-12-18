@@ -4,6 +4,9 @@ variant: repro
 description: The reproduction of ttla-011
 module: AtomOrder
 config: AtomOrder.cfg
+also:
+- finding: ttla-011
+  variant: v1
 results:
   tlc:
     revision: 7c00e6c

@@ -4,6 +4,17 @@ variant: repro
 description: The reproduction of tlx-006
 module: FalseLeadsTo
 config: FalseLeadsTo.cfg
+also:
+- finding: irontla-017
+  variant: repro
+- finding: irontla-017
+  variant: v1
+- finding: tla-rs-006
+  variant: repro
+- finding: tla-rs-006
+  variant: v1
+- finding: tlx-006
+  variant: v1
 results:
   tlc:
     revision: 7c00e6c

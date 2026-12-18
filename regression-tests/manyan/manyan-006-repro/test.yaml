@@ -4,6 +4,9 @@ variant: repro
 description: The reproduction of manyan-006
 module: UnionAbort
 config: UnionAbort.cfg
+also:
+- finding: manyan-006
+  variant: v1
 results:
   tlc:
     revision: 7c00e6c

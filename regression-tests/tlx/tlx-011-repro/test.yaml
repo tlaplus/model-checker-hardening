@@ -4,6 +4,11 @@ variant: repro
 description: The reproduction of tlx-011
 module: FalseOperator
 config: FalseOperator.cfg
+also:
+- finding: tla-rs-019
+  variant: v5
+- finding: tlx-011
+  variant: v1
 results:
   tlc:
     revision: 7c00e6c

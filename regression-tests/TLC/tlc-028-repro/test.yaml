@@ -4,6 +4,13 @@ variant: repro
 description: The reproduction of tlc-028
 module: LabelledFalse
 config: LabelledFalse.cfg
+also:
+- finding: manyan-025
+  variant: repro
+- finding: manyan-025
+  variant: v1
+- finding: tlc-028
+  variant: v1
 results:
   tlc:
     revision: 7c00e6c

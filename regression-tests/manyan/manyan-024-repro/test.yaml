@@ -4,6 +4,9 @@ variant: repro
 description: The reproduction of manyan-024
 module: ConstProduct
 config: ConstProduct.cfg
+also:
+- finding: manyan-024
+  variant: v1
 results:
   tlc:
     revision: 7c00e6c

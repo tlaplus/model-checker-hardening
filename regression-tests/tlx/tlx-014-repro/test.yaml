@@ -4,6 +4,17 @@ variant: repro
 description: The reproduction of tlx-014
 module: DeferredVariant
 config: DeferredVariant.cfg
+also:
+- finding: manyan-022
+  variant: v3
+- finding: tla-rs-015
+  variant: v5
+- finding: tlx-014
+  variant: v1
+- finding: ttla-018
+  variant: v5
+- finding: warpspec-016
+  variant: v5
 results:
   tlc:
     revision: 7c00e6c

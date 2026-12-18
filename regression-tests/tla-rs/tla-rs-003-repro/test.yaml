@@ -4,6 +4,9 @@ variant: repro
 description: The reproduction of tla-rs-003
 module: IntValue
 config: IntValue.cfg
+also:
+- finding: tla-rs-003
+  variant: v1
 results:
   tlc:
     revision: 7c00e6c

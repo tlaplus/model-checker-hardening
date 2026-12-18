@@ -4,6 +4,17 @@ variant: repro
 description: The reproduction of tla-rs-009
 module: EmptyBound
 config: EmptyBound.cfg
+also:
+- finding: irontla-016
+  variant: repro
+- finding: irontla-016
+  variant: v1
+- finding: manyan-027
+  variant: repro
+- finding: manyan-027
+  variant: v1
+- finding: tla-rs-009
+  variant: v1
 results:
   tlc:
     revision: 7c00e6c

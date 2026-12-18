@@ -4,6 +4,9 @@ variant: repro
 description: The reproduction of tlx-024
 module: FairFirst
 config: FairFirst.cfg
+also:
+- finding: tlx-024
+  variant: v1
 results:
   tlc:
     revision: 7c00e6c

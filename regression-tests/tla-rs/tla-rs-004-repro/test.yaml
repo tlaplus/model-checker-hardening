@@ -4,6 +4,9 @@ variant: repro
 description: The reproduction of tla-rs-004
 module: ZeroPower
 config: ZeroPower.cfg
+also:
+- finding: tla-rs-004
+  variant: v1
 results:
   tlc:
     revision: 7c00e6c

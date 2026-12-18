@@ -4,6 +4,9 @@ variant: v2
 description: 0^0 = 1
 module: ZeroPower
 config: ZeroPower.cfg
+also:
+- finding: irontla-007
+  variant: v1
 results:
   tlc:
     revision: 7c00e6c

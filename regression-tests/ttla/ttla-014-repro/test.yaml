@@ -4,6 +4,13 @@ variant: repro
 description: The reproduction of ttla-014
 module: BoxBox
 config: BoxBox.cfg
+also:
+- finding: manyan-028
+  variant: repro
+- finding: manyan-028
+  variant: v1
+- finding: ttla-014
+  variant: v1
 results:
   tlc:
     revision: 7c00e6c

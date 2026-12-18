@@ -4,6 +4,9 @@ variant: repro
 description: The reproduction of ttla-003
 module: FoldFilter
 config: FoldFilter.cfg
+also:
+- finding: ttla-003
+  variant: v1
 results:
   tlc:
     revision: 7c00e6c

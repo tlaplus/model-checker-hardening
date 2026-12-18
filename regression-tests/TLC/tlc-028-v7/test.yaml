@@ -4,6 +4,11 @@ variant: v7
 description: 'lbl :: Never(x)'
 module: LabelledFalse
 config: LabelledFalse.cfg
+also:
+- finding: manyan-025
+  variant: v4
+- finding: tlx-021
+  variant: v4
 results:
   tlc:
     revision: 7c00e6c

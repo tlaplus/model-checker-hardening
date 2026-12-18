@@ -4,6 +4,9 @@ variant: repro
 description: The reproduction of manyan-009
 module: Wf
 config: Wf.cfg
+also:
+- finding: manyan-009
+  variant: v1
 results:
   tlc:
     revision: 7c00e6c

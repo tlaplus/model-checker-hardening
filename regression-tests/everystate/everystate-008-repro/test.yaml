@@ -4,6 +4,9 @@ variant: repro
 description: The reproduction of everystate-008
 module: LeadsToFalse
 config: LeadsToFalse.cfg
+also:
+- finding: everystate-008
+  variant: v1
 results:
   tlc:
     revision: 7c00e6c
