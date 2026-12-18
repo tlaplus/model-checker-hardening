@@ -402,7 +402,8 @@ SIGNATURES = (
             tlc_runtime_error(r"Attempted to enumerate S \\cup T when S:"),
             tlc_runtime_error(r"Attempted to enumerate S \\cap T when neither S:"),
             tlc_runtime_error(r"Attempted to enumerate UNION\(s\), but some element of s is nonenumerable\."),
-            tlc_runtime_error(r"Attempted to enumerate \{ x \\in S : p\(x\) \} when S:")),
+            tlc_runtime_error(r"Attempted to enumerate \{ x \\in S : p\(x\) \} when S:"),
+            tlc_runtime_error(r"Attempted to enumerate a set of the form \[D -> R\],but the domain D:")),
     # An invariant evaluation error reported with the exit code and call stack of
     # a different, module-raised error. A module error inside the invariant
     # itself prints its own message after the wrapper and stays tlc-002, so the
