@@ -153,6 +153,12 @@
 #   run time where A has no step, tla-rs-009 an empty earlier bound and a later bound of a
 #   quantifier or set map that fails at run time, and tla-rs-010 a function constructor whose
 #   body fails at run time, as lazy-function-constructor.
+# - tla-rs-011 to tla-rs-013: defects of tla-rs 74717cf, still in ddadc76, found in
+#   corpus113-manyan. tla-rs-011 needs a consequent of []P ~> Q that fails at run time where P
+#   never holds, as manyan-017, tla-rs-012 <<A>>_c with a constant c under ENABLED inside a
+#   negation or [B]_v, which a pattern cannot tell from a variable subscript, and tla-rs-013 a
+#   function or set filter over Int or Nat whose body or predicate fails at run time and is
+#   never needed.
 # - irontla-001 to irontla-007 and irontla-009 to irontla-015: defects of IronTLA 5b91dac, found
 #   in corpus105-irontla on inputs that SANY and TLC accept, so a corpus that does not run IronTLA
 #   must keep them. irontla-001 needs a constant subscript, which a pattern cannot tell from a

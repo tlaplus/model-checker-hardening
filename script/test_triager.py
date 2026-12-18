@@ -1426,6 +1426,24 @@ class Corpus53CrashTest(unittest.TestCase):
             classify_quietly(self, triager.CrashKind.TLC, diagnostic),
         )
 
+    def test_function_set_over_nonenumerable_domain_is_tlc_003(self) -> None:
+        """corpus113-manyan 5942f665: [Nat -> R] compared inside a set of sets."""
+        diagnostic = "\n".join((
+            "TLC error code 1000 mapped to exit status 255",
+            "Computing initial states...",
+            "Error: TLC threw an unexpected exception.",
+            "This was probably caused by an error in the spec or model.",
+            "See the User Output or TLC Console for clues to what happened.",
+            "The exception was a java.lang.RuntimeException",
+            ": Attempted to enumerate a set of the form [D -> R],but the domain D:",
+            "Nat",
+            "cannot be enumerated.",
+        ))
+        self.assertEqual(
+            "tlc-003.md",
+            classify_quietly(self, triager.CrashKind.TLC, diagnostic),
+        )
+
     def test_choose_without_witness_in_lazy_initial_value_is_tlc_001(self) -> None:
         """corpus59 a96cc07a: printing the error state re-raises a CHOOSE error."""
         diagnostic = "\n".join((
