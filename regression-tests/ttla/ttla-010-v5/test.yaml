@@ -1,0 +1,38 @@
+finding: ttla-010
+source: findings/ttla/ttla-010.md
+variant: v5
+description: Next == x' \in {x + 1, 5}, Inv == IF x = 5 THEN <<>>[1] = 1 ELSE x < 1
+module: SuccessorOrder
+config: SuccessorOrder.cfg
+results:
+  tlc:
+    revision: 7c00e6c
+    exit: 12
+  everystate:
+    revision: 101535b901ed
+    exit: 12
+    violation: false
+  irontla:
+    revision: 5b91dac5f619
+    exit: 12
+    violation: false
+  manyan:
+    revision: faa057ba0122
+    exit: 12
+    violation: false
+  tla-rs:
+    revision: 74717cf6fdcd
+    exit: 1
+    violation: false
+  tlx:
+    revision: e5efd8880ed3
+    exit: 12
+    violation: false
+  ttla:
+    revision: e0814a683c61
+    exit: 12
+    violation: false
+  warpspec:
+    revision: 67b6b00dcc2d
+    exit: 12
+    violation: false

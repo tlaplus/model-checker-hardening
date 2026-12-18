@@ -1,0 +1,38 @@
+finding: ttla-006
+source: findings/ttla/ttla-006.md
+variant: v4
+description: DOMAIN (<<[i \in {1} |-> f["ZH"]]>>[1]) = {1}
+module: LazyVariant
+config: LazyVariant.cfg
+results:
+  tlc:
+    revision: 7c00e6c
+    exit: 0
+  everystate:
+    revision: 101535b901ed
+    exit: 75
+    violation: true
+  irontla:
+    revision: 5b91dac5f619
+    exit: 76
+    violation: true
+  manyan:
+    revision: faa057ba0122
+    exit: 0
+    violation: false
+  tla-rs:
+    revision: 74717cf6fdcd
+    exit: 1
+    violation: true
+  tlx:
+    revision: e5efd8880ed3
+    exit: 0
+    violation: false
+  ttla:
+    revision: e0814a683c61
+    exit: 0
+    violation: false
+  warpspec:
+    revision: 67b6b00dcc2d
+    exit: 0
+    violation: false

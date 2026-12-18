@@ -1,0 +1,38 @@
+finding: manyan-012
+source: findings/manyan/manyan-012.md
+variant: v7
+description: x = 0 /\ "B" \notin DOMAIN [t \in {"A"} |-> <<1 \div 0>>[1]]
+module: ConstTuple
+config: ConstTuple.cfg
+results:
+  tlc:
+    revision: 7c00e6c
+    exit: 75
+  everystate:
+    revision: 101535b901ed
+    exit: 0
+    violation: true
+  irontla:
+    revision: 5b91dac5f619
+    exit: 76
+    violation: false
+  manyan:
+    revision: faa057ba0122
+    exit: 75
+    violation: false
+  tla-rs:
+    revision: 74717cf6fdcd
+    exit: 0
+    violation: true
+  tlx:
+    revision: e5efd8880ed3
+    exit: 75
+    violation: false
+  ttla:
+    revision: e0814a683c61
+    exit: 75
+    violation: false
+  warpspec:
+    revision: 67b6b00dcc2d
+    exit: 75
+    violation: false

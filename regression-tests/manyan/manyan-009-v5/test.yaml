@@ -1,0 +1,38 @@
+finding: manyan-009
+source: findings/manyan/manyan-009.md
+variant: v5
+description: <>WF_x(FALSE)
+module: Wf
+config: Wf.cfg
+results:
+  tlc:
+    revision: 7c00e6c
+    exit: 255
+  everystate:
+    revision: 101535b901ed
+    exit: 0
+    violation: true
+  irontla:
+    revision: 5b91dac5f619
+    exit: 75
+    violation: true
+  manyan:
+    revision: faa057ba0122
+    exit: 255
+    violation: false
+  tla-rs:
+    revision: 74717cf6fdcd
+    exit: 0
+    violation: true
+  tlx:
+    revision: e5efd8880ed3
+    exit: 0
+    violation: true
+  ttla:
+    revision: e0814a683c61
+    exit: 255
+    violation: false
+  warpspec:
+    revision: 67b6b00dcc2d
+    exit: 255
+    violation: false

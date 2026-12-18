@@ -1,0 +1,38 @@
+finding: everystate-003
+source: findings/everystate/everystate-003.md
+variant: v1
+description: b' = FALSE, <>~<>(<<CASE b -> FALSE>>_b)
+module: AngleStutter
+config: AngleStutter.cfg
+results:
+  tlc:
+    revision: 7c00e6c
+    exit: 0
+  everystate:
+    revision: 101535b901ed
+    exit: 0
+    violation: false
+  irontla:
+    revision: 5b91dac5f619
+    exit: 75
+    violation: true
+  manyan:
+    revision: faa057ba0122
+    exit: 0
+    violation: false
+  tla-rs:
+    revision: 74717cf6fdcd
+    exit: 0
+    violation: false
+  tlx:
+    revision: e5efd8880ed3
+    exit: 255
+    violation: true
+  ttla:
+    revision: e0814a683c61
+    exit: 0
+    violation: false
+  warpspec:
+    revision: 67b6b00dcc2d
+    exit: 0
+    violation: false

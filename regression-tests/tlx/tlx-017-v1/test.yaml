@@ -1,0 +1,38 @@
+finding: tlx-017
+source: findings/tlx/tlx-017.md
+variant: v1
+description: x = 1, [](WF_x(CASE FALSE -> TRUE))
+module: FairnessFirst
+config: FairnessFirst.cfg
+results:
+  tlc:
+    revision: 7c00e6c
+    exit: 12
+  everystate:
+    revision: 101535b901ed
+    exit: 12
+    violation: false
+  irontla:
+    revision: 5b91dac5f619
+    exit: 12
+    violation: false
+  manyan:
+    revision: faa057ba0122
+    exit: 12
+    violation: false
+  tla-rs:
+    revision: 74717cf6fdcd
+    exit: 1
+    violation: false
+  tlx:
+    revision: e5efd8880ed3
+    exit: 255
+    violation: true
+  ttla:
+    revision: e0814a683c61
+    exit: 12
+    violation: false
+  warpspec:
+    revision: 67b6b00dcc2d
+    exit: 255
+    violation: true

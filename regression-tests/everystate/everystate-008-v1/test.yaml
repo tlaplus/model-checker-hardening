@@ -1,0 +1,38 @@
+finding: everystate-008
+source: findings/everystate/everystate-008.md
+variant: v1
+description: (x = 2) ~> FALSE
+module: LeadsToFalse
+config: LeadsToFalse.cfg
+results:
+  tlc:
+    revision: 7c00e6c
+    exit: 13
+  everystate:
+    revision: 101535b901ed
+    exit: 12
+    violation: true
+  irontla:
+    revision: 5b91dac5f619
+    exit: 13
+    violation: false
+  manyan:
+    revision: faa057ba0122
+    exit: 13
+    violation: false
+  tla-rs:
+    revision: 74717cf6fdcd
+    exit: 1
+    violation: false
+  tlx:
+    revision: e5efd8880ed3
+    exit: 13
+    violation: false
+  ttla:
+    revision: e0814a683c61
+    exit: 13
+    violation: false
+  warpspec:
+    revision: 67b6b00dcc2d
+    exit: 13
+    violation: false
