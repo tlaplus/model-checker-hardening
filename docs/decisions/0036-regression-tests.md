@@ -45,31 +45,25 @@ tests; the runner supplies them from `src/main/resources/tla2sany/StandardModule
 
 ```yaml
 finding: tlx-006
-source: findings/tlx/tlx-006.md
 variant: v2
 description: '[](FALSE ~> (<<TRUE>>[x] = TRUE))'
 module: FalseLeadsTo
 config: FalseLeadsTo.cfg
-results:
-  tlc:
-    revision: 7c00e6c
-    exit: 0
-  tlx:
-    revision: e5efd8880ed3
-    exit: 0
-    violation: false
-  irontla:
-    revision: 5b91dac5f619
-    exit: 75
-    violation: true
+exit: {tlc: 0, everystate: 0, irontla: 75, manyan: 0, tla-rs: 1, tlx: 0, ttla: 0, warpspec: 0}
+violations: [irontla, tla-rs]
 ```
 
-`description` is the row's input cells, or "The reproduction of `<finding>`". `also` lists the
-other finding variants that have the same inputs (section 8). An optional
-`timeout` overrides the runner's limit for a test that needs longer. `results` holds, per
-checker, the revision it was recorded with, its exit status, and, for every checker but TLC,
-`violation`: whether the exit status differs from TLC's. A run that times out records exit 124,
-and one killed by the memory limit 137.
+`description` is the row's input cells, or "The reproduction of `<finding>`". `also` lists, as
+`<finding>-<variant>`, the other finding variants that have the same inputs (section 8). An
+optional `timeout` overrides the runner's limit for a test that needs longer. `exit` holds each
+checker's exit status, and `violations` the checkers whose exit status differs from TLC's. A run
+that times out records exit 124, and one killed by the memory limit 137. The finding's document
+is `findings/<area>/<finding>.md`, with `<area>` the test's parent directory.
+
+The revisions the results were recorded with are kept once, in `regression-tests/checkers.yaml`,
+not in every test: every result of a checker comes from the same revision. The format is compact
+because the suite is read by people and by AI agents alike; written out in full, with a revision
+per result, the 763 `test.yaml` files took about 138,000 tokens, and compact about 49,000.
 
 ### 3. A conformance violation is a different outcome from TLC
 
@@ -103,7 +97,12 @@ directory with a time limit (120 s by default) and a memory limit through a syst
 selected, and computes `violation` against TLC's fresh exit status; otherwise against the recorded
 one. It prints one line per run and exits 1 when a result differs from `test.yaml`, so a checker
 update that fixes or reintroduces a defect shows as a changed line. With `--record` it writes the
-results into `test.yaml` instead.
+results into `test.yaml` and the checkers' revisions into `checkers.yaml` instead; recording a
+checker at a new revision on only some tests draws a warning, since `checkers.yaml` then no longer
+holds for every result. `--summary` reads the records without running anything: the violations
+per checker, and per finding the number of variants and the checkers that violate on them, with a
+flag where the finding's own checker disagrees with its state, an open finding without a violation
+or a closed one with a violation. It takes about 3,000 tokens for the whole suite.
 
 ### 6. Extraction validates every variant against TLC
 
@@ -123,7 +122,7 @@ The tests were extracted once, by a script that is not part of the repository:
 Of 973 variant rows in 137 findings, 835 became tests. 121 rows describe their change in prose
 (adding a variable, changing a column the table does not name, a configuration option), and 17
 did not reproduce their TLC column. A test for a later finding is added by hand: copy the modules,
-write `test.yaml` without `results`, check it with `--duplicates`, and run the runner with
+write `test.yaml` without `exit` and `violations`, check it with `--duplicates`, and run the runner with
 `--record`.
 
 ### 7. Scope
@@ -141,7 +140,7 @@ one test. Two tests have the same inputs when their files are equal after the mo
 lines, trailing spaces, the order of configuration lines and `CHECK_DEADLOCK FALSE` are set aside;
 `script/regression.py --duplicates` lists such groups. The test that stays is the one of the
 finding committed first, its reproduction before its rows, and the others become entries
-`{finding, variant}` of its `also` list. Of the 1,015 extracted tests, 252 were merged into 160
+`<finding>-<variant>` of its `also` list. Of the 1,015 extracted tests, 252 were merged into 160
 others, whose recorded results agreed on every checker. A unit test of the runner fails when the
 suite has a duplicate.
 

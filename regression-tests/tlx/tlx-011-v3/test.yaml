@@ -1,41 +1,8 @@
 finding: tlx-011
-source: findings/tlx/tlx-011.md
 variant: v3
 description: LET N(v) == FALSE IN N(x)
 module: FalseOperator
 config: FalseOperator.cfg
-also:
-- finding: tla-rs-019
-  variant: v6
-results:
-  tlc:
-    revision: 7c00e6c
-    exit: 151
-  everystate:
-    revision: 101535b901ed
-    exit: 151
-    violation: false
-  irontla:
-    revision: 5b91dac5f619
-    exit: 0
-    violation: true
-  manyan:
-    revision: faa057ba0122
-    exit: 151
-    violation: false
-  tla-rs:
-    revision: 74717cf6fdcd
-    exit: 1
-    violation: false
-  tlx:
-    revision: e5efd8880ed3
-    exit: 13
-    violation: true
-  ttla:
-    revision: e0814a683c61
-    exit: 151
-    violation: false
-  warpspec:
-    revision: 67b6b00dcc2d
-    exit: 13
-    violation: true
+also: [tla-rs-019-v6]
+exit: {tlc: 151, everystate: 151, irontla: 0, manyan: 151, tla-rs: 1, tlx: 13, ttla: 151, warpspec: 13}
+violations: [irontla, tlx, warpspec]

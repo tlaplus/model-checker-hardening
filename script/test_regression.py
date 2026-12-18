@@ -78,13 +78,56 @@ class DiscoveryTest(unittest.TestCase):
                 directory.mkdir(parents=True)
                 (directory / "test.yaml").write_text(
                     f"finding: {name[:-6]}\nvariant: x\nmodule: M\nconfig: M.cfg\n")
+            (root / "other" / "other-002-repro" / "test.yaml").write_text(
+                "finding: other-002\nvariant: repro\nmodule: M\nconfig: M.cfg\nalso: [tool-003-v2]\n")
             with mock.patch.object(regression, "TESTS", root):
                 self.assertEqual(["tool-001-repro", "tool-001-v1"],
                                  [t.name for t in regression.discover(["tool-001-*"])])
+                self.assertEqual(["other-002-repro"], [t.name for t in regression.discover(["tool-003-*"])])
                 test = regression.discover(["other-*"])[0]
             test.record("tlc", {"revision": "r", "exit": 0})
             test.save()
             self.assertEqual(0, RegressionTest.load(test.path).recorded("tlc")["exit"])
+
+    def test_results_are_saved_compactly_and_read_back(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = Path(tmp)
+            (directory / "test.yaml").write_text("finding: tool-001\nvariant: repro\nmodule: M\nconfig: M.cfg\n"
+                                                 "also: [other-002-v1]\n")
+            test = RegressionTest.load(directory)
+            test.record("tlc", {"revision": "r", "exit": 0})
+            test.record("tool", {"revision": "r", "exit": 75, "violation": True})
+            test.record("other", {"revision": "r", "exit": 0, "violation": False})
+            test.save()
+            text = (directory / "test.yaml").read_text()
+            self.assertIn("exit: {tlc: 0, tool: 75, other: 0}", text)
+            self.assertIn("violations: [tool]", text)
+            self.assertNotIn("revision", text)
+            again = RegressionTest.load(directory)
+            self.assertEqual({"exit": 75, "violation": True}, again.recorded("tool"))
+            self.assertEqual({"exit": 0}, again.recorded("tlc"))
+            self.assertIsNone(again.recorded("missing"))
+            self.assertEqual(["tool-001-repro", "other-002-v1"], again.variants)
+            again.record("tool", {"revision": "r", "exit": 0, "violation": False})
+            self.assertEqual([], again.data["violations"])
+
+    def test_the_summary_counts_violations_and_flags_states(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "findings/tool").mkdir(parents=True)
+            (root / "findings/tool/tool-001.md").write_text("---\nstate: closed\n---\n")
+            (root / "findings/tool/tool-002.md").write_text("---\nstate: open\n---\n")
+            test = RegressionTest(root, {"finding": "tool-001", "variant": "repro", "module": "M",
+                                         "config": "M.cfg", "also": ["tool-002-v1"]})
+            test.record("tlc", {"exit": 0})
+            test.record("tool", {"exit": 75, "violation": True})
+            with mock.patch.object(regression, "FINDINGS", root / "findings"), \
+                    mock.patch.object(regression, "REVISIONS", root / "checkers.yaml"):
+                lines = regression.summary([test], ["tlc", "tool"])
+        self.assertTrue(any(line.split()[:3] == ["tool", "1", "1"] for line in lines))
+        flagged = [line for line in lines if "!" in line]
+        self.assertEqual(1, len(flagged))
+        self.assertIn("closed, but tool still violates", flagged[0])
 
     def make(self, root: Path, name: str, module: str, tla: str, cfg: str) -> RegressionTest:
         directory = root / name

@@ -22,32 +22,26 @@ regression-tests/
 ```
 
 `test.yaml` names the finding, the variant, the module and the configuration, lists under `also`
-the other finding variants with the same inputs, and records the results:
+the other finding variants with the same inputs, and records each checker's exit status under
+`exit` and the checkers that violate conformance under `violations`:
 
 ```yaml
 finding: tlx-006
-source: findings/tlx/tlx-006.md
 variant: repro
 description: The reproduction of tlx-006
 module: FalseLeadsTo
 config: FalseLeadsTo.cfg
-also:
-- {finding: irontla-017, variant: repro}
-- {finding: irontla-017, variant: v1}
-- {finding: tla-rs-006, variant: repro}
-- {finding: tla-rs-006, variant: v1}
-- {finding: tlx-006, variant: v1}
-results:
-  tlc: {revision: 7c00e6c, exit: 0}
-  tlx: {revision: e5efd8880ed3, exit: 0, violation: false}
-  irontla: {revision: 5b91dac5f619, exit: 75, violation: true}
+also: [irontla-017-repro, irontla-017-v1, tla-rs-006-repro, tla-rs-006-v1, tlx-006-v1]
+exit: {tlc: 0, everystate: 0, irontla: 75, manyan: 0, tla-rs: 1, tlx: 0, ttla: 0, warpspec: 0}
+violations: [irontla, tla-rs]
 ```
 
-`violation: true` means the checker's exit status differs from TLC's, with 75 and 76, and 150 and
-151, counted as one; a checker whose preset sets `errors = "nonzero"`, tla-rs, is compared on
+A checker violates conformance when its exit status differs from TLC's, with 75 and 76, and 150
+and 151, counted as one; a checker whose preset sets `errors = "nonzero"`, tla-rs, is compared on
 zero and nonzero only. Exit 124 is a timeout and 137 a kill by the memory limit; both depend on
 the machine and the limits, so a result of 124 or 137 that changes is not by itself a change of
-the checker.
+the checker. `regression-tests/checkers.yaml` records the revision of each checker that the
+results come from.
 
 ## 2. Preparing the checkers
 
@@ -65,13 +59,31 @@ python3 script/regression.py --list
 `--list` shows every checker, whether it is built, and its revision. The checkers are TLC and the
 presets in `generic/` that follow TLC and need no prepare phase.
 
-## 3. Running
+## 3. Reading the records
+
+To see the state of the suite without running anything, and without reading the test files:
+
+```sh
+python3 script/regression.py --summary
+python3 script/regression.py --summary --checker tlx --test 'tlx-*'
+```
+
+It prints the violations per checker, then one line per finding with its state, the number of its
+variants (reproduction and rows, also through `also`), and the checkers that violate on them. A
+`!` marks a finding whose own checker disagrees with its state: open without a violation, or
+closed with one. The whole suite takes about 3,000 tokens this way, against about 92,000 for its
+files; prefer it, and `--test '<finding>-*'`, to reading `regression-tests/` directly.
+
+## 4. Running
 
 ```sh
 python3 script/regression.py                      # every test on every built checker
 python3 script/regression.py --checker tlx        # one checker (repeatable)
 python3 script/regression.py --test 'tlx-01*'     # tests by name or glob (repeatable)
 ```
+
+`--test` matches a test's name or any finding variant in its `also` list, so `--test
+'tlx-018-*'` finds the tests of `tlx-018` that live under another finding's name.
 
 Each line shows the test, the checker, its exit status, `conforms`, `violation` or `reference`
 (TLC), and whether the result is the one in `test.yaml`:
@@ -84,10 +96,10 @@ tlx-006-v2       tlx         exit 0    conforms   changed (was exit 255)
 The runner exits 1 if any result differs from `test.yaml`. Options: `--jobs N` (tests in parallel,
 default 4), `--timeout S` (default 120 s, unless `test.yaml` sets `timeout`) and
 `--memory-limit MB` (default 8192, through `systemd-run`; 0 lifts it). `--duplicates` lists the
-tests that have the same inputs. Without TLC among the
-checkers, `violation` is computed against TLC's recorded exit status.
+tests that have the same inputs. Without TLC among the checkers, a violation is computed
+against TLC's recorded exit status.
 
-## 4. Updating the records
+## 5. Updating the records
 
 After a checker's pin changes, rebuild it and record its results:
 
@@ -97,13 +109,15 @@ python3 script/regression.py --checker tlx --record
 git diff regression-tests/
 ```
 
-The diff shows the tests whose exit status or violation changed. A finding whose tests no longer
-show a violation is a candidate for `state: closed`.
+The diff shows the tests whose exit status or violations changed, and `checkers.yaml` the new
+revision. Record every test of a checker whose revision changed: the runner warns when only some
+are, since `checkers.yaml` then no longer holds for every result. `--summary` flags the findings
+whose own checker no longer violates, candidates for `state: closed`.
 
-## 5. Adding a test
+## 6. Adding a test
 
 For a new finding, create `regression-tests/<area>/<finding>-repro/` with the modules and the
-configuration of its reproduction, and a `test.yaml` with `finding`, `source`, `variant`,
+configuration of its reproduction, and a `test.yaml` with `finding`, `variant`,
 `description`, `module` and `config`. Do the same for each variant row, as
 `<finding>-v<n>` with `n` the row's number in the `### Variants` section. Then look for tests
 with the same inputs:
@@ -113,7 +127,7 @@ python3 script/regression.py --duplicates
 ```
 
 A new test that repeats an existing one, such as the reproduction of another checker's finding,
-is not kept: delete it and add `{finding: <finding>, variant: <variant>}` to the `also` list of
+is not kept: delete it and add `<finding>-<variant>` to the `also` list of
 the test it repeats. Then record the rest:
 
 ```sh

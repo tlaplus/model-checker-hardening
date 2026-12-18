@@ -1,39 +1,8 @@
 finding: tlx-014
-source: findings/tlx/tlx-014.md
 variant: v3
 description: —, x = [t \in {1} |-> Len(VariantGetOrElse("A", Variant("B", CASE FALSE -> <<1>>), <<1, 2,
   3>>))][1]
 module: DeferredVariant
 config: DeferredVariant.cfg
-results:
-  tlc:
-    revision: 7c00e6c
-    exit: 75
-  everystate:
-    revision: 101535b901ed
-    exit: 0
-    violation: true
-  irontla:
-    revision: 5b91dac5f619
-    exit: 75
-    violation: false
-  manyan:
-    revision: faa057ba0122
-    exit: 75
-    violation: false
-  tla-rs:
-    revision: 74717cf6fdcd
-    exit: 1
-    violation: false
-  tlx:
-    revision: e5efd8880ed3
-    exit: 0
-    violation: true
-  ttla:
-    revision: e0814a683c61
-    exit: 75
-    violation: false
-  warpspec:
-    revision: 67b6b00dcc2d
-    exit: 75
-    violation: false
+exit: {tlc: 75, everystate: 0, irontla: 75, manyan: 75, tla-rs: 1, tlx: 0, ttla: 75, warpspec: 75}
+violations: [everystate, tlx]

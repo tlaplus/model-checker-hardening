@@ -1,38 +1,7 @@
 finding: manyan-008
-source: findings/manyan/manyan-008.md
 variant: v5
 description: '[]<>(1 * x = 0)'
 module: Mult
 config: Mult.cfg
-results:
-  tlc:
-    revision: 7c00e6c
-    exit: 13
-  everystate:
-    revision: 101535b901ed
-    exit: 13
-    violation: false
-  irontla:
-    revision: 5b91dac5f619
-    exit: 13
-    violation: false
-  manyan:
-    revision: faa057ba0122
-    exit: 13
-    violation: false
-  tla-rs:
-    revision: 74717cf6fdcd
-    exit: 1
-    violation: false
-  tlx:
-    revision: e5efd8880ed3
-    exit: 13
-    violation: false
-  ttla:
-    revision: e0814a683c61
-    exit: 13
-    violation: false
-  warpspec:
-    revision: 67b6b00dcc2d
-    exit: 13
-    violation: false
+exit: {tlc: 13, everystate: 13, irontla: 13, manyan: 13, tla-rs: 1, tlx: 13, ttla: 13, warpspec: 13}
+violations: []

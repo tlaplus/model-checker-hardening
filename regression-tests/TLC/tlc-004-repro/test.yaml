@@ -1,38 +1,7 @@
 finding: tlc-004
-source: findings/TLC/tlc-004.md
 variant: repro
 description: The reproduction of tlc-004
 module: Repro
 config: Repro.cfg
-results:
-  tlc:
-    revision: 7c00e6c
-    exit: 10
-  everystate:
-    revision: 101535b901ed
-    exit: 255
-    violation: true
-  irontla:
-    revision: 5b91dac5f619
-    exit: 10
-    violation: false
-  manyan:
-    revision: faa057ba0122
-    exit: 10
-    violation: false
-  tla-rs:
-    revision: 74717cf6fdcd
-    exit: 1
-    violation: false
-  tlx:
-    revision: e5efd8880ed3
-    exit: 10
-    violation: false
-  ttla:
-    revision: e0814a683c61
-    exit: 10
-    violation: false
-  warpspec:
-    revision: 67b6b00dcc2d
-    exit: 10
-    violation: false
+exit: {tlc: 10, everystate: 255, irontla: 10, manyan: 10, tla-rs: 1, tlx: 10, ttla: 10, warpspec: 10}
+violations: [everystate]

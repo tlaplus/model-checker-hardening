@@ -1,38 +1,7 @@
 finding: tlc-performance-003
-source: findings/tlc-performance/tlc-performance-003.md
 variant: repro
 description: The reproduction of tlc-performance-003
 module: M
 config: M.cfg
-results:
-  tlc:
-    revision: 7c00e6c
-    exit: 124
-  everystate:
-    revision: 101535b901ed
-    exit: 0
-    violation: true
-  irontla:
-    revision: 5b91dac5f619
-    exit: 75
-    violation: true
-  manyan:
-    revision: faa057ba0122
-    exit: 0
-    violation: true
-  tla-rs:
-    revision: 74717cf6fdcd
-    exit: 0
-    violation: true
-  tlx:
-    revision: e5efd8880ed3
-    exit: 0
-    violation: true
-  ttla:
-    revision: e0814a683c61
-    exit: 0
-    violation: true
-  warpspec:
-    revision: 67b6b00dcc2d
-    exit: 1
-    violation: true
+exit: {tlc: 124, everystate: 0, irontla: 75, manyan: 0, tla-rs: 0, tlx: 0, ttla: 0, warpspec: 1}
+violations: [everystate, irontla, manyan, tla-rs, tlx, ttla, warpspec]

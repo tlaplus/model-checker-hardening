@@ -1,38 +1,7 @@
 finding: warpspec-010
-source: findings/warpspec/warpspec-010.md
 variant: v10
 description: x = 0, [i \in {1} |-> 1] \in {}
 module: ConstFalseFun
 config: ConstFalseFun.cfg
-results:
-  tlc:
-    revision: 7c00e6c
-    exit: 151
-  everystate:
-    revision: 101535b901ed
-    exit: 151
-    violation: false
-  irontla:
-    revision: 5b91dac5f619
-    exit: 12
-    violation: true
-  manyan:
-    revision: faa057ba0122
-    exit: 151
-    violation: false
-  tla-rs:
-    revision: 74717cf6fdcd
-    exit: 1
-    violation: false
-  tlx:
-    revision: e5efd8880ed3
-    exit: 150
-    violation: false
-  ttla:
-    revision: e0814a683c61
-    exit: 151
-    violation: false
-  warpspec:
-    revision: 67b6b00dcc2d
-    exit: 151
-    violation: false
+exit: {tlc: 151, everystate: 151, irontla: 12, manyan: 151, tla-rs: 1, tlx: 150, ttla: 151, warpspec: 151}
+violations: [irontla]

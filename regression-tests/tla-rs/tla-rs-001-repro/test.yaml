@@ -1,41 +1,8 @@
 finding: tla-rs-001
-source: findings/tla-rs/tla-rs-001.md
 variant: repro
 description: The reproduction of tla-rs-001
 module: ExceptOutside
 config: ExceptOutside.cfg
-also:
-- finding: tla-rs-001
-  variant: v1
-results:
-  tlc:
-    revision: 7c00e6c
-    exit: 0
-  everystate:
-    revision: 101535b901ed
-    exit: 0
-    violation: false
-  irontla:
-    revision: 5b91dac5f619
-    exit: 0
-    violation: false
-  manyan:
-    revision: faa057ba0122
-    exit: 0
-    violation: false
-  tla-rs:
-    revision: 74717cf6fdcd
-    exit: 1
-    violation: true
-  tlx:
-    revision: e5efd8880ed3
-    exit: 0
-    violation: false
-  ttla:
-    revision: e0814a683c61
-    exit: 0
-    violation: false
-  warpspec:
-    revision: 67b6b00dcc2d
-    exit: 0
-    violation: false
+also: [tla-rs-001-v1]
+exit: {tlc: 0, everystate: 0, irontla: 0, manyan: 0, tla-rs: 1, tlx: 0, ttla: 0, warpspec: 0}
+violations: [tla-rs]
