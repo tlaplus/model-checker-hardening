@@ -1,5 +1,5 @@
 ---
-state: open
+state: closed
 labels: [manyan]
 ---
 
@@ -28,6 +28,13 @@ subsets, through `each_subset`. No soasme/manyan issue covers it on 2026-12-18. 
 TLC `7c00e6c` (tlaplus/tlaplus `7c00e6c4f31e587b17fdd8a9a619ddd150d2bd6e`, tla2tools
 2026-12-16) on OpenJDK 25.0.5.1. Apalache (`0.63.0`, `67b8ec69`) is not involved. FuzzTLA
 `b5e72e3a`.
+
+Fixed in [Manyan v0.30.1](https://github.com/soasme/manyan/releases/tag/v0.30.1), by
+[`215efa4b`](https://github.com/soasme/manyan/commit/215efa4b) and
+[`13937e3a`](https://github.com/soasme/manyan/commit/13937e3a): `SUBSET S` with more than 24
+elements is enumerated one subset at a time in TLC's order, and rebuilding a trace through an action
+with more than `-maxSetSize` successors fails as TLC's does. Every row of the variants table gives
+TLC's exit status.
 
 ## Reproduction
 

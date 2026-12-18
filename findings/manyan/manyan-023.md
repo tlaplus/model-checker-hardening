@@ -1,5 +1,5 @@
 ---
-state: open
+state: closed
 labels: [manyan]
 ---
 
@@ -33,6 +33,11 @@ builds of `make manyan-build`. It reproduces on soasme/manyan
 No soasme/manyan issue covers it on 2026-12-18. The reference is TLC `7c00e6c` (tlaplus/tlaplus
 `7c00e6c4f31e587b17fdd8a9a619ddd150d2bd6e`, tla2tools 2026-12-16) on OpenJDK 25.0.5.1.
 Apalache (`0.63.0`, `67b8ec69`) is not involved. FuzzTLA `b5e72e3a`.
+
+Fixed in [Manyan v0.30.1](https://github.com/soasme/manyan/releases/tag/v0.30.1), by
+[`79d1941c`](https://github.com/soasme/manyan/commit/79d1941c): the guard prefix stops at the first
+conjunct that branches, so a later disjunct's error is reported as TLC reports it. Every row of the
+variants table gives TLC's exit status.
 
 ## Reproduction
 

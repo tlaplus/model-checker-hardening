@@ -1,5 +1,5 @@
 ---
-state: open
+state: closed
 labels: [manyan]
 ---
 
@@ -24,6 +24,12 @@ manyan-build`. It reproduces on soasme/manyan `5d72daf440032b6fea2c8f77c6d95f052
 2026-12-18. The reference is TLC `7c00e6c` (tlaplus/tlaplus
 `7c00e6c4f31e587b17fdd8a9a619ddd150d2bd6e`, tla2tools 2026-12-16) on OpenJDK 25.0.5.1.
 Apalache (`0.63.0`, `67b8ec69`) is not involved. FuzzTLA `b5e72e3a`.
+
+Fixed in [Manyan v0.30.1](https://github.com/soasme/manyan/releases/tag/v0.30.1), by
+[`771b357f`](https://github.com/soasme/manyan/commit/771b357f) and
+[`0990078f`](https://github.com/soasme/manyan/commit/0990078f): a property TLC checks with its
+tableau is reported violated where TLC's search would have stopped, before an evaluation error in a
+later state. Every row of the variants table gives TLC's exit status.
 
 ## Reproduction
 

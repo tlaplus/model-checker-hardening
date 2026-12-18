@@ -1,5 +1,5 @@
 ---
-state: open
+state: closed
 labels: [manyan]
 ---
 
@@ -27,6 +27,11 @@ earlier, and did not file it. No soasme/manyan issue covers it on 2026-12-18. Th
 TLC `7c00e6c` (tlaplus/tlaplus `7c00e6c4f31e587b17fdd8a9a619ddd150d2bd6e`, tla2tools
 2026-12-16) on OpenJDK 25.0.5.1. Apalache (`0.63.0`, `67b8ec69`) is not involved. FuzzTLA
 `b5e72e3a`.
+
+Kept by design in Manyan, since 0.30.0: `\A a \in {}, b \in S : P` is `TRUE` whatever `S` is, as the
+definition of the quantifier says and Manyan's reference semantics (`manyan-sem`) decides. Manyan's
+manual lists this as a difference from TLC, and tests in `tests/spec/values/bounds_empty_first_*`
+pin it. [Manyan v0.30.1](https://github.com/soasme/manyan/releases/tag/v0.30.1) does not change it.
 
 ## Reproduction
 
