@@ -740,6 +740,26 @@ on a value built from `Int` or `Nat` by a recursive definition, and `ttla-015` a
 constructor in a primed record or tuple whose primed variables have no value yet; both depend on
 run-time values.
 
+### 7.10. Cross-check findings
+
+The [cross-check of the generic checkers](../reports/cross-check-generic-checkers.md) ran every
+checker's finding reproductions on every other checker and filed 31 findings, none of them from a
+campaign: [`tlx-018`](../../findings/tlx/tlx-018.md) to [`tlx-024`](../../findings/tlx/tlx-024.md),
+[`ttla-018`](../../findings/ttla/ttla-018.md) and [`ttla-019`](../../findings/ttla/ttla-019.md),
+[`warpspec-013`](../../findings/warpspec/warpspec-013.md) to
+[`warpspec-017`](../../findings/warpspec/warpspec-017.md),
+[`everystate-010`](../../findings/everystate/everystate-010.md) to
+[`everystate-013`](../../findings/everystate/everystate-013.md),
+[`irontla-016`](../../findings/irontla/irontla-016.md) to
+[`irontla-022`](../../findings/irontla/irontla-022.md) and
+[`tla-rs-014`](../../findings/tla-rs/tla-rs-014.md) to
+[`tla-rs-019`](../../findings/tla-rs/tla-rs-019.md). They have no signature. Each repeats the
+shape of an existing finding of another checker, which has none either for the same reason: the
+difference depends on run-time values (an undefined value that one tool evaluates, an empty bound,
+the size of a set), on the configured `PROPERTY` and its classification (a label, a nested box, a
+fairness condition), or on the order in which a checker evaluates a state's successors and its
+properties.
+
 ## Background
 
 [ADR 0006](../decisions/0006-known-defect-signatures.md) records the design and its

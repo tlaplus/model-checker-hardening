@@ -1,0 +1,81 @@
+---
+state: open
+labels: [irontla]
+---
+
+# IronTLA cannot evaluate `UNCHANGED` of an expression that contains a `LET`
+
+## Summary
+
+`UNCHANGED e` is `e' = e` for any state expression `e`, also one with a `LET`. TLC evaluates
+`UNCHANGED (LET y == x IN y)` as `UNCHANGED x`. IronTLA stops with "Failed to evaluate next
+states.", exit 75, where TLC passes.
+
+This is the defect of [`everystate-001`](../everystate/everystate-001.md), fixed in everystate.
+
+Observed with IronTLA 1.0.6 (miolini/irontla `84fb49aaed28d91351c79fed0c5fe3c4c016cb4a`, 2026-12-18,
+the head of `main`), run with `--no-aot --no-gpu` as the static x86-64 build of `make
+irontla-build`; the pinned v0.17.1 (`5b91dac`) gives the same exit status on the reproduction. The
+reference is TLC `7c00e6c` (tlaplus/tlaplus `7c00e6c4f31e587b17fdd8a9a619ddd150d2bd6e`, tla2tools
+2026-12-16) on OpenJDK 25.0.5.1. Apalache (`0.63.0`, `67b8ec69`) is not involved. FuzzTLA
+`b5e72e3a`. No miolini/irontla issue covers it on 2026-12-18.
+
+## Reproduction
+
+`UnchangedLet.tla`:
+
+```tla
+---- MODULE UnchangedLet ----
+VARIABLE x
+Init == x = 0
+Next == UNCHANGED (LET y == x IN y)
+Inv == TRUE
+====
+```
+
+`UnchangedLet.cfg`:
+
+```text
+INIT Init
+NEXT Next
+```
+
+```sh
+irontla --no-aot --no-gpu -workers 1 -deadlock -config UnchangedLet.cfg UnchangedLet.tla
+```
+
+IronTLA exits 75:
+
+```text
+Error: Failed to evaluate next states.
+```
+
+`java -cp tla2tools.jar tlc2.TLC -workers 1 -deadlock -config UnchangedLet.cfg UnchangedLet` exits
+0:
+
+```text
+Model checking completed. No error has been found.
+```
+
+### Variants
+
+The rows of `everystate-001`; each replaces `Next` and an added `INVARIANT Inv`. The reproduction is
+the first.
+
+| `Next`, `Inv` | TLC | IronTLA |
+| --- | --- | --- |
+| `UNCHANGED (LET y == x IN y)`, `TRUE` | 0 | 75 |
+| `UNCHANGED (LET y == 1 IN x)`, `TRUE` | 0 | 75 |
+| `UNCHANGED <<LET y == x IN y>>`, `TRUE` | 0 | 75 |
+| `(LET y == x IN y)' = x`, `TRUE` | 0 | 75 |
+| `UNCHANGED x`, `LET y == x IN ENABLED UNCHANGED y` | 0 | 76 |
+
+## Expected behavior
+
+IronTLA should evaluate `UNCHANGED e` for any state expression `e`, as TLC does.
+
+## Impact
+
+Found by running the reproductions of the other generic checkers' findings on IronTLA ([cross-check
+report](../../docs/reports/cross-check-generic-checkers.md)). The reproduction of `everystate-001`
+fails on IronTLA.

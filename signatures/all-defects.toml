@@ -86,6 +86,12 @@
 #   a bound that fails; manyan-028 an evaluation error in a successor of a state that violates
 #   [][]P, and depends on the configured PROPERTY; manyan-029 SUBSET of a set of more than 24
 #   elements at run time in an \E bound of Next.
+# - tlx-018 to tlx-024, ttla-018, ttla-019, warpspec-013 to warpspec-017, everystate-010 to
+#   everystate-013, irontla-016 to irontla-022 and tla-rs-014 to tla-rs-019: found by running
+#   each generic checker's finding reproductions on the others
+#   (docs/reports/cross-check-generic-checkers.md). Each repeats the shape of another checker's
+#   finding that has no signature, for the same reasons: run-time values, the configured PROPERTY
+#   and its classification, or the order of successors and property checks.
 # - everystate-001 to everystate-004: defects of everystate v0.4.6 on inputs that SANY and TLC
 #   accept, so a corpus that does not run everystate must keep them. everystate-001, UNCHANGED
 #   of an expression with a LET, is a shape that no signature has been measured for yet.

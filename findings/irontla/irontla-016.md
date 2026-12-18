@@ -1,0 +1,93 @@
+---
+state: open
+labels: [irontla]
+---
+
+# IronTLA skips the later bounds of a quantifier or set map when an earlier bound is empty
+
+## Summary
+
+TLC evaluates every bound of `\A x \in S, y \in T : P`, `\E x \in S, y \in T : P` and
+`{e : x \in S, y \in T}` before it enumerates them, so an error in `T` stops TLC even when `S` is
+empty. IronTLA evaluates `T` only for an element of `S`. When `S` is empty, it never evaluates `T`
+and passes, where TLC stops with an evaluation error, exit 75.
+
+This is the defect of [`tla-rs-009`](../tla-rs/tla-rs-009.md) and
+[`manyan-027`](../manyan/manyan-027.md); IronTLA gives their result on every row.
+
+Observed with IronTLA 1.0.6 (miolini/irontla `84fb49aaed28d91351c79fed0c5fe3c4c016cb4a`, 2026-12-18,
+the head of `main`), run with `--no-aot --no-gpu` as the static x86-64 build of `make
+irontla-build`; the pinned v0.17.1 (`5b91dac`) gives the same exit status on the reproduction. The
+reference is TLC `7c00e6c` (tlaplus/tlaplus `7c00e6c4f31e587b17fdd8a9a619ddd150d2bd6e`, tla2tools
+2026-12-16) on OpenJDK 25.0.5.1. Apalache (`0.63.0`, `67b8ec69`) is not involved. FuzzTLA
+`b5e72e3a`. No miolini/irontla issue covers it on 2026-12-18.
+
+## Reproduction
+
+`EmptyBound.tla`:
+
+```tla
+---- MODULE EmptyBound ----
+EXTENDS Integers
+VARIABLE x
+Init == x = 0
+Next == x < 2 /\ x' = x + 1
+Inv == { a + b : a \in {}, b \in <<1, 2>>[x + 3] } = {}
+====
+```
+
+`EmptyBound.cfg`:
+
+```text
+INIT Init
+NEXT Next
+INVARIANT Inv
+```
+
+```sh
+irontla --no-aot --no-gpu -workers 1 -deadlock -config EmptyBound.cfg EmptyBound.tla
+```
+
+IronTLA exits 0:
+
+```text
+Model checking completed. No error has been found.
+```
+
+`java -cp tla2tools.jar tlc2.TLC -workers 1 -deadlock -config EmptyBound.cfg EmptyBound` exits 75:
+
+```text
+Error: Attempted to access index 3 of tuple
+<<1, 2>>
+which is out of bounds.
+While working on the initial state:
+x = 0
+
+Error: TLC was unable to fingerprint.
+```
+
+### Variants
+
+The rows of `tla-rs-009`; each replaces `Inv`, the reproduction is the first.
+
+| `Inv` | TLC | IronTLA |
+| --- | --- | --- |
+| `{ a + b : a \in {}, b \in <<1, 2>>[x + 3] } = {}` | 75 | 0 |
+| `{ a + b : a \in {}, b \in (CASE x > 5 -> {1}) } = {}` | 75 | 0 |
+| `\A a \in {}, b \in <<1, 2>>[x + 3] : FALSE` | 75 | 0 |
+| `~\E a \in {}, b \in <<1, 2>>[x + 3] : TRUE` | 75 | 0 |
+| `{ a + b : b \in <<1, 2>>[x + 3], a \in {} } = {}` | 75 | 76 |
+| `{ a + b : a \in {1}, b \in <<1, 2>>[x + 3] } = {}` | 75 | 76 |
+| `\A a \in {} : \A b \in <<1, 2>>[x + 3] : FALSE` | 0 | 0 |
+
+The last row writes the nesting explicitly, and there TLC does not evaluate `T` either.
+
+## Expected behavior
+
+IronTLA should evaluate every bound before it enumerates any, as TLC does.
+
+## Impact
+
+Found by running the reproductions of the other generic checkers' findings on IronTLA ([cross-check
+report](../../docs/reports/cross-check-generic-checkers.md)). The reproductions of `tla-rs-009` and
+`manyan-027` pass on IronTLA.

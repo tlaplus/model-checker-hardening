@@ -82,6 +82,26 @@ Each row replaces `Prop`. Both tla-rs revisions give the same result.
 
 The rows where `A` evaluates without error agree; only the order of evaluation differs.
 
+### The subscript
+
+The same order makes tla-rs evaluate `v` on steps where TLC does not need it. TLC evaluates `v`
+only where `A` is false, so a failing `v` stops TLC only there; tla-rs evaluates `v` first, on
+every step. The rows below use the reproduction of [`manyan-021`](../manyan/manyan-021.md):
+`Init == x = 0`, `Next == x < 2 /\ x' = x + 1`, `Spec == Init /\ [][Next]_x` and `PROPERTY
+Prop`, on tla-rs `ddadc76` (fabracht/tla-rs `ddadc76ad31db8bb522819be0ab6a232f83c281a`,
+2026-12-17) against TLC `7c00e6c`, found by the
+[cross-check of the generic checkers](../../docs/reports/cross-check-generic-checkers.md).
+
+| `Prop` | TLC | tla-rs |
+| --- | --- | --- |
+| `<>[][x >= 0]_(Head(<<>>))` | 0 | 255, `Head` of empty sequence |
+| `<>[][TRUE]_(Head(<<>>))` | 0 | 255 |
+| `<>[][x >= 0]_(1 \div (x - x))` | 0 | 255 |
+| `[][x >= 0]_(Head(<<>>))` | 0 | 75 |
+| `<>[][x >= 5]_(Head(<<>>))` | 255 | 255 |
+
+In the last row `A` is false on a step, and TLC evaluates `v` too.
+
 ## Expected behavior
 
 tla-rs should evaluate `A` before `v' = v` on every step, as TLC does, and report an error in

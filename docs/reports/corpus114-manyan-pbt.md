@@ -192,7 +192,8 @@ them. Manyan gives TLC's exit status on 80. The other 4, the same on both Manyan
 On the variant rows of these findings Manyan gives the other checker's result, except that it
 refuses `SUBSET` from 25 elements, where ttla does from 27, and also when the body does not
 mention the bound variable. No corpus114-manyan entry has the shapes of `manyan-028` or
-`manyan-029`. Run under an 8 GB address-space limit, nine of the liveness reproductions crashed
+`manyan-029`. The [cross-check of the generic checkers](cross-check-generic-checkers.md) extends this pass to
+every checker against every other. Run under an 8 GB address-space limit, nine of the liveness reproductions crashed
 Manyan with a segmentation fault; without the limit all nine give TLC's exit status.
 
 ## 2. TLC

@@ -1,0 +1,275 @@
+# Cross-check of the generic checkers' findings
+
+Every finding of a TLC-compatible generic checker ([ADR 0033](../decisions/0033-generic-checker.md))
+comes with a reproduction: a small module on which the checker and TLC disagree. This report runs
+each reproduction on every other generic checker and on TLC, to find the defects that one checker
+shares with another but that no campaign of its own has shown. It covers Manyan, tlx, ttla,
+everystate, IronTLA, tla-rs and WarpSpec, run at the head of their main branches on 2026-12-18.
+
+The cross-check filed 31 findings, all open, besides the three Manyan findings `manyan-027` to
+`manyan-029` that [corpus114-manyan](corpus114-manyan-pbt.md) filed from the first, Manyan-only
+pass. Every other difference is a finding of the checker itself, a known upstream issue, or TLC's own
+exit status.
+
+## Summary
+
+| Checker | Version | Reproductions that differ from TLC | New findings |
+| --- | --- | ---: | --- |
+| Manyan | `5d72daf` (0.30.0) | 4 | none; [`manyan-022`](../../findings/manyan/manyan-022.md), [`manyan-027`](../../findings/manyan/manyan-027.md) to [`manyan-029`](../../findings/manyan/manyan-029.md) were filed with corpus114-manyan |
+| tlx | `e290dd5` (0.3.2) | 12 | [`tlx-018`](../../findings/tlx/tlx-018.md) to [`tlx-024`](../../findings/tlx/tlx-024.md) |
+| ttla | `9185c14` (0.14.0) | 5 | [`ttla-018`](../../findings/ttla/ttla-018.md), [`ttla-019`](../../findings/ttla/ttla-019.md) |
+| everystate | `dd2f6fb` (0.4.13) | 10 | [`everystate-010`](../../findings/everystate/everystate-010.md) to [`everystate-013`](../../findings/everystate/everystate-013.md) |
+| WarpSpec | `22207ce` (0.5.0) | 8 | [`warpspec-013`](../../findings/warpspec/warpspec-013.md) to [`warpspec-017`](../../findings/warpspec/warpspec-017.md) |
+| IronTLA | `84fb49a` (1.0.6) | 50 | [`irontla-016`](../../findings/irontla/irontla-016.md) to [`irontla-022`](../../findings/irontla/irontla-022.md) |
+| tla-rs | `ddadc76` | 47 | [`tla-rs-014`](../../findings/tla-rs/tla-rs-014.md) to [`tla-rs-019`](../../findings/tla-rs/tla-rs-019.md); [`tla-rs-005`](../../findings/tla-rs/tla-rs-005.md) amended |
+
+Some shapes recur across checkers:
+- **A labelled `[]P` property checked as an invariant**, where TLC's classification takes the label
+  as a temporal formula ([`warpspec-007`](../../findings/warpspec/warpspec-007.md)): tlx,
+  everystate, IronTLA and tla-rs.
+- **A labelled constant `FALSE` property part rejected as trivially false**, where TLC checks it
+  ([`tlc-028`](../../findings/TLC/tlc-028.md)): tlx and everystate, and Manyan until v0.29.2.
+- **`SUBSET S` in an `\E` bound built as a whole set**, where TLC enumerates it lazily: tlx,
+  IronTLA, tla-rs, Manyan and ttla (`ttla-017`, not yet committed), each with its own size limit.
+- **A variant written in the domain of an applied function**, which TLC keeps lazy under
+  `KeepLazy` ([`manyan-022`](../../findings/manyan/manyan-022.md)): ttla, WarpSpec, tla-rs and
+  IronTLA, each in different contexts.
+- **`<<A>>_v` evaluating `A` on stuttering steps**
+  ([`everystate-003`](../../findings/everystate/everystate-003.md)): tlx and ttla.
+
+## 1. Method
+
+- **Reproductions.** The `## Reproduction` section of each of the 112 findings of the seven
+  checkers was extracted: every ```` ```tla ```` block, named by its `MODULE` header, and every
+  configuration block, named by the nearest preceding `Name.cfg`. `manyan-001` has its
+  configuration in a shell comment and `manyan-007` a generator script; both were written out by
+  hand. `manyan-002` checks a module without a specification under `-lint` and was skipped. 112
+  modules came from the 111 findings that remain, `ttla-012` with two.
+- **Runs.** Each module ran on TLC `7c00e6c` (tlaplus/tlaplus
+  `7c00e6c4f31e587b17fdd8a9a619ddd150d2bd6e`) with `-workers 1 -deadlock`, with FuzzTLA's
+  `Variants.tla`, `Apalache.tla` and `RecursionTLC.tla` in the directory, and on every checker but
+  its own, with the arguments of `generic/<checker>.toml`, a 120 s limit (300 s for WarpSpec) and no
+  memory limit. WarpSpec's configuration got `CHECK_DEADLOCK FALSE`, as its preset adds. tla-rs ran
+  with `--symbolic-integers` in this matrix; its findings ran with the preset's arguments.
+- **Versions.** Manyan `5d72daf440032b6fea2c8f77c6d95f052051da62`, tlx
+  `e290dd5d597ce384d099fb4fd672c4fcc625f460`, ttla `9185c1454ba6e29b47790460faca85bc01e139a1`
+  (the aarch64 release binary of 0.14.0; `main` adds documentation only), everystate
+  `dd2f6fb87f67991d9ce7bbaa52d88c33b7273b4e`, IronTLA `84fb49aaed28d91351c79fed0c5fe3c4c016cb4a`
+  (the static x86-64 build; the pinned v0.17.1 `5b91dac` gives the same exit status on every
+  reproduction of the other checkers), tla-rs `ddadc76ad31db8bb522819be0ab6a232f83c281a` and WarpSpec
+  `22207ce566c6d890d528d105a4d1439d75a6cd39`, built with the `make <checker>-build` targets on
+  aarch64 Linux. FuzzTLA `b5e72e3a`.
+- **Comparison.** A reproduction differs when the checker's exit status differs from TLC's, with
+  FuzzTLA's failure classes: 75 and 76 count as one evaluation error, 150 and 151 as one parse or
+  semantic error.
+- **Attribution.** Each difference was read and assigned to a finding of the checker, a known
+  upstream issue (the trackers of all seven were searched on 2026-12-18), one of TLC's own
+  defects, or a new finding. A new finding repeats the source finding's variant rows on the
+  checker; every exit status in it comes from a run.
+
+## 2. Differences by checker
+
+#### Manyan
+
+| Reproduction of | TLC | Manyan | Attribution |
+| --- | --- | --- | --- |
+| [`tla-rs-009`](../../findings/tla-rs/tla-rs-009.md) | 75 | 0 | [`manyan-027`](../../findings/manyan/manyan-027.md) |
+| [`tlx-014`](../../findings/tlx/tlx-014.md) | 0 | 75 | [`manyan-022`](../../findings/manyan/manyan-022.md) |
+| [`ttla-014`](../../findings/ttla/ttla-014.md) | 12 | 75 | [`manyan-028`](../../findings/manyan/manyan-028.md) |
+| `ttla-017` | 12 | 75 | [`manyan-029`](../../findings/manyan/manyan-029.md) |
+
+#### tlx
+
+| Reproduction of | TLC | tlx | Attribution |
+| --- | --- | --- | --- |
+| [`everystate-002`](../../findings/everystate/everystate-002.md) | 0 | 255 | [`tlx-018`](../../findings/tlx/tlx-018.md), new |
+| [`everystate-003`](../../findings/everystate/everystate-003.md) | 0 | 255 | [`tlx-019`](../../findings/tlx/tlx-019.md), new |
+| [`everystate-005`](../../findings/everystate/everystate-005.md) | 75 | 255 | [`tlc-026`](../../findings/TLC/tlc-026.md): TLC's replay; tlx exits 255 as TLC does without the replay |
+| [`manyan-017`](../../findings/manyan/manyan-017.md) | 0 | 255 | [`tlx-018`](../../findings/tlx/tlx-018.md) |
+| [`manyan-019`](../../findings/manyan/manyan-019.md) | 75 | 255 | [`tlx-020`](../../findings/tlx/tlx-020.md), new |
+| [`manyan-025`](../../findings/manyan/manyan-025.md) | 13 | 151 | [`tlx-021`](../../findings/tlx/tlx-021.md), new |
+| [`manyan-029`](../../findings/manyan/manyan-029.md) | 12 | 137 | [`tlx-022`](../../findings/tlx/tlx-022.md), new |
+| [`tla-rs-011`](../../findings/tla-rs/tla-rs-011.md) | 0 | 255 | [`tlx-018`](../../findings/tlx/tlx-018.md) |
+| [`ttla-005`](../../findings/ttla/ttla-005.md) | 75 | 255 | [`tlc-026`](../../findings/TLC/tlc-026.md) |
+| [`ttla-012`](../../findings/ttla/ttla-012.md) | 75 | 255 | [`tlx-024`](../../findings/tlx/tlx-024.md), new |
+| `ttla-017` | 12 | 137 | [`tlx-022`](../../findings/tlx/tlx-022.md) |
+| [`warpspec-007`](../../findings/warpspec/warpspec-007.md) | 75 | 12 | [`tlx-023`](../../findings/tlx/tlx-023.md), new |
+
+#### ttla
+
+| Reproduction of | TLC | ttla | Attribution |
+| --- | --- | --- | --- |
+| [`everystate-003`](../../findings/everystate/everystate-003.md) | 0 | 75 | [`ttla-019`](../../findings/ttla/ttla-019.md), new |
+| [`irontla-013`](../../findings/irontla/irontla-013.md) | 255 | 75 | TLC's exit 255 ([`tlc-010`](../../findings/TLC/tlc-010.md)); ttla reports the same error with 75 |
+| [`manyan-022`](../../findings/manyan/manyan-022.md) | 0 | 75 | [`ttla-018`](../../findings/ttla/ttla-018.md), new |
+| [`manyan-029`](../../findings/manyan/manyan-029.md) | 12 | 137 | ttla-017, the same module |
+| [`warpspec-008`](../../findings/warpspec/warpspec-008.md) | 255 | 75 | TLC's exit 255 ([`tlc-009`](../../findings/TLC/tlc-009.md)); ttla reports the same error with 75 |
+
+#### everystate
+
+| Reproduction of | TLC | everystate | Attribution |
+| --- | --- | --- | --- |
+| [`manyan-012`](../../findings/manyan/manyan-012.md) | 75 | 0 | [`everystate-007`](../../findings/everystate/everystate-007.md) |
+| [`manyan-015`](../../findings/manyan/manyan-015.md) | 0 | 255 | [`everystate-012`](../../findings/everystate/everystate-012.md), new |
+| [`manyan-025`](../../findings/manyan/manyan-025.md) | 13 | 151 | [`everystate-013`](../../findings/everystate/everystate-013.md), new |
+| [`tla-rs-010`](../../findings/tla-rs/tla-rs-010.md) | 0 | 75 | [`everystate-007`](../../findings/everystate/everystate-007.md) |
+| [`ttla-005`](../../findings/ttla/ttla-005.md) | 75 | 12 | [`everystate-005`](../../findings/everystate/everystate-005.md) |
+| [`ttla-006`](../../findings/ttla/ttla-006.md) | 0 | 75 | [`everystate-007`](../../findings/everystate/everystate-007.md) |
+| [`ttla-015`](../../findings/ttla/ttla-015.md) | 0 | 75 | [`everystate-007`](../../findings/everystate/everystate-007.md), its `ENABLED` case |
+| [`warpspec-003`](../../findings/warpspec/warpspec-003.md) | 0 | 75 | [`everystate-007`](../../findings/everystate/everystate-007.md) |
+| [`warpspec-007`](../../findings/warpspec/warpspec-007.md) | 75 | 12 | [`everystate-010`](../../findings/everystate/everystate-010.md), new |
+| [`warpspec-008`](../../findings/warpspec/warpspec-008.md) | 255 | 0 | [`everystate-011`](../../findings/everystate/everystate-011.md), new |
+
+#### WarpSpec
+
+| Reproduction of | TLC | WarpSpec | Attribution |
+| --- | --- | --- | --- |
+| [`manyan-009`](../../findings/manyan/manyan-009.md) | 0 | 255 | [`warpspec-013`](../../findings/warpspec/warpspec-013.md), new |
+| [`manyan-015`](../../findings/manyan/manyan-015.md) | 0 | 255 | [`warpspec-014`](../../findings/warpspec/warpspec-014.md), new |
+| [`manyan-016`](../../findings/manyan/manyan-016.md) | 12 | 255 | [`warpspec-015`](../../findings/warpspec/warpspec-015.md), new |
+| [`manyan-022`](../../findings/manyan/manyan-022.md) | 0 | 75 | [`warpspec-016`](../../findings/warpspec/warpspec-016.md), new |
+| [`tla-rs-008`](../../findings/tla-rs/tla-rs-008.md) | 0 | 255 | [`warpspec-015`](../../findings/warpspec/warpspec-015.md) |
+| [`tlx-011`](../../findings/tlx/tlx-011.md) | 151 | 13 | [`warpspec-017`](../../findings/warpspec/warpspec-017.md), new |
+| [`tlx-017`](../../findings/tlx/tlx-017.md) | 12 | 255 | [`warpspec-013`](../../findings/warpspec/warpspec-013.md) |
+| [`ttla-012`](../../findings/ttla/ttla-012.md) | 75 | 255 | TLC's error with exit 255 instead of 75; not filed (§3) |
+
+#### IronTLA
+
+| Reproduction of | TLC | IronTLA | Attribution |
+| --- | --- | --- | --- |
+| [`everystate-001`](../../findings/everystate/everystate-001.md) | 0 | 75 | [`irontla-021`](../../findings/irontla/irontla-021.md), new |
+| [`everystate-002`](../../findings/everystate/everystate-002.md) | 0 | 75 | [`irontla-005`](../../findings/irontla/irontla-005.md) |
+| [`everystate-003`](../../findings/everystate/everystate-003.md) | 0 | 75 | [`irontla-005`](../../findings/irontla/irontla-005.md) |
+| [`everystate-009`](../../findings/everystate/everystate-009.md) | 0 | 76 | [`irontla-008`](../../findings/irontla/irontla-008.md) |
+| [`manyan-009`](../../findings/manyan/manyan-009.md) | 0 | 75 | [`irontla-005`](../../findings/irontla/irontla-005.md) |
+| [`manyan-010`](../../findings/manyan/manyan-010.md) | 13 | 75 | [`irontla-005`](../../findings/irontla/irontla-005.md) |
+| [`manyan-011`](../../findings/manyan/manyan-011.md) | 0 | 75 | [`irontla-022`](../../findings/irontla/irontla-022.md), new |
+| [`manyan-014`](../../findings/manyan/manyan-014.md) | 13 | 75 | [`irontla-005`](../../findings/irontla/irontla-005.md) |
+| [`manyan-015`](../../findings/manyan/manyan-015.md) | 0 | 75 | [`irontla-005`](../../findings/irontla/irontla-005.md) |
+| [`manyan-017`](../../findings/manyan/manyan-017.md) | 0 | 75 | [`irontla-005`](../../findings/irontla/irontla-005.md) |
+| [`manyan-020`](../../findings/manyan/manyan-020.md) | 0 | 75 | [`irontla-008`](../../findings/irontla/irontla-008.md) |
+| [`manyan-025`](../../findings/manyan/manyan-025.md) | 13 | 0 | [`irontla-002`](../../findings/irontla/irontla-002.md) |
+| [`manyan-027`](../../findings/manyan/manyan-027.md) | 75 | 0 | [`irontla-016`](../../findings/irontla/irontla-016.md), new |
+| [`manyan-028`](../../findings/manyan/manyan-028.md) | 12 | 75 | [`irontla-013`](../../findings/irontla/irontla-013.md) |
+| [`manyan-029`](../../findings/manyan/manyan-029.md) | 12 | 75 | [`irontla-020`](../../findings/irontla/irontla-020.md), new |
+| [`tla-rs-002`](../../findings/tla-rs/tla-rs-002.md) | 0 | 75 | [`irontla-003`](../../findings/irontla/irontla-003.md) |
+| [`tla-rs-004`](../../findings/tla-rs/tla-rs-004.md) | 75 | 0 | [`irontla-007`](../../findings/irontla/irontla-007.md) |
+| [`tla-rs-005`](../../findings/tla-rs/tla-rs-005.md) | 75 | 0 | [`irontla-012`](../../findings/irontla/irontla-012.md) |
+| [`tla-rs-006`](../../findings/tla-rs/tla-rs-006.md) | 0 | 75 | [`irontla-017`](../../findings/irontla/irontla-017.md), new |
+| [`tla-rs-009`](../../findings/tla-rs/tla-rs-009.md) | 75 | 0 | [`irontla-016`](../../findings/irontla/irontla-016.md) |
+| [`tla-rs-010`](../../findings/tla-rs/tla-rs-010.md) | 0 | 76 | [`irontla-018`](../../findings/irontla/irontla-018.md), new |
+| [`tla-rs-011`](../../findings/tla-rs/tla-rs-011.md) | 0 | 75 | [`irontla-005`](../../findings/irontla/irontla-005.md) |
+| [`tla-rs-012`](../../findings/tla-rs/tla-rs-012.md) | 0 | 76 | [`irontla-003`](../../findings/irontla/irontla-003.md) |
+| [`tla-rs-013`](../../findings/tla-rs/tla-rs-013.md) | 0 | 75 | [`irontla-008`](../../findings/irontla/irontla-008.md) |
+| [`tlx-003`](../../findings/tlx/tlx-003.md) | 0 | 150 | extends `Apalache`, which `generic/irontla.toml` leaves out |
+| [`tlx-004`](../../findings/tlx/tlx-004.md) | 75 | 150 | extends `Apalache`, which `generic/irontla.toml` leaves out |
+| [`tlx-005`](../../findings/tlx/tlx-005.md) | 151 | 0 | [`irontla-002`](../../findings/irontla/irontla-002.md) |
+| [`tlx-006`](../../findings/tlx/tlx-006.md) | 0 | 75 | [`irontla-017`](../../findings/irontla/irontla-017.md) |
+| [`tlx-008`](../../findings/tlx/tlx-008.md) | 12 | 75 | [`irontla-003`](../../findings/irontla/irontla-003.md) |
+| [`tlx-009`](../../findings/tlx/tlx-009.md) | 0 | 75 | [`irontla-008`](../../findings/irontla/irontla-008.md) |
+| [`tlx-011`](../../findings/tlx/tlx-011.md) | 151 | 0 | [`irontla-002`](../../findings/irontla/irontla-002.md) |
+| [`tlx-014`](../../findings/tlx/tlx-014.md) | 0 | 75 | [`irontla-018`](../../findings/irontla/irontla-018.md) |
+| [`tlx-015`](../../findings/tlx/tlx-015.md) | 12 | 150 | extends `Apalache`, which `generic/irontla.toml` leaves out |
+| [`ttla-002`](../../findings/ttla/ttla-002.md) | 13 | 0 | [`irontla-002`](../../findings/irontla/irontla-002.md) |
+| [`ttla-003`](../../findings/ttla/ttla-003.md) | 0 | 150 | extends `Apalache`, which `generic/irontla.toml` leaves out |
+| [`ttla-005`](../../findings/ttla/ttla-005.md) | 75 | 12 | [`irontla-013`](../../findings/irontla/irontla-013.md) |
+| [`ttla-006`](../../findings/ttla/ttla-006.md) | 0 | 76 | [`irontla-018`](../../findings/irontla/irontla-018.md) |
+| [`ttla-007`](../../findings/ttla/ttla-007.md) | 0 | 76 | [`irontla-008`](../../findings/irontla/irontla-008.md) |
+| [`ttla-008`](../../findings/ttla/ttla-008.md) | 77 | 0 | [`irontla-006`](../../findings/irontla/irontla-006.md) |
+| [`ttla-011`](../../findings/ttla/ttla-011.md) | 0 | 75 | [`irontla-005`](../../findings/irontla/irontla-005.md) |
+| [`ttla-013`](../../findings/ttla/ttla-013.md) | 75 | 0 | [`irontla-012`](../../findings/irontla/irontla-012.md) |
+| [`ttla-014`](../../findings/ttla/ttla-014.md) | 12 | 75 | [`irontla-013`](../../findings/irontla/irontla-013.md) |
+| [`ttla-015`](../../findings/ttla/ttla-015.md) | 0 | 76 | [`irontla-003`](../../findings/irontla/irontla-003.md) |
+| [`ttla-016`](../../findings/ttla/ttla-016.md) | 77 | 0 | [`irontla-006`](../../findings/irontla/irontla-006.md) |
+| `ttla-017` | 12 | 75 | [`irontla-020`](../../findings/irontla/irontla-020.md) |
+| [`warpspec-003`](../../findings/warpspec/warpspec-003.md) | 0 | 75 | [`irontla-018`](../../findings/irontla/irontla-018.md) |
+| [`warpspec-007`](../../findings/warpspec/warpspec-007.md) | 75 | 12 | [`irontla-019`](../../findings/irontla/irontla-019.md), new |
+| [`warpspec-008`](../../findings/warpspec/warpspec-008.md) | 255 | 75 | [`irontla-005`](../../findings/irontla/irontla-005.md) |
+| [`warpspec-010`](../../findings/warpspec/warpspec-010.md) | 151 | 12 | [`irontla-006`](../../findings/irontla/irontla-006.md) |
+| [`warpspec-011`](../../findings/warpspec/warpspec-011.md) | 0 | 75 | [`irontla-018`](../../findings/irontla/irontla-018.md) |
+
+#### tla-rs
+
+| Reproduction of | TLC | tla-rs | Attribution |
+| --- | --- | --- | --- |
+| [`everystate-002`](../../findings/everystate/everystate-002.md) | 0 | 255 | [`tla-rs-011`](../../findings/tla-rs/tla-rs-011.md) |
+| [`everystate-005`](../../findings/everystate/everystate-005.md) | 75 | 255 | [`tlc-026`](../../findings/TLC/tlc-026.md): TLC's replay |
+| [`everystate-007`](../../findings/everystate/everystate-007.md) | 75 | 0 | [`tla-rs-010`](../../findings/tla-rs/tla-rs-010.md) |
+| [`everystate-009`](../../findings/everystate/everystate-009.md) | 0 | 75 | only with `--symbolic-integers`; the preset agrees with TLC (§3) |
+| [`irontla-006`](../../findings/irontla/irontla-006.md) | 151 | 12 | fabracht/tla-rs#438 |
+| [`irontla-007`](../../findings/irontla/irontla-007.md) | 75 | 0 | [`tla-rs-004`](../../findings/tla-rs/tla-rs-004.md) |
+| [`irontla-008`](../../findings/irontla/irontla-008.md) | 0 | 75 | only with `--symbolic-integers`; the preset agrees with TLC (§3) |
+| [`irontla-012`](../../findings/irontla/irontla-012.md) | 75 | 0 | [`tla-rs-005`](../../findings/tla-rs/tla-rs-005.md) |
+| [`irontla-013`](../../findings/irontla/irontla-013.md) | 255 | 12 | fabracht/tla-rs#435 |
+| [`manyan-004`](../../findings/manyan/manyan-004.md) | 0 | 75 | [`tla-rs-001`](../../findings/tla-rs/tla-rs-001.md) |
+| [`manyan-012`](../../findings/manyan/manyan-012.md) | 75 | 0 | [`tla-rs-010`](../../findings/tla-rs/tla-rs-010.md) |
+| [`manyan-017`](../../findings/manyan/manyan-017.md) | 0 | 255 | [`tla-rs-011`](../../findings/tla-rs/tla-rs-011.md) |
+| [`manyan-020`](../../findings/manyan/manyan-020.md) | 0 | 75 | [`tla-rs-014`](../../findings/tla-rs/tla-rs-014.md), new |
+| [`manyan-021`](../../findings/manyan/manyan-021.md) | 0 | 255 | [`tla-rs-005`](../../findings/tla-rs/tla-rs-005.md), the subscript (amended) |
+| [`manyan-022`](../../findings/manyan/manyan-022.md) | 0 | 75 | [`tla-rs-015`](../../findings/tla-rs/tla-rs-015.md), new |
+| [`manyan-023`](../../findings/manyan/manyan-023.md) | 75 | 0 | fabracht/tla-rs#342 |
+| [`manyan-027`](../../findings/manyan/manyan-027.md) | 75 | 0 | [`tla-rs-009`](../../findings/tla-rs/tla-rs-009.md) |
+| [`manyan-028`](../../findings/manyan/manyan-028.md) | 12 | 75 | fabracht/tla-rs#435 |
+| [`manyan-029`](../../findings/manyan/manyan-029.md) | 12 | 75 | [`tla-rs-017`](../../findings/tla-rs/tla-rs-017.md), new |
+| [`tlx-001`](../../findings/tlx/tlx-001.md) | 0 | 255 | fabracht/tla-rs#429 |
+| [`tlx-002`](../../findings/tlx/tlx-002.md) | 0 | 75 | [`tla-rs-002`](../../findings/tla-rs/tla-rs-002.md) |
+| [`tlx-005`](../../findings/tlx/tlx-005.md) | 151 | 13 | [`tla-rs-019`](../../findings/tla-rs/tla-rs-019.md), new |
+| [`tlx-006`](../../findings/tlx/tlx-006.md) | 0 | 255 | [`tla-rs-006`](../../findings/tla-rs/tla-rs-006.md) |
+| [`tlx-008`](../../findings/tlx/tlx-008.md) | 12 | 75 | [`tla-rs-016`](../../findings/tla-rs/tla-rs-016.md), new |
+| [`tlx-009`](../../findings/tlx/tlx-009.md) | 0 | 75 | only with `--symbolic-integers`; the preset agrees with TLC (§3) |
+| [`tlx-011`](../../findings/tlx/tlx-011.md) | 151 | 13 | [`tla-rs-019`](../../findings/tla-rs/tla-rs-019.md) |
+| [`tlx-012`](../../findings/tlx/tlx-012.md) | 0 | 255 | fabracht/tla-rs#424 |
+| [`tlx-014`](../../findings/tlx/tlx-014.md) | 0 | 75 | [`tla-rs-015`](../../findings/tla-rs/tla-rs-015.md) |
+| [`tlx-016`](../../findings/tlx/tlx-016.md) | 0 | 255 | fabracht/tla-rs#424 |
+| [`ttla-004`](../../findings/ttla/ttla-004.md) | 75 | 0 | fabracht/tla-rs#342 |
+| [`ttla-005`](../../findings/ttla/ttla-005.md) | 75 | 12 | fabracht/tla-rs#435 |
+| [`ttla-006`](../../findings/ttla/ttla-006.md) | 0 | 75 | [`tla-rs-010`](../../findings/tla-rs/tla-rs-010.md) |
+| [`ttla-008`](../../findings/ttla/ttla-008.md) | 77 | 0 | fabracht/tla-rs#439 |
+| [`ttla-010`](../../findings/ttla/ttla-010.md) | 12 | 75 | fabracht/tla-rs#566 |
+| [`ttla-011`](../../findings/ttla/ttla-011.md) | 0 | 12 | the `Inv`/`TypeOK` naming convention (§3) |
+| [`ttla-012`](../../findings/ttla/ttla-012.md) | 75 | 150 | fabracht/tla-rs#401 |
+| [`ttla-013`](../../findings/ttla/ttla-013.md) | 75 | 0 | [`tla-rs-005`](../../findings/tla-rs/tla-rs-005.md) |
+| [`ttla-014`](../../findings/ttla/ttla-014.md) | 12 | 75 | fabracht/tla-rs#435 |
+| [`ttla-015`](../../findings/ttla/ttla-015.md) | 0 | 75 | [`tla-rs-010`](../../findings/tla-rs/tla-rs-010.md) |
+| [`ttla-016`](../../findings/ttla/ttla-016.md) | 77 | 0 | fabracht/tla-rs#439 |
+| `ttla-017` | 12 | 75 | [`tla-rs-017`](../../findings/tla-rs/tla-rs-017.md) |
+| [`warpspec-003`](../../findings/warpspec/warpspec-003.md) | 0 | 75 | [`tla-rs-010`](../../findings/tla-rs/tla-rs-010.md) |
+| [`warpspec-004`](../../findings/warpspec/warpspec-004.md) | 75 | 0 | [`tla-rs-003`](../../findings/tla-rs/tla-rs-003.md) |
+| [`warpspec-007`](../../findings/warpspec/warpspec-007.md) | 75 | 12 | [`tla-rs-018`](../../findings/tla-rs/tla-rs-018.md), new |
+| [`warpspec-009`](../../findings/warpspec/warpspec-009.md) | 0 | 255 | fabracht/tla-rs#424 |
+| [`warpspec-010`](../../findings/warpspec/warpspec-010.md) | 151 | 12 | fabracht/tla-rs#438 |
+| [`warpspec-012`](../../findings/warpspec/warpspec-012.md) | 75 | 0 | fabracht/tla-rs#342 |
+
+## 3. Differences not filed
+
+- **TLC's exit status.** Where TLC exits 255 on an evaluation error, the defects
+  [`tlc-009`](../../findings/TLC/tlc-009.md), [`tlc-010`](../../findings/TLC/tlc-010.md) and
+  [`tlc-002`](../../findings/TLC/tlc-002.md), a checker that reports the same error with exit 75
+  is not filed. Where TLC's exit status depends on what its call-stack replay meets
+  ([`tlc-026`](../../findings/TLC/tlc-026.md)), a checker that gives TLC's other status is not
+  filed either.
+- **WarpSpec on `ttla-012`'s `UnionPanic`.** WarpSpec reports TLC's error, the comparison of `{1}`
+  with `Nat`, but exits 255 where TLC exits 75. A minor difference in exit status, not filed.
+- **tla-rs's naming convention.** With no `INVARIANT` in the configuration, tla-rs checks every
+  definition named like `Inv`, `TypeOK` or `NotSolved` as an invariant, and warns that TLC would
+  check none of them. On `ttla-011` this reports a violation where TLC passes. The behaviour is
+  intended and documented (`src/config.rs`), not filed; it matters to configurations that list
+  only a `PROPERTY`.
+- **tla-rs's `--symbolic-integers`.** Three reproductions fail only with the flag, which this
+  matrix passed: `Int` in a tuple element that is never selected, `Int \cap {x}`, and
+  `IsFiniteSet` of a set of functions over `Int`. With the preset's bounded integers tla-rs agrees
+  with TLC; [`tla-rs-013`](../../findings/tla-rs/tla-rs-013.md) records the symbolic mode's
+  enumeration of `Int`.
+- **IronTLA and the Apalache modules.** Four reproductions extend `Apalache`, which
+  `generic/irontla.toml` (`apalache = false`) never gives IronTLA.
+
+## 4. Caveats
+
+- **Only reproductions.** The matrix ran each finding's reproduction; the variant rows ran only for
+  the shapes that differ. A variant row of another finding may still separate a checker from TLC.
+- **Memory limits.** Run under an 8 GB address-space limit (`prlimit --as`), Manyan crashed on nine
+  liveness reproductions with a segmentation fault; without the limit all nine give TLC's exit
+  status. The matrix therefore ran without a limit, and `tlx-022` used a cgroup limit
+  (`systemd-run -p MemoryMax=8G`) instead.
+- **`ttla-017` is not committed yet.** Its module, `SubsetBound`, was in the working tree; the
+  findings name it in plain text.
