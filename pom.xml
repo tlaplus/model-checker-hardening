@@ -33,6 +33,7 @@
     <apalache.release.version>0.63.0</apalache.release.version>
     <download-maven-plugin.version>1.9.0</download-maven-plugin.version>
     <gson.version>2.14.0</gson.version>
+    <mailapi.version>1.6.8</mailapi.version>
     <jackson.version>2.20.2</jackson.version>
     <junit.version>6.1.3</junit.version>
     <jline.version>3.25.1</jline.version>
@@ -201,6 +202,20 @@
                   <artifactId>tla2tools</artifactId>
                   <version>${tla2tools.version}</version>
                   <destFileName>tla2tools.jar</destFileName>
+                </artifactItem>
+                <!-- TLC's main needs mailapi and Gson beside it when script/regression.py runs
+                     the staged JAR as a process (ADR 0036). -->
+                <artifactItem>
+                  <groupId>com.sun.mail</groupId>
+                  <artifactId>mailapi</artifactId>
+                  <version>${mailapi.version}</version>
+                  <destFileName>mailapi.jar</destFileName>
+                </artifactItem>
+                <artifactItem>
+                  <groupId>com.google.code.gson</groupId>
+                  <artifactId>gson</artifactId>
+                  <version>${gson.version}</version>
+                  <destFileName>gson.jar</destFileName>
                 </artifactItem>
               </artifactItems>
               <outputDirectory>${project.build.directory}</outputDirectory>
