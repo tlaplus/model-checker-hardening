@@ -667,6 +667,14 @@ error at run time that TLC never meets or that only TLC meets: in the subscript 
 whose earlier bound is empty, and in the body of a function constructor, as
 `lazy-function-constructor`.
 
+[`tla-rs-011`](../../findings/tla-rs/tla-rs-011.md) to
+[`tla-rs-013`](../../findings/tla-rs/tla-rs-013.md), found with tla-rs `74717cf` in
+corpus113-manyan and still in `ddadc76`, have no signature. `tla-rs-011` and `tla-rs-013` need an
+evaluation error at run time that TLC never meets: in the consequent of `[]P ~> Q` where `P`
+never holds, as `manyan-017`, and in a function or set filter over `Int` or `Nat` that is never
+needed. `tla-rs-012` needs `<<A>>_c` with a constant `c` under `ENABLED`, which a pattern
+cannot tell from a variable subscript.
+
 ### 7.8. IronTLA
 
 Of the findings from corpus105-irontla, found with IronTLA `5b91dac`,
