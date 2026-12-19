@@ -26,7 +26,8 @@ and the commit itself crash on all three entries.
 Observed with Manyan `v0.27.0` (soasme/manyan `faa057ba01223cb2b23511bc136f6e598b12036e`,
 2026-12-14), the version that corpus114-manyan runs as an x86-64 build, and rerun on aarch64
 builds of `make manyan-build`. It reproduces on soasme/manyan
-`29cd986ca668d40356ae45b575b981aaa72a2da6` (after `v0.30.1`, the head of `main` on 2026-12-19).
+`29cd986ca668d40356ae45b575b981aaa72a2da6` (after `v0.30.1`, the head of `main` on 2026-12-19),
+and on `v0.30.1` (`2b31769`), the version that `checkers/manyan` pins.
 No soasme/manyan issue covers it on 2026-12-19. The reference is TLC `7c00e6c`
 (tlaplus/tlaplus `7c00e6c4f31e587b17fdd8a9a619ddd150d2bd6e`, tla2tools 2026-12-16) on OpenJDK
 25.0.5.1. Apalache (`0.63.0`, `67b8ec69`) is not involved. FuzzTLA `b5e72e3a`.

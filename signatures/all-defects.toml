@@ -83,7 +83,7 @@
 #   variable no conjunct binds, which depends on the conjuncts before it.
 # - manyan-027 to manyan-029: defects of Manyan v0.27.0, still in 5d72daf, that it shares with
 #   tla-rs-009, ttla-014 and ttla-017; v0.30.1 fixes manyan-028 and manyan-029, and keeps
-#   manyan-027 on purpose. manyan-027 needs a bound that is empty at run time before
+#   manyan-027 by design. manyan-027 needs a bound that is empty at run time before
 #   a bound that fails; manyan-028 an evaluation error in a successor of a state that violates
 #   [][]P, and depends on the configured PROPERTY; manyan-029 SUBSET of a set of more than 24
 #   elements at run time in an \E bound of Next.

@@ -573,7 +573,7 @@ whose variable no conjunct binds.
 [`ttla-017`](../../findings/ttla/ttla-017.md), still in `5d72daf`, have none: a bound that is
 empty at run time before a bound that fails, an evaluation error in a successor of a state that
 violates `[][]P`, and `SUBSET` of more than 24 elements in an `\E` bound of `Next`, all at run
-time. Manyan `v0.30.1` fixes `manyan-028` and `manyan-029`, and keeps `manyan-027` on purpose.
+time. Manyan `v0.30.1` fixes `manyan-028` and `manyan-029`, and keeps `manyan-027` by design.
 [`manyan-030`](../../findings/manyan/manyan-030.md) to
 [`manyan-032`](../../findings/manyan/manyan-032.md), found in the finished campaign and still in
 `29cd986` (after `v0.30.1`), have none either: a property that an initial state violates through

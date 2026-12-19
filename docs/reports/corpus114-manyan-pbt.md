@@ -34,9 +34,10 @@ upstream in soasme/manyan by 2026-12-19.
   [`manyan-023`](../../findings/manyan/manyan-023.md),
   [`manyan-028`](../../findings/manyan/manyan-028.md) and
   [`manyan-029`](../../findings/manyan/manyan-029.md), by `8f3a82a`, `79d1941`, `771b357` and
-  `215efa4`; its changelog names them. They are now closed. It keeps
-  [`manyan-027`](../../findings/manyan/manyan-027.md) on purpose, as the definition of the
-  nested quantifier; the finding stays open.
+  `215efa4`; its changelog names them. It keeps
+  [`manyan-027`](../../findings/manyan/manyan-027.md) by design, as the definition of the
+  nested quantifier. All five are closed, and FuzzTLA now pins Manyan `v0.30.1`; the three new
+  findings reproduce on it.
 - **Recurring known defects.** `manyan-027` is the largest Manyan class, 65 entries, 41 of them
   after the snapshot, with the empty bound also written as `label :: {}`, `UNION ({})`,
   `DOMAIN (<<>>)` and `SeqToSet(<<>>)`. After the snapshot, 11 more entries have the shape of
@@ -137,7 +138,7 @@ Two of them, `57de79c5` and `92fa2dce`, are Manyan crashes: the configuration al
 property, and Manyan exits 255 where TLC fails in the initial states.
 
 The reproduction and the variant rows of `manyan-022`, `manyan-023`, `manyan-028` and
-`manyan-029` give TLC's exit status on `29cd986`; the four findings are now closed.
+`manyan-029` give TLC's exit status on `29cd986`; the four findings are closed.
 
 ### 1.3. Differences not filed
 
@@ -207,7 +208,8 @@ Manyan with a segmentation fault; without the limit all nine give TLC's exit sta
 No soasme/manyan issue covers `manyan-030` to `manyan-032` on 2026-12-19; all 41 issues of the
 tracker are closed. The `v0.30.1` changelog, "Fixes for the open `manyan` findings of
 model-checker-hardening", names `manyan-022`, `manyan-023`, `manyan-028`, `manyan-029`, and
-`manyan-027` as kept.
+`manyan-027` as kept by design. The Manyan author closed the five findings and moved the pin in
+`checkers/manyan` to `v0.30.1` (`2b31769`) in this repository.
 
 ## 2. TLC
 
