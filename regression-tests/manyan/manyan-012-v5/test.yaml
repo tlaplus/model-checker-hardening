@@ -1,0 +1,7 @@
+finding: manyan-012
+variant: v5
+description: '"B" \notin DOMAIN [t \in {"A"} |-> [i \in {1} |-> 1 \div 0][1]]'
+module: ConstTuple
+config: ConstTuple.cfg
+exit: {tlc: 75, everystate: 0, irontla: 76, manyan: 75, tla-rs: 0, tlx: 75, ttla: 75, warpspec: 75}
+violations: [everystate, tla-rs]

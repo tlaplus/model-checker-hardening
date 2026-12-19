@@ -1,0 +1,7 @@
+finding: ttla-016
+variant: v4
+description: <>[]FALSE \/ <<TRUE>>[1]
+module: Taut
+config: Taut.cfg
+exit: {tlc: 77, everystate: 77, irontla: 75, manyan: 77, tla-rs: 0, tlx: 77, ttla: 77, warpspec: 77}
+violations: [irontla, tla-rs]

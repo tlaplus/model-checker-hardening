@@ -1,0 +1,7 @@
+finding: ttla-015
+variant: v4
+description: Next == x < 2 /\ [a |-> [t \in {1} |-> x], b |-> 1]'["b"] = 1 /\ x' = x + 1 /\ y' = y
+module: PrimedLazy
+config: PrimedLazy.cfg
+exit: {tlc: 0, everystate: 75, irontla: 76, manyan: 0, tla-rs: 1, tlx: 0, ttla: 0, warpspec: 75}
+violations: [everystate, irontla, tla-rs, warpspec]

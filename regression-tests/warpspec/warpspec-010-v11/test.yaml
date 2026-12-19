@@ -1,0 +1,7 @@
+finding: warpspec-010
+variant: v11
+description: x = 0, ~([i \in {1} |-> 1] \in {[i \in {1} |-> 1]})
+module: ConstFalseFun
+config: ConstFalseFun.cfg
+exit: {tlc: 151, everystate: 151, irontla: 12, manyan: 151, tla-rs: 1, tlx: 150, ttla: 151, warpspec: 151}
+violations: [irontla]

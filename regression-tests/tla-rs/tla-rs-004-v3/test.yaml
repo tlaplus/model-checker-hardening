@@ -1,0 +1,7 @@
+finding: tla-rs-004
+variant: v3
+description: 2^40 > 0
+module: ZeroPower
+config: ZeroPower.cfg
+exit: {tlc: 75, everystate: 75, irontla: 0, manyan: 75, tla-rs: 0, tlx: 75, ttla: 75, warpspec: 75}
+violations: [irontla, tla-rs]

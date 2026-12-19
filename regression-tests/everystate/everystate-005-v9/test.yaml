@@ -1,0 +1,7 @@
+finding: everystate-005
+variant: v9
+description: 'x \in {0, 1}, [](<<1>>[x + 2] = 1), '
+module: PropError
+config: PropError.cfg
+exit: {tlc: 75, everystate: 75, irontla: 76, manyan: 75, tla-rs: 1, tlx: 75, ttla: 75, warpspec: 75}
+violations: []

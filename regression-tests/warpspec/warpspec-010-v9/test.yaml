@@ -1,0 +1,7 @@
+finding: warpspec-010
+variant: v9
+description: 'x = CHOOSE b \in BOOLEAN : FALSE, {[i \in {1} |-> 1]} = {}'
+module: ConstFalseFun
+config: ConstFalseFun.cfg
+exit: {tlc: 151, everystate: 151, irontla: 75, manyan: 151, tla-rs: 1, tlx: 150, ttla: 151, warpspec: 75}
+violations: [irontla, warpspec]

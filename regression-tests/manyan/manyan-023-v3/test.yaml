@@ -1,0 +1,7 @@
+finding: manyan-023
+variant: v3
+description: Sorted(<<1>>) /\ x = 7 /\ x' = x + 1
+module: GuardDisjunct
+config: GuardDisjunct.cfg
+exit: {tlc: 150, everystate: 150, irontla: 75, manyan: 150, tla-rs: 0, tlx: 150, ttla: 75, warpspec: 150}
+violations: [irontla, tla-rs, ttla]

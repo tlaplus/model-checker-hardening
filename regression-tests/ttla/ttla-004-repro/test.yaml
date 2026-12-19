@@ -1,0 +1,8 @@
+finding: ttla-004
+variant: repro
+description: The reproduction of ttla-004
+module: RecursiveDisjunct
+config: RecursiveDisjunct.cfg
+also: [ttla-004-v1]
+exit: {tlc: 75, everystate: 75, irontla: 75, manyan: 75, tla-rs: 0, tlx: 75, ttla: 75, warpspec: 75}
+violations: [tla-rs]

@@ -1,0 +1,8 @@
+finding: ttla-008
+variant: repro
+description: The reproduction of ttla-008
+module: EmptyForall
+config: EmptyForall.cfg
+also: [ttla-008-v1]
+exit: {tlc: 77, everystate: 77, irontla: 0, manyan: 77, tla-rs: 0, tlx: 77, ttla: 77, warpspec: 77}
+violations: [irontla, tla-rs]

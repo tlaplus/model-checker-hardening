@@ -1,0 +1,7 @@
+finding: irontla-018
+variant: v3
+description: VariantTag(<<Variant("T", <<>>[x]), "">>[1]) = "T"
+module: LazyConstructor
+config: LazyConstructor.cfg
+exit: {tlc: 0, everystate: 75, irontla: 76, manyan: 0, tla-rs: 1, tlx: 0, ttla: 0, warpspec: 75}
+violations: [everystate, irontla, tla-rs, warpspec]

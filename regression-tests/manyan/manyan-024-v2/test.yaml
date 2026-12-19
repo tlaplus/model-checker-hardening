@@ -1,0 +1,7 @@
+finding: manyan-024
+variant: v2
+description: '[b \in {1} |-> x][1] * 2 = 0'
+module: ConstProduct
+config: ConstProduct.cfg
+exit: {tlc: 12, everystate: 12, irontla: 12, manyan: 139, tla-rs: 1, tlx: 12, ttla: 12, warpspec: 12}
+violations: [manyan]

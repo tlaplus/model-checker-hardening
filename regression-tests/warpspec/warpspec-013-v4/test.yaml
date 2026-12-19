@@ -1,0 +1,7 @@
+finding: warpspec-013
+variant: v4
+description: TRUE, []SF_x(x' = x + 1)
+module: BoxWf
+config: BoxWf.cfg
+exit: {tlc: 255, everystate: 255, irontla: 75, manyan: 255, tla-rs: 1, tlx: 13, ttla: 255, warpspec: 255}
+violations: [irontla, tlx]

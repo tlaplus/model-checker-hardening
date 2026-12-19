@@ -1,0 +1,7 @@
+finding: tla-rs-012
+variant: v8
+description: Next == x < 2 /\ x' = x + 1 /\ ~(<<TRUE>>_FALSE)
+module: EnabledConst
+config: EnabledConst.cfg
+exit: {tlc: 0, everystate: 0, irontla: 76, manyan: 0, tla-rs: 1, tlx: 0, ttla: 0, warpspec: 0}
+violations: [irontla, tla-rs]

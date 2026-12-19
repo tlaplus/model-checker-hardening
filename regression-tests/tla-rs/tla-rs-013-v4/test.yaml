@@ -1,0 +1,7 @@
+finding: tla-rs-013
+variant: v4
+description: '\E f \in {[a \in Int |-> Head(<<>>)]} : x < 2 /\ x'' = x + 1'
+module: LazyIntElement
+config: LazyIntElement.cfg
+exit: {tlc: 0, everystate: 0, irontla: 75, manyan: 0, tla-rs: 1, tlx: 0, ttla: 0, warpspec: 0}
+violations: [irontla, tla-rs]

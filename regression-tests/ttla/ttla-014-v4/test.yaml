@@ -1,0 +1,8 @@
+finding: ttla-014
+variant: v4
+description: '[](x < 1)'
+module: BoxBox
+config: BoxBox.cfg
+also: [manyan-028-v6]
+exit: {tlc: 12, everystate: 12, irontla: 12, manyan: 12, tla-rs: 1, tlx: 12, ttla: 12, warpspec: 12}
+violations: []

@@ -1,0 +1,7 @@
+finding: ttla-010
+variant: v5
+description: Next == x' \in {x + 1, 5}, Inv == IF x = 5 THEN <<>>[1] = 1 ELSE x < 1
+module: SuccessorOrder
+config: SuccessorOrder.cfg
+exit: {tlc: 12, everystate: 12, irontla: 12, manyan: 12, tla-rs: 1, tlx: 12, ttla: 12, warpspec: 12}
+violations: []

@@ -1,0 +1,8 @@
+finding: everystate-003
+variant: repro
+description: The reproduction of everystate-003
+module: AngleStutter
+config: AngleStutter.cfg
+also: [everystate-003-v1, tlx-019-repro, tlx-019-v1, ttla-019-repro, ttla-019-v1]
+exit: {tlc: 0, everystate: 0, irontla: 75, manyan: 0, tla-rs: 0, tlx: 255, ttla: 0, warpspec: 0}
+violations: [irontla, tlx]

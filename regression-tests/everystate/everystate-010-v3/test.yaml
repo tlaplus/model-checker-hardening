@@ -1,0 +1,8 @@
+finding: everystate-010
+variant: v3
+description: 'x < 3 /\ x'' = x + 1, TRUE, L :: [](x = 0)'
+module: LabeledBox
+config: LabeledBox.cfg
+also: [irontla-019-v3, tla-rs-018-v3, tlx-023-v3]
+exit: {tlc: 12, everystate: 12, irontla: 12, manyan: 12, tla-rs: 1, tlx: 12, ttla: 12, warpspec: 12}
+violations: []

@@ -1,0 +1,7 @@
+finding: manyan-004
+variant: v3
+description: '[[i \in {1, 2} |-> 0] EXCEPT ![0] = 1] = [i \in {1, 2} |-> 0]'
+module: ExceptApply
+config: ExceptApply.cfg
+exit: {tlc: 0, everystate: 0, irontla: 0, manyan: 0, tla-rs: 1, tlx: 0, ttla: 0, warpspec: 0}
+violations: [tla-rs]

@@ -1,0 +1,8 @@
+finding: warpspec-002
+variant: v4
+description: x = [a |-> 1], x' = [a |-> 1, b |-> 2], TRUE
+module: TupleLength
+config: TupleLength.cfg
+also: [warpspec-002-v16]
+exit: {tlc: 0, everystate: 0, irontla: 0, manyan: 0, tla-rs: 0, tlx: 0, ttla: 0, warpspec: 0}
+violations: []

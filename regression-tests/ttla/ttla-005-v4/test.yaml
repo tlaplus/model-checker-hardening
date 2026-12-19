@@ -1,0 +1,7 @@
+finding: ttla-005
+variant: v4
+description: TRUE, <>(P ~> FALSE)
+module: PropOrder
+config: PropOrder.cfg
+exit: {tlc: 75, everystate: 255, irontla: 75, manyan: 75, tla-rs: 1, tlx: 255, ttla: 75, warpspec: 75}
+violations: [everystate, tlx]

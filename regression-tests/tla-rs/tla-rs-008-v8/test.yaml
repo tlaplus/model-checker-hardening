@@ -1,0 +1,7 @@
+finding: tla-rs-008
+variant: v8
+description: Prop == []<><<FALSE>>_(<<10, 20>>[x + 3])
+module: WfSub
+config: WfSub.cfg
+exit: {tlc: 255, everystate: 255, irontla: 13, manyan: 255, tla-rs: 1, tlx: 13, ttla: 75, warpspec: 255}
+violations: [irontla, tlx, ttla]

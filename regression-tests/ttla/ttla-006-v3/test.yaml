@@ -1,0 +1,7 @@
+finding: ttla-006
+variant: v3
+description: VariantGetOrElse("U", Variant("T", f["ZH"]), [a |-> 0])["a"] = 0
+module: LazyVariant
+config: LazyVariant.cfg
+exit: {tlc: 0, everystate: 0, irontla: 76, manyan: 0, tla-rs: 1, tlx: 0, ttla: 0, warpspec: 75}
+violations: [irontla, tla-rs, warpspec]

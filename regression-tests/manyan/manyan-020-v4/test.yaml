@@ -1,0 +1,7 @@
+finding: manyan-020
+variant: v4
+description: x' \in [Seq({1}) -> {}] \union {1}
+module: EmptyRange
+config: EmptyRange.cfg
+exit: {tlc: 0, everystate: 0, irontla: 75, manyan: 0, tla-rs: 1, tlx: 0, ttla: 0, warpspec: 0}
+violations: [irontla, tla-rs]

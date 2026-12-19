@@ -1,0 +1,7 @@
+finding: tlx-024
+variant: v2
+description: x' = CASE x > 5 -> 1, Init /\ [][Next]_x /\ WF_FALSE(<<{1}, {2}>>[x] = {})
+module: FairFirst
+config: FairFirst.cfg
+exit: {tlc: 75, everystate: 75, irontla: 75, manyan: 75, tla-rs: 1, tlx: 255, ttla: 75, warpspec: 255}
+violations: [tlx, warpspec]

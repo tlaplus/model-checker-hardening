@@ -1,0 +1,7 @@
+finding: manyan-021
+variant: v8
+description: <>[][x >= 5]_(Head(<<>>))
+module: BoxSub
+config: BoxSub.cfg
+exit: {tlc: 255, everystate: 255, irontla: 0, manyan: 255, tla-rs: 1, tlx: 255, ttla: 75, warpspec: 255}
+violations: [irontla, ttla]

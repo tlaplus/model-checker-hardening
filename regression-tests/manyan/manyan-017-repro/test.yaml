@@ -1,0 +1,8 @@
+finding: manyan-017
+variant: repro
+description: The reproduction of manyan-017
+module: EagerLeads
+config: EagerLeads.cfg
+also: [everystate-002-repro, everystate-002-v1, manyan-017-v1, tlx-018-repro, tlx-018-v1]
+exit: {tlc: 0, everystate: 0, irontla: 75, manyan: 0, tla-rs: 1, tlx: 255, ttla: 0, warpspec: 0}
+violations: [irontla, tla-rs, tlx]

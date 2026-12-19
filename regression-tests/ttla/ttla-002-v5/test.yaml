@@ -1,0 +1,7 @@
+finding: ttla-002
+variant: v5
+description: 'Init == x = FALSE, Inv == x, Prop == IF (CHOOSE b \in BOOLEAN : FALSE) THEN FALSE ELSE x'
+module: FoldedProperty
+config: FoldedProperty.cfg
+exit: {tlc: 12, everystate: 12, irontla: 12, manyan: 12, tla-rs: 1, tlx: 12, ttla: 12, warpspec: 12}
+violations: []

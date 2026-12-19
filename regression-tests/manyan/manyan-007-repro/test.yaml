@@ -1,0 +1,7 @@
+finding: manyan-007
+variant: repro
+description: The reproduction of manyan-007
+module: Many
+config: Many.cfg
+exit: {tlc: 0, everystate: 0, irontla: 0, manyan: 0, tla-rs: 0, tlx: 0, ttla: 0, warpspec: 0}
+violations: []

@@ -1,0 +1,7 @@
+finding: manyan-026
+variant: v7
+description: ENABLED (x')
+module: PrimedCtorEnabled
+config: PrimedCtorEnabled.cfg
+exit: {tlc: 75, everystate: 75, irontla: 76, manyan: 75, tla-rs: 1, tlx: 75, ttla: 75, warpspec: 75}
+violations: []

@@ -1,0 +1,7 @@
+finding: ttla-004
+variant: v3
+description: Next == x < 2 /\ x' = x + 1 /\ Sorted(<<1>>) /\ y' = y
+module: RecursiveDisjunct
+config: RecursiveDisjunct.cfg
+exit: {tlc: 75, everystate: 75, irontla: 75, manyan: 75, tla-rs: 0, tlx: 75, ttla: 75, warpspec: 75}
+violations: [tla-rs]

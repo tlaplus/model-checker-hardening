@@ -1,0 +1,7 @@
+finding: irontla-011
+variant: v6
+description: Next == x < 2 /\ x' = <<1>>[x + 5]
+module: CaseConjunct
+config: CaseConjunct.cfg
+exit: {tlc: 75, everystate: 75, irontla: 75, manyan: 75, tla-rs: 1, tlx: 75, ttla: 75, warpspec: 75}
+violations: []

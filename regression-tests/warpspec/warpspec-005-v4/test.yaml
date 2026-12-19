@@ -1,0 +1,7 @@
+finding: warpspec-005
+variant: v4
+description: 'Init == x = 0, Next == x = 0 /\ (x'' = <<1>>[2] \/ x'' = 1), Inv == x # 1'
+module: ErrorFirst
+config: ErrorFirst.cfg
+exit: {tlc: 75, everystate: 75, irontla: 75, manyan: 75, tla-rs: 1, tlx: 75, ttla: 75, warpspec: 75}
+violations: []

@@ -1,0 +1,7 @@
+finding: sany-002
+variant: repro
+description: The reproduction of sany-002
+module: LabelInExcept
+config: LabelInExcept.cfg
+exit: {tlc: 150, everystate: 0, irontla: 0, manyan: 150, tla-rs: 0, tlx: 150, ttla: 150, warpspec: 150}
+violations: [everystate, irontla, tla-rs]

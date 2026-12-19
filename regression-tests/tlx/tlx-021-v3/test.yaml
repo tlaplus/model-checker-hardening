@@ -1,0 +1,7 @@
+finding: tlx-021
+variant: v3
+description: 'lbl :: (LET y == x IN FALSE)'
+module: LabelledFalse
+config: LabelledFalse.cfg
+exit: {tlc: 13, everystate: 151, irontla: 0, manyan: 151, tla-rs: 1, tlx: 151, ttla: 13, warpspec: 13}
+violations: [everystate, irontla, manyan, tlx]

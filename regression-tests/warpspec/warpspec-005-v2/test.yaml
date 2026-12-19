@@ -1,0 +1,7 @@
+finding: warpspec-005
+variant: v2
+description: Inv == IF x = 1 THEN <<1>>[2] = 1 ELSE TRUE, Inv2 == x = 1
+module: ErrorFirst
+config: ErrorFirst.cfg
+exit: {tlc: 75, everystate: 75, irontla: 76, manyan: 75, tla-rs: 1, tlx: 75, ttla: 75, warpspec: 75}
+violations: []

@@ -1,0 +1,7 @@
+finding: warpspec-011
+variant: v9
+description: 'x = LET d == DOMAIN [a \in {1} |-> CHOOSE b \in {a} : FALSE] IN d, TRUE'
+module: DomainInTuple
+config: DomainInTuple.cfg
+exit: {tlc: 75, everystate: 0, irontla: 75, manyan: 75, tla-rs: 0, tlx: 75, ttla: 75, warpspec: 75}
+violations: [everystate, tla-rs]

@@ -1,0 +1,7 @@
+finding: everystate-013
+variant: v4
+description: 'lbl :: Never(x)'
+module: LabelledFalse
+config: LabelledFalse.cfg
+exit: {tlc: 13, everystate: 151, irontla: 0, manyan: 151, tla-rs: 1, tlx: 13, ttla: 13, warpspec: 13}
+violations: [everystate, irontla, manyan]

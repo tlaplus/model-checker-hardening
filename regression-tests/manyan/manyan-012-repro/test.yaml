@@ -1,0 +1,8 @@
+finding: manyan-012
+variant: repro
+description: The reproduction of manyan-012
+module: ConstTuple
+config: ConstTuple.cfg
+also: [manyan-012-v1]
+exit: {tlc: 75, everystate: 0, irontla: 76, manyan: 75, tla-rs: 0, tlx: 75, ttla: 75, warpspec: 75}
+violations: [everystate, tla-rs]

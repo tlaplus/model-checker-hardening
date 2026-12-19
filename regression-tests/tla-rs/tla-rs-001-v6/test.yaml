@@ -1,0 +1,7 @@
+finding: tla-rs-001
+variant: v6
+description: '[<<10, 20>> EXCEPT ![2] = 30] = <<10, 30>>'
+module: ExceptOutside
+config: ExceptOutside.cfg
+exit: {tlc: 0, everystate: 0, irontla: 0, manyan: 0, tla-rs: 0, tlx: 0, ttla: 0, warpspec: 0}
+violations: []

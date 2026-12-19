@@ -1,0 +1,7 @@
+finding: tla-rs-014
+variant: v5
+description: x' = IF [STRING -> {}] = {} THEN 1 ELSE 2
+module: EmptyRange
+config: EmptyRange.cfg
+exit: {tlc: 0, everystate: 0, irontla: 75, manyan: 0, tla-rs: 1, tlx: 0, ttla: 0, warpspec: 0}
+violations: [irontla, tla-rs]

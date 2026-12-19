@@ -1,0 +1,7 @@
+finding: ttla-009
+variant: v2
+description: '\E q \in (CASE x -> {1}) : x'
+module: ExistsBound
+config: ExistsBound.cfg
+exit: {tlc: 75, everystate: 75, irontla: 76, manyan: 75, tla-rs: 1, tlx: 75, ttla: 75, warpspec: 75}
+violations: []

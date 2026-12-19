@@ -1,0 +1,8 @@
+finding: manyan-023
+variant: repro
+description: The reproduction of manyan-023
+module: GuardDisjunct
+config: GuardDisjunct.cfg
+also: [manyan-023-v1]
+exit: {tlc: 75, everystate: 75, irontla: 75, manyan: 0, tla-rs: 0, tlx: 75, ttla: 75, warpspec: 75}
+violations: [manyan, tla-rs]

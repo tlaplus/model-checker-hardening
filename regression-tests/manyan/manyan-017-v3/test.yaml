@@ -1,0 +1,8 @@
+finding: manyan-017
+variant: v3
+description: '[]b ~> <>(Head(<<>>) = x)'
+module: EagerLeads
+config: EagerLeads.cfg
+also: [everystate-002-v3]
+exit: {tlc: 0, everystate: 0, irontla: 75, manyan: 0, tla-rs: 1, tlx: 255, ttla: 0, warpspec: 0}
+violations: [irontla, tla-rs, tlx]

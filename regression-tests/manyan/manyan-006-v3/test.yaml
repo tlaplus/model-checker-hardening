@@ -1,0 +1,7 @@
+finding: manyan-006
+variant: v3
+description: '(CHOOSE f \in {[b \in {TRUE} |-> <<0, 0>>][TRUE]} \cup {<<0>>} : FALSE)[x] = 0'
+module: UnionAbort
+config: UnionAbort.cfg
+exit: {tlc: 75, everystate: 75, irontla: 76, manyan: 75, tla-rs: 1, tlx: 75, ttla: 75, warpspec: 75}
+violations: []

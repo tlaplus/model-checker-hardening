@@ -1,0 +1,8 @@
+finding: ttla-003
+variant: repro
+description: The reproduction of ttla-003
+module: FoldFilter
+config: FoldFilter.cfg
+also: [ttla-003-v1]
+exit: {tlc: 0, everystate: 0, irontla: 150, manyan: 0, tla-rs: 1, tlx: 0, ttla: 0, warpspec: 0}
+violations: [irontla, tla-rs]

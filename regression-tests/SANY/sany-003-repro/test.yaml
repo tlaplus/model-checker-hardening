@@ -1,0 +1,7 @@
+finding: sany-003
+variant: repro
+description: The reproduction of sany-003
+module: Accounts
+config: Accounts.cfg
+exit: {tlc: 124, everystate: 137, irontla: 124, manyan: 124, tla-rs: 1, tlx: 124, ttla: 137, warpspec: 124}
+violations: [everystate, ttla]

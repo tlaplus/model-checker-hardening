@@ -1,0 +1,8 @@
+finding: warpspec-008
+variant: v3
+description: ~(IF 1 = x % x THEN []FALSE ELSE <>FALSE)
+module: FoldedIf
+config: FoldedIf.cfg
+also: [everystate-011-v3]
+exit: {tlc: 255, everystate: 0, irontla: 75, manyan: 255, tla-rs: 1, tlx: 255, ttla: 75, warpspec: 255}
+violations: [everystate, irontla, ttla]

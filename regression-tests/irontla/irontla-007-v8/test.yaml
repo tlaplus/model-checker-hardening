@@ -1,0 +1,7 @@
+finding: irontla-007
+variant: v8
+description: 10 \div 0 = 0
+module: ZeroPower
+config: ZeroPower.cfg
+exit: {tlc: 75, everystate: 75, irontla: 76, manyan: 75, tla-rs: 1, tlx: 75, ttla: 75, warpspec: 75}
+violations: []

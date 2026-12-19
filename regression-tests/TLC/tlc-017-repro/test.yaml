@@ -1,0 +1,7 @@
+finding: tlc-017
+variant: repro
+description: The reproduction of tlc-017
+module: FuzzInput
+config: FuzzInput.cfg
+exit: {tlc: 150, everystate: 0, irontla: 76, manyan: 150, tla-rs: 1, tlx: 0, ttla: 0, warpspec: 0}
+violations: [everystate, irontla, tlx, ttla, warpspec]

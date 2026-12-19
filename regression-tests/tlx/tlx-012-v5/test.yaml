@@ -1,0 +1,7 @@
+finding: tlx-012
+variant: v5
+description: x \in {}, (CASE FALSE -> FALSE) ~> (x = 0)
+module: ConstantOperand
+config: ConstantOperand.cfg
+exit: {tlc: 255, everystate: 0, irontla: 0, manyan: 255, tla-rs: 1, tlx: 150, ttla: 0, warpspec: 255}
+violations: [everystate, irontla, tlx, ttla]

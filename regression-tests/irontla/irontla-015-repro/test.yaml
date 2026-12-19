@@ -1,0 +1,7 @@
+finding: irontla-015
+variant: repro
+description: The reproduction of irontla-015
+module: AssignInfix
+config: AssignInfix.cfg
+exit: {tlc: 0, everystate: 0, irontla: 150, manyan: 0, tla-rs: 1, tlx: 0, ttla: 0, warpspec: 0}
+violations: [irontla, tla-rs]

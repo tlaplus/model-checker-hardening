@@ -1,0 +1,7 @@
+finding: manyan-020
+variant: v12
+description: x' \in [STRING -> {1}] \union {1}
+module: EmptyRange
+config: EmptyRange.cfg
+exit: {tlc: 75, everystate: 75, irontla: 75, manyan: 75, tla-rs: 1, tlx: 75, ttla: 75, warpspec: 75}
+violations: []

@@ -1,0 +1,7 @@
+finding: tlx-017
+variant: v6
+description: TRUE, [](WF_x(x < 2 /\ x' = x + 1))
+module: FairnessFirst
+config: FairnessFirst.cfg
+exit: {tlc: 13, everystate: 13, irontla: 75, manyan: 13, tla-rs: 1, tlx: 13, ttla: 13, warpspec: 255}
+violations: [irontla, warpspec]

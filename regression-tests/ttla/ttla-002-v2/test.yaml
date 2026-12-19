@@ -1,0 +1,7 @@
+finding: ttla-002
+variant: v2
+description: Prop == VariantGetOrElse("A", Variant("A", FALSE), x)
+module: FoldedProperty
+config: FoldedProperty.cfg
+exit: {tlc: 13, everystate: 13, irontla: 0, manyan: 13, tla-rs: 1, tlx: 13, ttla: 13, warpspec: 13}
+violations: [irontla]

@@ -1,0 +1,7 @@
+finding: tlc-006
+variant: repro
+description: The reproduction of tlc-006
+module: Repro
+config: Repro.cfg
+exit: {tlc: 255, everystate: 0, irontla: 137, manyan: 137, tla-rs: 137, tlx: 137, ttla: 0, warpspec: 0}
+violations: [everystate, irontla, manyan, tlx, ttla, warpspec]

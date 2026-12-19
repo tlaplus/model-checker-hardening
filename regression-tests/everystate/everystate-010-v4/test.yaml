@@ -1,0 +1,8 @@
+finding: everystate-010
+variant: v4
+description: 'x < 3 /\ x'' = x + 1, IF x = 1 THEN <<1>>[2] = 1 ELSE TRUE, L :: [](x = 0)'
+module: LabeledBox
+config: LabeledBox.cfg
+also: [irontla-019-v4, tla-rs-018-v4, tlx-023-v4]
+exit: {tlc: 76, everystate: 76, irontla: 76, manyan: 76, tla-rs: 1, tlx: 76, ttla: 76, warpspec: 76}
+violations: []

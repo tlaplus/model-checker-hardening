@@ -1,0 +1,8 @@
+finding: ttla-014
+variant: repro
+description: The reproduction of ttla-014
+module: BoxBox
+config: BoxBox.cfg
+also: [manyan-028-repro, manyan-028-v1, ttla-014-v1]
+exit: {tlc: 12, everystate: 12, irontla: 75, manyan: 75, tla-rs: 1, tlx: 12, ttla: 12, warpspec: 12}
+violations: [irontla, manyan]

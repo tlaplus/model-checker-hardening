@@ -1,0 +1,7 @@
+finding: ttla-003
+variant: v6
+description: Inv == L(L({1}, 1), 2) = {1}
+module: FoldFilter
+config: FoldFilter.cfg
+exit: {tlc: 0, everystate: 0, irontla: 150, manyan: 0, tla-rs: 1, tlx: 0, ttla: 0, warpspec: 0}
+violations: [irontla, tla-rs]

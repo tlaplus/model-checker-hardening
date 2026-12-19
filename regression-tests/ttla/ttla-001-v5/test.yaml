@@ -1,0 +1,7 @@
+finding: ttla-001
+variant: v5
+description: Prop == <>x
+module: InvErrorLiveness
+config: InvErrorLiveness.cfg
+exit: {tlc: 76, everystate: 76, irontla: 76, manyan: 76, tla-rs: 1, tlx: 76, ttla: 76, warpspec: 76}
+violations: []

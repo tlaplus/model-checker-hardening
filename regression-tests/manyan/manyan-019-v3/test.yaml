@@ -1,0 +1,8 @@
+finding: manyan-019
+variant: v3
+description: x' = [r \in {1} |-> 1 \div 0]
+module: NextLazy
+config: NextLazy.cfg
+also: [tlx-020-v3]
+exit: {tlc: 75, everystate: 75, irontla: 75, manyan: 75, tla-rs: 1, tlx: 255, ttla: 75, warpspec: 1}
+violations: [tlx, warpspec]

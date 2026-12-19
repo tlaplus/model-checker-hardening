@@ -1,0 +1,8 @@
+finding: tla-rs-010
+variant: repro
+description: The reproduction of tla-rs-010
+module: LazyFcn
+config: LazyFcn.cfg
+also: [tla-rs-010-v1]
+exit: {tlc: 0, everystate: 75, irontla: 76, manyan: 0, tla-rs: 1, tlx: 0, ttla: 0, warpspec: 0}
+violations: [everystate, irontla, tla-rs]

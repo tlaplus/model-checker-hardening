@@ -1,0 +1,7 @@
+finding: irontla-018
+variant: v2
+description: DOMAIN <<1, [i \in {1} |-> <<>>[x]]>>[2] = {1}
+module: LazyConstructor
+config: LazyConstructor.cfg
+exit: {tlc: 0, everystate: 75, irontla: 76, manyan: 0, tla-rs: 1, tlx: 0, ttla: 0, warpspec: 0}
+violations: [everystate, irontla, tla-rs]

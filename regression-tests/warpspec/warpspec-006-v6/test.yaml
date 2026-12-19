@@ -1,0 +1,7 @@
+finding: warpspec-006
+variant: v6
+description: x = <<1>>, x' = SubSeq(x, 1, 2), TRUE
+module: RuntimeSubSeq
+config: RuntimeSubSeq.cfg
+exit: {tlc: 255, everystate: 255, irontla: 75, manyan: 255, tla-rs: 1, tlx: 75, ttla: 75, warpspec: 255}
+violations: [irontla, tlx, ttla]

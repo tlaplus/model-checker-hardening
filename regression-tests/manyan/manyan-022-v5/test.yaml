@@ -1,0 +1,9 @@
+finding: manyan-022
+variant: v5
+description: —, x = LET r[t \in {VariantGetOrElse("A", Variant("B", CASE FALSE -> <<1>>), <<1, 2, 3>>)}]
+  == Len(t) IN 3
+module: LetFunDomain
+config: LetFunDomain.cfg
+also: [tla-rs-015-v6, ttla-018-v6, warpspec-016-v6]
+exit: {tlc: 0, everystate: 0, irontla: 0, manyan: 0, tla-rs: 0, tlx: 0, ttla: 0, warpspec: 0}
+violations: []

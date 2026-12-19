@@ -1,0 +1,7 @@
+finding: tlx-007
+variant: repro
+description: The reproduction of tlx-007
+module: EnabledDomain
+config: EnabledDomain.cfg
+exit: {tlc: 75, everystate: 75, irontla: 75, manyan: 75, tla-rs: 1, tlx: 75, ttla: 75, warpspec: 75}
+violations: []

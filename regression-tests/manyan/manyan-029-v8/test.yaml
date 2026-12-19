@@ -1,0 +1,8 @@
+finding: manyan-029
+variant: v8
+description: 'Next == \E s \in [(IF x THEN 1..27 ELSE {}) -> BOOLEAN] : x'' = FALSE'
+module: SubsetBound
+config: SubsetBound.cfg
+also: [ttla-017-v6]
+exit: {tlc: 75, everystate: 75, irontla: 75, manyan: 75, tla-rs: 137, tlx: 75, ttla: 75, warpspec: 75}
+violations: []

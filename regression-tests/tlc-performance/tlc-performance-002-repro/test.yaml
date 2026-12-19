@@ -1,0 +1,7 @@
+finding: tlc-performance-002
+variant: repro
+description: The reproduction of tlc-performance-002
+module: MessageCascade
+config: MessageCascade.cfg
+exit: {tlc: 255, everystate: 75, irontla: 75, manyan: 75, tla-rs: 1, tlx: 75, ttla: 75, warpspec: 75}
+violations: [everystate, irontla, manyan, tlx, ttla, warpspec]

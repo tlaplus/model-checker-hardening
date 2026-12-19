@@ -1,0 +1,7 @@
+finding: manyan-005
+variant: v2
+description: x' = [r \in 1..2 |-> 1][3]
+module: NextDomain
+config: NextDomain.cfg
+exit: {tlc: 75, everystate: 75, irontla: 75, manyan: 75, tla-rs: 1, tlx: 75, ttla: 75, warpspec: 75}
+violations: []

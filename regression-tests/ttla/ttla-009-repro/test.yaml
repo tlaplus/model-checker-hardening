@@ -1,0 +1,8 @@
+finding: ttla-009
+variant: repro
+description: The reproduction of ttla-009
+module: ExistsBound
+config: ExistsBound.cfg
+also: [ttla-009-v1]
+exit: {tlc: 75, everystate: 75, irontla: 76, manyan: 75, tla-rs: 1, tlx: 75, ttla: 75, warpspec: 75}
+violations: []

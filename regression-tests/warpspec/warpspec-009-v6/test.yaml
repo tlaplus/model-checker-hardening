@@ -1,0 +1,7 @@
+finding: warpspec-009
+variant: v6
+description: x \in {}, Int = {}
+module: ConstInvNoInit
+config: ConstInvNoInit.cfg
+exit: {tlc: 0, everystate: 0, irontla: 0, manyan: 0, tla-rs: 1, tlx: 0, ttla: 0, warpspec: 75}
+violations: [tla-rs, warpspec]
