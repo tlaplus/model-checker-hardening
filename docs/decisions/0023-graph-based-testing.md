@@ -307,6 +307,11 @@ holds the prediction for its entry; storage keeps only bytes. Because
 the oracle needs no second checker, `[workflow] checkers = ["tlc"]` or
 `["apalache"]` is a meaningful GBT corpus, as under `mt` ([ADR 0016][adr-0016] §5).
 
+*Amendment:* the quality gate ranks on TLC's metadata
+([ADR 0033](0033-generic-checker.md) §5), so a corpus with `["apalache"]` alone failed in the
+gate after its first generation. `WorkflowConfig` now rejects any checker set without
+`tlc`.
+
 ### 6. Tautological guards (stage 2)
 
 Stage 2 conjoins up to `max_guards` tautologies to each edge, after `pc = u`:

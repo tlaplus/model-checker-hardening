@@ -80,7 +80,7 @@ as `"Module!Operator"`.
 |---|---|---|
 | `max_entries` | `1000` | Maximum admitted entries, excluding quarantined candidates and counterexample replays. |
 | `technique` | `"pbt"` | `"pbt"`, `"mt"` or `"gbt"`, written by `init --how`. Every `run` follows it. Keep it once the corpus holds entries. |
-| `checkers` | `["tlc", "apalache"]` | Nonempty list drawn from `tlc`, `tlcn`, `apalache` and `generic`. With one checker, there is no cross-checker comparison, but technique-specific checks still apply. Keep it once the corpus holds entries. |
+| `checkers` | `["tlc", "apalache"]` | List drawn from `tlc`, `tlcn`, `apalache` and `generic` that includes `tlc`, whose metadata the quality gate ranks on. With one checker, there is no cross-checker comparison, but technique-specific checks still apply. Keep it once the corpus holds entries. |
 | `replay` | `false` | Capture available counterexample traces from TLC, TLC-n and Apalache and check them in the next generation ([Counterexample replay](counterexample-replay.md)). Not with `technique = "mt"`. |
 
 ### `[workflow.inputs]`
