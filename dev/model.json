@@ -1,7 +1,7 @@
 {
   "source" : {
     "repository" : "https://github.com/tlaplus/model-checker-hardening",
-    "commit" : "ebce4a110c1aebb1f2726defc2257297d9e3a7c8"
+    "commit" : "68faff70aa3eab5606d3077db991375da55bca99"
   },
   "decisions" : [ {
     "number" : "0001",
@@ -143,6 +143,10 @@
     "number" : "0035",
     "title" : "Rules and libraries for TLC-internal defect classes",
     "path" : "docs/decisions/0035-tlc-internal-defect-classes.md"
+  }, {
+    "number" : "0036",
+    "title" : "A regression suite from the findings",
+    "path" : "docs/decisions/0036-regression-tests.md"
   } ],
   "modules" : [ {
     "name" : "common",

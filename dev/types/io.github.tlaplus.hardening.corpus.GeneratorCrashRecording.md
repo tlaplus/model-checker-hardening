@@ -1,6 +1,6 @@
 # `GeneratorCrashRecording`
 
-`io.github.tlaplus.hardening.corpus` · interface · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/ebce4a110c1aebb1f2726defc2257297d9e3a7c8/src/main/java/io/github/tlaplus/hardening/corpus/GeneratorCrashRecording.java#L8) · module [corpus](../modules/corpus.md)
+`io.github.tlaplus.hardening.corpus` · interface · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/68faff70aa3eab5606d3077db991375da55bca99/src/main/java/io/github/tlaplus/hardening/corpus/GeneratorCrashRecording.java#L8) · module [corpus](../modules/corpus.md)
 
 Result of trying to preserve a payload that crashed its generator.
 

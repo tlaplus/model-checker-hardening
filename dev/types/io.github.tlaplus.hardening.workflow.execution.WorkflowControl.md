@@ -1,6 +1,6 @@
 # `WorkflowControl`
 
-`io.github.tlaplus.hardening.workflow.execution` · class · model · key · [source](https://github.com/tlaplus/model-checker-hardening/blob/ebce4a110c1aebb1f2726defc2257297d9e3a7c8/src/main/java/io/github/tlaplus/hardening/workflow/execution/WorkflowControl.java#L12) · module [workflow](../modules/workflow.md)
+`io.github.tlaplus.hardening.workflow.execution` · class · model · key · [source](https://github.com/tlaplus/model-checker-hardening/blob/68faff70aa3eab5606d3077db991375da55bca99/src/main/java/io/github/tlaplus/hardening/workflow/execution/WorkflowControl.java#L12) · module [workflow](../modules/workflow.md)
 
 Shared stop state for independently running stages.
 

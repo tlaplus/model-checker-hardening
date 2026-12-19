@@ -1485,6 +1485,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../regression-tests/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Regression tests
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -2518,9 +2546,10 @@ either: a product with an applied function constructor of a variable, a labelled
 whose variable no conjunct binds.
 <a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/manyan/manyan-027.md"><code>manyan-027</code></a> to
 <a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/manyan/manyan-029.md"><code>manyan-029</code></a>, the shapes of <code>tla-rs-009</code>, <code>ttla-014</code> and
-ttla-017, still in <code>5d72daf</code>, have none: a bound that is empty at run time before a bound that
-fails, an evaluation error in a successor of a state that violates <code>[][]P</code>, and <code>SUBSET</code> of more
-than 24 elements in an <code>\E</code> bound of <code>Next</code>, all at run time.</p>
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/ttla/ttla-017.md"><code>ttla-017</code></a>, still in <code>5d72daf</code>, have none: a bound that is
+empty at run time before a bound that fails, an evaluation error in a successor of a state that
+violates <code>[][]P</code>, and <code>SUBSET</code> of more than 24 elements in an <code>\E</code> bound of <code>Next</code>, all at run
+time.</p>
 <h3 id="74-everystate">7.4. everystate<a class="headerlink" href="#74-everystate" title="Permanent link">&para;</a></h3>
 <p><a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/everystate/everystate-001.md"><code>everystate-001</code></a> to
 <a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/everystate/everystate-004.md"><code>everystate-004</code></a>, found with everystate
@@ -2666,7 +2695,9 @@ property: the state predicates of its tableau, <code>A</code> of <code>[][A]_v</
 that evaluates to <code>TRUE</code> or a label. <code>ttla-012</code> needs a constant <code>\E</code> bound that fails at run time
 on a value built from <code>Int</code> or <code>Nat</code> by a recursive definition, and <code>ttla-015</code> a function
 constructor in a primed record or tuple whose primed variables have no value yet; both depend on
-run-time values.</p>
+run-time values. <a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/ttla/ttla-017.md"><code>ttla-017</code></a>, found in the same campaign and
+still in ttla 0.14.0, has none either: it needs <code>SUBSET</code> of more than 26 elements at run time in
+an <code>\E</code> bound of <code>Next</code>.</p>
 <h3 id="710-cross-check-findings">7.10. Cross-check findings<a class="headerlink" href="#710-cross-check-findings" title="Permanent link">&para;</a></h3>
 <p>The <a href="https://github.com/tlaplus/model-checker-hardening/blob/main/docs/reports/cross-check-generic-checkers.md">cross-check of the generic checkers</a> ran every
 checker's finding reproductions on every other checker and filed 31 findings, none of them from a
