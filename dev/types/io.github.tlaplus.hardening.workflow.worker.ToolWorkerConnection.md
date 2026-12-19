@@ -1,6 +1,6 @@
 # `ToolWorkerConnection`
 
-`io.github.tlaplus.hardening.workflow.worker` · class · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/68faff70aa3eab5606d3077db991375da55bca99/src/main/java/io/github/tlaplus/hardening/workflow/worker/ToolWorkerConnection.java#L14) · module [workflow](../modules/workflow.md)
+`io.github.tlaplus.hardening.workflow.worker` · class · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/abfd7460b76ba3f4b7652935ce9e6c8de36b7427/src/main/java/io/github/tlaplus/hardening/workflow/worker/ToolWorkerConnection.java#L14) · module [workflow](../modules/workflow.md)
 
 Child-side connection to the parent's private worker-protocol listener.
 

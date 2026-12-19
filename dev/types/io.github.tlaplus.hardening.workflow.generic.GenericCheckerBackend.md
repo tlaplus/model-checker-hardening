@@ -1,10 +1,10 @@
 # `GenericCheckerBackend`
 
-`io.github.tlaplus.hardening.workflow.generic` · class · adapter · key · [source](https://github.com/tlaplus/model-checker-hardening/blob/68faff70aa3eab5606d3077db991375da55bca99/src/main/java/io/github/tlaplus/hardening/workflow/generic/GenericCheckerBackend.java#L56) · module [workflow](../modules/workflow.md)
+`io.github.tlaplus.hardening.workflow.generic` · class · adapter · key · [source](https://github.com/tlaplus/model-checker-hardening/blob/abfd7460b76ba3f4b7652935ce9e6c8de36b7427/src/main/java/io/github/tlaplus/hardening/workflow/generic/GenericCheckerBackend.java#L56) · module [workflow](../modules/workflow.md)
 
 Runs the generic checker of ADR 0033 as one native process per input, the lifecycle `ToolBackend` describes for TLC, but without a JVM.
 
-**Decisions:** [ADR 0033: A generic checker for TLC- and Apalache-compatible tools](https://github.com/tlaplus/model-checker-hardening/blob/68faff70aa3eab5606d3077db991375da55bca99/docs/decisions/0033-generic-checker.md)
+**Decisions:** [ADR 0033: A generic checker for TLC- and Apalache-compatible tools](https://github.com/tlaplus/model-checker-hardening/blob/abfd7460b76ba3f4b7652935ce9e6c8de36b7427/docs/decisions/0033-generic-checker.md)
 
 ```mermaid
 classDiagram

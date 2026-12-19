@@ -1,6 +1,6 @@
 # `CheckerRouting`
 
-`io.github.tlaplus.hardening.workflow.checker` · class · policy · key · [source](https://github.com/tlaplus/model-checker-hardening/blob/68faff70aa3eab5606d3077db991375da55bca99/src/main/java/io/github/tlaplus/hardening/workflow/checker/CheckerRouting.java#L24) · module [workflow](../modules/workflow.md)
+`io.github.tlaplus.hardening.workflow.checker` · class · policy · key · [source](https://github.com/tlaplus/model-checker-hardening/blob/abfd7460b76ba3f4b7652935ce9e6c8de36b7427/src/main/java/io/github/tlaplus/hardening/workflow/checker/CheckerRouting.java#L24) · module [workflow](../modules/workflow.md)
 
 Routes a model checker's results.
 
