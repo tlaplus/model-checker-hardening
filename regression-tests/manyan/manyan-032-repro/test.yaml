@@ -1,0 +1,7 @@
+finding: manyan-032
+variant: repro
+description: The reproduction of manyan-032
+module: VariantSegv
+config: VariantSegv.cfg
+exit: {tlc: 255, everystate: 255, irontla: 75, manyan: 139, tla-rs: 1, tlx: 255, ttla: 75, warpspec: 1}
+violations: [irontla, manyan, ttla, warpspec]
