@@ -3,9 +3,11 @@ package io.github.tlaplus.hardening.config;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
+import io.github.tlaplus.hardening.corpus.CheckerSet;
 import io.github.tlaplus.hardening.corpus.CorpusStage;
 import io.github.tlaplus.hardening.gen.InputKind;
 import io.github.tlaplus.hardening.gen.IrGenerationConfig;
+import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
 
@@ -38,6 +40,25 @@ class WorkflowConfigTest {
         assertEquals(
                 Math.max(1, Runtime.getRuntime().availableProcessors() / 2),
                 CheckerProfile.APALACHE.defaults().workers());
+    }
+
+    /** The quality gate ranks on TLC's metadata, so every checker set includes TLC (ADR 0033 §5). */
+    @Test
+    void requiresTlcAmongTheCheckers() {
+        var defaults = WorkflowConfig.defaults();
+        assertEquals(
+                CheckerSet.of(CorpusStage.TLC, CorpusStage.GENERIC),
+                defaults.withEnabledCheckers(CheckerSet.DEFAULT_GENERIC).enabledCheckers());
+        for (var checkers : List.of(
+                CheckerSet.of(CorpusStage.GENERIC),
+                CheckerSet.of(CorpusStage.APALACHE),
+                CheckerSet.of(CorpusStage.TLCN, CorpusStage.APALACHE))) {
+            var exception = assertThrows(
+                    IllegalArgumentException.class, () -> defaults.withEnabledCheckers(checkers));
+            assertEquals(
+                    "workflow.checkers must list tlc, whose metadata the quality gate ranks on",
+                    exception.getMessage());
+        }
     }
 
     @Test

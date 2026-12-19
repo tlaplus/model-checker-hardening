@@ -287,6 +287,7 @@ final class ConfigSchema {
             "Model checkers to run, a subset of "
                     + ConfigValueType.CHECKERS.format().apply(new CheckerSet(CorpusStage.checkerBranches()))
                     + " (ADR 0016 §5).",
+            "It lists tlc, whose metadata the quality gate ranks on (ADR 0033 §5).",
             "A corpus with one checker compares no verdicts; keep the list once the corpus holds entries.");
     static final Key<Boolean> REPLAY = WORKFLOW.optional(
             "replay", ConfigValueType.BOOLEAN, WorkflowConfig::replay, new Constant<>(WorkflowConfig.DEFAULT_REPLAY),
