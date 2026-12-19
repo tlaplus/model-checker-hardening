@@ -19,8 +19,7 @@ import java.util.Objects;
  * tables of the configuration file, so a new checker is a new key rather than a new field. Every
  * checker has limits, whether or not {@code enabledCheckers} runs it.
  *
- * @param enabledCheckers the checkers a run feeds and aggregates (ADR 0016 §5); they include TLC,
- *     whose metadata the quality gate ranks on (ADR 0033 §5)
+ * @param enabledCheckers the checkers a run feeds and aggregates (ADR 0016 §5)
  * @param technique how the corpus generates, decodes and judges its entries (ADR 0025 §1)
  * @param replay whether the checkers record their counterexamples and the run replays them as
  *     entries of the next generation (ADR 0034)
@@ -44,10 +43,6 @@ public record WorkflowConfig(
         Objects.requireNonNull(parser, "parser");
         Objects.requireNonNull(enabledCheckers, "enabledCheckers");
         Objects.requireNonNull(technique, "technique");
-        // The quality gate admits and ranks entries by TLC's metadata (ADR 0033 §5).
-        Preconditions.require(
-                enabledCheckers.contains(CorpusStage.TLC),
-                "workflow.checkers must list tlc, whose metadata the quality gate ranks on");
         checkers = EnumMaps.requireKeys(
                 CorpusStage.class, checkers, CorpusStage.checkerBranches(), "checkers");
 

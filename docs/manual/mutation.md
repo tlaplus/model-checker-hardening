@@ -75,6 +75,7 @@ still read it once `04quality-pass` and `04quality-fail` exist.
 
 ```toml
 [mutator]
+enabled = true
 generation_size = 1000
 select_fraction = 0.05
 feedback_ratio = 0.5
@@ -87,9 +88,10 @@ feature_coverage = true
 
 | Key | Meaning |
 | --- | --- |
+| `enabled` | Whether generations mutate parents from `04quality-pass`. `false` admits no mutants, and `feedback_ratio`, `max_edits` and `weights` go unused; the gate still runs. Must be `false` when `[workflow] checkers` omits `tlc`: the gate ranks on TLC's metrics, so it then keeps nothing and every entry goes to `04quality-fail`. |
 | `generation_size` | Entries each generation admits, and the unit the run length is counted in. With `generation_size ≥ workflow.max_entries`, a run is one generation. |
 | `select_fraction` | Upper bound on the share of a generation's agreeing entries kept in `04quality-pass`, rounded up. Must be in (0, 1]. |
-| `feedback_ratio` | Share of a generation that is mutated. `0` disables mutation; the gate still runs. |
+| `feedback_ratio` | Share of a generation that is mutated while `enabled`. |
 | `max_edits` | Cap on stacked edits per mutant. A mutant gets 1 edit, plus one more with probability ½ each, up to the cap. |
 | `weights` | Relative weight of each operator. An omitted operator has weight 0. |
 | `shallow_patterns` | Patterns of the [exploration-metrics manual][metrics] that exclude an entry from `04quality-pass`. |

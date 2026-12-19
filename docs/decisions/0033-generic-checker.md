@@ -296,6 +296,17 @@ of it on 407 of the 581 runs with one. The fix removes the halves.
 tool whose search order is unknown. The quality gate ranks on TLC's metadata and
 needs TLC in the checker set, as it does now.
 
+*Amendment (corpus115-manyan).* A corpus with `checkers = ["generic"]` ran its first
+generation and then failed in the gate, which read TLC's metadata of every entry. TLC
+is no longer required. Without it, an entry is not admissible, so the gate keeps
+nothing, moves the generation to `04quality-fail`, and still marks it gated. The
+mutator would then have no parents, so `FuzzTlaConfig` requires the new key `[mutator]
+enabled = false`. An `mt` corpus over a generic checker alone still draws parents from
+`base_corpus`, whose gate ran with TLC, and so spends no time on TLC itself. The generic
+checker's metrics are not enough for the gate: its rankings and shallow patterns read
+counts, such as `projectedDepth` and `actionsDiscovering`, that only FuzzTLA's TLC
+instrumentation measures.
+
 ### 6. Building Manyan
 
 `make manyan-build` clones the repository pinned by the `checkers/manyan` submodule (or

@@ -287,6 +287,12 @@ you write the proof, a quick TLC check over small domains can catch a wrong rule
   rewrites them and checks each side's property in a separate run.
 - **TLC-only corpora.** A corpus with `checkers = ["tlc"]` compares no checkers, so
   its entries are not conformance tests.
+- **Corpora without TLC.** A corpus may check every relation with one other checker,
+  such as `checkers = ["generic"]`, which spends no time on TLC. Its quality gate has
+  no TLC metrics to rank on and keeps nothing, so it needs `[mutator] enabled =
+  false`, and its parents come from `base_corpus`, whose gate ran with TLC. Raise
+  `adopt_ratio` to 1.0 to make every entry a rewrite of such a parent. Such a corpus
+  cannot serve as a `base_corpus` itself: its `04quality-pass` is empty.
 
 ## 7. Temporal properties
 

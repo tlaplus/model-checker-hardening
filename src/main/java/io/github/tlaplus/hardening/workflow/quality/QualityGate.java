@@ -37,8 +37,9 @@ import java.util.stream.Stream;
  *
  * <p>The gate's input for generation g is every entry of g that reached {@code 03aggregator-pass},
  * including those an earlier, interrupted run of the gate already moved on. An entry is admissible
- * when it is not a replayed trace (ADR 0034 §6), TLC measured its exploration, did not fail, and
- * matched no enabled shallow pattern. The gate
+ * when it is not a replayed trace (ADR 0034 §6), TLC checked it, measured its exploration, did not
+ * fail, and matched no enabled shallow pattern. In a corpus whose checkers omit TLC, no entry is
+ * admissible and every entry moves to {@code 04quality-fail} (ADR 0033 §5). The gate
  * walks the admissible entries in rank order and keeps an entry in {@code 04quality-pass} while it
  * has kept fewer than {@code ceil(select_fraction × |input|)} and the {@link SelectionArchive} of
  * the entries kept so far, over every generation, admits it. The rest move to {@code
@@ -155,7 +156,11 @@ public final class QualityGate {
     }
 
     private boolean admissible(Candidate candidate) {
-        var tlc = candidate.tlc();
+        var checked = candidate.envelope().stage(CorpusStage.TLC);
+        if (checked.isEmpty()) {
+            return false;
+        }
+        var tlc = checked.orElseThrow();
         return !candidate.envelope().corpusInput().kind().derived()
                 && tlc.verdict() != CorpusVerdict.FAIL
                 && tlc.metrics().isPresent()

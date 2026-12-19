@@ -682,7 +682,7 @@ class WorkflowRunnerTest {
         var base = generationalConfig(6);
         var config = new FuzzTlaConfig(
                 base.generatedKind(), base.generator(), base.workflow(), base.pbt(),
-                new MutatorConfig(3, 2.0 / 3.0, 1, Map.of(MutationOperator.INSERT, 1),
+                new MutatorConfig(MutatorConfig.DEFAULT_ENABLED, 3, 2.0 / 3.0, 1, Map.of(MutationOperator.INSERT, 1),
                         base.mutator().gate()),
                 base.libraries());
         var checkerEntered = new CountDownLatch(1);
@@ -1063,7 +1063,7 @@ class WorkflowRunnerTest {
                 base.workflow(),
                 new PbtConfig(8, 1, 2.0, 1.5),
                 new MutatorConfig(
-                        4, 0.5, 1, Map.of(MutationOperator.INSERT, 1), new QualityGateConfig(1.0, Set.of(), 0, false)),
+                        MutatorConfig.DEFAULT_ENABLED, 4, 0.5, 1, Map.of(MutationOperator.INSERT, 1), new QualityGateConfig(1.0, Set.of(), 0, false)),
                 base.libraries());
     }
 
@@ -1075,6 +1075,7 @@ class WorkflowRunnerTest {
                 base.workflow(),
                 base.pbt(),
                 new MutatorConfig(
+                        mutator.enabled(),
                         generationSize,
                         mutator.feedbackRatio(),
                         mutator.maximumEdits(),

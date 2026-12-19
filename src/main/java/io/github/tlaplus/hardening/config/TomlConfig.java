@@ -193,6 +193,7 @@ public final class TomlConfig {
                 ConfigSchema.RICHNESS_THRESHOLD_BASE.read(tables));
 
         var mutatorConfig = new MutatorConfig(
+                ConfigSchema.MUTATOR_ENABLED.read(tables),
                 ConfigSchema.GENERATION_SIZE.read(tables),
                 ConfigSchema.FEEDBACK_RATIO.read(tables),
                 ConfigSchema.MAXIMUM_EDITS.read(tables),
