@@ -110,3 +110,13 @@ as TLC does, before it reaches an error in a later state.
 No entry of corpus114-manyan at 374,550 entries has this shape; it was found by running the
 reproductions of the other checkers' findings on Manyan. corpus109-ttla had 9 such deviations
 for ttla.
+
+The finished campaign, 1,001,101 entries, has 2 such entries: the aggregator deviation
+`eff65d25` and the Manyan crash `02165836`. TLC reports the violation, exit 12; Manyan `v0.27.0`
+stops on the later error. Both give TLC's exit status from `771b357` on.
+
+## Resolution
+
+Rechecked on 2026-12-19 by building every code commit between soasme/manyan `5d72daf` and `2b31769`
+(`v0.30.1`): the reproduction gives TLC's exit status from `771b357` on and Manyan's earlier result
+on its parent; `0990078`, which the note above also names, limits the rule to an error of a step.

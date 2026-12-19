@@ -114,3 +114,10 @@ TLC's error in Manyan on all 23 with `{}`. An example is `2315d3c7`, whose initi
 `var0 \in {} \ { mapped21 : mapped21 \in {}, mapped22 \in (UNION {}) \ ... }` with a `CHOOSE`
 without a witness in the second bound. corpus94-manyan counted 5 such entries and
 corpus95-manyan 65.
+
+In the finished campaign, 1,001,101 entries, 41 more entries have this shape, 65 in all: 39 of
+the 103 aggregator deviations added after the interim snapshot, and 2 Manyan crashes, exit 255,
+where the configuration also checks a property (`57de79c5`, `92fa2dce`). Besides `{}`, the empty
+first bound is written `label :: {}` (`8d28406e`, `2746b696`), `UNION ({})` (`0eb34ed4`),
+`DOMAIN (<<>>)` (`ce9ab9c8`) and `SeqToSet(<<>>)` (`f4069b76`). Replacing it with `{0}` gives
+TLC's error in Manyan `29cd986` on all 41, on the two crashes with the `PROPERTY` removed.
