@@ -204,8 +204,12 @@ class TomlConfigTest {
         assertTrue(both.getMessage().contains("{module} or as {ir}, not both"), both.getMessage());
 
         // corpus115-manyan: the generic checker alone ran a generation, then the quality gate failed.
-        var alone = assertInvalid(directory, complete.replace("checkers = [\"tlc\", \"generic\"]", "checkers = [\"generic\"]"));
-        assertEquals("workflow.checkers must list tlc, whose metadata the quality gate ranks on", alone.getMessage());
+        var alone = complete.replace("checkers = [\"tlc\", \"generic\"]", "checkers = [\"generic\"]");
+        assertEquals("workflow.checkers omits tlc, whose metadata the quality gate selects parents by;"
+                + " set mutator.enabled = false", assertInvalid(directory, alone).getMessage());
+        var unmutated = readConfig(directory, alone.replace("\nenabled = true\n", "\nenabled = false\n"));
+        assertEquals(List.of(CorpusStage.GENERIC), unmutated.workflow().enabledCheckers().stages());
+        assertEquals(0.0, unmutated.mutator().mutantRatio());
     }
 
     /**

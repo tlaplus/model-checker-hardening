@@ -16,6 +16,8 @@ import io.github.tlaplus.hardening.config.FuzzTlaConfig;
 import io.github.tlaplus.hardening.config.MutatorConfig;
 import io.github.tlaplus.hardening.config.QualityGateConfig;
 import io.github.tlaplus.hardening.config.TomlConfig;
+import io.github.tlaplus.hardening.corpus.CheckerSet;
+import io.github.tlaplus.hardening.corpus.CheckingPolicy;
 import io.github.tlaplus.hardening.corpus.CorpusDirectory;
 import io.github.tlaplus.hardening.corpus.CorpusEntryValidator;
 import io.github.tlaplus.hardening.corpus.CorpusException;
@@ -26,6 +28,7 @@ import io.github.tlaplus.hardening.corpus.CorpusVerdict;
 import io.github.tlaplus.hardening.corpus.Ranking;
 import io.github.tlaplus.hardening.corpus.GenerationMetadata;
 import io.github.tlaplus.hardening.corpus.InputAnalysis;
+import io.github.tlaplus.hardening.corpus.Oracle;
 import io.github.tlaplus.hardening.corpus.ShallowPattern;
 import io.github.tlaplus.hardening.corpus.StageResult;
 import io.github.tlaplus.hardening.corpus.StoredEntry;
@@ -101,6 +104,28 @@ class QualityGateTest {
 
         assertEquals(Set.of(admissible), digests(corpus, CorpusVerdict.PASS));
         assertEquals(1, digests(corpus, CorpusVerdict.FAIL).size());
+    }
+
+    /**
+     * Without TLC among the checkers there are no metrics to rank on: the gate keeps nothing, and
+     * the generation is still gated, so a restart moves on (ADR 0033 §5).
+     */
+    @Test
+    void keepsNothingOfACorpusWithoutTlc(@TempDir Path directory) throws Exception {
+        var corpus = corpus(directory);
+        var policy = new CheckingPolicy(CheckerSet.of(CorpusStage.APALACHE), Oracle.CONFORMANCE);
+        corpus.recoverAndValidate(CorpusEntryValidator.NONE, policy);
+        var first = checkedByApalache(corpus, 1, CorpusVerdict.PASS);
+        var second = checkedByApalache(corpus, 2, CorpusVerdict.COUNTEREXAMPLE);
+        var counters = counters();
+
+        gate(corpus, config(1.0), counters).run(0);
+
+        assertEquals(Set.of(), digests(corpus, CorpusVerdict.PASS));
+        assertEquals(Set.of(first, second), digests(corpus, CorpusVerdict.FAIL));
+        assertEquals(2, counters.count(CorpusVerdict.FAIL));
+        var inventory = corpus.recoverAndValidate(CorpusEntryValidator.NONE, policy);
+        assertEquals(0, inventory.ungated(0));
     }
 
     @Test
@@ -376,6 +401,23 @@ class QualityGateTest {
                 corpus.checkerInputPath(CorpusStage.APALACHE).resolve(name), checkerResult(verdict, Optional.empty()));
         corpus.completeAggregation(
                 corpus.aggregationInput(tlc).orElseThrow(),
+                new StageResult(CorpusVerdict.PASS, Instant.EPOCH, Instant.EPOCH));
+        return Digests.digest(input);
+    }
+
+    /** Stores input {@code id} of generation 0, checks it with Apalache alone, and aggregates it. */
+    private static String checkedByApalache(CorpusDirectory corpus, int id, CorpusVerdict verdict)
+            throws Exception {
+        var input = new byte[] {(byte) id};
+        corpus.store(InputKind.EXPRESSION, input, GenerationMetadata.generated(0, 0, 0.0));
+        var parserPass = corpus.completeParser(
+                corpus.inputPath(input), new StageResult(CorpusVerdict.PASS, Instant.EPOCH, Instant.EPOCH));
+        corpus.fanOutParserPass(parserPass);
+        var apalache = corpus.completeChecker(
+                corpus.checkerInputPath(CorpusStage.APALACHE).resolve(parserPass.getFileName()),
+                checkerResult(verdict, Optional.empty()));
+        corpus.completeAggregation(
+                corpus.aggregationInput(apalache).orElseThrow(),
                 new StageResult(CorpusVerdict.PASS, Instant.EPOCH, Instant.EPOCH));
         return Digests.digest(input);
     }

@@ -10,13 +10,16 @@ import java.util.Objects;
 /**
  * Generations, the quality gate's selection, and the mutator's share and operators (ADR 0010).
  *
+ * @param enabled whether the mutator admits mutants of the parents in {@code 04quality-pass}; a
+ *     corpus whose checkers omit TLC has no parents and disables it (ADR 0033 §5)
  * @param generationSize the entries each generation admits
- * @param feedbackRatio the share of a generation admitted from the mutator
+ * @param feedbackRatio the share of a generation admitted from the mutator while it is enabled
  * @param maximumEdits the cap on stacked edits per mutant
  * @param weights the weight of every byte edit; an operator of weight 0 is never applied
  * @param gate what the quality gate keeps of a generation
  */
 public record MutatorConfig(
+        boolean enabled,
         int generationSize,
         double feedbackRatio,
         int maximumEdits,
@@ -42,12 +45,20 @@ public record MutatorConfig(
         Objects.requireNonNull(gate, "gate");
     }
 
+    /** Mutation is on unless a configuration turns it off. */
+    public static final boolean DEFAULT_ENABLED = true;
+
+    /** Returns the share of a generation admitted from the mutator: 0 while it is disabled. */
+    public double mutantRatio() {
+        return enabled ? feedbackRatio : 0.0;
+    }
+
     /** Returns the settings written by {@code fuzztla init}. */
     public static MutatorConfig defaults() {
         var weights = new EnumMap<MutationOperator, Integer>(MutationOperator.class);
         for (var operator : MutationOperator.byteEdits()) {
             weights.put(operator, operator.defaultWeight());
         }
-        return new MutatorConfig(1_000, 0.5, 1, weights, QualityGateConfig.defaults());
+        return new MutatorConfig(DEFAULT_ENABLED, 1_000, 0.5, 1, weights, QualityGateConfig.defaults());
     }
 }

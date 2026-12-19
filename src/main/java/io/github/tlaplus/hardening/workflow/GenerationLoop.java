@@ -324,7 +324,7 @@ final class GenerationLoop {
         return reservations.computeIfAbsent(generation, number -> GenerationTargets.resuming(
                 size(number),
                 Map.of(EntryOrigin.MUTANT, GenerationTargets.mutantShare(
-                                size(number), number, setup.config().mutator().feedbackRatio()),
+                                size(number), number, setup.config().mutator().mutantRatio()),
                         EntryOrigin.ADOPTED, setup.adoption().baseCorpus().isEmpty()
                                 ? 0L : GenerationTargets.adoptShare(size(number), setup.adoption().ratio())),
                 progress.admittedByOrigin(number)));

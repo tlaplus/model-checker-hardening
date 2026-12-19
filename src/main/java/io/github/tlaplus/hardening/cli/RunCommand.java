@@ -109,7 +109,7 @@ final class RunCommand implements Callable<Integer> {
             }
             // Closing the output restores the terminal before a diagnostic is printed.
             try (var output = RunOutput.open(out, parent.terminals(),
-                    config.mutator().feedbackRatio() > 0)) {
+                    config.mutator().mutantRatio() > 0)) {
                 var summary = output.run(
                         new WorkflowRunner(config, RetiredEntrySample.withFreshSalt(validateRetired)),
                         directory, mode, maximumCpus);

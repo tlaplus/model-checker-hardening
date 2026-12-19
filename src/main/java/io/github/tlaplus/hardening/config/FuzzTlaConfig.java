@@ -86,6 +86,13 @@ public record FuzzTlaConfig(
                                 + " counterexamples");
             }
         }
+        // The quality gate selects parents by TLC's metadata, so without TLC there is nothing to mutate
+        // (ADR 0033 §5).
+        if (mutator.enabled() && !workflow.enabledCheckers().contains(CorpusStage.TLC)) {
+            throw new IllegalArgumentException(
+                    "workflow.checkers omits tlc, whose metadata the quality gate selects parents by;"
+                            + " set mutator.enabled = false");
+        }
         // An mt counterexample is a trace of a relation module, which a replay does not assemble.
         if (workflow.replay() && workflow.technique() == Technique.MT) {
             throw new IllegalArgumentException("workflow.replay does not apply to technique = \"mt\"");
