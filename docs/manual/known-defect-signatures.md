@@ -561,7 +561,7 @@ corpus114-manyan and still in `5d72daf`, have no signature. `manyan-022` needs a
 constructor, such as a variant, whose body fails at run time in the domain of an applied `LET`
 function definition, as `tlx-014`; `manyan-023` needs an evaluation error in a later disjunct of
 a guard of `Next` that a following guard disables at run time, as `ttla-004`. Both depend on
-run-time values.
+run-time values. Manyan `v0.30.1` fixes both.
 [`manyan-024`](../../findings/manyan/manyan-024.md) to
 [`manyan-026`](../../findings/manyan/manyan-026.md), found in the same campaign, were fixed
 before they were recorded, in Manyan `v0.29.3`, `v0.29.2` and `v0.29.0`, and have no signature
@@ -573,7 +573,13 @@ whose variable no conjunct binds.
 [`ttla-017`](../../findings/ttla/ttla-017.md), still in `5d72daf`, have none: a bound that is
 empty at run time before a bound that fails, an evaluation error in a successor of a state that
 violates `[][]P`, and `SUBSET` of more than 24 elements in an `\E` bound of `Next`, all at run
-time.
+time. Manyan `v0.30.1` fixes `manyan-028` and `manyan-029`, and keeps `manyan-027` on purpose.
+[`manyan-030`](../../findings/manyan/manyan-030.md) to
+[`manyan-032`](../../findings/manyan/manyan-032.md), found in the finished campaign and still in
+`29cd986` (after `v0.30.1`), have none either: a property that an initial state violates through
+TLC's tableau and that fails in a later state, a function set with a one-element range over a
+domain TLC cannot enumerate as a state value, and an evaluation error in a property subformula
+that Manyan evaluates without a state. Each depends on run-time values.
 
 ### 7.4. everystate
 
