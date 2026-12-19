@@ -1,5 +1,5 @@
 ---
-state: open
+state: closed
 labels: [manyan]
 ---
 
@@ -33,6 +33,9 @@ builds of `make manyan-build`. It reproduces on soasme/manyan
 No soasme/manyan issue covers it on 2026-12-18. The reference is TLC `7c00e6c` (tlaplus/tlaplus
 `7c00e6c4f31e587b17fdd8a9a619ddd150d2bd6e`, tla2tools 2026-12-16) on OpenJDK 25.0.5.1.
 Apalache (`0.63.0`, `67b8ec69`) is not involved. FuzzTLA `b5e72e3a`.
+
+Fixed in [Manyan v0.30.1](https://github.com/soasme/manyan/releases/tag/v0.30.1), by
+`79d1941`.
 
 ## Reproduction
 
@@ -116,3 +119,19 @@ directly (`20d39c64`) or through a variable (`ffae912c`), followed by a `LET` co
 false before the first primed one; in `20d39c64` it is a fold over `<<<<"1">>, <<"2">>,
 <<"3">>>>` whose operator returns its accumulator, `FALSE`. TLC fails on `s[2]` with `s = <<3>>`.
 With that conjunct replaced by `TRUE`, Manyan reports TLC's error on both.
+
+In the finished campaign, 1,001,101 entries, 3 more aggregator deviations have this shape:
+`047a3f4f`, `3cbf010a` and `9bc3bb02`, where TLC fails and Manyan `v0.27.0` passes or reports
+a violation. All 3 give TLC's exit status from `79d1941` on.
+
+## Resolution
+
+Manyan fixed this in
+[`79d1941`](https://github.com/soasme/manyan/commit/79d1941cbb2f7d94b61c4740540782c10c6a9f28), "A
+guard after a choice is the generator's, not the pre-check's" (2026-12-19), first released in
+[v0.30.1](https://github.com/soasme/manyan/releases/tag/v0.30.1): Manyan now evaluates a guard that
+follows a disjunction for each branch, as TLC does. The `v0.30.1` changelog names this finding.
+
+Rechecked on 2026-12-19 by building every code commit between soasme/manyan `5d72daf` and `2b31769`
+(`v0.30.1`): the reproduction gives TLC's exit status from `79d1941` on and Manyan's earlier result
+on its parent, and soasme/manyan `29cd986` gives TLC's exit status on the variant rows rerun.

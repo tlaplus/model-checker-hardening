@@ -1,5 +1,5 @@
 ---
-state: open
+state: closed
 labels: [manyan]
 ---
 
@@ -24,6 +24,9 @@ manyan-build`. It reproduces on soasme/manyan `5d72daf440032b6fea2c8f77c6d95f052
 2026-12-18. The reference is TLC `7c00e6c` (tlaplus/tlaplus
 `7c00e6c4f31e587b17fdd8a9a619ddd150d2bd6e`, tla2tools 2026-12-16) on OpenJDK 25.0.5.1.
 Apalache (`0.63.0`, `67b8ec69`) is not involved. FuzzTLA `b5e72e3a`.
+
+Fixed in [Manyan v0.30.1](https://github.com/soasme/manyan/releases/tag/v0.30.1), by
+`771b357`.
 
 ## Reproduction
 
@@ -104,3 +107,20 @@ as TLC does, before it reaches an error in a later state.
 No entry of corpus114-manyan at 374,550 entries has this shape; it was found by running the
 reproductions of the other checkers' findings on Manyan. corpus109-ttla had 9 such deviations
 for ttla.
+
+The finished campaign, 1,001,101 entries, has 2 such entries: the aggregator deviation
+`eff65d25` and the Manyan crash `02165836`. TLC reports the violation, exit 12; Manyan `v0.27.0`
+stops on the later error. Both give TLC's exit status from `771b357` on.
+
+## Resolution
+
+Manyan fixed this in
+[`771b357`](https://github.com/soasme/manyan/commit/771b357f90b25d7a3c88b3beaef3e5fdfbd5460a),
+"[][]P: violated where TLC's tableau stops, before a later error" (2026-12-19), first released in
+[v0.30.1](https://github.com/soasme/manyan/releases/tag/v0.30.1): Manyan now reports a property
+that TLC checks with its tableau as violated where TLC's search stops, before an error in a later
+state. The `v0.30.1` changelog names this finding.
+
+Rechecked on 2026-12-19 by building every code commit between soasme/manyan `5d72daf` and `2b31769`
+(`v0.30.1`): the reproduction gives TLC's exit status from `771b357` on and Manyan's earlier result
+on its parent, and soasme/manyan `29cd986` gives TLC's exit status on the variant rows rerun.

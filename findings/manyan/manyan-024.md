@@ -88,6 +88,9 @@ the property, to arithmetic over `[t \in {TRUE, FALSE} |-> v][FALSE]` for a vari
 other three, not reduced to that form, go through `IntBinomialFun`, `IntIsEvenFun` and the
 sequence operators of the library. `38a1d5c` fixes all 5.
 
+The finished campaign, 1,001,101 entries, has 9 more, 14 in all, for example `04e780ae`. All 9
+crash on `fafce5f` and give TLC's exit status on `38a1d5c`.
+
 ## Resolution
 
 Manyan fixed this in

@@ -1,5 +1,5 @@
 ---
-state: open
+state: closed
 labels: [manyan]
 ---
 
@@ -32,6 +32,9 @@ builds of `make manyan-build`. It reproduces on soasme/manyan
 No soasme/manyan issue covers it on 2026-12-18. The reference is TLC `7c00e6c` (tlaplus/tlaplus
 `7c00e6c4f31e587b17fdd8a9a619ddd150d2bd6e`, tla2tools 2026-12-16) on OpenJDK 25.0.5.1.
 Apalache (`0.63.0`, `67b8ec69`) is not involved. FuzzTLA `b5e72e3a`.
+
+Fixed in [Manyan v0.30.1](https://github.com/soasme/manyan/releases/tag/v0.30.1), by
+`8f3a82a`.
 
 ## Reproduction
 
@@ -117,3 +120,22 @@ applies `SeqReverseFun`, whose `LET rev[t \in {SubSeq(s, i, Len(s)) : ...}]` tak
 `VariantGetOrElse` whose variant value fails in `VariantGetUnsafe`, in the invariant. With
 `Variant(t, v)` redefined as `IF v = v THEN [x \in {t} |-> v] ELSE [x \in {t} |-> v]`, which
 forces `v`, TLC reports Manyan's error on both.
+
+In the finished campaign, 1,001,101 entries, 11 more entries have this shape: 10 aggregator
+deviations, where TLC passes or reports a violation and Manyan `v0.27.0` stops on the variant
+value's error (for example `05463784`), and the Manyan crash `0f0a3e24`, exit 255 where TLC
+reports an invariant violation. All 11 give Manyan `v0.27.0`'s result on the parent of
+`8f3a82a` and TLC's exit status on `8f3a82a`.
+
+## Resolution
+
+Manyan fixed this in
+[`8f3a82a`](https://github.com/soasme/manyan/commit/8f3a82a15adda131e942f1c8eed0efcc995e62a6), "A
+function definition applied: its domain with KeepLazy, before the argument" (2026-12-19), first
+released in [v0.30.1](https://github.com/soasme/manyan/releases/tag/v0.30.1): Manyan now computes
+the domain of an applied function definition lazily, before the argument, as TLC does. The
+`v0.30.1` changelog names this finding.
+
+Rechecked on 2026-12-19 by building every code commit between soasme/manyan `5d72daf` and `2b31769`
+(`v0.30.1`): the reproduction gives TLC's exit status from `8f3a82a` on and Manyan's earlier result
+on its parent, and soasme/manyan `29cd986` gives TLC's exit status on the variant rows rerun.

@@ -95,6 +95,9 @@ In corpus114-manyan, 1 of the 71 aggregator deviations at 374,550 entries: `793f
 state. TLC reports the invariant's violation, exit 12; Manyan `v0.27.0` rejects the property,
 exit 151.
 
+The finished campaign, 1,001,101 entries, has one more: `89481ce3`, with `Prop == label3 ::
+(LET LocalOp4 == var0 IN FALSE)`. Manyan `v0.29.1` exits 151 on it, `v0.29.2` gives TLC's 12.
+
 ## Resolution
 
 Manyan fixed this in

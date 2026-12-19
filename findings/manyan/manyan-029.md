@@ -1,5 +1,5 @@
 ---
-state: open
+state: closed
 labels: [manyan]
 ---
 
@@ -28,6 +28,9 @@ subsets, through `each_subset`. No soasme/manyan issue covers it on 2026-12-18. 
 TLC `7c00e6c` (tlaplus/tlaplus `7c00e6c4f31e587b17fdd8a9a619ddd150d2bd6e`, tla2tools
 2026-12-16) on OpenJDK 25.0.5.1. Apalache (`0.63.0`, `67b8ec69`) is not involved. FuzzTLA
 `b5e72e3a`.
+
+Fixed in [Manyan v0.30.1](https://github.com/soasme/manyan/releases/tag/v0.30.1), by
+`215efa4`.
 
 ## Reproduction
 
@@ -105,3 +108,17 @@ No entry of corpus114-manyan at 374,550 entries has this shape; it was found by 
 reproductions of the other checkers' findings on Manyan. corpus109-ttla had one such deviation
 for ttla, `9025807d`, whose action is `\E actionParam4 \in SUBSET ([D -> {1, 2, 3}]) : ...`,
 a power set of 27 functions.
+
+The finished campaign, 1,001,101 entries, has no entry with this shape either.
+
+## Resolution
+
+Manyan fixed this in
+[`215efa4`](https://github.com/soasme/manyan/commit/215efa4bdc25f460a9346f3df70220c3ab1ea5d6), "\E
+over a large SUBSET: each subset in turn, as TLC enumerates it" (2026-12-19), first released in
+[v0.30.1](https://github.com/soasme/manyan/releases/tag/v0.30.1): Manyan now enumerates the subsets
+of `SUBSET S` one at a time, in TLC's order. The `v0.30.1` changelog names this finding.
+
+Rechecked on 2026-12-19 by building every code commit between soasme/manyan `5d72daf` and `2b31769`
+(`v0.30.1`): the reproduction gives TLC's exit status from `215efa4` on and Manyan's earlier result
+on its parent, and soasme/manyan `29cd986` gives TLC's exit status on the variant rows rerun.
