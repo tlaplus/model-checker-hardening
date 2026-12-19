@@ -1,6 +1,6 @@
 # `IsolatedWorkerProcess`
 
-`io.github.tlaplus.hardening.workflow.worker` · class · adapter · key · [source](https://github.com/tlaplus/model-checker-hardening/blob/abfd7460b76ba3f4b7652935ce9e6c8de36b7427/src/main/java/io/github/tlaplus/hardening/workflow/worker/IsolatedWorkerProcess.java#L29) · module [workflow](../modules/workflow.md)
+`io.github.tlaplus.hardening.workflow.worker` · class · adapter · key · [source](https://github.com/tlaplus/model-checker-hardening/blob/ec8ce769e455f32ee22424da2b59569b8ac2a011/src/main/java/io/github/tlaplus/hardening/workflow/worker/IsolatedWorkerProcess.java#L29) · module [workflow](../modules/workflow.md)
 
 Parent-side supervisor for one isolated Java tool worker.
 

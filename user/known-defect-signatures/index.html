@@ -2537,7 +2537,7 @@ corpus114-manyan and still in <code>5d72daf</code>, have no signature. <code>man
 constructor, such as a variant, whose body fails at run time in the domain of an applied <code>LET</code>
 function definition, as <code>tlx-014</code>; <code>manyan-023</code> needs an evaluation error in a later disjunct of
 a guard of <code>Next</code> that a following guard disables at run time, as <code>ttla-004</code>. Both depend on
-run-time values.
+run-time values. Manyan <code>v0.30.1</code> fixes both.
 <a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/manyan/manyan-024.md"><code>manyan-024</code></a> to
 <a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/manyan/manyan-026.md"><code>manyan-026</code></a>, found in the same campaign, were fixed
 before they were recorded, in Manyan <code>v0.29.3</code>, <code>v0.29.2</code> and <code>v0.29.0</code>, and have no signature
@@ -2549,7 +2549,13 @@ whose variable no conjunct binds.
 <a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/ttla/ttla-017.md"><code>ttla-017</code></a>, still in <code>5d72daf</code>, have none: a bound that is
 empty at run time before a bound that fails, an evaluation error in a successor of a state that
 violates <code>[][]P</code>, and <code>SUBSET</code> of more than 24 elements in an <code>\E</code> bound of <code>Next</code>, all at run
-time.</p>
+time. Manyan <code>v0.30.1</code> fixes <code>manyan-028</code> and <code>manyan-029</code>, and keeps <code>manyan-027</code> by design.
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/manyan/manyan-030.md"><code>manyan-030</code></a> to
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/manyan/manyan-032.md"><code>manyan-032</code></a>, found in the finished campaign and still in
+<code>29cd986</code> (after <code>v0.30.1</code>), have none either: a property that an initial state violates through
+TLC's tableau and that fails in a later state, a function set with a one-element range over a
+domain TLC cannot enumerate as a state value, and an evaluation error in a property subformula
+that Manyan evaluates without a state. Each depends on run-time values.</p>
 <h3 id="74-everystate">7.4. everystate<a class="headerlink" href="#74-everystate" title="Permanent link">&para;</a></h3>
 <p><a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/everystate/everystate-001.md"><code>everystate-001</code></a> to
 <a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/everystate/everystate-004.md"><code>everystate-004</code></a>, found with everystate

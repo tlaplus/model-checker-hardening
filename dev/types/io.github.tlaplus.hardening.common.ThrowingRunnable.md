@@ -1,6 +1,6 @@
 # `ThrowingRunnable`
 
-`io.github.tlaplus.hardening.common` · interface · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/abfd7460b76ba3f4b7652935ce9e6c8de36b7427/src/main/java/io/github/tlaplus/hardening/common/ThrowingRunnable.java#L9) · module [common](../modules/common.md)
+`io.github.tlaplus.hardening.common` · interface · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/ec8ce769e455f32ee22424da2b59569b8ac2a011/src/main/java/io/github/tlaplus/hardening/common/ThrowingRunnable.java#L9) · module [common](../modules/common.md)
 
 An operation that takes no value and may fail with a checked exception.
 

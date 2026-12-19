@@ -1,9 +1,9 @@
 # `ArchModule`
 
-`io.github.tlaplus.hardening.common` · enum · model · key · [source](https://github.com/tlaplus/model-checker-hardening/blob/abfd7460b76ba3f4b7652935ce9e6c8de36b7427/src/main/java/io/github/tlaplus/hardening/common/ArchModule.java#L15) · module [common](../modules/common.md)
+`io.github.tlaplus.hardening.common` · enum · model · key · [source](https://github.com/tlaplus/model-checker-hardening/blob/ec8ce769e455f32ee22424da2b59569b8ac2a011/src/main/java/io/github/tlaplus/hardening/common/ArchModule.java#L15) · module [common](../modules/common.md)
 
 The top-level packages of FuzzTLA and the modules each may depend on directly (ADR 0022).
 
-**Decisions:** [ADR 0022: Architecture atlas](https://github.com/tlaplus/model-checker-hardening/blob/abfd7460b76ba3f4b7652935ce9e6c8de36b7427/docs/decisions/0022-architecture-atlas.md)
+**Decisions:** [ADR 0022: Architecture atlas](https://github.com/tlaplus/model-checker-hardening/blob/ec8ce769e455f32ee22424da2b59569b8ac2a011/docs/decisions/0022-architecture-atlas.md)
 
 No relations to other FuzzTLA types.
