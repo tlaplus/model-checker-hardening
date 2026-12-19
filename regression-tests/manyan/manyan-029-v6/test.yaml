@@ -4,5 +4,5 @@ description: 'Next == \E s \in SUBSET (IF x THEN 1..27 ELSE {}) : x'' = FALSE'
 module: SubsetBound
 config: SubsetBound.cfg
 also: [irontla-020-v5, tla-rs-017-v5, tlx-022-v4, ttla-017-v4]
-exit: {tlc: 12, everystate: 12, irontla: 75, manyan: 75, tla-rs: 1, tlx: 137, ttla: 137, warpspec: 137}
-violations: [irontla, manyan, tlx, ttla, warpspec]
+exit: {tlc: 12, everystate: 12, irontla: 75, manyan: 12, tla-rs: 1, tlx: 137, ttla: 137, warpspec: 137}
+violations: [irontla, tlx, ttla, warpspec]

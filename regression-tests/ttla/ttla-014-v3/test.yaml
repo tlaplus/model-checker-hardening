@@ -4,5 +4,5 @@ description: '[][](LET y == 1 IN FALSE)'
 module: BoxBox
 config: BoxBox.cfg
 also: [manyan-028-v3]
-exit: {tlc: 12, everystate: 75, irontla: 75, manyan: 75, tla-rs: 1, tlx: 12, ttla: 12, warpspec: 12}
-violations: [everystate, irontla, manyan]
+exit: {tlc: 12, everystate: 75, irontla: 75, manyan: 12, tla-rs: 1, tlx: 12, ttla: 12, warpspec: 12}
+violations: [everystate, irontla]

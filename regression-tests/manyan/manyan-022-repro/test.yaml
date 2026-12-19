@@ -3,5 +3,5 @@ variant: repro
 description: The reproduction of manyan-022
 module: LetFunDomain
 config: LetFunDomain.cfg
-exit: {tlc: 0, everystate: 0, irontla: 0, manyan: 75, tla-rs: 1, tlx: 0, ttla: 75, warpspec: 75}
-violations: [manyan, tla-rs, ttla, warpspec]
+exit: {tlc: 0, everystate: 0, irontla: 0, manyan: 0, tla-rs: 1, tlx: 0, ttla: 75, warpspec: 75}
+violations: [tla-rs, ttla, warpspec]

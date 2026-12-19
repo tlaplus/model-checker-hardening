@@ -4,5 +4,5 @@ description: Inv == TRUE
 module: SubsetBound
 config: SubsetBound.cfg
 also: [irontla-020-v4, tla-rs-017-v4, tlx-022-v2, ttla-017-v2]
-exit: {tlc: 0, everystate: 0, irontla: 75, manyan: 75, tla-rs: 1, tlx: 137, ttla: 137, warpspec: 0}
-violations: [irontla, manyan, tla-rs, tlx, ttla]
+exit: {tlc: 0, everystate: 0, irontla: 75, manyan: 0, tla-rs: 1, tlx: 137, ttla: 137, warpspec: 0}
+violations: [irontla, tla-rs, tlx, ttla]
