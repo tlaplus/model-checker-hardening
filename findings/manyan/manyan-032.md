@@ -1,5 +1,5 @@
 ---
-state: open
+state: closed
 labels: [manyan]
 ---
 
@@ -31,6 +31,12 @@ and on `v0.30.1` (`2b31769`), the version that `checkers/manyan` pins.
 No soasme/manyan issue covers it on 2026-12-19. The reference is TLC `7c00e6c`
 (tlaplus/tlaplus `7c00e6c4f31e587b17fdd8a9a619ddd150d2bd6e`, tla2tools 2026-12-16) on OpenJDK
 25.0.5.1. Apalache (`0.63.0`, `67b8ec69`) is not involved. FuzzTLA `b5e72e3a`.
+
+Fixed in [Manyan v0.31.0](https://github.com/soasme/manyan/releases/tag/v0.31.0), by
+[`cc0a3a00`](https://github.com/soasme/manyan/commit/cc0a3a00): a lazy value computed without a
+state, as the condition tried while the property is translated, is no longer kept as one that read
+the state, which Manyan then copied from no state. Every row of the variants table gives TLC's exit
+status.
 
 ## Reproduction
 
