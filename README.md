@@ -17,6 +17,25 @@ The project uses Apalache's Java façade for its TLA+ intermediate representatio
   examples.
 - [Filed findings](./findings/) document confirmed defects in the checked tools,
   grouped by subsystem and accompanied by reproductions.
+- [Regression tests](./regression-tests/) run each reproduction and variant row of
+  the findings of TLC, SANY and the TLC-compatible checkers against all of them,
+  and record where a checker deviates from TLC
+  ([ADR 0036](docs/decisions/0036-regression-tests.md)).
+
+Findings per tool on 2026-12-19:
+
+| Tool | Open | Closed |
+| --- | ---: | ---: |
+| [TLC](./findings/TLC/) (with [performance](./findings/tlc-performance/)) | 25 | 6 |
+| [SANY](./findings/SANY/) | 3 | 1 |
+| [Apalache](./findings/) (`apalache-*`) | 40 | 17 |
+| [everystate](./findings/everystate/) | 9 | 4 |
+| [IronTLA](./findings/irontla/) | 22 | 0 |
+| [Manyan](./findings/manyan/) | 3 | 29 |
+| [tla-rs](./findings/tla-rs/) | 19 | 0 |
+| [tlx](./findings/tlx/) | 14 | 10 |
+| [ttla](./findings/ttla/) | 8 | 11 |
+| [WarpSpec](./findings/warpspec/) | 11 | 6 |
 
 ## Documentation
 
