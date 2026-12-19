@@ -1,6 +1,6 @@
 # `GenericCommand`
 
-`io.github.tlaplus.hardening.config` · record · config · [source](https://github.com/tlaplus/model-checker-hardening/blob/73e0bf786423109a81276e80c297f14dba46154a/src/main/java/io/github/tlaplus/hardening/config/GenericCommand.java#L18) · module [config](../modules/config.md)
+`io.github.tlaplus.hardening.config` · record · config · [source](https://github.com/tlaplus/model-checker-hardening/blob/9781af25f9038af06568167e572da78d89534b95/src/main/java/io/github/tlaplus/hardening/config/GenericCommand.java#L18) · module [config](../modules/config.md)
 
 Executable, argument templates of its phases, companion files, scheduling and persistent cache root of a generic tool.
 

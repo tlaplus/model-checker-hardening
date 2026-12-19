@@ -1,6 +1,6 @@
 # `IrExprCounts`
 
-`io.github.tlaplus.hardening.signature` · class · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/73e0bf786423109a81276e80c297f14dba46154a/src/main/java/io/github/tlaplus/hardening/signature/IrExprCounts.java#L27) · module [signature](../modules/signature.md)
+`io.github.tlaplus.hardening.signature` · class · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/9781af25f9038af06568167e572da78d89534b95/src/main/java/io/github/tlaplus/hardening/signature/IrExprCounts.java#L27) · module [signature](../modules/signature.md)
 
 Counts the size and constructs of the code the tools evaluate, over the walk that signatures match against.
 
