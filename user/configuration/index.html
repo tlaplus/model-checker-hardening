@@ -1818,7 +1818,7 @@ as <code>"Module!Operator"</code>.</p>
 <tr>
 <td><code>checkers</code></td>
 <td><code>["tlc", "apalache"]</code></td>
-<td>List drawn from <code>tlc</code>, <code>tlcn</code>, <code>apalache</code> and <code>generic</code> that includes <code>tlc</code>, whose metadata the quality gate ranks on. With one checker, there is no cross-checker comparison, but technique-specific checks still apply. Keep it once the corpus holds entries.</td>
+<td>Nonempty list drawn from <code>tlc</code>, <code>tlcn</code>, <code>apalache</code> and <code>generic</code>. Without <code>tlc</code>, the quality gate selects no parents, so set <code>[mutator] enabled = false</code>. With one checker, there is no cross-checker comparison, but technique-specific checks still apply. Keep it once the corpus holds entries.</td>
 </tr>
 <tr>
 <td><code>replay</code></td>
@@ -1926,7 +1926,7 @@ balances simple and rich inputs.</p>
 best score it saw. Lower <code>richness_cohorts</code> or <code>richness_threshold_base</code>, or ignore
 fewer categories.</p>
 <h2 id="mutator-generations-and-mutation"><code>[mutator]</code>: generations and mutation<a class="headerlink" href="#mutator-generations-and-mutation" title="Permanent link">&para;</a></h2>
-<p><code>generation_size</code>, <code>select_fraction</code>, <code>feedback_ratio</code>, <code>max_edits</code>, <code>weights</code>,
+<p><code>enabled</code>, <code>generation_size</code>, <code>select_fraction</code>, <code>feedback_ratio</code>, <code>max_edits</code>, <code>weights</code>,
 <code>shallow_patterns</code>, <code>cell_capacity</code> and <code>feature_coverage</code> control how each
 generation is selected and mutated. They are described in
 <a href="../mutation/#2-configuration">Generations and mutation</a>.</p>

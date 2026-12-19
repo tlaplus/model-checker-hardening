@@ -1,6 +1,6 @@
 # `IrPattern`
 
-`io.github.tlaplus.hardening.signature` · interface · contract · key · [source](https://github.com/tlaplus/model-checker-hardening/blob/81c93fb21b871e21181681491bb1e354173ac31b/src/main/java/io/github/tlaplus/hardening/signature/IrPattern.java#L32) · module [signature](../modules/signature.md)
+`io.github.tlaplus.hardening.signature` · interface · contract · key · [source](https://github.com/tlaplus/model-checker-hardening/blob/1c287b173aefeca1b4be950bcf1791f12ea70af1/src/main/java/io/github/tlaplus/hardening/signature/IrPattern.java#L32) · module [signature](../modules/signature.md)
 
 One pattern over the typed Apalache IR, as parsed by `PatternParser`.
 

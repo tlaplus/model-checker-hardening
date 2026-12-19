@@ -1,7 +1,7 @@
 {
   "source" : {
     "repository" : "https://github.com/tlaplus/model-checker-hardening",
-    "commit" : "81c93fb21b871e21181681491bb1e354173ac31b"
+    "commit" : "1c287b173aefeca1b4be950bcf1791f12ea70af1"
   },
   "decisions" : [ {
     "number" : "0001",
@@ -1143,7 +1143,7 @@
     "key" : false,
     "summary" : "Generations, the quality gate's selection, and the mutator's share and operators (ADR 0010).",
     "path" : "src/main/java/io/github/tlaplus/hardening/config/MutatorConfig.java",
-    "line" : 19,
+    "line" : 21,
     "adrs" : [ "0010" ]
   }, {
     "name" : "io.github.tlaplus.hardening.config.OperatorLibraryConfig",
@@ -1263,7 +1263,7 @@
     "key" : true,
     "summary" : "Global and per-stage limits for the implemented fuzzing workflow.",
     "path" : "src/main/java/io/github/tlaplus/hardening/config/WorkflowConfig.java",
-    "line" : 28,
+    "line" : 27,
     "adrs" : [ ]
   }, {
     "name" : "io.github.tlaplus.hardening.corpus.AggregationInput",
@@ -4113,8 +4113,8 @@
     "key" : true,
     "summary" : "Selects the parents of the next generation from one settled generation (ADR 0010, ADR 0013).",
     "path" : "src/main/java/io/github/tlaplus/hardening/workflow/quality/QualityGate.java",
-    "line" : 52,
-    "adrs" : [ "0010", "0013", "0034" ]
+    "line" : 53,
+    "adrs" : [ "0010", "0013", "0033", "0034" ]
   }, {
     "name" : "io.github.tlaplus.hardening.workflow.quality.QualityKey",
     "packageName" : "io.github.tlaplus.hardening.workflow.quality",

@@ -1535,7 +1535,7 @@ a correct checker always evaluates to <code>TRUE</code>.</p>
 <span class="n">max_variables</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span>
 
 <span class="k">[workflow]</span>
-<span class="n">checkers</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"tlc"</span><span class="p">,</span><span class="w"> </span><span class="s2">"apalache"</span><span class="p">]</span><span class="w"> </span><span class="c1"># ["tlc"] alone is enough, see section 3</span>
+<span class="n">checkers</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"tlc"</span><span class="p">,</span><span class="w"> </span><span class="s2">"apalache"</span><span class="p">]</span><span class="w"> </span><span class="c1"># one checker is enough, see section 3</span>
 
 <span class="k">[workflow.inputs]</span>
 <span class="n">known_defects</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"../signatures/all-defects.toml"</span><span class="p">]</span>
@@ -1652,9 +1652,9 @@ is 19 steps away and its bound is 13.</p>
   a shortest counterexample; TLC with several workers need not find one.</li>
 <li><strong>Failures are allowed.</strong> A partial expression, such as <code>CHOOSE x \in {} : TRUE</code>,
   makes TLC fail on any input; conformance and the known-defect signatures handle it.</li>
-<li><strong>One checker suffices.</strong> With <code>checkers = ["tlc"]</code>, the expected outcome is the
-  oracle. The list must include <code>tlc</code>, because the quality gate ranks on TLC's
-  metadata.</li>
+<li><strong>One checker suffices.</strong> With <code>checkers = ["apalache"]</code>, the expected outcome is
+  the oracle. Without <code>tlc</code>, the quality gate has no metrics to rank on, so set
+  <code>[mutator] enabled = false</code>.</li>
 </ul>
 <h2 id="4-tautological-guards">4. Tautological guards<a class="headerlink" href="#4-tautological-guards" title="Permanent link">&para;</a></h2>
 <p>With <code>[graph] rules</code>, each edge conjoins up to <code>max_guards</code> guards after <code>pc = u</code>. A

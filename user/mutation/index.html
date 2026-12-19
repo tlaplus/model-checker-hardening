@@ -1535,6 +1535,7 @@ still read it once <code>04quality-pass</code> and <code>04quality-fail</code> e
 <h2 id="2-configuration">2. Configuration<a class="headerlink" href="#2-configuration" title="Permanent link">&para;</a></h2>
 <p><code>fuzztla init</code> writes the <code>[mutator]</code> table with these defaults:</p>
 <div class="highlight"><pre><span></span><code><span class="k">[mutator]</span>
+<span class="n">enabled</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
 <span class="n">generation_size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1000</span>
 <span class="n">select_fraction</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.05</span>
 <span class="n">feedback_ratio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.5</span>
@@ -1553,6 +1554,10 @@ still read it once <code>04quality-pass</code> and <code>04quality-fail</code> e
 </thead>
 <tbody>
 <tr>
+<td><code>enabled</code></td>
+<td>Whether generations mutate parents from <code>04quality-pass</code>. <code>false</code> admits no mutants, and <code>feedback_ratio</code>, <code>max_edits</code> and <code>weights</code> go unused; the gate still runs. Must be <code>false</code> when <code>[workflow] checkers</code> omits <code>tlc</code>: the gate ranks on TLC's metrics, so it then keeps nothing and every entry goes to <code>04quality-fail</code>.</td>
+</tr>
+<tr>
 <td><code>generation_size</code></td>
 <td>Entries each generation admits, and the unit the run length is counted in. With <code>generation_size ≥ workflow.max_entries</code>, a run is one generation.</td>
 </tr>
@@ -1562,7 +1567,7 @@ still read it once <code>04quality-pass</code> and <code>04quality-fail</code> e
 </tr>
 <tr>
 <td><code>feedback_ratio</code></td>
-<td>Share of a generation that is mutated. <code>0</code> disables mutation; the gate still runs.</td>
+<td>Share of a generation that is mutated while <code>enabled</code>.</td>
 </tr>
 <tr>
 <td><code>max_edits</code></td>
