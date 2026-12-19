@@ -113,3 +113,12 @@ No entry of corpus114-manyan at 374,550 entries has this shape; it was found by 
 reproductions of the other checkers' findings on Manyan. corpus109-ttla had one such deviation
 for ttla, `9025807d`, whose action is `\E actionParam4 \in SUBSET ([D -> {1, 2, 3}]) : ...`,
 a power set of 27 functions.
+
+The finished campaign, 1,001,101 entries, has no entry with this shape either.
+
+## Resolution
+
+Rechecked on 2026-12-19 by building every code commit between soasme/manyan `5d72daf` and `2b31769`
+(`v0.30.1`): the reproduction gives TLC's exit status from `215efa4` on and Manyan's earlier result
+on its parent; `13937e3`, which the note above also names, concerns rebuilding a trace, which the
+reproduction does not need.

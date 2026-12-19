@@ -121,3 +121,13 @@ directly (`20d39c64`) or through a variable (`ffae912c`), followed by a `LET` co
 false before the first primed one; in `20d39c64` it is a fold over `<<<<"1">>, <<"2">>,
 <<"3">>>>` whose operator returns its accumulator, `FALSE`. TLC fails on `s[2]` with `s = <<3>>`.
 With that conjunct replaced by `TRUE`, Manyan reports TLC's error on both.
+
+In the finished campaign, 1,001,101 entries, 3 more aggregator deviations have this shape:
+`047a3f4f`, `3cbf010a` and `9bc3bb02`, where TLC fails and Manyan `v0.27.0` passes or reports
+a violation. All 3 give TLC's exit status from `79d1941` on.
+
+## Resolution
+
+Rechecked on 2026-12-19 by building every code commit between soasme/manyan `5d72daf` and `2b31769`
+(`v0.30.1`): the reproduction gives TLC's exit status from `79d1941` on and Manyan's earlier result
+on its parent.

@@ -122,3 +122,15 @@ applies `SeqReverseFun`, whose `LET rev[t \in {SubSeq(s, i, Len(s)) : ...}]` tak
 `VariantGetOrElse` whose variant value fails in `VariantGetUnsafe`, in the invariant. With
 `Variant(t, v)` redefined as `IF v = v THEN [x \in {t} |-> v] ELSE [x \in {t} |-> v]`, which
 forces `v`, TLC reports Manyan's error on both.
+
+In the finished campaign, 1,001,101 entries, 11 more entries have this shape: 10 aggregator
+deviations, where TLC passes or reports a violation and Manyan `v0.27.0` stops on the variant
+value's error (for example `05463784`), and the Manyan crash `0f0a3e24`, exit 255 where TLC
+reports an invariant violation. All 11 give Manyan `v0.27.0`'s result on the parent of
+`8f3a82a` and TLC's exit status on `8f3a82a`.
+
+## Resolution
+
+Rechecked on 2026-12-19 by building every code commit between soasme/manyan `5d72daf` and `2b31769`
+(`v0.30.1`): the reproduction gives TLC's exit status from `8f3a82a` on and Manyan's earlier result
+on its parent.
