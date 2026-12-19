@@ -3,5 +3,5 @@ variant: v5
 description: LenOf(VariantGetOrElse("A", Variant("B", CASE FALSE -> <<1>>), <<1, 2, 3>>)) = 3
 module: LazyConstructor
 config: LazyConstructor.cfg
-exit: {tlc: 0, everystate: 0, irontla: 76, manyan: 75, tla-rs: 1, tlx: 75, ttla: 0, warpspec: 75}
-violations: [irontla, manyan, tla-rs, tlx, warpspec]
+exit: {tlc: 0, everystate: 0, irontla: 76, manyan: 0, tla-rs: 1, tlx: 75, ttla: 0, warpspec: 75}
+violations: [irontla, tla-rs, tlx, warpspec]

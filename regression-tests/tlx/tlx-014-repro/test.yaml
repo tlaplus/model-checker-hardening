@@ -4,5 +4,5 @@ description: The reproduction of tlx-014
 module: DeferredVariant
 config: DeferredVariant.cfg
 also: [manyan-022-v3, tla-rs-015-v5, tlx-014-v1, ttla-018-v5, warpspec-016-v5]
-exit: {tlc: 0, everystate: 0, irontla: 75, manyan: 75, tla-rs: 1, tlx: 75, ttla: 0, warpspec: 75}
-violations: [irontla, manyan, tla-rs, tlx, warpspec]
+exit: {tlc: 0, everystate: 0, irontla: 75, manyan: 0, tla-rs: 1, tlx: 75, ttla: 0, warpspec: 75}
+violations: [irontla, tla-rs, tlx, warpspec]

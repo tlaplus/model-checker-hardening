@@ -3,5 +3,5 @@ variant: repro
 description: The reproduction of tlc-023
 module: BoxFairConj
 config: BoxFairConj.cfg
-exit: {tlc: 255, everystate: 0, irontla: 75, manyan: 255, tla-rs: 0, tlx: 0, ttla: 255, warpspec: 255}
-violations: [everystate, irontla, tla-rs, tlx]
+exit: {tlc: 255, everystate: 0, irontla: 75, manyan: 0, tla-rs: 0, tlx: 0, ttla: 255, warpspec: 255}
+violations: [everystate, irontla, manyan, tla-rs, tlx]

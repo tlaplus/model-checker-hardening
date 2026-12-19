@@ -1,0 +1,7 @@
+finding: manyan-030
+variant: v8
+description: x = 1 /\ [](x = 0 \/ <<1>>[x] = 1)
+module: IfProp
+config: IfProp.cfg
+exit: {tlc: 13, everystate: 13, irontla: 0, manyan: 13, tla-rs: 1, tlx: 13, ttla: 13, warpspec: 13}
+violations: [irontla]
