@@ -80,7 +80,7 @@ as `"Module!Operator"`.
 |---|---|---|
 | `max_entries` | `1000` | Maximum admitted entries, excluding quarantined candidates and counterexample replays. |
 | `technique` | `"pbt"` | `"pbt"`, `"mt"` or `"gbt"`, written by `init --how`. Every `run` follows it. Keep it once the corpus holds entries. |
-| `checkers` | `["tlc", "apalache"]` | List drawn from `tlc`, `tlcn`, `apalache` and `generic` that includes `tlc`, whose metadata the quality gate ranks on. With one checker, there is no cross-checker comparison, but technique-specific checks still apply. Keep it once the corpus holds entries. |
+| `checkers` | `["tlc", "apalache"]` | Nonempty list drawn from `tlc`, `tlcn`, `apalache` and `generic`. Without `tlc`, the quality gate selects no parents, so set `[mutator] enabled = false`. With one checker, there is no cross-checker comparison, but technique-specific checks still apply. Keep it once the corpus holds entries. |
 | `replay` | `false` | Capture available counterexample traces from TLC, TLC-n and Apalache and check them in the next generation ([Counterexample replay](counterexample-replay.md)). Not with `technique = "mt"`. |
 
 ### `[workflow.inputs]`
@@ -120,7 +120,7 @@ fewer categories.
 
 ## `[mutator]`: generations and mutation
 
-`generation_size`, `select_fraction`, `feedback_ratio`, `max_edits`, `weights`,
+`enabled`, `generation_size`, `select_fraction`, `feedback_ratio`, `max_edits`, `weights`,
 `shallow_patterns`, `cell_capacity` and `feature_coverage` control how each
 generation is selected and mutated. They are described in
 [Generations and mutation](mutation.md#2-configuration).

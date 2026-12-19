@@ -309,8 +309,7 @@ the oracle needs no second checker, `[workflow] checkers = ["tlc"]` or
 
 *Amendment:* the quality gate ranks on TLC's metadata
 ([ADR 0033](0033-generic-checker.md) §5), so a corpus with `["apalache"]` alone failed in the
-gate after its first generation. `WorkflowConfig` now rejects any checker set without
-`tlc`.
+gate after its first generation. Such a corpus now needs `[mutator] enabled = false`.
 
 ### 6. Tautological guards (stage 2)
 
