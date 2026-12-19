@@ -82,10 +82,17 @@
 #   and labels are skipped; manyan-026 a primed function constructor under ENABLED whose
 #   variable no conjunct binds, which depends on the conjuncts before it.
 # - manyan-027 to manyan-029: defects of Manyan v0.27.0, still in 5d72daf, that it shares with
-#   tla-rs-009, ttla-014 and ttla-017. manyan-027 needs a bound that is empty at run time before
+#   tla-rs-009, ttla-014 and ttla-017; v0.30.1 fixes manyan-028 and manyan-029, and keeps
+#   manyan-027 on purpose. manyan-027 needs a bound that is empty at run time before
 #   a bound that fails; manyan-028 an evaluation error in a successor of a state that violates
 #   [][]P, and depends on the configured PROPERTY; manyan-029 SUBSET of a set of more than 24
 #   elements at run time in an \E bound of Next.
+# - manyan-030 to manyan-032: defects of Manyan v0.27.0, still in 29cd986 (after v0.30.1), found
+#   in the finished corpus114-manyan. manyan-030 needs a property that an initial state already
+#   violates through TLC's tableau and that fails in a later state; manyan-031 a function set
+#   whose range has one element at run time over a domain TLC cannot enumerate, as a state value;
+#   manyan-032 an evaluation error in a property subformula that Manyan evaluates without a
+#   state, which depends on run-time values and on Manyan's level analysis.
 # - tlx-018 to tlx-024, ttla-018, ttla-019, warpspec-013 to warpspec-017, everystate-010 to
 #   everystate-013, irontla-016 to irontla-022 and tla-rs-014 to tla-rs-019: found by running
 #   each generic checker's finding reproductions on the others
