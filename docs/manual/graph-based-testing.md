@@ -24,7 +24,7 @@ kind = "graph"                # written by init --how=gbt, which requires it
 max_variables = 3
 
 [workflow]
-checkers = ["tlc", "apalache"] # one checker is enough, see section 3
+checkers = ["tlc", "apalache"] # ["tlc"] alone is enough, see section 3
 
 [workflow.inputs]
 known_defects = ["../signatures/all-defects.toml"]
@@ -133,8 +133,9 @@ is 19 steps away and its bound is 13.
   a shortest counterexample; TLC with several workers need not find one.
 - **Failures are allowed.** A partial expression, such as `CHOOSE x \in {} : TRUE`,
   makes TLC fail on any input; conformance and the known-defect signatures handle it.
-- **One checker suffices.** With `checkers = ["apalache"]`, the expected outcome is
-  the oracle.
+- **One checker suffices.** With `checkers = ["tlc"]`, the expected outcome is the
+  oracle. The list must include `tlc`, because the quality gate ranks on TLC's
+  metadata.
 
 ## 4. Tautological guards
 
