@@ -128,7 +128,7 @@ write `test.yaml` without `exit` and `violations`, check it with `--duplicates`,
 ### 7. Scope
 
 The suite holds the findings of TLC, SANY, `tlc-performance` and the seven TLC-compatible
-checkers: 177 findings, 1,015 reproductions and variant rows in 763 tests; `manyan-002`, a module without a specification checked
+checkers: 180 findings, 1,043 reproductions and variant rows in 788 tests; `manyan-002`, a module without a specification checked
 with `-lint`, has none. The Apalache findings are out of scope: they run typed modules
 with `--length` bounds or Apalache's JSON IR, and Apalache's outcome is not TLC's exit status.
 
