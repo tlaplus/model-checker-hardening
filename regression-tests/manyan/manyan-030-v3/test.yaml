@@ -3,5 +3,5 @@ variant: v3
 description: IF x = 1 THEN <>(x > 0 /\ <<>>[x] = 1) ELSE FALSE
 module: IfProp
 config: IfProp.cfg
-exit: {tlc: 12, everystate: 12, irontla: 75, manyan: 255, tla-rs: 1, tlx: 255, ttla: 13, warpspec: 12}
-violations: [irontla, manyan, tlx, ttla]
+exit: {tlc: 12, everystate: 12, irontla: 75, manyan: 12, tla-rs: 1, tlx: 255, ttla: 13, warpspec: 12}
+violations: [irontla, tlx, ttla]

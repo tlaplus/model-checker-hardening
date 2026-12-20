@@ -1,5 +1,5 @@
 ---
-state: open
+state: closed
 labels: [warpspec]
 ---
 
@@ -118,3 +118,11 @@ the property fails to evaluate on a later state: TLC exits 75 and WarpSpec 12. I
 evaluate an invariant on a state TLC does not reach, exit 76. FuzzTLA's generator emits labels
 on temporal subformulas routinely; in hand-written specifications, a labeled `[]P` in a
 `PROPERTY` and `[]~<>P` are both unusual.
+
+## Resolution
+
+Fixed by [WarpSpec #237](https://github.com/praveenperera/warpspec/pull/237) (`840d5869`),
+released in v0.4.0 (`67b6b00dcc2d`). WarpSpec keeps labeled `[]P` in the liveness checker and
+checks safety-temporal violations such as `[]~<>P` during the search. The reproduction and all
+seven variants match TLC `7c00e6c` with both the `auto` and `jit` CPU backends. FuzzTLA
+`dc9eaed8d`; Apalache 0.63.0 (`67b8ec69`) was not run.

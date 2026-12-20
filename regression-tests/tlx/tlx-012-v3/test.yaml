@@ -3,5 +3,5 @@ variant: v3
 description: x \in {}, ((1 \div 0 = 1) <=> (x = 0)) ~> FALSE
 module: ConstantOperand
 config: ConstantOperand.cfg
-exit: {tlc: 0, everystate: 0, irontla: 0, manyan: 0, tla-rs: 1, tlx: 150, ttla: 0, warpspec: 0}
-violations: [tla-rs, tlx]
+exit: {tlc: 0, everystate: 0, irontla: 0, manyan: 255, tla-rs: 1, tlx: 150, ttla: 0, warpspec: 0}
+violations: [manyan, tla-rs, tlx]

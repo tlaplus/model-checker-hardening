@@ -1,5 +1,5 @@
 ---
-state: closed
+state: open
 labels: [manyan]
 ---
 
@@ -9,14 +9,14 @@ labels: [manyan]
 
 TLC evaluates every bound of `\A x \in S, y \in T : P`, `\E x \in S, y \in T : P` and
 `{e : x \in S, y \in T}` before it enumerates them, so an error in `T` stops TLC even when `S`
-is empty. Manyan evaluates `T` only for an element of `S`. When `S` is empty, Manyan never
-evaluates `T` and passes, where TLC stops with an evaluation error, exit 75. This holds in an
-invariant and in an action's `\E`.
+is empty. In the versions originally tested, Manyan evaluated `T` only for an element of `S`.
+When `S` was empty, Manyan passed without evaluating `T`, where TLC stopped with an evaluation
+error, exit 75. This affected invariants and action quantifiers.
 
 The nested forms are the definitions of these expressions in TLA+, and for a defined `T` both
 tools agree. The difference is the evaluation order of an undefined `T`, which Manyan, as a
-checker that follows TLC, should share. This is [`tla-rs-009`](../tla-rs/tla-rs-009.md); Manyan
-gives tla-rs's result on every row of that finding.
+checker that follows TLC, should share. This is [`tla-rs-009`](../tla-rs/tla-rs-009.md); the
+versions originally tested gave tla-rs's result on every row of that finding.
 
 Observed with Manyan `v0.27.0` (soasme/manyan `faa057ba01223cb2b23511bc136f6e598b12036e`,
 2026-12-14), the version that corpus114-manyan runs as an x86-64 build, and rerun on aarch64
@@ -28,10 +28,15 @@ TLC `7c00e6c` (tlaplus/tlaplus `7c00e6c4f31e587b17fdd8a9a619ddd150d2bd6e`, tla2t
 2026-12-16) on OpenJDK 25.0.5.1. Apalache (`0.63.0`, `67b8ec69`) is not involved. FuzzTLA
 `b5e72e3a`.
 
-Kept by design in Manyan, since 0.30.0: `\A a \in {}, b \in S : P` is `TRUE` whatever `S` is, as the
-definition of the quantifier says and Manyan's reference semantics (`manyan-sem`) decides. Manyan's
-manual lists this as a difference from TLC, and tests in `tests/spec/values/bounds_empty_first_*`
-pin it. [Manyan v0.30.1](https://github.com/soasme/manyan/releases/tag/v0.30.1) does not change it.
+Through [Manyan v0.30.1](https://github.com/soasme/manyan/releases/tag/v0.30.1), this difference
+was intentional: `\A a \in {}, b \in S : P` is `TRUE` whatever `S` is under Manyan's reference
+semantics (`manyan-sem`).
+
+Manyan v0.31.0 (`0d4916a69612`) defaults to TLC compatibility and matches TLC `7c00e6c` on the
+reproduction and the other set-map variants (rows 2 and 5). It still exits 0 where TLC exits 75
+on the quantified invariant and action variants in rows 3, 4 and 6. With `-strict`, the
+reproduction still exits 0 by design. This finding tracks the remaining differences in default
+mode. FuzzTLA `dc9eaed8d`; Apalache 0.63.0 (`67b8ec69`) was not run.
 
 ## Reproduction
 
