@@ -1,6 +1,6 @@
 # `RunShutdownHook`
 
-`io.github.tlaplus.hardening.cli` · class · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/dc9eaed8dc4cb9a95f36e527d55265dbd79a16e2/src/main/java/io/github/tlaplus/hardening/cli/RunShutdownHook.java#L7) · module [cli](../modules/cli.md)
+`io.github.tlaplus.hardening.cli` · class · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/e25ba4bd0bd8ee9aba2037b0909cca79894f2249/src/main/java/io/github/tlaplus/hardening/cli/RunShutdownHook.java#L7) · module [cli](../modules/cli.md)
 
 Converts JVM shutdown into an interruption and waits for workflow exit persistence.
 
