@@ -1,5 +1,5 @@
 ---
-state: open
+state: closed
 labels: [sany]
 ---
 
@@ -7,7 +7,7 @@ labels: [sany]
 
 ## Summary
 
-Since tlaplus/tlaplus commit `0a20a0b` (2026-10-02), SANY rejects valid modules
+Starting at tlaplus/tlaplus commit `0a20a0b` (2026-10-02), SANY rejected valid modules
 in which prefix `-` is applied to a parenthesized expression that contains a
 comma outside any bracket, such as a quantifier over several variables:
 
@@ -192,9 +192,16 @@ that way.
 `-(e)` with a single operand is the prefix minus regardless of what `e`
 contains. SANY should accept every module above, as it did before `0a20a0b`.
 
-Every tool that parses with the current SANY rejects these modules: TLC, the
-TLA+ Toolbox and the VS Code extension. The comma form occurs in ordinary
+Every tool that bundles an affected SANY rejects these modules, including TLC,
+the TLA+ Toolbox and the VS Code extension. The comma form occurs in ordinary
 specifications that negate a conditional over a quantifier. The diagnostic
 names an arity, not the comma, and in the subscript form points at a
-definition other than the one with the comma. Until a fix lands, writing
+definition other than the one with the comma. On affected versions, writing
 `0 - (e)` or `-((e))` avoids it.
+
+## Resolution
+
+SANY reverted the lookahead in [`932d35ec2b9f`](https://github.com/tlaplus/tlaplus/commit/932d35ec2b9fdb3d3e4d0a3321689c634a1f6b43).
+SANY in TLC `7c00e6c` parses the reproduction, the comma and action-subscript variants,
+and `Later`. It again rejects the nonfix binary spelling `-(1, 2)`; the ordinary infix spelling
+is unaffected. FuzzTLA `dc9eaed8d`; Apalache 0.63.0 (`67b8ec69`) was not run.

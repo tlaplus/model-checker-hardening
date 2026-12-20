@@ -3,5 +3,5 @@ variant: repro
 description: The reproduction of tlc-025
 module: Repro
 config: Repro.cfg
-exit: {tlc: 255, everystate: 0, irontla: 0, manyan: 0, tla-rs: 0, tlx: 150, ttla: 0, warpspec: 255}
-violations: [everystate, irontla, manyan, tla-rs, tlx, ttla]
+exit: {tlc: 255, everystate: 0, irontla: 0, manyan: 255, tla-rs: 0, tlx: 150, ttla: 0, warpspec: 255}
+violations: [everystate, irontla, tla-rs, tlx, ttla]

@@ -23,8 +23,10 @@ tla2tools 2026-12-16) on OpenJDK 25.0.5.1. Apalache (`0.63.0`, `67b8ec69`) is no
 
 Fixed in [ttla v0.15.0](https://github.com/voiys/tiger-tla/releases/tag/v0.15.0) (`0af9205e`), by
 [`8ab1d10b`](https://github.com/voiys/tiger-tla/commit/8ab1d10bf67bd318d47cdd089461cd03f2c00f8c):
-`<<A>>_v` checks `v' # v` before evaluating `A`, so stuttering steps do not evaluate `A`, matching
-TLC `7c00e6c`.
+`<<A>>_v` checks `v' # v` before evaluating `A`, so stuttering steps do not evaluate `A`. The
+reproduction and rows 1–3 and 5 match TLC `7c00e6c`. On row 4, both report the same `CASE` error
+when `b` changes, with the exit status difference described below. FuzzTLA `dc9eaed8d`;
+Apalache 0.63.0 (`67b8ec69`) was not run.
 
 ## Reproduction
 

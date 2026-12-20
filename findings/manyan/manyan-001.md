@@ -94,3 +94,8 @@ Rechecked on 2026-11-26 with `v0.18.0`, built by `make manyan-build`, against th
 statuses that TLC gave above: Manyan exits 0 on the reproduction with each of the four
 keywords as the subscript, and `-lint` accepts every row that the table above marks as
 rejected. FuzzTLA `dc773e71`.
+
+The regression test also passes on Manyan v0.31.0 (`0d4916a69612`), as on TLC `7c00e6c`.
+Manyan v0.30.1 (`2b31769dbc86`) parsed the subscript but exited 151 during checking because the
+subscript omits `x`. That was not a recurrence of the parser defect. FuzzTLA `dc9eaed8d`;
+Apalache 0.63.0 (`67b8ec69`) was not run.

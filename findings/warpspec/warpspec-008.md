@@ -1,5 +1,5 @@
 ---
-state: open
+state: closed
 labels: [warpspec]
 ---
 
@@ -106,3 +106,12 @@ on `step % step` with `step = 0` in the condition, with exit 75, and WarpSpec re
 liveness violation, exit 13. The pattern needs an
 `IF` whose branches are equal constant temporal formulas, which generated properties reach by
 nesting `~>` and `[]` over constants and hand-written ones rarely contain.
+
+## Resolution
+
+WarpSpec v0.4.0 (`67b6b00dcc2d`) reports the condition's evaluation error in the reproduction and
+all variants, with both the `auto` and `jit` CPU backends. The reproduction and the first seven
+rows exit 255; the last row exits 75, matching TLC `7c00e6c`.
+[WarpSpec #237](https://github.com/praveenperera/warpspec/pull/237) (`840d5869`) keeps `[]` and
+`<>` over Boolean constants from being folded away during temporal translation. FuzzTLA
+`dc9eaed8d`; Apalache 0.63.0 (`67b8ec69`) was not run.
