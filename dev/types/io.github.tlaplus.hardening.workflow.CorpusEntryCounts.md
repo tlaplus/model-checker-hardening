@@ -1,10 +1,10 @@
 # `CorpusEntryCounts`
 
-`io.github.tlaplus.hardening.workflow` · record · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/1c287b173aefeca1b4be950bcf1791f12ea70af1/src/main/java/io/github/tlaplus/hardening/workflow/CorpusEntryCounts.java#L10) · module [workflow](../modules/workflow.md)
+`io.github.tlaplus.hardening.workflow` · record · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/dc9eaed8dc4cb9a95f36e527d55265dbd79a16e2/src/main/java/io/github/tlaplus/hardening/workflow/CorpusEntryCounts.java#L10) · module [workflow](../modules/workflow.md)
 
 How many entries a corpus holds, split the way `workflow.max_entries` counts them (ADR 0034 §6): `sized` entries share the generations' sizes and are bounded by `maximum`, while `replays` come on top of them and are not.
 
-**Decisions:** [ADR 0034: Replaying counterexamples as corpus inputs](https://github.com/tlaplus/model-checker-hardening/blob/1c287b173aefeca1b4be950bcf1791f12ea70af1/docs/decisions/0034-counterexample-replay.md)
+**Decisions:** [ADR 0034: Replaying counterexamples as corpus inputs](https://github.com/tlaplus/model-checker-hardening/blob/dc9eaed8dc4cb9a95f36e527d55265dbd79a16e2/docs/decisions/0034-counterexample-replay.md)
 
 ```mermaid
 classDiagram
