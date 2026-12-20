@@ -1,5 +1,5 @@
 ---
-state: open
+state: closed
 labels: [ttla]
 ---
 
@@ -20,6 +20,11 @@ the latest release; `main` adds only documentation and packaging), as its aarch6
 binary. The reference is TLC `7c00e6c` (tlaplus/tlaplus `7c00e6c4f31e587b17fdd8a9a619ddd150d2bd6e`,
 tla2tools 2026-12-16) on OpenJDK 25.0.5.1. Apalache (`0.63.0`, `67b8ec69`) is not involved. FuzzTLA
 `b5e72e3a`. No voiys/tiger-tla issue covers it on 2026-12-18.
+
+Fixed in [ttla v0.15.0](https://github.com/voiys/tiger-tla/releases/tag/v0.15.0) (`0af9205e`), by
+[`8ab1d10b`](https://github.com/voiys/tiger-tla/commit/8ab1d10bf67bd318d47cdd089461cd03f2c00f8c):
+`<<A>>_v` checks `v' # v` before evaluating `A`, so stuttering steps do not evaluate `A`, matching
+TLC `7c00e6c`.
 
 ## Reproduction
 

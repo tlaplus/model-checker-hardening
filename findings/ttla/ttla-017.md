@@ -1,5 +1,5 @@
 ---
-state: open
+state: closed
 labels: [ttla]
 ---
 
@@ -28,6 +28,11 @@ OpenJDK 25.0.5.1. Apalache (`0.63.0`, `67b8ec69`) is not involved. FuzzTLA `f70b
 It reproduces on ttla 0.14.0 (`9185c1454ba6e29b47790460faca85bc01e139a1`, 2026-12-17), the latest
 release on 2026-12-18, whose `main` adds only documentation and packaging: every variant row gives
 the exit status below. No issue of voiys/tiger-tla covers it on 2026-12-18.
+
+Fixed in [ttla v0.15.0](https://github.com/voiys/tiger-tla/releases/tag/v0.15.0) (`0af9205e`), by
+[`8ab1d10b`](https://github.com/voiys/tiger-tla/commit/8ab1d10bf67bd318d47cdd089461cd03f2c00f8c):
+`SUBSET S` in an action's `\E` bound is enumerated lazily with LIFO cursor unwinding across
+assertion errors, matching TLC `7c00e6c`.
 
 ## Reproduction
 

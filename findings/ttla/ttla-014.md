@@ -1,5 +1,5 @@
 ---
-state: open
+state: closed
 labels: [ttla]
 ---
 
@@ -22,6 +22,13 @@ latest release, as its aarch64 Linux release binary. The reference is TLC `308bd
 (tlaplus/tlaplus `308bdb6df1b3f4e3cea97d274c9624d41c70d884`, tla2tools 2026-12-11) on OpenJDK
 25.0.5.1. Apalache (`0.63.0`, `67b8ec69`) is not involved. FuzzTLA `79b72755`. No issue of
 voiys/tiger-tla covers it on 2026-12-16.
+
+Fixed in [ttla v0.13.0](https://github.com/voiys/tiger-tla/releases/tag/v0.13.0), by
+[`087622ac`](https://github.com/voiys/tiger-tla/commit/087622ac45db3963a5070abc2738a40499ced9dc)
+(refined in
+[`5341e76a`](https://github.com/voiys/tiger-tla/commit/5341e76a9d803388bcf266d7004fe87f60927d92)),
+and verified on [ttla v0.15.0](https://github.com/voiys/tiger-tla/releases/tag/v0.15.0) (`0af9205e`):
+nested box properties such as `[][]P` and `[]~<>P` are checked during BFS, matching TLC `7c00e6c`.
 
 ## Reproduction
 
