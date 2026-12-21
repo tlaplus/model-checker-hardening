@@ -122,5 +122,12 @@ chain through `stateless_value` and `to_tf`.
 A fourth crash, `eb004784`, has the same null read in `force` (from `ev_eq`), but Manyan reaches it
 while it splits `Next` into actions (`split_action`, `split_next`), before the search. Its action
 binds `\E actionParam78 \in {...}` to a set built from a record `[field26 |-> var0, ...]` inside
-an `IF` with constant branches. It was reduced to a 2,500-character action, not further, and may
-be a separate defect.
+an `IF` with constant branches. It was reduced to a 2,500-character action, not further. The same
+crash in corpus115-manyan reduces to a bound of `Next` and is [`manyan-034`](manyan-034.md),
+which `cc0a3a00` fixes too.
+
+In corpus115-manyan, an `mt` campaign of Manyan `v0.30.1` alone at 1,001,103 entries, 7 of the 8
+Manyan segmentation faults are this defect, all in property runs: in `d39ca238`, `100f308c`,
+`138650eb`, `48c89759`, `14d6414f` and `0479c92b` gdb shows the null read in `force` under
+`stateless_value` and `to_tf`, and in `1e0bd210` under `bounds_domain` and `to_tf`. Each crashes
+on `cd165c88` and gives TLC's exit status on `cc0a3a00`.

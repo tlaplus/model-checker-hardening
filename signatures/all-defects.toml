@@ -95,6 +95,12 @@
 #   whose range has one element at run time over a domain TLC cannot enumerate, as a state value;
 #   manyan-032 an evaluation error in a property subformula that Manyan evaluates without a
 #   state, which depends on run-time values and on Manyan's level analysis.
+# - manyan-034: a defect of Manyan v0.27.0 to v0.30.1, found in corpus115-manyan and fixed in
+#   v0.31.0 by the fix of manyan-032: an evaluation error in an \E bound of Next that Manyan
+#   evaluates without a state, which depends on run-time values, as manyan-032.
+# - manyan-036: Manyan's memory blowup on SF_v(A) whose subscript applies an instantiated
+#   recursive operator twice, found in corpus115-manyan; it needs the configured PROPERTY, and a
+#   pattern on SF with library calls in v would quarantine most fairness of corpora with a library.
 # - tlx-018 to tlx-024, ttla-018, ttla-019, warpspec-013 to warpspec-017, everystate-010 to
 #   everystate-013, irontla-016 to irontla-022 and tla-rs-014 to tla-rs-019: found by running
 #   each generic checker's finding reproductions on the others
@@ -410,12 +416,13 @@ references = [
   "../findings/apalache-bmc/apalache-bmc-016.md",
   "../findings/apalache-cli/apalache-cli-001.md",
   "../findings/irontla/irontla-008.md",
+  "../findings/manyan/manyan-033.md",
   "../findings/tla-rs/tla-rs-003.md",
   "../findings/TLC/tlc-021.md",
   "../findings/ttla/ttla-007.md",
   "../findings/warpspec/warpspec-004.md",
 ]
-description = "TLC cannot enumerate or represent Int and Nat in most positions, Apalache mishandles them in filters, quantifiers, unions, IsFiniteSet and function domains, WarpSpec and tla-rs compare them with finite sets where TLC stops, IronTLA reads them as undefined identifiers when used as values, and ttla before v0.11.0 fails on IsFiniteSet of them."
+description = "TLC cannot enumerate or represent Int and Nat in most positions, Apalache mishandles them in filters, quantifiers, unions, IsFiniteSet and function domains, WarpSpec and tla-rs compare them with finite sets where TLC stops, IronTLA reads them as undefined identifiers when used as values, ttla before v0.11.0 fails on IsFiniteSet of them, and Manyan cannot apply a function to them as its argument."
 status = "open"
 match = [
   'Int',
@@ -436,9 +443,10 @@ references = [
   "../findings/apalache-bmc/apalache-bmc-014.md",
   "../findings/apalache-bmc/apalache-bmc-020.md",
   "../findings/apalache-optimizer/apalache-optimizer-001.md",
+  "../findings/manyan/manyan-035.md",
   "../findings/TLC/tlc-004.md",
 ]
-description = "Apalache crashes on SUBSET S in set filters, set maps, equality, UNION and CHOOSE, and silently evaluates a SUBSET-valued fold combinator to the empty set; these reach it through names this pattern cannot follow."
+description = "Apalache crashes on SUBSET S in set filters, set maps, equality, UNION and CHOOSE, and silently evaluates a SUBSET-valued fold combinator to the empty set; these reach it through names this pattern cannot follow. Manyan exhausts its stack on an action conjunct that fails after an \\A over SUBSET S of 17 or more elements."
 status = "open"
 match = ['(SET_POWERSET _)']
 

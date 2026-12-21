@@ -580,6 +580,17 @@ time. Manyan `v0.30.1` fixes `manyan-028` and `manyan-029`, and keeps `manyan-02
 TLC's tableau and that fails in a later state, a function set with a one-element range over a
 domain TLC cannot enumerate as a state value, and an evaluation error in a property subformula
 that Manyan evaluates without a state. Each depends on run-time values.
+[`manyan-033`](../../findings/manyan/manyan-033.md), found in corpus115-manyan and still in
+`7f00845` (0.32.3), a function applied to `Nat` or `Int` as its argument, is a reference of the
+`infinite-integer-set` signature, and [`manyan-035`](../../findings/manyan/manyan-035.md), a
+stack overflow when an action conjunct fails after an `\A` over a large set, which generated
+code reaches through `SUBSET`, one of the `powerset` signature.
+[`manyan-034`](../../findings/manyan/manyan-034.md), found in the same campaign and fixed in
+`v0.31.0` with `manyan-032`, has none: an evaluation error at run time in an `\E` bound of `Next`.
+Neither has [`manyan-036`](../../findings/manyan/manyan-036.md), Manyan's memory blowup on a
+strong-fairness subscript that applies an instantiated recursive operator twice: it needs the
+configured `PROPERTY`, and a pattern on `SF` with library calls in its subscript would quarantine
+most fairness conditions of a corpus with a library.
 
 ### 7.4. everystate
 
