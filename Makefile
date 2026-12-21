@@ -17,9 +17,10 @@ APALACHE_VERSION ?=
 # Pinned native checkers (ADR 0033) live as git submodules under checkers/<name> (.gitmodules) so
 # Dependabot can track them. Pass <NAME>_REV (or <NAME>_REPO), such as MANYAN_REV=<sha-or-tag>,
 # to override the pin for a local build.
-# The directory of llvm-link, opt, llc and ld.lld for irontla-build. Ubuntu's llvm and lld
-# packages install them in /usr/bin.
+# The directory of llvm-link, opt, llc and llvm-nm for irontla-build. The separately
+# packaged lld may be installed elsewhere.
 IRONTLA_LLVM_BIN ?= /usr/bin
+IRONTLA_LD_LLD ?= $(abspath $(IRONTLA_LLVM_BIN))/ld.lld
 
 .PHONY: compile test package verify run clean proofs community-modules tlc-build apalache-release \
 	manyan-build tla-rs-build everystate-build tlx-build ttla-build irontla-build warpspec-build \
@@ -198,13 +199,14 @@ ttla-build:
 # Builds IronTLA at checkers/irontla (or IRONTLA_REV) from a clone in $(CHECKERS_DIR)/irontla-src,
 # and stages it in $(CHECKERS_DIR)/irontla/, for the generic checker (ADR 0033). IronTLA is LLVM IR
 # without libc, and its only Linux targets are x86-64 and RISC-V, so this builds the static
-# x86-64 ELF on any host; it needs AVX2 to run. Needs git, and LLVM 18 or later with lld in
-# IRONTLA_LLVM_BIN.
+# x86-64 ELF on any host; it needs AVX2 to run. Needs git, LLVM 18 or later and lld.
 irontla-build:
 	@set -eu; \
+	command -v "$(IRONTLA_LD_LLD)" >/dev/null \
+		|| { echo "cannot find linker $(IRONTLA_LD_LLD); install lld matching your LLVM version or set IRONTLA_LD_LLD" >&2; exit 1; }; \
 	$(call checkout-checker,irontla,$(IRONTLA_REPO),$(IRONTLA_REV)) \
 	$(MAKE) -C $$src TARGET=x86_64-linux LLVM_BIN=$(abspath $(IRONTLA_LLVM_BIN)) \
-		LD_LLD=$(abspath $(IRONTLA_LLVM_BIN))/ld.lld check-nostd; \
+		LD_LLD="$(IRONTLA_LD_LLD)" check-nostd; \
 	$(call stage-checker,irontla,$$src/build/irontla-x86_64-linux)
 
 # Builds the WarpSpec executable at checkers/warpspec (or WARPSPEC_REV), which has the generator
