@@ -88,6 +88,29 @@ final class CorpusEntries {
         }
     }
 
+    /** A file of an entry directory that fails the file-level check of {@link #verify}. */
+    record Damage(Path path, CorpusException failure) {}
+
+    /**
+     * Returns the entries of {@code paths} that are not a regular file, do not decode, or are not
+     * named by the digest of their input, reading up to {@code parallelism} entries at a time. The
+     * validator plays no part: a payload this build cannot decode is not damage. An I/O failure is
+     * raised, not reported as damage.
+     */
+    List<Damage> damaged(List<Path> paths) throws IOException {
+        var result = new ArrayList<Damage>();
+        try (var checked = OrderedParallel.map(paths, parallelism, CorpusEntries::fileCheck)) {
+            for (var path : paths) {
+                switch (checked.next()) {
+                    case Checked.Invalid invalid -> result.add(new Damage(path, invalid.failure()));
+                    case Checked.Unreadable unreadable -> throw unreadable.failure();
+                    case Checked.Valid _, Checked.GeneratorCrash _ -> { }
+                }
+            }
+        }
+        return result;
+    }
+
     /** Receives the verified entries of {@link #forEachVerified}, one at a time. */
     @FunctionalInterface
     interface EntryVisitor {
@@ -99,6 +122,26 @@ final class CorpusEntries {
      * failure is returned, not thrown; {@link Checked#entry} raises it on the caller's thread.
      */
     private Checked check(Path path) {
+        var file = fileCheck(path);
+        if (!(file instanceof Checked.Valid valid)) {
+            return file;
+        }
+        var entry = valid.valid();
+        try {
+            validator.validate(path, entry.envelope());
+        } catch (RuntimeException | StackOverflowError exception) {
+            return new Checked.GeneratorCrash(path, entry.envelope().corpusInput(), exception);
+        } catch (CorpusException exception) {
+            return new Checked.Invalid(exception);
+        }
+        return valid;
+    }
+
+    /**
+     * The file-level part of {@link #check}: the entry's name, its file type, its envelope, and
+     * its digest. It does not consult the validator.
+     */
+    private static Checked fileCheck(Path path) {
         try {
             var matcher = ENTRY_FILE_NAME.matcher(path.getFileName().toString());
             if (!matcher.matches()) {
@@ -106,14 +149,8 @@ final class CorpusEntries {
             }
             var encoded = CorpusLayout.readRegularFile(path, "corpus entry");
             var entry = decode(path, encoded);
-            var corpusInput = entry.envelope().corpusInput();
-            if (!matcher.group(1).equals(CorpusLayout.digest(corpusInput.input()))) {
+            if (!matcher.group(1).equals(CorpusLayout.digest(entry.envelope().corpusInput().input()))) {
                 throw new CorpusException("corpus entry hash does not match its input: " + path);
-            }
-            try {
-                validator.validate(path, entry.envelope());
-            } catch (RuntimeException | StackOverflowError exception) {
-                return new Checked.GeneratorCrash(path, corpusInput, exception);
             }
             return new Checked.Valid(entry);
         } catch (IOException exception) {

@@ -521,6 +521,26 @@ class MainTest {
     }
 
     @Test
+    void recoverRemovesAnEntryThatAPowerLossLeftEmpty(@TempDir Path directory) throws Exception {
+        var corpus = initializeSmallCorpus(directory, 2, 16);
+        assertEquals(CommandLine.ExitCode.OK, execute("run", "--corpus=" + corpus, "--max-cpus=1").exitCode());
+        var empty = corpus.resolve(CorpusPath.INPUT.relativePath()).resolve("0".repeat(64) + ".cbor");
+        Files.write(empty, new byte[0]);
+        assertEquals(
+                CommandLine.ExitCode.SOFTWARE,
+                execute("run", "--corpus=" + corpus, "--continue", "--max-cpus=1").exitCode());
+
+        var result = execute("run", "--corpus=" + corpus, "--recover", "--max-cpus=1");
+
+        assertEquals(CommandLine.ExitCode.OK, result.exitCode(), result.err());
+        assertTrue(result.err().contains("fuzztla: recovery: removed " + empty.toAbsolutePath().normalize()
+                + ": invalid CBOR corpus entry"), result.err());
+        assertTrue(result.err().contains("fuzztla: recovery: removed 1 damaged corpus files"), result.err());
+        assertFalse(Files.exists(empty));
+        assertTrue(Files.exists(corpus.resolve(CorpusPath.NOT_REPRODUCIBLE.relativePath())));
+    }
+
+    @Test
     void rejectsArgumentsToRun() {
         var result = execute("run", "spec.tla");
 

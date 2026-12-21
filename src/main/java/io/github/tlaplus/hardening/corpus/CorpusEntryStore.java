@@ -9,10 +9,8 @@ import io.github.tlaplus.hardening.common.Role;
 import io.github.tlaplus.hardening.gen.InputKind;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
-import java.nio.file.FileAlreadyExistsException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.StandardOpenOption;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.Map;
@@ -49,12 +47,9 @@ final class CorpusEntryStore {
         var encoded = generation == null
                 ? CorpusInputCodec.encode(corpusInput)
                 : CorpusInputCodec.encode(corpusInput, generation);
-        try {
-            Files.write(path, encoded, StandardOpenOption.CREATE_NEW, StandardOpenOption.WRITE);
-            return StoreResult.ADDED;
-        } catch (FileAlreadyExistsException exception) {
-            throw new CorpusException("corpus entry appeared concurrently: " + path, exception);
-        }
+        // The corpus serializes mutations, so the duplicate check above excludes a concurrent store.
+        layout.createAtomically(path, "input-", encoded);
+        return StoreResult.ADDED;
     }
 
     /**
