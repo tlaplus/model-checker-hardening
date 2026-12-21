@@ -1,10 +1,10 @@
 # `AggregationInput`
 
-`io.github.tlaplus.hardening.corpus` · record · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/8bb15587d6031266b43dbc667030dba31380acad/src/main/java/io/github/tlaplus/hardening/corpus/AggregationInput.java#L16) · module [corpus](../modules/corpus.md)
+`io.github.tlaplus.hardening.corpus` · record · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/2fed24303f57b4ae069a871d61c35b71cd6497c2/src/main/java/io/github/tlaplus/hardening/corpus/AggregationInput.java#L16) · module [corpus](../modules/corpus.md)
 
 A logical corpus entry whose non-crash checker results are ready for aggregation.
 
-**Decisions:** [ADR 0019: State-count agreement of completed searches](https://github.com/tlaplus/model-checker-hardening/blob/8bb15587d6031266b43dbc667030dba31380acad/docs/decisions/0019-state-count-agreement.md)
+**Decisions:** [ADR 0019: State-count agreement of completed searches](https://github.com/tlaplus/model-checker-hardening/blob/2fed24303f57b4ae069a871d61c35b71cd6497c2/docs/decisions/0019-state-count-agreement.md)
 
 ```mermaid
 classDiagram

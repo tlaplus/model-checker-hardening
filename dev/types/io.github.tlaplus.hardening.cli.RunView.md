@@ -1,6 +1,6 @@
 # `RunView`
 
-`io.github.tlaplus.hardening.cli` · record · view · key · [source](https://github.com/tlaplus/model-checker-hardening/blob/8bb15587d6031266b43dbc667030dba31380acad/src/main/java/io/github/tlaplus/hardening/cli/RunView.java#L21) · module [cli](../modules/cli.md)
+`io.github.tlaplus.hardening.cli` · record · view · key · [source](https://github.com/tlaplus/model-checker-hardening/blob/2fed24303f57b4ae069a871d61c35b71cd6497c2/src/main/java/io/github/tlaplus/hardening/cli/RunView.java#L21) · module [cli](../modules/cli.md)
 
 The statistics shared by live and final reports, without layout or terminal state.
 

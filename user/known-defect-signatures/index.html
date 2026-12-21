@@ -2555,7 +2555,18 @@ time. Manyan <code>v0.30.1</code> fixes <code>manyan-028</code> and <code>manyan
 <code>29cd986</code> (after <code>v0.30.1</code>), have none either: a property that an initial state violates through
 TLC's tableau and that fails in a later state, a function set with a one-element range over a
 domain TLC cannot enumerate as a state value, and an evaluation error in a property subformula
-that Manyan evaluates without a state. Each depends on run-time values.</p>
+that Manyan evaluates without a state. Each depends on run-time values.
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/manyan/manyan-033.md"><code>manyan-033</code></a>, found in corpus115-manyan and still in
+<code>7f00845</code> (0.32.3), a function applied to <code>Nat</code> or <code>Int</code> as its argument, is a reference of the
+<code>infinite-integer-set</code> signature, and <a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/manyan/manyan-035.md"><code>manyan-035</code></a>, a
+stack overflow when an action conjunct fails after an <code>\A</code> over a large set, which generated
+code reaches through <code>SUBSET</code>, one of the <code>powerset</code> signature.
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/manyan/manyan-034.md"><code>manyan-034</code></a>, found in the same campaign and fixed in
+<code>v0.31.0</code> with <code>manyan-032</code>, has none: an evaluation error at run time in an <code>\E</code> bound of <code>Next</code>.
+Neither has <a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/manyan/manyan-036.md"><code>manyan-036</code></a>, Manyan's memory blowup on a
+strong-fairness subscript that applies an instantiated recursive operator twice: it needs the
+configured <code>PROPERTY</code>, and a pattern on <code>SF</code> with library calls in its subscript would quarantine
+most fairness conditions of a corpus with a library.</p>
 <h3 id="74-everystate">7.4. everystate<a class="headerlink" href="#74-everystate" title="Permanent link">&para;</a></h3>
 <p><a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/everystate/everystate-001.md"><code>everystate-001</code></a> to
 <a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/everystate/everystate-004.md"><code>everystate-004</code></a>, found with everystate
@@ -2722,6 +2733,14 @@ difference depends on run-time values (an undefined value that one tool evaluate
 the size of a set), on the configured <code>PROPERTY</code> and its classification (a label, a nested box, a
 fairness condition), or on the order in which a checker evaluates a state's successors and its
 properties.</p>
+<p>The second pass, over the regression tests of <code>manyan-030</code> to <code>manyan-036</code>, filed 8 more.
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/ttla/ttla-021.md"><code>ttla-021</code></a>, <a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/ttla/ttla-022.md"><code>ttla-022</code></a>,
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/irontla/irontla-024.md"><code>irontla-024</code></a> and
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/everystate/everystate-014.md"><code>everystate-014</code></a> need <code>Int</code> or <code>Nat</code> and are
+references of the <code>infinite-integer-set</code> signature. <a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/ttla/ttla-020.md"><code>ttla-020</code></a>
+depends on the configured <code>PROPERTY</code>, and <a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/irontla/irontla-023.md"><code>irontla-023</code></a>,
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/tla-rs/tla-rs-020.md"><code>tla-rs-020</code></a> and <a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/tlx/tlx-025.md"><code>tlx-025</code></a>
+on values of different kinds that meet at run time; they have no signature.</p>
 <h2 id="background">Background<a class="headerlink" href="#background" title="Permanent link">&para;</a></h2>
 <p><a href="https://github.com/tlaplus/model-checker-hardening/blob/main/docs/decisions/0006-known-defect-signatures.md">ADR 0006</a> records the design and its
 rationale.</p>

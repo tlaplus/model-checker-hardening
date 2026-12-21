@@ -1525,7 +1525,7 @@ python3<span class="w"> </span>script/regression.py<span class="w"> </span>--sum
 <p>It prints the violations per checker, then one line per finding with its state, the number of its
 variants (reproduction and rows, also through <code>also</code>), and the checkers that violate on them. A
 <code>!</code> marks a finding whose own checker disagrees with its state: open without a violation, or
-closed with one. The whole suite takes about 3,000 tokens this way, against about 92,000 for its
+closed with one. The whole suite takes about 3,000 tokens this way, against about 99,000 for its
 files; prefer it, and <code>--test '&lt;finding&gt;-*'</code>, to reading <code>regression-tests/</code> directly.</p>
 <h2 id="4-running">4. Running<a class="headerlink" href="#4-running" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>script/regression.py<span class="w">                      </span><span class="c1"># every test on every built checker</span>

@@ -1,6 +1,6 @@
 # `DamagedEntrySweep`
 
-`io.github.tlaplus.hardening.corpus` · class · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/8bb15587d6031266b43dbc667030dba31380acad/src/main/java/io/github/tlaplus/hardening/corpus/DamagedEntrySweep.java#L31) · module [corpus](../modules/corpus.md)
+`io.github.tlaplus.hardening.corpus` · class · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/2fed24303f57b4ae069a871d61c35b71cd6497c2/src/main/java/io/github/tlaplus/hardening/corpus/DamagedEntrySweep.java#L31) · module [corpus](../modules/corpus.md)
 
 Deletes the corpus entries that cannot be read back, as a power loss can leave them, so that startup recovery can run again.
 
