@@ -1,0 +1,8 @@
+finding: irontla-023
+variant: v10
+description: '{1} \in {Nat, {1}}'
+module: Incomparable
+config: Incomparable.cfg
+also: [ttla-021-repro]
+exit: {tlc: 75, everystate: 75, irontla: 76, manyan: 75, tla-rs: 0, tlx: 75, ttla: 0, warpspec: 75}
+violations: [tla-rs, ttla]

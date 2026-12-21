@@ -71,7 +71,7 @@ python3 script/regression.py --summary --checker tlx --test 'tlx-*'
 It prints the violations per checker, then one line per finding with its state, the number of its
 variants (reproduction and rows, also through `also`), and the checkers that violate on them. A
 `!` marks a finding whose own checker disagrees with its state: open without a violation, or
-closed with one. The whole suite takes about 3,000 tokens this way, against about 92,000 for its
+closed with one. The whole suite takes about 3,000 tokens this way, against about 99,000 for its
 files; prefer it, and `--test '<finding>-*'`, to reading `regression-tests/` directly.
 
 ## 4. Running

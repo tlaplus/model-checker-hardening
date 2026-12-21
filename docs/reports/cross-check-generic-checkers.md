@@ -11,6 +11,9 @@ The cross-check filed 31 findings, all open, besides the three Manyan findings `
 pass. Every other difference is a finding of the checker itself, a known upstream issue, or TLC's own
 exit status.
 
+A second pass on 2026-12-21 ran the regression tests of the findings filed since,
+`manyan-030` to `manyan-036`, on every checker's head and filed 8 more findings (§5).
+
 ## Summary
 
 | Checker | Version | Reproductions that differ from TLC | New findings |
@@ -271,3 +274,52 @@ Some shapes recur across checkers:
   liveness reproductions with a segmentation fault; without the limit all nine give TLC's exit
   status. The matrix therefore ran without a limit, and `tlx-022` used a cgroup limit
   (`systemd-run -p MemoryMax=8G`) instead.
+
+## 5. Second pass: manyan-030 to manyan-036
+
+On 2026-12-21 the 58 regression tests of the findings filed after the first pass, `manyan-030` to
+`manyan-036` (reproductions and variant rows,
+[regression tests](../manual/regression-tests.md)), ran on every checker at the head of its main
+branch, with `script/regression.py` and the presets' arguments: Manyan `8ce615e` (after
+`v0.32.3`), tlx `052be1f` (after `v0.3.3`), ttla `b0292c2` (after `v0.16.0`), everystate `76d8caa`
+(after `v0.4.13`), IronTLA `0f5c53f` (after `v1.0.8`), tla-rs `07c9ed2` and WarpSpec `c10fd51`,
+built with the `make <checker>-build` targets on aarch64 Linux (IronTLA as the static x86-64
+build). Each class that differed was then probed with small modules on every checker. The pass
+filed 8 findings:
+
+| Finding | Class | Found on |
+| --- | --- | --- |
+| [`ttla-020`](../../findings/ttla/ttla-020.md) | A property that an initial state violates through the tableau, checked only after the search: exit 13 for TLC's 12, and an error in `Next` hides the violation | `manyan-030` |
+| [`ttla-021`](../../findings/ttla/ttla-021.md) | `{1} \in {Nat, {1}}` without TLC's comparison error | `manyan-033-v11` |
+| [`ttla-022`](../../findings/ttla/ttla-022.md) | `{[Int -> {3}]}` kept in a state | `manyan-031-v3` |
+| [`irontla-023`](../../findings/irontla/irontla-023.md) | Comparisons of values of different kinds, `Nat` with a finite set, an integer with a record | `manyan-032-v9`, `manyan-033-v11`, `manyan-034-v4` |
+| [`irontla-024`](../../findings/irontla/irontla-024.md) | `[Int -> {3}]` kept in a state | `manyan-031` |
+| [`tla-rs-020`](../../findings/tla-rs/tla-rs-020.md) | A set of values of different kinds, such as `{1, "a"}`, built | `manyan-032-v9` |
+| [`everystate-014`](../../findings/everystate/everystate-014.md) | A function applied to `SUBSET Int` | `manyan-033-v4` |
+| [`tlx-025`](../../findings/tlx/tlx-025.md) | A tuple compared with a record as unequal | a probe of `irontla-023` |
+
+Not filed:
+- **`manyan-035`.** TLC overflows its stack and exits 255 on every row with a large `\A`; the
+  other checkers report the `CHOOSE` error or pass, which is the right result, and WarpSpec stops
+  with "evaluation recursed deeper than the interpreter allows", exit 1.
+- **TLC's 255 on `manyan-032`.** The error under `<>` exits 255 in TLC by
+  [`tlc-010`](../../findings/TLC/tlc-010.md); checkers that report it with exit 75 or 76 are not
+  filed (§3).
+- **`manyan-030` in the other checkers.** IronTLA's results follow
+  [`irontla-002`](../../findings/irontla/irontla-002.md) (it does not evaluate the state-level
+  `IF` condition, and passes) and [`irontla-005`](../../findings/irontla/irontla-005.md)
+  ("unsupported node"). WarpSpec refuses the third row, "a liveness step that meets a
+  safety-temporal violation and another error, both of which TLC reports", exit 1. everystate and
+  tlx report the error in the property, exit 255, on the third row only; everystate by
+  [`everystate-005`](../../findings/everystate/everystate-005.md). tlx's case was not reduced: tlx
+  gives TLC's result on the other rows with an error in the property.
+- **tla-rs's bounded integers.** On `manyan-031` and the `SUBSET Int` row of `manyan-033`, tla-rs
+  follows its default bounds of `Int`, recorded in
+  [`tla-rs-003`](../../findings/tla-rs/tla-rs-003.md) and
+  [`tla-rs-017`](../../findings/tla-rs/tla-rs-017.md). Its failures on the property rows of
+  `manyan-033` came from the tests' naming the property `Inv` (§3); the tests now name it `Prop`.
+
+Two fixes upstream show in the same runs: IronTLA's head evaluates `Nat` and `Int` as values, so
+[`irontla-008`](../../findings/irontla/irontla-008.md) gives TLC's result on all its rows but
+v4, and WarpSpec's head gives TLC's exit status on the five tests of `manyan-034`, where `67b6b00`
+exited 1.

@@ -580,6 +580,17 @@ time. Manyan `v0.30.1` fixes `manyan-028` and `manyan-029`, and keeps `manyan-02
 TLC's tableau and that fails in a later state, a function set with a one-element range over a
 domain TLC cannot enumerate as a state value, and an evaluation error in a property subformula
 that Manyan evaluates without a state. Each depends on run-time values.
+[`manyan-033`](../../findings/manyan/manyan-033.md), found in corpus115-manyan and still in
+`7f00845` (0.32.3), a function applied to `Nat` or `Int` as its argument, is a reference of the
+`infinite-integer-set` signature, and [`manyan-035`](../../findings/manyan/manyan-035.md), a
+stack overflow when an action conjunct fails after an `\A` over a large set, which generated
+code reaches through `SUBSET`, one of the `powerset` signature.
+[`manyan-034`](../../findings/manyan/manyan-034.md), found in the same campaign and fixed in
+`v0.31.0` with `manyan-032`, has none: an evaluation error at run time in an `\E` bound of `Next`.
+Neither has [`manyan-036`](../../findings/manyan/manyan-036.md), Manyan's memory blowup on a
+strong-fairness subscript that applies an instantiated recursive operator twice: it needs the
+configured `PROPERTY`, and a pattern on `SF` with library calls in its subscript would quarantine
+most fairness conditions of a corpus with a library.
 
 ### 7.4. everystate
 
@@ -768,6 +779,15 @@ difference depends on run-time values (an undefined value that one tool evaluate
 the size of a set), on the configured `PROPERTY` and its classification (a label, a nested box, a
 fairness condition), or on the order in which a checker evaluates a state's successors and its
 properties.
+
+The second pass, over the regression tests of `manyan-030` to `manyan-036`, filed 8 more.
+[`ttla-021`](../../findings/ttla/ttla-021.md), [`ttla-022`](../../findings/ttla/ttla-022.md),
+[`irontla-024`](../../findings/irontla/irontla-024.md) and
+[`everystate-014`](../../findings/everystate/everystate-014.md) need `Int` or `Nat` and are
+references of the `infinite-integer-set` signature. [`ttla-020`](../../findings/ttla/ttla-020.md)
+depends on the configured `PROPERTY`, and [`irontla-023`](../../findings/irontla/irontla-023.md),
+[`tla-rs-020`](../../findings/tla-rs/tla-rs-020.md) and [`tlx-025`](../../findings/tlx/tlx-025.md)
+on values of different kinds that meet at run time; they have no signature.
 
 ## Background
 

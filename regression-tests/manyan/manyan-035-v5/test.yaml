@@ -1,0 +1,8 @@
+finding: manyan-035
+variant: v5
+description: '(\A s \in SUBSET (1 .. 19) : TRUE) /\ x'' = 1 \div 0'
+module: ForallThenError
+config: ForallThenError.cfg
+timeout: 60
+exit: {tlc: 255, everystate: 255, irontla: 75, manyan: 139, tla-rs: 1, tlx: 255, ttla: 75, warpspec: 1}
+violations: [irontla, manyan, ttla, warpspec]
