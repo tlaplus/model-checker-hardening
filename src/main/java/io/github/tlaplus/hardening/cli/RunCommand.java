@@ -27,8 +27,8 @@ import picocli.CommandLine;
 /**
  * {@code fuzztla run}: reads a corpus configuration and runs {@code WorkflowRunner} with live
  * progress output. The configuration names the technique, which {@code fuzztla init --how} chose
- * (ADR 0025 §1), and the seeds (ADR 0026). Only {@code --continue} extends a corpus that is not
- * fresh.
+ * (ADR 0025 §1), and the seeds (ADR 0026). Only {@code --continue} or {@code --recovery} extends a
+ * corpus that is not fresh.
  */
 @ArchRole(Role.ENTRY_POINT)
 @Key
@@ -52,6 +52,12 @@ final class RunCommand implements Callable<Integer> {
             description = "Extend a corpus that an earlier run has written, and mark it as not"
                     + " reproducible from its configuration.")
     private boolean continueRun;
+
+    @Option(
+            names = "--recovery",
+            description = "Before continuing, delete and list the corpus entries that cannot be read"
+                    + " back, such as files a power loss left empty. Implies --continue.")
+    private boolean recovery;
 
     @Option(
             names = "--max-cpus",
@@ -94,7 +100,10 @@ final class RunCommand implements Callable<Integer> {
                 spec.commandLine().getErr().printf("fuzztla: warning: %s%n", warning);
             }
             spec.commandLine().getErr().flush();
-            var mode = continueRun ? RunMode.CONTINUE : RunMode.FRESH;
+            if (recovery) {
+                removeDamagedEntries(directory);
+            }
+            var mode = continueRun || recovery ? RunMode.CONTINUE : RunMode.FRESH;
             if (!directory.isFresh()) {
                 if (mode == RunMode.FRESH) {
                     spec.commandLine().getErr().printf(
@@ -123,6 +132,21 @@ final class RunCommand implements Callable<Integer> {
             CommandDiagnostic.print(spec.commandLine().getErr(), "workflow failed in", corpus, exception);
             return CommandLine.ExitCode.SOFTWARE;
         }
+    }
+
+    /** Deletes the damaged entries under the corpus lock, before the run takes the lock again. */
+    private void removeDamagedEntries(CorpusDirectory directory) throws IOException, CorpusException {
+        var err = spec.commandLine().getErr();
+        try (var lock = directory.acquireExclusiveLock()) {
+            var removed = directory.removeDamagedEntries(maximumCpus);
+            for (var entry : removed) {
+                err.printf("fuzztla: recovery: removed %s: %s%n", entry.path(), entry.reason());
+            }
+            err.printf(removed.isEmpty()
+                    ? "fuzztla: recovery: found no damaged entries%n"
+                    : "fuzztla: recovery: removed %d damaged corpus files%n", removed.size());
+        }
+        err.flush();
     }
 
     public static final class FractionConverter implements ITypeConverter<Double> {

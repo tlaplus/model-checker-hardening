@@ -58,6 +58,8 @@ import java.util.Optional;
  *       remainder of the run.
  *   <li>Call {@link #isFresh()}; a run that continues a corpus that is not fresh calls {@link
  *       #markNotReproducible(Instant)}.
+ *   <li>Only on request, after a power loss, call {@link #removeDamagedEntries(int)} to delete the
+ *       entries that cannot be read back.
  *   <li>Call {@link #recoverAndValidate(CorpusEntryValidator)} to finish interrupted transitions,
  *       validate every entry, and obtain the initial {@link CorpusInventory}.
  *   <li>Call {@link #readRunStatistics()}, create the stage scratch directories, and run the
@@ -75,8 +77,8 @@ import java.util.Optional;
  * and delegates to {@link CorpusLayout} for paths, layout checks, and file writes, {@link
  * CorpusLock} for locking, {@link CorpusEntries} for reading and validating entries, {@link
  * CorpusEntryStore} for admitting generated inputs, {@link StageTransition} for moving an entry
- * between stage directories, and {@link TransitionRecovery} and {@link InventoryScan} for startup
- * recovery and inventory.
+ * between stage directories, {@link TransitionRecovery} and {@link InventoryScan} for startup
+ * recovery and inventory, and {@link DamagedEntrySweep} for deleting entries a power loss damaged.
  */
 @ArchRole(Role.FACADE)
 @Key
@@ -263,6 +265,21 @@ public final class CorpusDirectory {
                 new AggregationRecovery(layout, validatedEntries, aggregations, checkingPolicy);
         return new InventoryScan(layout, validatedEntries, aggregationRecovery, checkingPolicy.checkers())
                 .scan();
+    }
+
+    /**
+     * Deletes every entry that is not a regular file, does not decode, or is not named by the
+     * digest of its input, together with its copies and crash sidecars in every entry directory,
+     * and returns the deleted files. Reads entries on up to {@code parallelism} threads. Run it
+     * before {@link #recoverAndValidate}, which refuses such entries. The caller must hold the
+     * corpus lock.
+     */
+    public synchronized List<DamagedEntry> removeDamagedEntries(int parallelism)
+            throws IOException, CorpusException {
+        return new DamagedEntrySweep(
+                        layout,
+                        new CorpusEntries(layout, CorpusEntryValidator.NONE, store, parallelism))
+                .sweep();
     }
 
     /**
