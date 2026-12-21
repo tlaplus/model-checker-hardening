@@ -591,6 +591,16 @@ Neither has [`manyan-036`](../../findings/manyan/manyan-036.md), Manyan's memory
 strong-fairness subscript that applies an instantiated recursive operator twice: it needs the
 configured `PROPERTY`, and a pattern on `SF` with library calls in its subscript would quarantine
 most fairness conditions of a corpus with a library.
+[`manyan-037`](../../findings/manyan/manyan-037.md) to
+[`manyan-041`](../../findings/manyan/manyan-041.md), found in corpus116-irontla, which ran Manyan
+`v0.30.1`, have none. `manyan-037`, `manyan-040` and `manyan-041` are exit statuses of evaluation
+errors at run time, `manyan-038` a property conjunct that an operator defines as a constant `FALSE`,
+which cannot be anchored to `Prop`, and `manyan-039` an error at run time inside a nested set.
+`v0.32.0` fixes `manyan-041`; the others reproduce on `8f16d2d` (0.33.0). The TLC findings of the
+same campaign have none either: [`tlc-029`](../../findings/TLC/tlc-029.md), the exit status when
+`Next` and then the liveness check fail on one state, and
+[`tlc-030`](../../findings/TLC/tlc-030.md), a standard-module error in the domain of a property
+`\A q \in S : P`. Both depend on run-time values and on the configured `PROPERTY`.
 
 ### 7.4. everystate
 

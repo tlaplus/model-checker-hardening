@@ -31,7 +31,7 @@ Findings per tool on 2026-12-21:
 | [Apalache](./findings/) (`apalache-*`) | 40 | 17 |
 | [everystate](./findings/everystate/) | 10 | 4 |
 | [IronTLA](./findings/irontla/) | 24 | 0 |
-| [Manyan](./findings/manyan/) | 4 | 32 |
+| [Manyan](./findings/manyan/) | 8 | 33 |
 | [tla-rs](./findings/tla-rs/) | 20 | 0 |
 | [tlx](./findings/tlx/) | 15 | 10 |
 | [ttla](./findings/ttla/) | 3 | 19 |
