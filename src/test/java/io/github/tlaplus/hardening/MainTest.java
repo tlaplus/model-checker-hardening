@@ -521,7 +521,7 @@ class MainTest {
     }
 
     @Test
-    void recoveryRemovesAnEntryThatAPowerLossLeftEmpty(@TempDir Path directory) throws Exception {
+    void recoverRemovesAnEntryThatAPowerLossLeftEmpty(@TempDir Path directory) throws Exception {
         var corpus = initializeSmallCorpus(directory, 2, 16);
         assertEquals(CommandLine.ExitCode.OK, execute("run", "--corpus=" + corpus, "--max-cpus=1").exitCode());
         var empty = corpus.resolve(CorpusPath.INPUT.relativePath()).resolve("0".repeat(64) + ".cbor");
@@ -530,7 +530,7 @@ class MainTest {
                 CommandLine.ExitCode.SOFTWARE,
                 execute("run", "--corpus=" + corpus, "--continue", "--max-cpus=1").exitCode());
 
-        var result = execute("run", "--corpus=" + corpus, "--recovery", "--max-cpus=1");
+        var result = execute("run", "--corpus=" + corpus, "--recover", "--max-cpus=1");
 
         assertEquals(CommandLine.ExitCode.OK, result.exitCode(), result.err());
         assertTrue(result.err().contains("fuzztla: recovery: removed " + empty.toAbsolutePath().normalize()

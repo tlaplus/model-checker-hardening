@@ -27,7 +27,7 @@ import picocli.CommandLine;
 /**
  * {@code fuzztla run}: reads a corpus configuration and runs {@code WorkflowRunner} with live
  * progress output. The configuration names the technique, which {@code fuzztla init --how} chose
- * (ADR 0025 §1), and the seeds (ADR 0026). Only {@code --continue} or {@code --recovery} extends a
+ * (ADR 0025 §1), and the seeds (ADR 0026). Only {@code --continue} or {@code --recover} extends a
  * corpus that is not fresh.
  */
 @ArchRole(Role.ENTRY_POINT)
@@ -54,10 +54,10 @@ final class RunCommand implements Callable<Integer> {
     private boolean continueRun;
 
     @Option(
-            names = "--recovery",
+            names = "--recover",
             description = "Before continuing, delete and list the corpus entries that cannot be read"
                     + " back, such as files a power loss left empty. Implies --continue.")
-    private boolean recovery;
+    private boolean recover;
 
     @Option(
             names = "--max-cpus",
@@ -100,10 +100,10 @@ final class RunCommand implements Callable<Integer> {
                 spec.commandLine().getErr().printf("fuzztla: warning: %s%n", warning);
             }
             spec.commandLine().getErr().flush();
-            if (recovery) {
+            if (recover) {
                 removeDamagedEntries(directory);
             }
-            var mode = continueRun || recovery ? RunMode.CONTINUE : RunMode.FRESH;
+            var mode = continueRun || recover ? RunMode.CONTINUE : RunMode.FRESH;
             if (!directory.isFresh()) {
                 if (mode == RunMode.FRESH) {
                     spec.commandLine().getErr().printf(

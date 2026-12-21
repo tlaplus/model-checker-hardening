@@ -88,7 +88,7 @@ validation already decoded the rest. The progress
 display names the oldest ungated generation.
 Every corpus write forces its data to disk before it renames the file into place,
 so a power loss leaves a file either complete or absent. Startup never repairs an
-entry silently. Only `run --recovery` deletes entries that fail the file-level
+entry silently. Only `run --recover` deletes entries that fail the file-level
 check (type, envelope, digest), and with them their copies and crash sidecars:
 `corpus.DamagedEntrySweep`, run before recovery.
 
