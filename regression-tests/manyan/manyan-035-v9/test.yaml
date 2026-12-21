@@ -1,0 +1,8 @@
+finding: manyan-035
+variant: v9
+description: '(\E s \in SUBSET (1 .. 19) : s = 1 .. 19) /\ x'' = CHOOSE n \in {} : TRUE'
+module: ForallThenError
+config: ForallThenError.cfg
+timeout: 60
+exit: {tlc: 75, everystate: 75, irontla: 75, manyan: 75, tla-rs: 1, tlx: 75, ttla: 75, warpspec: 75}
+violations: []

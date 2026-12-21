@@ -1,0 +1,8 @@
+finding: manyan-035
+variant: repro
+description: The reproduction of manyan-035
+module: ForallThenError
+config: ForallThenError.cfg
+timeout: 60
+exit: {tlc: 255, everystate: 75, irontla: 75, manyan: 139, tla-rs: 1, tlx: 75, ttla: 75, warpspec: 1}
+violations: [everystate, irontla, manyan, tlx, ttla, warpspec]
