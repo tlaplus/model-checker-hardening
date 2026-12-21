@@ -1,0 +1,7 @@
+finding: manyan-033
+variant: v4
+description: '[e \in {SUBSET Int} |-> x = 0][SUBSET Int]'
+module: NatArgument
+config: NatArgument.cfg
+exit: {tlc: 0, everystate: 75, irontla: 76, manyan: 75, tla-rs: 1, tlx: 0, ttla: 0, warpspec: 0}
+violations: [everystate, irontla, manyan, tla-rs]
