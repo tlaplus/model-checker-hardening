@@ -1614,7 +1614,12 @@ keeps its own.</p>
 <p>IronTLA has no aarch64 Linux target: <code>make irontla-build</code> builds its static x86-64 ELF on
 any host, which needs AVX2 to run. The ELF calls no libc, so on an arm64 Linux host it runs
 under Rosetta or <code>qemu-x86_64</code> without an x86-64 sysroot. Set <code>IRONTLA_LLVM_BIN</code> to the
-directory of <code>llvm-link</code>, <code>opt</code>, <code>llc</code> and <code>ld.lld</code> if they are not in <code>/usr/bin</code>.</p>
+directory of <code>llvm-link</code>, <code>opt</code>, <code>llc</code> and <code>llvm-nm</code> if they are not in <code>/usr/bin</code>.
+Install lld separately with the matching LLVM version. For example, on Debian or Ubuntu
+with LLVM 19, install <code>llvm-19</code> and <code>lld-19</code>, then run
+<code>make irontla-build IRONTLA_LLVM_BIN=/usr/lib/llvm-19/bin</code>. The build defaults to
+<code>ld.lld</code> in <code>IRONTLA_LLVM_BIN</code>. If the linker is installed elsewhere, set
+<code>IRONTLA_LD_LLD</code> to its absolute path or its executable name on <code>PATH</code>.</p>
 <p>The <code>Generic checkers</code> workflow (<code>.github/workflows/generic-checkers.yml</code>) builds every
 checker at its pinned revision, one per job, and runs <code>init --generic</code> on every preset of
 section 2. It runs on changes to <code>.gitmodules</code>, <code>checkers/</code>, the <code>Makefile</code> or <code>generic/</code>,
