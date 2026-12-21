@@ -5,6 +5,8 @@ import io.github.tlaplus.hardening.common.Digests;
 import io.github.tlaplus.hardening.common.Key;
 import io.github.tlaplus.hardening.common.Role;
 import java.io.IOException;
+import java.nio.ByteBuffer;
+import java.nio.channels.FileChannel;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.LinkOption;
@@ -26,8 +28,9 @@ import java.util.regex.Pattern;
  *
  * <p>Entry and crash-report names are derived from the digest this class computes, so the naming
  * pattern and the digest algorithm cannot drift apart. Every write stages a temporary file under
- * {@link CorpusPath#WORK} and moves it into place, which keeps a partially written file out of any
- * directory a stage or recovery scans.
+ * {@link CorpusPath#WORK}, forces it to disk, and moves it into place, which keeps a partially
+ * written file out of any directory a stage or recovery scans, also after a power loss. A rename
+ * lost to a power loss leaves the earlier state, which startup recovery already handles.
  *
  * <p>This class is stateless beyond its resolved paths and is not itself synchronized; callers
  * reach it through {@link CorpusDirectory}, which serializes corpus mutations.
@@ -218,9 +221,10 @@ final class CorpusLayout {
     }
 
     /**
-     * Writes contents to a temporary file under {@link CorpusPath#WORK}, then atomically moves it
-     * onto the destination, replacing any existing file. The temporary file never survives the
-     * call. Both paths lie inside the corpus, so the move stays within one file system.
+     * Writes contents to a temporary file under {@link CorpusPath#WORK}, forces it to disk, then
+     * atomically moves it onto the destination, replacing any existing file. The temporary file
+     * never survives the call. Both paths lie inside the corpus, so the move stays within one file
+     * system.
      */
     void replaceAtomically(Path destination, String temporaryPrefix, byte[] contents)
             throws IOException {
@@ -255,11 +259,16 @@ final class CorpusLayout {
             throws IOException {
         var temporary = Files.createTempFile(resolve(CorpusPath.WORK), temporaryPrefix, ".tmp");
         try {
-            Files.write(
-                    temporary,
-                    contents,
-                    StandardOpenOption.TRUNCATE_EXISTING,
-                    StandardOpenOption.WRITE);
+            try (var channel = FileChannel.open(
+                    temporary, StandardOpenOption.TRUNCATE_EXISTING, StandardOpenOption.WRITE)) {
+                var buffer = ByteBuffer.wrap(contents);
+                while (buffer.hasRemaining()) {
+                    channel.write(buffer);
+                }
+                // The data must be on disk before its name is: a power loss after a rename whose
+                // data was still cached leaves an empty file under the final name.
+                channel.force(true);
+            }
             Files.move(temporary, destination, moveOptions);
         } finally {
             Files.deleteIfExists(temporary);
