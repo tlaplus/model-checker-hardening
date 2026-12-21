@@ -44,6 +44,8 @@
 #   not on one shape in it. [metamorphic] max_rewrite_temporal_operators bounds the rewrites
 #   instead (ADR 0030), and script/triager.py labels the timeouts by their TBGraph frame.
 # - vacuous-initial-predicate: both tools pass.
+# - tlc-periodic-liveness-check: which of a violation and an evaluation error TLC reports depends
+#   on how far its search got when its periodic liveness check runs, a matter of wall-clock time.
 # - Fixed: apalache-printer-001 to 007, apalache-json-001 and 002, let-operand-grouping; and, in
 #   Apalache 0.62.3, apalache-printer-008 and 010, apalache-bmc-002, 011, 013, 017 and 018,
 #   apalache-builder-001 and empty-function-set.

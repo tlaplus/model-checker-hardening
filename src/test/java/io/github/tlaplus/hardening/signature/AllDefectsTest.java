@@ -41,6 +41,7 @@ class AllDefectsTest {
             "conformance/lazy-function-constructor.md",
             "conformance/let-operand-grouping.md",
             "conformance/order-sensitive-set-fold.md",
+            "conformance/tlc-periodic-liveness-check.md",
             "conformance/vacuous-initial-predicate.md",
             "findings/SANY/sany-002.md",
             "findings/apalache-bmc/apalache-bmc-002.md",
