@@ -780,6 +780,15 @@ the size of a set), on the configured `PROPERTY` and its classification (a label
 fairness condition), or on the order in which a checker evaluates a state's successors and its
 properties.
 
+The second pass, over the regression tests of `manyan-030` to `manyan-036`, filed 8 more.
+[`ttla-021`](../../findings/ttla/ttla-021.md), [`ttla-022`](../../findings/ttla/ttla-022.md),
+[`irontla-024`](../../findings/irontla/irontla-024.md) and
+[`everystate-014`](../../findings/everystate/everystate-014.md) need `Int` or `Nat` and are
+references of the `infinite-integer-set` signature. [`ttla-020`](../../findings/ttla/ttla-020.md)
+depends on the configured `PROPERTY`, and [`irontla-023`](../../findings/irontla/irontla-023.md),
+[`tla-rs-020`](../../findings/tla-rs/tla-rs-020.md) and [`tlx-025`](../../findings/tlx/tlx-025.md)
+on values of different kinds that meet at run time; they have no signature.
+
 ## Background
 
 [ADR 0006](../decisions/0006-known-defect-signatures.md) records the design and its
