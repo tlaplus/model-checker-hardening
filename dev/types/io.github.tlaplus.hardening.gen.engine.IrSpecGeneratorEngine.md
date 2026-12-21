@@ -1,6 +1,6 @@
 # `IrSpecGeneratorEngine`
 
-`io.github.tlaplus.hardening.gen.engine` · class · facade · key · [source](https://github.com/tlaplus/model-checker-hardening/blob/a52070c8d0de35e40a7697b6f0b55879d9bbfdb1/src/main/java/io/github/tlaplus/hardening/gen/engine/IrSpecGeneratorEngine.java#L32) · module [gen](../modules/gen.md)
+`io.github.tlaplus.hardening.gen.engine` · class · facade · key · [source](https://github.com/tlaplus/model-checker-hardening/blob/ee55695e50fa2564a6322848d0a4765cf8f70057/src/main/java/io/github/tlaplus/hardening/gen/engine/IrSpecGeneratorEngine.java#L32) · module [gen](../modules/gen.md)
 
 Reusable coordinator for generating the declarations of one TLA+ module.
 
