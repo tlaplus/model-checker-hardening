@@ -33,5 +33,5 @@ classDiagram
 
 ## Decisions
 
-- [ADR 0003: Shared model-checker failure codes](https://github.com/tlaplus/model-checker-hardening/blob/dc2e4529d2867e0350b296f7545dcd54592fcb6c/docs/decisions/0003-checker-failure-codes.md)
-- [ADR 0008: Exploration metrics](https://github.com/tlaplus/model-checker-hardening/blob/dc2e4529d2867e0350b296f7545dcd54592fcb6c/docs/decisions/0008-exploration-metrics.md)
+- [ADR 0003: Shared model-checker failure codes](https://github.com/tlaplus/model-checker-hardening/blob/a52070c8d0de35e40a7697b6f0b55879d9bbfdb1/docs/decisions/0003-checker-failure-codes.md)
+- [ADR 0008: Exploration metrics](https://github.com/tlaplus/model-checker-hardening/blob/a52070c8d0de35e40a7697b6f0b55879d9bbfdb1/docs/decisions/0008-exploration-metrics.md)

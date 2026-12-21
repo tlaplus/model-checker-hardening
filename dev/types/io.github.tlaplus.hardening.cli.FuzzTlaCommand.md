@@ -1,6 +1,6 @@
 # `FuzzTlaCommand`
 
-`io.github.tlaplus.hardening.cli` · class · entry point · key · [source](https://github.com/tlaplus/model-checker-hardening/blob/dc2e4529d2867e0350b296f7545dcd54592fcb6c/src/main/java/io/github/tlaplus/hardening/cli/FuzzTlaCommand.java#L14) · module [cli](../modules/cli.md)
+`io.github.tlaplus.hardening.cli` · class · entry point · key · [source](https://github.com/tlaplus/model-checker-hardening/blob/a52070c8d0de35e40a7697b6f0b55879d9bbfdb1/src/main/java/io/github/tlaplus/hardening/cli/FuzzTlaCommand.java#L14) · module [cli](../modules/cli.md)
 
 The root `fuzztla` command: registers the subcommands and runs one command line.
 
