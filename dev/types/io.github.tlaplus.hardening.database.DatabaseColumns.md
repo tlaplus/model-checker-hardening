@@ -1,6 +1,6 @@
 # `DatabaseColumns`
 
-`io.github.tlaplus.hardening.database` · class · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/96a0d398e5ca05451e3a5187c60230bc2e59cf4e/src/main/java/io/github/tlaplus/hardening/database/DatabaseColumns.java#L15) · module [database](../modules/database.md)
+`io.github.tlaplus.hardening.database` · class · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/23f6d255e3a2396837c9f32eec713c813adcc8b8/src/main/java/io/github/tlaplus/hardening/database/DatabaseColumns.java#L15) · module [database](../modules/database.md)
 
 The columns of the database tables.
 

@@ -1496,7 +1496,7 @@
 <h1 id="running-campaigns">Running campaigns<a class="headerlink" href="#running-campaigns" title="Permanent link">&para;</a></h1>
 <div class="highlight"><pre><span></span><code>fuzztla<span class="w"> </span>init<span class="w"> </span>--how<span class="o">=</span>TECHNIQUE<span class="w"> </span><span class="o">[</span>--corpus<span class="o">=</span>DIR<span class="o">]</span><span class="w"> </span><span class="o">[</span>--library<span class="o">=</span>FILE<span class="w"> </span><span class="p">|</span><span class="w"> </span>--base-corpus<span class="o">=</span>DIR<span class="o">]</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span><span class="o">[</span>--generic<span class="o">=</span>FILE<span class="o">]</span><span class="w"> </span><span class="o">[</span>--temporal<span class="o">]</span><span class="w"> </span><span class="o">[</span>--tool<span class="o">=</span><span class="nv">TOOL</span><span class="o">=</span>FILE<span class="o">]</span>...
-fuzztla<span class="w"> </span>run<span class="w"> </span><span class="o">[</span>--corpus<span class="o">=</span>DIR<span class="o">]</span><span class="w"> </span><span class="o">[</span>--continue<span class="o">]</span><span class="w"> </span><span class="o">[</span>--max-cpus<span class="o">=</span>N<span class="o">]</span><span class="w"> </span><span class="o">[</span>--validate-retired<span class="o">=</span>FRACTION<span class="o">]</span>
+fuzztla<span class="w"> </span>run<span class="w"> </span><span class="o">[</span>--corpus<span class="o">=</span>DIR<span class="o">]</span><span class="w"> </span><span class="o">[</span>--continue<span class="w"> </span><span class="p">|</span><span class="w"> </span>--recover<span class="o">]</span><span class="w"> </span><span class="o">[</span>--max-cpus<span class="o">=</span>N<span class="o">]</span><span class="w"> </span><span class="o">[</span>--validate-retired<span class="o">=</span>FRACTION<span class="o">]</span>
 </code></pre></div>
 <p><code>init</code> chooses the technique once and writes it into the corpus's <code>config.toml</code> as
 <code>[workflow] technique</code>. Every <code>run</code> follows it
@@ -1542,6 +1542,10 @@ determined by its configuration
 <tr>
 <td><code>--continue</code></td>
 <td>Extend a corpus that an earlier run has written. Without it, <code>run</code> refuses such a corpus. See <a href="#stopping-and-resuming">Stopping and resuming</a>.</td>
+</tr>
+<tr>
+<td><code>--recover</code></td>
+<td>Like <code>--continue</code>, but first delete and list the entries that cannot be read back, as after a power loss. See <a href="#stopping-and-resuming">Stopping and resuming</a>.</td>
 </tr>
 <tr>
 <td><code>--max-cpus=N</code></td>
@@ -1626,6 +1630,16 @@ upgrading fuzztla, pass <code>--validate-retired=1</code> once to decode all of 
 run depends on where the earlier runs stopped, so <code>run --continue</code> prints a warning and
 appends its start time to <code>.not-reproducible</code> in the corpus. The
 <a href="../campaign-report/">campaign report</a> shows how many runs continued the corpus.</p>
+<p>A power loss or crash of the machine is different: the operating system may not have
+written a corpus file that <code>run</code> had already named. <code>run --continue</code> then stops
+with an error such as <code>invalid CBOR corpus entry: …/00-inputs/&lt;sha256&gt;.cbor:
+top-level value must be a map</code>. Run <code>run --recover</code> instead. It deletes every
+entry that is not a regular file, does not decode, or is not named by the digest of
+its input, together with its copies in the other directories and its <code>.stacktrace</code>.
+It prints each deleted file, then continues like <code>--continue</code>. The deleted entries
+are lost, as if they had never been admitted. Current builds force every corpus
+file to disk before they name it, so this should only affect corpora that older
+builds wrote.</p>
 <p>Only one process uses a corpus at a time. <code>run</code> and <code>export-db</code> take a lock on it.</p>
 <h2 id="cpu-use">CPU use<a class="headerlink" href="#cpu-use" title="Permanent link">&para;</a></h2>
 <p><code>--max-cpus</code> limits the jobs that run at the same time across all stages. A TLC job

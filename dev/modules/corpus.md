@@ -95,6 +95,8 @@ classDiagram
 | [CorpusRunStatisticsCodec](../types/io.github.tlaplus.hardening.corpus.CorpusRunStatisticsCodec.md) | class | other | Encodes and decodes the aggregate workflow-statistics CBOR document. |
 | [**CorpusStage** ★](../types/io.github.tlaplus.hardening.corpus.CorpusStage.md) | enum | model | One implemented stage of the fuzzing pipeline, and the corpus directories it owns. |
 | [**CorpusVerdict** ★](../types/io.github.tlaplus.hardening.corpus.CorpusVerdict.md) | enum | model | A verdict supported by the implemented corpus stages. |
+| [DamagedEntry](../types/io.github.tlaplus.hardening.corpus.DamagedEntry.md) | record | other | A file that `CorpusDirectory.removeDamagedEntries` deleted, and why. |
+| [DamagedEntrySweep](../types/io.github.tlaplus.hardening.corpus.DamagedEntrySweep.md) | class | other | Deletes the corpus entries that cannot be read back, as a power loss can leave them, so that startup recovery can run again. |
 | [EncodedTrace](../types/io.github.tlaplus.hardening.corpus.EncodedTrace.md) | record | other | The counterexample a checker stage recorded (ADR 0034 §5), stored under ` stages.&lt;checker&gt;.trace`. |
 | [EntryName](../types/io.github.tlaplus.hardening.corpus.EntryName.md) | record | other | The identity of one logical corpus entry: the file name it keeps in every stage directory it passes through. |
 | [EntryOrigin](../types/io.github.tlaplus.hardening.corpus.EntryOrigin.md) | enum | other | Which candidate source admitted an entry, as its generation metadata records it (ADR 0010, ADR 0016 §6, ADR 0034 §6). |
@@ -126,12 +128,12 @@ classDiagram
 
 ## Decisions
 
-- [ADR 0004: Stage identity](https://github.com/tlaplus/model-checker-hardening/blob/96a0d398e5ca05451e3a5187c60230bc2e59cf4e/docs/decisions/0004-stage-identity.md)
-- [ADR 0008: Exploration metrics](https://github.com/tlaplus/model-checker-hardening/blob/96a0d398e5ca05451e3a5187c60230bc2e59cf4e/docs/decisions/0008-exploration-metrics.md)
-- [ADR 0010: Generational mutation](https://github.com/tlaplus/model-checker-hardening/blob/96a0d398e5ca05451e3a5187c60230bc2e59cf4e/docs/decisions/0010-mutation.md)
-- [ADR 0013: Behaviour archive and operator-edge coverage](https://github.com/tlaplus/model-checker-hardening/blob/96a0d398e5ca05451e3a5187c60230bc2e59cf4e/docs/decisions/0013-behaviour-archive-and-operator-coverage.md)
-- [ADR 0016: Metamorphic testing](https://github.com/tlaplus/model-checker-hardening/blob/96a0d398e5ca05451e3a5187c60230bc2e59cf4e/docs/decisions/0016-metamorphic-testing.md)
-- [ADR 0019: State-count agreement of completed searches](https://github.com/tlaplus/model-checker-hardening/blob/96a0d398e5ca05451e3a5187c60230bc2e59cf4e/docs/decisions/0019-state-count-agreement.md)
-- [ADR 0023: Graph-based testing](https://github.com/tlaplus/model-checker-hardening/blob/96a0d398e5ca05451e3a5187c60230bc2e59cf4e/docs/decisions/0023-graph-based-testing.md)
-- [ADR 0025: Self-contained corpora, chosen at `init`](https://github.com/tlaplus/model-checker-hardening/blob/96a0d398e5ca05451e3a5187c60230bc2e59cf4e/docs/decisions/0025-self-contained-corpora.md)
-- [ADR 0034: Replaying counterexamples as corpus inputs](https://github.com/tlaplus/model-checker-hardening/blob/96a0d398e5ca05451e3a5187c60230bc2e59cf4e/docs/decisions/0034-counterexample-replay.md)
+- [ADR 0004: Stage identity](https://github.com/tlaplus/model-checker-hardening/blob/23f6d255e3a2396837c9f32eec713c813adcc8b8/docs/decisions/0004-stage-identity.md)
+- [ADR 0008: Exploration metrics](https://github.com/tlaplus/model-checker-hardening/blob/23f6d255e3a2396837c9f32eec713c813adcc8b8/docs/decisions/0008-exploration-metrics.md)
+- [ADR 0010: Generational mutation](https://github.com/tlaplus/model-checker-hardening/blob/23f6d255e3a2396837c9f32eec713c813adcc8b8/docs/decisions/0010-mutation.md)
+- [ADR 0013: Behaviour archive and operator-edge coverage](https://github.com/tlaplus/model-checker-hardening/blob/23f6d255e3a2396837c9f32eec713c813adcc8b8/docs/decisions/0013-behaviour-archive-and-operator-coverage.md)
+- [ADR 0016: Metamorphic testing](https://github.com/tlaplus/model-checker-hardening/blob/23f6d255e3a2396837c9f32eec713c813adcc8b8/docs/decisions/0016-metamorphic-testing.md)
+- [ADR 0019: State-count agreement of completed searches](https://github.com/tlaplus/model-checker-hardening/blob/23f6d255e3a2396837c9f32eec713c813adcc8b8/docs/decisions/0019-state-count-agreement.md)
+- [ADR 0023: Graph-based testing](https://github.com/tlaplus/model-checker-hardening/blob/23f6d255e3a2396837c9f32eec713c813adcc8b8/docs/decisions/0023-graph-based-testing.md)
+- [ADR 0025: Self-contained corpora, chosen at `init`](https://github.com/tlaplus/model-checker-hardening/blob/23f6d255e3a2396837c9f32eec713c813adcc8b8/docs/decisions/0025-self-contained-corpora.md)
+- [ADR 0034: Replaying counterexamples as corpus inputs](https://github.com/tlaplus/model-checker-hardening/blob/23f6d255e3a2396837c9f32eec713c813adcc8b8/docs/decisions/0034-counterexample-replay.md)

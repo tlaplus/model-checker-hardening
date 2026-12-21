@@ -1,6 +1,6 @@
 # `CorpusDirectory`
 
-`io.github.tlaplus.hardening.corpus` · class · facade · key · [source](https://github.com/tlaplus/model-checker-hardening/blob/96a0d398e5ca05451e3a5187c60230bc2e59cf4e/src/main/java/io/github/tlaplus/hardening/corpus/CorpusDirectory.java#L81) · module [corpus](../modules/corpus.md)
+`io.github.tlaplus.hardening.corpus` · class · facade · key · [source](https://github.com/tlaplus/model-checker-hardening/blob/23f6d255e3a2396837c9f32eec713c813adcc8b8/src/main/java/io/github/tlaplus/hardening/corpus/CorpusDirectory.java#L83) · module [corpus](../modules/corpus.md)
 
 Owns the on-disk layout and integrity checks for one FuzzTLA corpus.
 
@@ -56,6 +56,9 @@ classDiagram
   class CorpusVerdict {
     <<model>>
   }
+  class DamagedEntry {
+    <<record>>
+  }
   class GenerationMetadata {
     <<record>>
   }
@@ -77,9 +80,6 @@ classDiagram
     <<model>>
   }
   class RunOutput
-  class MetamorphicShrinker {
-    <<facade>>
-  }
   CorpusDirectory --> AggregationTransition : has
   CorpusDirectory --> CheckingPolicy : has
   CorpusDirectory --> CorpusEntryStore : has
@@ -99,6 +99,7 @@ classDiagram
   CorpusDirectory ..> CorpusRunStatistics : uses
   CorpusDirectory ..> CorpusStage : uses
   CorpusDirectory ..> CorpusVerdict : uses
+  CorpusDirectory ..> DamagedEntry : uses
   CorpusDirectory ..> GenerationMetadata : uses
   CorpusDirectory ..> GeneratorCrashRecording : uses
   CorpusDirectory ..> StageResult : uses
@@ -109,10 +110,9 @@ classDiagram
   CorpusDirectory ..> InputKind : uses
   RunOutput ..> CorpusDirectory : uses
   StageScratchSet ..> CorpusDirectory : uses
-  MetamorphicShrinker ..> CorpusDirectory : uses
 ```
 
-The diagram draws 30 of 57 relations; the table lists them all.
+The diagram draws 30 of 59 relations; the table lists them all.
 
 | Direction | Relation | Type | Summary |
 |---|---|---|---|
@@ -135,6 +135,7 @@ The diagram draws 30 of 57 relations; the table lists them all.
 | → | uses | [CorpusRunStatistics](io.github.tlaplus.hardening.corpus.CorpusRunStatistics.md) | Durable cumulative statistics that cannot be recovered cheaply from corpus entries. |
 | → | uses | [CorpusStage](io.github.tlaplus.hardening.corpus.CorpusStage.md) | One implemented stage of the fuzzing pipeline, and the corpus directories it owns. |
 | → | uses | [CorpusVerdict](io.github.tlaplus.hardening.corpus.CorpusVerdict.md) | A verdict supported by the implemented corpus stages. |
+| → | uses | [DamagedEntry](io.github.tlaplus.hardening.corpus.DamagedEntry.md) | A file that `CorpusDirectory.removeDamagedEntries` deleted, and why. |
 | → | uses | [GenerationMetadata](io.github.tlaplus.hardening.corpus.GenerationMetadata.md) | Admission-time facts about one corpus input: the generation that admitted it, its PBT cohort and collection-richness score, and, for a mutant, the parent and operators it was derived from. |
 | → | uses | [GeneratorCrashRecording](io.github.tlaplus.hardening.corpus.GeneratorCrashRecording.md) | Result of trying to preserve a payload that crashed its generator. |
 | → | uses | [StageResult](io.github.tlaplus.hardening.corpus.StageResult.md) | What one stage decided about one input, and the tool output kept for triage. |
@@ -160,6 +161,7 @@ The diagram draws 30 of 57 relations; the table lists them all.
 | → | depends | [CorpusException](io.github.tlaplus.hardening.corpus.CorpusException.md) | Reports an invalid corpus layout or corpus entry. |
 | → | depends | [CorpusFormatException](io.github.tlaplus.hardening.corpus.CorpusFormatException.md) | Reports stored corpus data that does not follow the documented CBOR format. |
 | → | depends | [CorpusRunStatisticsCodec](io.github.tlaplus.hardening.corpus.CorpusRunStatisticsCodec.md) | Encodes and decodes the aggregate workflow-statistics CBOR document. |
+| → | depends | [DamagedEntrySweep](io.github.tlaplus.hardening.corpus.DamagedEntrySweep.md) | Deletes the corpus entries that cannot be read back, as a power loss can leave them, so that startup recovery can run again. |
 | → | depends | [InventoryScan](io.github.tlaplus.hardening.corpus.InventoryScan.md) | The second pass of startup recovery: validates every entry of a corpus in which no transition is half-finished, and reports what it holds. |
 | → | depends | [TransitionRecovery](io.github.tlaplus.hardening.corpus.TransitionRecovery.md) | The first pass of startup recovery: finishes the durable transitions an interrupted run left behind. |
 | ← | depends | [ExportDbCommand](io.github.tlaplus.hardening.cli.ExportDbCommand.md) | `fuzztla export-db`: exports a corpus with `CorpusExport` (ADR 0009). |

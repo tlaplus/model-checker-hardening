@@ -1,6 +1,6 @@
 # `CorpusEntryStore`
 
-`io.github.tlaplus.hardening.corpus` · class · store · key · [source](https://github.com/tlaplus/model-checker-hardening/blob/96a0d398e5ca05451e3a5187c60230bc2e59cf4e/src/main/java/io/github/tlaplus/hardening/corpus/CorpusEntryStore.java#L28) · module [corpus](../modules/corpus.md)
+`io.github.tlaplus.hardening.corpus` · class · store · key · [source](https://github.com/tlaplus/model-checker-hardening/blob/23f6d255e3a2396837c9f32eec713c813adcc8b8/src/main/java/io/github/tlaplus/hardening/corpus/CorpusEntryStore.java#L26) · module [corpus](../modules/corpus.md)
 
 Admits generated payloads to the input stage and preserves the ones that broke the generator.
 
