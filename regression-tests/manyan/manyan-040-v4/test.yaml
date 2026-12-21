@@ -1,0 +1,7 @@
+finding: manyan-040
+variant: v4
+description: Next == x' = F[H][1]
+module: ChainedApplication
+config: ChainedApplication.cfg
+exit: {tlc: 255, everystate: 75, irontla: 75, manyan: 255, tla-rs: 1, tlx: 255, ttla: 75, warpspec: 1}
+violations: [everystate, irontla, ttla, warpspec]
