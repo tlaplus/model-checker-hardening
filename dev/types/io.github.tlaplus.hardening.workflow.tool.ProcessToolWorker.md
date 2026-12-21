@@ -1,6 +1,6 @@
 # `ProcessToolWorker`
 
-`io.github.tlaplus.hardening.workflow.tool` · class · adapter · key · [source](https://github.com/tlaplus/model-checker-hardening/blob/ee55695e50fa2564a6322848d0a4765cf8f70057/src/main/java/io/github/tlaplus/hardening/workflow/tool/ProcessToolWorker.java#L14) · module [workflow](../modules/workflow.md)
+`io.github.tlaplus.hardening.workflow.tool` · class · adapter · key · [source](https://github.com/tlaplus/model-checker-hardening/blob/96a0d398e5ca05451e3a5187c60230bc2e59cf4e/src/main/java/io/github/tlaplus/hardening/workflow/tool/ProcessToolWorker.java#L14) · module [workflow](../modules/workflow.md)
 
 A tool worker served by one isolated child process until a crash verdict retires it.
 
