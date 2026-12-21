@@ -26,7 +26,7 @@ Findings per tool on 2026-12-21:
 
 | Tool | Open | Closed |
 | --- | ---: | ---: |
-| [TLC](./findings/TLC/) (with [performance](./findings/tlc-performance/)) | 25 | 6 |
+| [TLC](./findings/TLC/) (with [performance](./findings/tlc-performance/)) | 27 | 6 |
 | [SANY](./findings/SANY/) | 2 | 2 |
 | [Apalache](./findings/) (`apalache-*`) | 40 | 17 |
 | [everystate](./findings/everystate/) | 10 | 4 |

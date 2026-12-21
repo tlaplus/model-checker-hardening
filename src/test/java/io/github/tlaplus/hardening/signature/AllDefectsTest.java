@@ -144,6 +144,8 @@ class AllDefectsTest {
             "findings/TLC/tlc-026.md",
             "findings/TLC/tlc-027.md",
             "findings/TLC/tlc-028.md",
+            "findings/TLC/tlc-029.md",
+            "findings/TLC/tlc-030.md",
             "findings/tlc-performance/tlc-performance-001.md",
             "findings/tlc-performance/tlc-performance-002.md",
             "findings/tlc-performance/tlc-performance-003.md",

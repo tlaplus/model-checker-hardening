@@ -180,6 +180,10 @@
 #   variable's name; generated modules name variables var0 to var2 and step, and the recursion
 #   library's TransitiveClosure defines step, but the signature language has no name patterns.
 # - tlc-028: labels are skipped by signatures.
+# - tlc-029: the exit status when Next and then the liveness check fail on one state, which depends
+#   on run-time values and on the configured PROPERTY.
+# - tlc-030: a standard-module error at run time in the domain of an \A that is a configured
+#   PROPERTY, which cannot be anchored to Prop.
 # - tla-rs-001, tla-rs-002 and tla-rs-004 to tla-rs-007: defects of tla-rs 3d9db21, still in
 #   8713e0b, found in corpus104-tls-rs on inputs that SANY and TLC accept, so a corpus that does
 #   not run tla-rs must keep them. tla-rs-001 needs an EXCEPT path outside the function's domain
