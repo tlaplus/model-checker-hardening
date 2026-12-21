@@ -1,10 +1,10 @@
 # `GenericCheckerConfig`
 
-`io.github.tlaplus.hardening.config` · record · config · [source](https://github.com/tlaplus/model-checker-hardening/blob/e25ba4bd0bd8ee9aba2037b0909cca79894f2249/src/main/java/io/github/tlaplus/hardening/config/GenericCheckerConfig.java#L21) · module [config](../modules/config.md)
+`io.github.tlaplus.hardening.config` · record · config · [source](https://github.com/tlaplus/model-checker-hardening/blob/dc2e4529d2867e0350b296f7545dcd54592fcb6c/src/main/java/io/github/tlaplus/hardening/config/GenericCheckerConfig.java#L21) · module [config](../modules/config.md)
 
 The `[generic]` table (ADR 0033 §1): a model checker that claims compatibility with TLC or Apalache, run as a native process for each input.
 
-**Decisions:** [ADR 0033: A generic checker for TLC- and Apalache-compatible tools](https://github.com/tlaplus/model-checker-hardening/blob/e25ba4bd0bd8ee9aba2037b0909cca79894f2249/docs/decisions/0033-generic-checker.md)
+**Decisions:** [ADR 0033: A generic checker for TLC- and Apalache-compatible tools](https://github.com/tlaplus/model-checker-hardening/blob/dc2e4529d2867e0350b296f7545dcd54592fcb6c/docs/decisions/0033-generic-checker.md)
 
 ```mermaid
 classDiagram

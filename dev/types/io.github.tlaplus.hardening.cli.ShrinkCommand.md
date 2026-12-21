@@ -1,10 +1,10 @@
 # `ShrinkCommand`
 
-`io.github.tlaplus.hardening.cli` · class · entry point · key · [source](https://github.com/tlaplus/model-checker-hardening/blob/e25ba4bd0bd8ee9aba2037b0909cca79894f2249/src/main/java/io/github/tlaplus/hardening/cli/ShrinkCommand.java#L30) · module [cli](../modules/cli.md)
+`io.github.tlaplus.hardening.cli` · class · entry point · key · [source](https://github.com/tlaplus/model-checker-hardening/blob/dc2e4529d2867e0350b296f7545dcd54592fcb6c/src/main/java/io/github/tlaplus/hardening/cli/ShrinkCommand.java#L30) · module [cli](../modules/cli.md)
 
 `fuzztla shrink`: reduces a metamorphic counterexample with `MetamorphicShrinker` (ADR 0016).
 
-**Decisions:** [ADR 0016: Metamorphic testing](https://github.com/tlaplus/model-checker-hardening/blob/e25ba4bd0bd8ee9aba2037b0909cca79894f2249/docs/decisions/0016-metamorphic-testing.md)
+**Decisions:** [ADR 0016: Metamorphic testing](https://github.com/tlaplus/model-checker-hardening/blob/dc2e4529d2867e0350b296f7545dcd54592fcb6c/docs/decisions/0016-metamorphic-testing.md)
 
 | Direction | Relation | Type | Summary |
 |---|---|---|---|
