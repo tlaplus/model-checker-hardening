@@ -1,0 +1,7 @@
+finding: tlc-029
+variant: v7
+description: Next fails on a tuple index, Prop == WF_x(TRUE)
+module: NextErrorProperty
+config: NextErrorProperty.cfg
+exit: {tlc: 255, everystate: 75, irontla: 75, manyan: 75, tla-rs: 1, tlx: 255, ttla: 75, warpspec: 255}
+violations: [everystate, irontla, manyan, ttla]
