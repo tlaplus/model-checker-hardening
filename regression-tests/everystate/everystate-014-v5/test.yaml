@@ -1,0 +1,7 @@
+finding: everystate-014
+variant: v5
+description: '{SUBSET Int} = {SUBSET Int}'
+module: SubsetIntArgument
+config: SubsetIntArgument.cfg
+exit: {tlc: 0, everystate: 0, irontla: 76, manyan: 0, tla-rs: 1, tlx: 0, ttla: 0, warpspec: 0}
+violations: [irontla, tla-rs]
