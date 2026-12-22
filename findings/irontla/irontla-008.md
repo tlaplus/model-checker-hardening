@@ -1,5 +1,5 @@
 ---
-state: open
+state: closed
 labels: [irontla]
 ---
 
@@ -20,6 +20,13 @@ v0.17.1, 2026-12-09) in corpus105-irontla, as the static x86-64 build of `make i
 `308bdb6` (tlaplus/tlaplus `308bdb6df1b3f4e3cea97d274c9624d41c70d884`, tla2tools 2026-12-11) on
 OpenJDK 25.0.5.1. Apalache (`0.63.0`, `67b8ec69`) is not involved. FuzzTLA `91a90292`. No issue
 of miolini/irontla covers it on 2026-12-11.
+
+Fixed in [IronTLA v1.0.8](https://github.com/miolini/irontla/releases/tag/v1.0.8), by
+[`4d4e59f5`](https://github.com/miolini/irontla/commit/4d4e59f546fa6ab8b8fd3b8cc22f42dc70dbe06b),
+and verified on [`v1.0.11`](https://github.com/miolini/irontla/releases/tag/v1.0.11) (`7895464e`)
+on 2026-12-22: every reproduction and variant gives the exit status of TLC `7c00e6c`. Other
+defects with infinite sets remain: [`irontla-024`](irontla-024.md),
+[`irontla-032`](irontla-032.md) and [`irontla-035`](irontla-035.md).
 
 ## Reproduction
 

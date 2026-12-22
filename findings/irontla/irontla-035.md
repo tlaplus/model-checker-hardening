@@ -19,7 +19,7 @@ For a value that is not a set, such as `5` or `<<1>>`, both versions behave so. 
 
 Observed with IronTLA `v1.0.11` (miolini/irontla `7895464e6f9dfe5fe926a0d4d2037859cd41e2f2`, the
 head of `main` on 2026-12-21) and `v1.0.1` (`99ab9899513f99fb6b4868e0c9e349e5951b3c3d`, the version
-that corpus117-irontla runs and `checkers/irontla` pins), as static x86-64 builds of `make
+that corpus117-irontla runs and `checkers/irontla` pinned then), as static x86-64 builds of `make
 irontla-build` (LLVM 18.1.3) run on aarch64 Linux with `--no-aot --no-gpu -workers 1 -deadlock`. No
 miolini/irontla issue covers it on 2026-12-22. The reference is TLC `7c00e6c` (tlaplus/tlaplus
 `7c00e6c4f31e587b17fdd8a9a619ddd150d2bd6e`, tla2tools 2026-12-16) on OpenJDK 25.0.5.1. Apalache

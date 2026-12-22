@@ -20,6 +20,10 @@ miolini/irontla issue covers it on 2026-12-21. The reference is TLC `7c00e6c` (t
 `7c00e6c4f31e587b17fdd8a9a619ddd150d2bd6e`, tla2tools 2026-12-16) on OpenJDK 25.0.5.1. Apalache
 (`0.63.0`, `67b8ec69`) is not involved. FuzzTLA `cdcbc467`.
 
+Partly fixed in [`v1.0.11`](https://github.com/miolini/irontla/releases/tag/v1.0.11) (`7895464e`),
+checked against TLC `7c00e6c` on 2026-12-22. `[Int -> {3}]` is rejected as in TLC, but `x = Int`,
+`x = {Int}` and `x = <<Int>>` are still kept in the state, where TLC exits 75.
+
 ## Reproduction
 
 `FcnSetState.tla`:

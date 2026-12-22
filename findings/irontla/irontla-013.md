@@ -23,6 +23,11 @@ v0.17.1, 2026-12-09) in corpus105-irontla, as the static x86-64 build of `make i
 OpenJDK 25.0.5.1. Apalache (`0.63.0`, `67b8ec69`) is not involved. FuzzTLA `91a90292`. No issue
 of miolini/irontla covers it on 2026-12-11.
 
+Partly fixed in [`v1.0.11`](https://github.com/miolini/irontla/releases/tag/v1.0.11) (`7895464e`),
+checked against TLC `7c00e6c` on 2026-12-22. The variants above now stop on the error of the
+property (exit 75), but an invariant violated on the same state still hides it: with `Init == x =
+0` and `Inv == x < 0`, the property `<>(<<TRUE>>[x])` gives exit 12, where TLC exits 255.
+
 ## Reproduction
 
 `LivenessAfterSearch.tla`:

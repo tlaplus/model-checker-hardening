@@ -5,8 +5,9 @@
 #   ./bin/fuzztla init --how=pbt --corpus corpus-irontla --generic generic/irontla.toml
 #
 # IronTLA follows TLC's command line, configuration file, exit statuses and statistics line, and
-# it checks temporal properties and fairness. It cannot parse the bundled Apalache.tla, which
-# defines the infix operator :=, so the corpus generates no Apalache operators.
+# it checks temporal properties and fairness. Before v1.0.8 it could not parse the bundled
+# Apalache.tla, which defines the infix operator :=. No corpus has tested its Apalache operators
+# since, so the corpus still generates none.
 #
 # --no-aot and --no-gpu keep every check in IronTLA's interpreter. Otherwise a search past 4096
 # states is compiled with the llc found on PATH, or silently stays interpreted without one, and

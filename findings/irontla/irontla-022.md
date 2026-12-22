@@ -1,5 +1,5 @@
 ---
-state: open
+state: closed
 labels: [irontla]
 ---
 
@@ -20,6 +20,11 @@ irontla-build`; the pinned v0.17.1 (`5b91dac`) gives the same exit status on the
 reference is TLC `7c00e6c` (tlaplus/tlaplus `7c00e6c4f31e587b17fdd8a9a619ddd150d2bd6e`, tla2tools
 2026-12-16) on OpenJDK 25.0.5.1. Apalache (`0.63.0`, `67b8ec69`) is not involved. FuzzTLA
 `b5e72e3a`. No miolini/irontla issue covers it on 2026-12-18.
+
+Fixed in [IronTLA v1.0.7](https://github.com/miolini/irontla/releases/tag/v1.0.7), by
+[`d7fed0a3`](https://github.com/miolini/irontla/commit/d7fed0a30dc8d93a03100dc023888d405c40a62d),
+and verified on [`v1.0.11`](https://github.com/miolini/irontla/releases/tag/v1.0.11) (`7895464e`)
+on 2026-12-22: every reproduction and variant gives the exit status of TLC `7c00e6c`.
 
 ## Reproduction
 

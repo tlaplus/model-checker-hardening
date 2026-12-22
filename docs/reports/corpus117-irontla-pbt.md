@@ -1,7 +1,7 @@
 # corpus117-irontla: a pbt campaign of TLC against IronTLA v1.0.1
 
 This report covers corpus117-irontla, a `pbt` campaign of `module` entries with 256,634 entry files.
-It ran IronTLA `v1.0.1` (`99ab989`), the version that `checkers/irontla` pins, against TLC `7c00e6c`
+It ran IronTLA `v1.0.1` (`99ab989`), the version that `checkers/irontla` pinned then, against TLC `7c00e6c`
 with `errors = "exact"`. All deviations were rerun on TLC, on `v1.0.1` and on `v1.0.11` (`7895464`), the
 head of IronTLA's `main` on 2026-12-21. "Known" means recorded in [`findings/`](../../findings/) or
 [`conformance/`](../../conformance/) at FuzzTLA `e7a6da78`.
@@ -122,24 +122,26 @@ IronTLA `v1.0.11` reports an error on 3,782, a counterexample on 1,390 and passe
 
 ## Status of the older findings on v1.0.11
 
-With all their regression tests on `v1.0.11`, [`irontla-001`](../../findings/irontla/irontla-001.md) to
-`irontla-004`, `irontla-006`, [`irontla-008`](../../findings/irontla/irontla-008.md),
-[`irontla-011`](../../findings/irontla/irontla-011.md),
-[`irontla-012`](../../findings/irontla/irontla-012.md),
-[`irontla-015`](../../findings/irontla/irontla-015.md) and
-[`irontla-020`](../../findings/irontla/irontla-020.md) to
-[`irontla-024`](../../findings/irontla/irontla-024.md) agree with TLC. So do the listed rows of
-`irontla-005`, but not other nested forms. `irontla-007`, `irontla-009`,
-[`irontla-010`](../../findings/irontla/irontla-010.md) (in `Init`), `irontla-013`, `irontla-014` and
-[`irontla-018`](../../findings/irontla/irontla-018.md) still fail on some rows. `irontla-002` still
-reproduces if the state-level part is under an operator name, `\A` or `IF`. The findings stay open, since
-`checkers/irontla` pins `v1.0.1`.
+After the campaign `checkers/irontla` was moved to `v1.0.11`, and the regression suite was recorded with it.
+Each older finding was also probed with variants beyond its tests:
+
+- **Closed (8)**: [`irontla-001`](../../findings/irontla/irontla-001.md),
+  [`irontla-003`](../../findings/irontla/irontla-003.md),
+  [`irontla-004`](../../findings/irontla/irontla-004.md),
+  [`irontla-008`](../../findings/irontla/irontla-008.md),
+  [`irontla-011`](../../findings/irontla/irontla-011.md),
+  [`irontla-012`](../../findings/irontla/irontla-012.md),
+  [`irontla-015`](../../findings/irontla/irontla-015.md) and
+  [`irontla-022`](../../findings/irontla/irontla-022.md).
+- **Partly fixed, still open (16)**: `irontla-002`, `irontla-005` to `irontla-007`, `irontla-009`,
+  [`irontla-010`](../../findings/irontla/irontla-010.md), `irontla-013`, `irontla-014`,
+  [`irontla-016`](../../findings/irontla/irontla-016.md) to
+  [`irontla-021`](../../findings/irontla/irontla-021.md),
+  [`irontla-023`](../../findings/irontla/irontla-023.md) and
+  [`irontla-024`](../../findings/irontla/irontla-024.md). Each states what is left.
 
 ## Follow-ups
 
-- **Upgrade the pin** to `v1.0.11` or later, close the fixed findings, and record the regression suite with
-  it. The recorded results of IronTLA are those of `5b91dac`, older than the pin, and do not show the defects
-  that only `v1.0.11` has.
 - **Generate `Next` without the stuttering disjunct** in some modules. No campaign can find
   `irontla-025` now.
 - **Generate infinite sets in `Init`** more often; `irontla-035` came from 3 entries.
