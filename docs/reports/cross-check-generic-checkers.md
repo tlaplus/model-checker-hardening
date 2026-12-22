@@ -14,7 +14,7 @@ exit status.
 A second pass on 2026-12-21 ran the regression tests of the findings filed since,
 `manyan-030` to `manyan-036`, on every checker's head and filed 8 more findings (§5).
 A third pass on 2026-12-22 ran the variants of `irontla-025` to `irontla-035` and filed 7 more (§6). Tests
-added on the same day for partly fixed IronTLA findings led to 4 more (§6.1).
+added on the same day for partly fixed IronTLA findings led to 4 more (§6.1), and those of `irontla-036` to `irontla-039` to another 4 (§6.2).
 
 ## Summary
 
@@ -391,3 +391,16 @@ Not filed:
   domain is empty. Manyan, ttla, tlx, tla-rs and IronTLA evaluate the comparison, everystate and WarpSpec
   stop as TLC does; see
   [function-over-empty-product](../../conformance/function-over-empty-product.md).
+
+### 6.2. The tests of irontla-036 to irontla-039
+
+| Finding | Class | Found on |
+| --- | --- | --- |
+| [`ttla-028`](../../findings/ttla/ttla-028.md) | A membership test evaluates a filter only for the tested element | `irontla-037` |
+| [`tlx-027`](../../findings/tlx/tlx-027.md) | The same | `irontla-037` |
+| [`tla-rs-023`](../../findings/tla-rs/tla-rs-023.md) | A failed membership test skips the remaining parts of a record or function set | `irontla-037` |
+| [`tla-rs-024`](../../findings/tla-rs/tla-rs-024.md) | A labelled temporal `LET` operator cannot be checked | a probe of `irontla-039` |
+
+Not filed: tla-rs does not parse operator parameters in `LET` (fabracht/tla-rs#423) and takes `FALSE` in
+`WF_FALSE(A)` for a variable (fabracht/tla-rs#429). No other checker has the defects of `irontla-036`,
+`irontla-038` or `irontla-039`.

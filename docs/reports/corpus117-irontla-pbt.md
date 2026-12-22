@@ -3,37 +3,46 @@
 This report covers corpus117-irontla, a `pbt` campaign of `module` entries with 256,634 entry files.
 It ran IronTLA `v1.0.1` (`99ab989`), the version that `checkers/irontla` pinned then, against TLC `7c00e6c`
 with `errors = "exact"`. All deviations were rerun on TLC, on `v1.0.1` and on `v1.0.11` (`7895464`), the
-head of IronTLA's `main` on 2026-12-21. "Known" means recorded in [`findings/`](../../findings/) or
+head of IronTLA's `main` on 2026-12-21. The entries on which `v1.0.1` agrees with TLC were rerun on
+`v1.0.11` as well (§1.3). "Known" means recorded in [`findings/`](../../findings/) or
 [`conformance/`](../../conformance/) at FuzzTLA `e7a6da78`.
 
 ## Summary
 
-The campaign and the probes of its deviations led to 11 new findings of IronTLA. "Entries" counts the
-deviations on `v1.0.11`, unless stated otherwise.
+The campaign and the probes of its deviations led to 15 new findings of IronTLA. "Entries" counts the
+deviations on `v1.0.11` among the 29,968 of `v1.0.1`; "Agreed" counts those among the entries on which
+`v1.0.1` agrees with TLC.
 
-| Finding | Versions | Entries | Defect |
-| --- | --- | ---: | --- |
-| [`irontla-025`](../../findings/irontla/irontla-025.md) | both | 0 | `<>P`, `[]<>P`, `WF` and `SF` pass although a behavior may stutter forever |
-| [`irontla-026`](../../findings/irontla/irontla-026.md) | both | 195 | `[]P` and `[][A]_v` are not checked when they are a part of a property |
-| [`irontla-027`](../../findings/irontla/irontla-027.md) | `v1.0.11` | 109 | A constant `TRUE` property is rejected as a tautology |
-| [`irontla-028`](../../findings/irontla/irontla-028.md) | both | 113 | Disagreement on which properties are a constant `FALSE` |
-| [`irontla-029`](../../findings/irontla/irontla-029.md) | `v1.0.11` | > 20 | Constant invariants and properties are evaluated before the search, and their errors stop it |
-| [`irontla-030`](../../findings/irontla/irontla-030.md) | `v1.0.11` | 0 | Errors in unselected tuple elements and under `DOMAIN` are omitted |
-| [`irontla-031`](../../findings/irontla/irontla-031.md) | `v1.0.11` | 0 | A guard in `Next` stops at the first true disjunct |
-| [`irontla-032`](../../findings/irontla/irontla-032.md) | both | 3 | A function or filter over `Int` or `Nat` cannot be used as a value |
-| [`irontla-033`](../../findings/irontla/irontla-033.md) | both | 4 | Action properties are checked before the invariants of the new state |
-| [`irontla-034`](../../findings/irontla/irontla-034.md) | both | 296 | Errors in fairness conditions and actions of a property are ignored, exit 0 or 13 |
-| [`irontla-035`](../../findings/irontla/irontla-035.md) | both | 3 | `x \in Nat` in `Init` or `Next` is read as `FALSE`, so nothing is checked |
+| Finding | Versions | Entries | Agreed | Defect |
+| --- | --- | ---: | ---: | --- |
+| [`irontla-025`](../../findings/irontla/irontla-025.md) | both | 0 | 0 | `<>P`, `[]<>P`, `WF` and `SF` pass although a behavior may stutter forever |
+| [`irontla-026`](../../findings/irontla/irontla-026.md) | both | 195 | 11 | `[]P` and `[][A]_v` are not checked when they are a part of a property |
+| [`irontla-027`](../../findings/irontla/irontla-027.md) | `v1.0.11` | 109 | 5,282 | A constant `TRUE` property is rejected as a tautology |
+| [`irontla-028`](../../findings/irontla/irontla-028.md) | both | 113 | 67 | Disagreement on which properties are a constant `FALSE` |
+| [`irontla-029`](../../findings/irontla/irontla-029.md) | `v1.0.11` | > 20 | 437 | Constant invariants and properties are evaluated before the search, and their errors stop it |
+| [`irontla-030`](../../findings/irontla/irontla-030.md) | `v1.0.11` | 0 | 108 | Errors in unselected tuple elements and under `DOMAIN` are omitted |
+| [`irontla-031`](../../findings/irontla/irontla-031.md) | `v1.0.11` | 0 | 0 | A guard in `Next` stops at the first true disjunct |
+| [`irontla-032`](../../findings/irontla/irontla-032.md) | both | 3 | ≤ 6 | A function or filter over `Int` or `Nat` cannot be used as a value |
+| [`irontla-033`](../../findings/irontla/irontla-033.md) | both | 4 | 0 | Action properties are checked before the invariants of the new state |
+| [`irontla-034`](../../findings/irontla/irontla-034.md) | both | 296 | 0 | Errors in fairness conditions and actions of a property are ignored, exit 0 or 13 |
+| [`irontla-035`](../../findings/irontla/irontla-035.md) | both | 3 | 310 | `x \in Nat` in `Init` or `Next` is read as `FALSE`, so nothing is checked |
+| [`irontla-036`](../../findings/irontla/irontla-036.md) | both | 0 | ≤ 6 | `{} \X Int`, `[a : Int]` and `[{} -> Int]` cannot be used as a value |
+| [`irontla-037`](../../findings/irontla/irontla-037.md) | both | 0 | 1 | A membership test omits errors in the parts of the set that it does not need |
+| [`irontla-038`](../../findings/irontla/irontla-038.md) | both | 0 | 0 | `WF_v(A)` and `SF_v(A)` count as true when `A` leaves a variable unassigned |
+| [`irontla-039`](../../findings/irontla/irontla-039.md) | `v1.0.11` | 0 | 0 | A labelled application of a `LET` operator cannot be evaluated |
 
-- **The most serious** are `irontla-025`, `irontla-026` and `irontla-035`: IronTLA reports success for
-  models with a violation or an error, without a warning.
-- **`v1.0.11` fixes most deviations of the campaign**: 26,607 of 29,968. It also has four defects
-  that `v1.0.1` does not have, and `irontla-026` and `irontla-035` have new cases there.
+- **The most serious** are `irontla-025`, `irontla-026`, `irontla-035` and `irontla-038`: IronTLA reports
+  success for models with a violation or an error.
+- **`v1.0.11` fixes most deviations of the campaign**: 26,607 of 29,968. It also deviates on 8,934
+  entries on which `v1.0.1` agrees with TLC. It has five defects that `v1.0.1` does not have, and
+  `irontla-026` and `irontla-035` have new cases there.
+- **IronTLA never crashed**: no run ended by a signal, and one ran out of memory.
 - **Zero entries** means that the generated modules cannot show the defect or that none did. The first
   holds for `irontla-025`: the generated `Next` always has a disjunct that leaves all variables unchanged.
-  `irontla-030` and `irontla-031` came from running the regression suite on `v1.0.11`.
+  `irontla-030` and `irontla-031` came from running the regression suite on `v1.0.11`. The generated
+  `Next` assigns every variable, and `irontla-039` shows only on entries where TLC fails too.
 - **No new defect of TLC and no new conformance issue** was found.
-- The cross-check of the new tests on the other generic checkers filed 7 more findings, see
+- The cross-check of the new tests on the other generic checkers filed 15 more findings, see
   [the cross-check report](cross-check-generic-checkers.md).
 
 ## 1. Outcomes
@@ -119,6 +128,38 @@ IronTLA `v1.0.11` reports an error on 3,782, a counterexample on 1,390 and passe
 - On 296 of the 413 passes IronTLA prints an evaluation error and exits 0, `irontla-034`. The other
   117 were only sampled: errors in a fairness condition that IronTLA does not print, constant formulas in a
   model without initial states, and temporal formulas that only TLC rejects.
+
+### 1.3. Entries on which IronTLA v1.0.1 agrees with TLC (214,369)
+
+`v1.0.11` was run on all of them. The exit statuses are 0, 12, 13, 75, 77 and 151; none is a crash or a
+timeout. The verdict differs from TLC's on 8,934:
+
+| Entries | Cause |
+| ---: | --- |
+| 5,282 | `irontla-027`: TLC passes on 2,542, reports a counterexample on 1,355 and an error on 1,385 |
+| 1,398 | `irontla-005`; `v1.0.1` agreed by accident, see the finding |
+| 631 | `irontla-028` or `irontla-029`, an error where TLC rejects a constant formula |
+| 437 | `irontla-029` |
+| 437 | `irontla-007`, integer literals beyond 32 bits |
+| 310 | `irontla-035` |
+| 111 | `irontla-013`, a violated invariant reported where TLC stops on the property |
+| 108 | `irontla-030` |
+| 83 | `irontla-024` |
+| 67 | `irontla-028` |
+| 33 | `irontla-009` |
+| 37 | `irontla-014`, `irontla-026`, `irontla-028`, `irontla-032`, `irontla-036`, `irontla-037` and [`tlc-012`](../../findings/TLC/tlc-012.md); 2 of them, `375d8f37` and `90c07c25`, are not attributed |
+
+The entries were classified by the messages of both tools, by reruns without the property or the
+invariant, and `irontla-030` by the positions in TLC's error trace. About 50 were reduced.
+
+On 2,143 more, `v1.0.11` prints "State variable not assigned" and passes as TLC does. The probes of these
+messages led to `irontla-038`.
+
+**Both tools report an error (96,641 entries).** The messages were compared to find defects that hide
+behind another error. Most pairs name the same kind of error. Of those that do not, 36 entries with an unusual
+message were reduced, and the others were not examined one by one, so more defects may hide there. On 9
+entries IronTLA gives no reason; reducing one of them led to `irontla-039`. Entries on which
+`v1.0.1` fails to parse the module (150) are included, as `v1.0.11` parses them.
 
 ## Status of the older findings on v1.0.11
 
