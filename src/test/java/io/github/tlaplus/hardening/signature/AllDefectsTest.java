@@ -40,6 +40,7 @@ class AllDefectsTest {
             "conformance/label-inside-except.md",
             "conformance/lazy-function-constructor.md",
             "conformance/let-operand-grouping.md",
+            "conformance/liveness-tableau-node-limit.md",
             "conformance/order-sensitive-set-fold.md",
             "conformance/tlc-periodic-liveness-check.md",
             "conformance/vacuous-initial-predicate.md",

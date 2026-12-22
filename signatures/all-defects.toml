@@ -43,6 +43,8 @@
 # - tlc-performance-003: the time to build the tableau depends on the whole temporal property,
 #   not on one shape in it. [metamorphic] max_rewrite_temporal_operators bounds the rewrites
 #   instead (ADR 0030), and script/triager.py labels the timeouts by their TBGraph frame.
+# - liveness-tableau-node-limit: the size of the tableau depends on the whole temporal property, as for
+#   tlc-performance-003.
 # - vacuous-initial-predicate: both tools pass.
 # - tlc-periodic-liveness-check: which of a violation and an evaluation error TLC reports depends
 #   on how far its search got when its periodic liveness check runs, a matter of wall-clock time.
