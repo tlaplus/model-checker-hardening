@@ -1,0 +1,7 @@
+finding: manyan-039
+variant: v10
+description: Inv applies ApaFoldSet from a FALSE accumulator
+module: FoldAppliedApalache
+config: FoldAppliedApalache.cfg
+exit: {tlc: 75, everystate: 75, irontla: 150, manyan: 151, tla-rs: 1, tlx: 75, ttla: 75, warpspec: 75}
+violations: [irontla, manyan]

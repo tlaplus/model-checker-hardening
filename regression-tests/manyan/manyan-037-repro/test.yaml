@@ -1,0 +1,7 @@
+finding: manyan-037
+variant: repro
+description: The reproduction of manyan-037
+module: FairnessSubscript
+config: FairnessSubscript.cfg
+exit: {tlc: 75, everystate: 75, irontla: 75, manyan: 255, tla-rs: 1, tlx: 255, ttla: 75, warpspec: 255}
+violations: [manyan, tlx, warpspec]

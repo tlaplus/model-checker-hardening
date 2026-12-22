@@ -1,0 +1,7 @@
+finding: manyan-037
+variant: v5
+description: Prop == WF_(<<1, 2>>[x])(x' > 5)
+module: FairnessSubscript
+config: FairnessSubscript.cfg
+exit: {tlc: 255, everystate: 75, irontla: 75, manyan: 75, tla-rs: 1, tlx: 255, ttla: 75, warpspec: 255}
+violations: [everystate, irontla, manyan, ttla]

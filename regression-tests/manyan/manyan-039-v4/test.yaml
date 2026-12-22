@@ -1,0 +1,7 @@
+finding: manyan-039
+variant: v4
+description: Inv == Fold(<<TRUE>>, {{F}})[1], the body of F is CASE x > 2 -> 1
+module: FoldApplied
+config: FoldApplied.cfg
+exit: {tlc: 75, everystate: 75, irontla: 76, manyan: 0, tla-rs: 1, tlx: 75, ttla: 75, warpspec: 75}
+violations: [manyan]

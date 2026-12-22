@@ -1,0 +1,7 @@
+finding: tlc-029
+variant: v3
+description: Prop == b ~> FALSE
+module: NextErrorTableau
+config: NextErrorTableau.cfg
+exit: {tlc: 75, everystate: 75, irontla: 75, manyan: 75, tla-rs: 1, tlx: 75, ttla: 75, warpspec: 75}
+violations: []
