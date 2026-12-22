@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - "script/**"
+      - ".agents/**"
+      - ".claude/skills/**"
       - "findings/**"
       - "conformance/**"
       # The campaign report reads the export-db schema.
@@ -14,6 +16,8 @@ on:
     branches: [main]
     paths:
       - "script/**"
+      - ".agents/**"
+      - ".claude/skills/**"
       - "findings/**"
       - "conformance/**"
       # The campaign report reads the export-db schema.

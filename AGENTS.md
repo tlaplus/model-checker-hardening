@@ -22,6 +22,13 @@ Follow the documented architecture when modifying these areas. If a change
 intentionally revises the architecture, ask the user, then update the corresponding
 document in the same change and state the deviation explicitly.
 
+## Skills
+
+[`.agents/skills`](.agents/skills/) holds the skills for triage, for Claude Code and Codex alike:
+`triage-corpus`, `add-regression-tests` and `cross-check-findings`. `.claude/skills` links to them.
+Edit the files under `.agents/skills`, and use only what both tools support: the frontmatter fields
+`name` and `description`. `script/test_skills.py` checks them.
+
 ## Technical writing
 
 Write architecture and design documents for senior software engineers and
