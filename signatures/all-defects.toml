@@ -129,6 +129,11 @@
 # - ttla-027: found with the tests of irontla-013. It depends on the configured PROPERTY and on an
 #   evaluation error. ttla-025, ttla-026 and tlx-026, found with those of irontla-016, need Int or
 #   Nat and are references of infinite-integer-set.
+# - irontla-037 to irontla-039, ttla-028, tlx-027, tla-rs-023 and tla-rs-024: found by running
+#   IronTLA v1.0.11 on all entries of corpus117-irontla. irontla-037, ttla-028, tlx-027 and
+#   tla-rs-023 need an evaluation error in a part of a set, irontla-038 depends on what an action
+#   assigns, and irontla-039 and tla-rs-024 are labels, which are skipped. irontla-036 needs Int or
+#   Nat and is a reference of infinite-integer-set.
 # - everystate-001 to everystate-004: defects of everystate v0.4.6 on inputs that SANY and TLC
 #   accept, so a corpus that does not run everystate must keep them. everystate-001, UNCHANGED
 #   of an expression with a LET, is a shape that no signature has been measured for yet.
@@ -447,6 +452,7 @@ references = [
   "../findings/irontla/irontla-024.md",
   "../findings/irontla/irontla-032.md",
   "../findings/irontla/irontla-035.md",
+  "../findings/irontla/irontla-036.md",
   "../findings/manyan/manyan-033.md",
   "../findings/tla-rs/tla-rs-003.md",
   "../findings/TLC/tlc-021.md",

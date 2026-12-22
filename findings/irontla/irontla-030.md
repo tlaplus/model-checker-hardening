@@ -91,6 +91,6 @@ IronTLA should evaluate every element of a tuple constructor, and the body of a 
 
 ## Impact
 
-IronTLA reports success for a specification that TLC rejects as undefined. No entry of
-corpus117-irontla shows it; the regression tests of `manyan-012` and `everystate-007`, run on
-`v1.0.11`, do.
+IronTLA reports success for a specification that TLC rejects as undefined. The regression tests of
+`manyan-012` and `everystate-007`, run on `v1.0.11`, showed it. In corpus117-irontla, 108 entries on
+which TLC stops and `v1.0.11` gives a verdict have the error inside such an expression, as `d8c1d35a`.

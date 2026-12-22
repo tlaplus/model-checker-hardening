@@ -96,4 +96,5 @@ assigns a variable.
 IronTLA reports success without checking anything. `Init == x \in Nat`, with `Nat` meant to be
 overridden in the configuration, is a common mistake, and the empty state graph is visible only in
 the statistics. In corpus117-irontla, 3 entries show it on `v1.0.11`, `02febadb`, `b8cf1168` and
-`c86c3f40`; TLC reports the error on them once a property that it cannot handle is removed.
+`c86c3f40`; TLC reports the error on them once a property that it cannot handle is removed. 310 more,
+such as `4d1eebfd`, stop on `v1.0.1` as in TLC and give a verdict on `v1.0.11`.

@@ -88,7 +88,9 @@ is evaluated on a state.
 
 ## Impact
 
-In corpus117-irontla, 13 entries that TLC rejects with exit 150 or 151 stop with exit 75 on
+Among the entries of corpus117-irontla on which `v1.0.1` agrees with TLC, 437 stop with exit 75 on
+`v1.0.11`: TLC passes on 247, such as `4c602c91`, and reports a counterexample on 190, such as
+`4c7ade2f`. Among the deviations of `v1.0.1`, 13 entries that TLC rejects with exit 150 or 151 stop with exit 75 on
 `v1.0.11`. At least 10 entries with an empty set of initial states and an invariant such as
 `Head(<<>>)` stop as well, for example `c8730621`, and invariant violations are hidden in
 `382fcbde` and `971cc9d5`.

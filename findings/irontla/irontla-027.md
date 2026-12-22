@@ -92,6 +92,6 @@ only where TLC does.
 
 ## Impact
 
-109 entries of corpus117-irontla stop with exit 77 on `v1.0.11`: TLC passes on 84 and reports a
-counterexample on 25, which IronTLA hides. A constant property is rare in hand-written
+5,391 entries of corpus117-irontla stop with exit 77 on `v1.0.11`: TLC passes on 2,626, reports a
+counterexample on 1,380, which IronTLA hides, and stops on an error on 1,385. A constant property is rare in hand-written
 specifications, but occurs when a property is switched off by a constant.

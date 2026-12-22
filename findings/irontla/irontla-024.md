@@ -95,3 +95,6 @@ IronTLA should report the fingerprint error and exit 75, as TLC does.
 Found by running the regression tests of `manyan-031` on IronTLA, in the second pass of the
 [cross-check](../../docs/reports/cross-check-generic-checkers.md#5-second-pass-manyan-030-to-manyan-036):
 all 7 tests of `manyan-031` pass in IronTLA's head, where TLC exits 75.
+
+In corpus117-irontla, 83 entries keep `Int` or `Nat` in a state on `v1.0.11`, where TLC stops, such as
+`e44a193d`.

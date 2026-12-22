@@ -99,3 +99,7 @@ form.
 In corpus105-irontla, 402 of the 4,397 aggregator deviations stop IronTLA with "unsupported
 node": TLC found a counterexample on 253 and passed on 149, such as `1af8a240`,
 `Prop == []([](\E q3 \in { TRUE, FALSE }: q3)) ~> FALSE`. 174 more occur where TLC crashed.
+
+On `v1.0.11`, 1,398 entries of corpus117-irontla on which `v1.0.1` agreed with TLC stop with this
+error, such as `4c5b9d13`. TLC reports a violated property on 1,395 of them. `v1.0.1` reported a
+violation too, but a false one of the invariant in all 42 that were rerun without the property.

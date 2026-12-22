@@ -752,6 +752,14 @@ Of the eleven findings from corpus117-irontla, found with IronTLA `v1.0.1` and `
 `irontla-028` and `irontla-033` depend on the configured property, and `irontla-029` to
 `irontla-031` and `irontla-034` need an evaluation error at run time.
 
+Running `v1.0.11` on the entries where `v1.0.1` agrees with TLC led to 4 more.
+[`irontla-036`](../../findings/irontla/irontla-036.md), a product, record set or function set with
+an infinite part, is a reference of `infinite-integer-set`.
+[`irontla-037`](../../findings/irontla/irontla-037.md) needs an evaluation error at run time,
+[`irontla-038`](../../findings/irontla/irontla-038.md) depends on the variables that an action
+assigns, and [`irontla-039`](../../findings/irontla/irontla-039.md) is a label, and labels are
+skipped; they have no signature.
+
 ### 7.9. ttla
 
 Of the findings from corpus105-ttla, found with ttla `a4fd43b`,
@@ -825,6 +833,11 @@ The tests added for the partly fixed IronTLA findings led to 4 more.
 [`tlx-026`](../../findings/tlx/tlx-026.md), infinite sets as quantifier bounds, are references of
 `infinite-integer-set`. [`ttla-027`](../../findings/ttla/ttla-027.md) depends on the configured
 `PROPERTY` and on an evaluation error; it has no signature.
+
+The tests of `irontla-036` to `irontla-039` led to 4 more:
+[`ttla-028`](../../findings/ttla/ttla-028.md), [`tlx-027`](../../findings/tlx/tlx-027.md) and
+[`tla-rs-023`](../../findings/tla-rs/tla-rs-023.md) need an evaluation error in a part of a set,
+and [`tla-rs-024`](../../findings/tla-rs/tla-rs-024.md) is a label; they have no signature.
 
 ## Background
 

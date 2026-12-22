@@ -51,4 +51,4 @@ With `INIT Init`, `NEXT Next` and `INVARIANT Inv`:
 | `DOMAIN [a \in {}, b \in Int \|-> 1] = {}` | 0 | 0 | 0 |
 
 IronTLA stops with "Cannot enumerate infinite set" where the infinite set comes first or is a
-factor of `\X`.
+factor of `\X`, see [`irontla-036`](../findings/irontla/irontla-036.md).
