@@ -50,6 +50,25 @@ stages:
     verdict: fail
 ```
 
+### Printing many entries
+
+Each run of `print` starts a JVM, which takes seconds. `--output-dir` writes any number of
+entries in one run:
+
+```sh
+find my-corpus/03aggregator-fail -name '*.cbor' > entries.txt
+fuzztla print --corpus my-corpus --output-dir out @entries.txt
+```
+
+`out/HASH/` then holds `FuzzInput.tla`, the same text as with `--spec`, and TLC's
+configurations `run1.cfg`, `run2.cfg` and so on: one for most entries, three for a
+[temporal metamorphic](metamorphic-testing.md) entry. `@entries.txt` reads the arguments from a
+file. An entry that cannot be decoded is reported and does not stop the others; the exit status
+is then 1. For a large list, split it and run a few commands at the same time.
+
+Build FuzzTLA at the commit that ran the campaign. A later generator may decode the same bytes
+to a different module.
+
 ## Rerunning an entry by hand
 
 Export the input in the same format as the checker receives it. Replace `HASH` with
