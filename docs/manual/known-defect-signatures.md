@@ -741,6 +741,17 @@ are skipped. `irontla-006` is the constant formulas of `constant-false-invariant
 `irontla-014` need an evaluation error at run time, and `irontla-015` a definition of `:=`,
 which generated modules do not contain.
 
+Of the eleven findings from corpus117-irontla, found with IronTLA `v1.0.1` and `v1.0.11`,
+[`irontla-032`](../../findings/irontla/irontla-032.md), a function or set filter over `Int` or
+`Nat` used as a value, and [`irontla-035`](../../findings/irontla/irontla-035.md), `x \in Nat` in
+`Init` or `Next`, are references of `infinite-integer-set`. The others,
+[`irontla-025`](../../findings/irontla/irontla-025.md) to
+[`irontla-031`](../../findings/irontla/irontla-031.md),
+[`irontla-033`](../../findings/irontla/irontla-033.md) and
+[`irontla-034`](../../findings/irontla/irontla-034.md), have no signature: `irontla-025` to
+`irontla-028` and `irontla-033` depend on the configured property, and `irontla-029` to
+`irontla-031` and `irontla-034` need an evaluation error at run time.
+
 ### 7.9. ttla
 
 Of the findings from corpus105-ttla, found with ttla `a4fd43b`,
@@ -798,6 +809,16 @@ references of the `infinite-integer-set` signature. [`ttla-020`](../../findings/
 depends on the configured `PROPERTY`, and [`irontla-023`](../../findings/irontla/irontla-023.md),
 [`tla-rs-020`](../../findings/tla-rs/tla-rs-020.md) and [`tlx-025`](../../findings/tlx/tlx-025.md)
 on values of different kinds that meet at run time; they have no signature.
+
+The third pass, over the regression tests of `irontla-025` to `irontla-035`, filed 7 more:
+[`everystate-015`](../../findings/everystate/everystate-015.md),
+[`everystate-016`](../../findings/everystate/everystate-016.md),
+[`warpspec-018`](../../findings/warpspec/warpspec-018.md),
+[`tla-rs-021`](../../findings/tla-rs/tla-rs-021.md),
+[`tla-rs-022`](../../findings/tla-rs/tla-rs-022.md),
+[`ttla-023`](../../findings/ttla/ttla-023.md) and
+[`ttla-024`](../../findings/ttla/ttla-024.md). They depend on the configured `PROPERTY`
+and what it folds to, or on an evaluation error in a part of it; they have no signature.
 
 ## Background
 

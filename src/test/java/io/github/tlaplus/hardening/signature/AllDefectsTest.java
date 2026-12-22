@@ -79,6 +79,8 @@ class AllDefectsTest {
             "findings/everystate/everystate-011.md",
             "findings/everystate/everystate-012.md",
             "findings/everystate/everystate-013.md",
+            "findings/everystate/everystate-015.md",
+            "findings/everystate/everystate-016.md",
             "findings/irontla/irontla-001.md",
             "findings/irontla/irontla-002.md",
             "findings/irontla/irontla-003.md",
@@ -101,6 +103,15 @@ class AllDefectsTest {
             "findings/irontla/irontla-021.md",
             "findings/irontla/irontla-022.md",
             "findings/irontla/irontla-023.md",
+            "findings/irontla/irontla-025.md",
+            "findings/irontla/irontla-026.md",
+            "findings/irontla/irontla-027.md",
+            "findings/irontla/irontla-028.md",
+            "findings/irontla/irontla-029.md",
+            "findings/irontla/irontla-030.md",
+            "findings/irontla/irontla-031.md",
+            "findings/irontla/irontla-033.md",
+            "findings/irontla/irontla-034.md",
             "findings/manyan/manyan-001.md",
             "findings/manyan/manyan-002.md",
             "findings/manyan/manyan-003.md",
@@ -173,6 +184,8 @@ class AllDefectsTest {
             "findings/tla-rs/tla-rs-018.md",
             "findings/tla-rs/tla-rs-019.md",
             "findings/tla-rs/tla-rs-020.md",
+            "findings/tla-rs/tla-rs-021.md",
+            "findings/tla-rs/tla-rs-022.md",
             "findings/tlx/tlx-001.md",
             "findings/tlx/tlx-002.md",
             "findings/tlx/tlx-003.md",
@@ -217,6 +230,8 @@ class AllDefectsTest {
             "findings/ttla/ttla-018.md",
             "findings/ttla/ttla-019.md",
             "findings/ttla/ttla-020.md",
+            "findings/ttla/ttla-023.md",
+            "findings/ttla/ttla-024.md",
             "findings/warpspec/warpspec-001.md",
             "findings/warpspec/warpspec-002.md",
             "findings/warpspec/warpspec-003.md",
@@ -232,7 +247,8 @@ class AllDefectsTest {
             "findings/warpspec/warpspec-014.md",
             "findings/warpspec/warpspec-015.md",
             "findings/warpspec/warpspec-016.md",
-            "findings/warpspec/warpspec-017.md");
+            "findings/warpspec/warpspec-017.md",
+            "findings/warpspec/warpspec-018.md");
 
     private final SignatureShapes shapes = new SignatureShapes();
     private final TlaTypedScopeUncheckedBuilder builder = shapes.builder;
