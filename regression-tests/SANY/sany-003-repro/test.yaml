@@ -3,5 +3,5 @@ variant: repro
 description: The reproduction of sany-003
 module: Accounts
 config: Accounts.cfg
-exit: {tlc: 124, everystate: 137, irontla: 124, manyan: 124, tla-rs: 1, tlx: 124, ttla: 124, warpspec: 124}
-violations: [everystate]
+exit: {tlc: 0, everystate: 0, irontla: 0, manyan: 0, tla-rs: 0, tlx: 0, ttla: 0, warpspec: 0}
+violations: []

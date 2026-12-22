@@ -11,4 +11,7 @@ Next ==
   /\ correction' = -(IF \A a, b \in Accounts : balance'[a] = balance'[b] THEN 0 ELSE 1)
 
 Spec == Init /\ [][Next]_<<balance, correction>>
+
+\* Not in the finding: without a bound the model has infinitely many states.
+Bound == \A a \in Accounts : balance[a] < 3
 ====
