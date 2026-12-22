@@ -116,6 +116,7 @@ class AllDefectsTest {
             "findings/irontla/irontla-037.md",
             "findings/irontla/irontla-038.md",
             "findings/irontla/irontla-039.md",
+            "findings/irontla/irontla-040.md",
             "findings/manyan/manyan-001.md",
             "findings/manyan/manyan-002.md",
             "findings/manyan/manyan-003.md",

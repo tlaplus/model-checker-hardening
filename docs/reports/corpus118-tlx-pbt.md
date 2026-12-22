@@ -20,8 +20,8 @@ fourth campaign with tlx, after [corpus108-tlx](corpus108-tlx-pbt.md). All devia
 
   The 7 entries of `tlx-029` are from the sample of §3, not from the campaign's deviations.
 - **The most serious** is what is left of [`tlx-014`](../../findings/tlx/tlx-014.md), which stays open: tlx
-  reports success on `x = VariantGetUnsafe("A", Variant("A", e))` where TLC stops on an undefined value in
-  `e`. Among the new ones it is `tlx-029`, which hides violations of invariants and properties.
+  reports success on `x = VariantGetUnsafe("A", Variant("A", e))` where TLC stops on an undefined variant value
+  inside `e`. Among the new ones it is `tlx-029`, which hides violations of invariants and properties.
 - **The head fixes most known findings.** `checkers/tlx` now pins `97da948`, and `tlx-011` to `tlx-013` and
   `tlx-015` to `tlx-025` are closed (§2). All 30 aggregator deviations and all 36 timeouts of the campaign
   agree on it.
@@ -149,8 +149,8 @@ counterexamples, 9,000 errors and 3,000 rejections.
 - **Run a campaign with `97da948`**, to test the fixes at scale.
 - **Report the new findings upstream.** `tlx-029` is a one-commit regression, and `tlx-028` a limit in code
   of the same week.
-- **Cross-check.** The new tests were recorded on all checkers. Leads: everystate passes rows 7 to 9 of
-  `tlx-014` and fails row 6 of `tlx-028`; WarpSpec passes three rows of `tlx-030`.
+- **Cross-check.** Done on the same day: [`irontla-040`](../../findings/irontla/irontla-040.md) is new, and two
+  findings have more rows ([report](cross-check-generic-checkers.md#7-fourth-pass-tlx-028-to-tlx-031)).
 
 ## Method
 

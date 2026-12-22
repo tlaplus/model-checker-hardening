@@ -80,9 +80,16 @@ report it, and the exit status is that of `ddadc76`.
 | `<>b ~> (<<TRUE>>[x + 2] = TRUE)` | 255, error | 255, error |
 | `[](x >= 0) ~> (<<TRUE>>[x + 2] = TRUE)` | 255, error | 255, error |
 | `[](x < 1) ~> (<<TRUE>>[x + 2] = TRUE)` | 255, error | 255, error |
+| `(P ~> FALSE) ~> Q`, `P == Head(<<>>) = x`, `Q == x >= 0` | 0 | 255, error |
+| `<>P ~> Q`, with the same `P` and `Q` | 0 | 255, error |
 
-TLC's exit 255 is [`tlc-010`](../TLC/tlc-010.md). In the last row `x < 1` holds in the initial
+TLC's exit 255 is [`tlc-010`](../TLC/tlc-010.md). In the tenth row `x < 1` holds in the initial
 state, and the behavior that stutters there satisfies `[](x < 1)`, so TLC evaluates `Q`.
+
+The last two rows, from [`tlx-028`](../tlx/tlx-028.md), show the same for a predicate on the left: `Q` holds in
+every state, so TLC never evaluates `P`. They were run on `ae43c25` (fabracht/tla-rs
+`ae43c253f1e5db85a0e327b89434fb2a1429ac00`, the head of `main` on 2026-12-22) against the same TLC, FuzzTLA
+`f5dff289`; the reproduction still fails there.
 
 ## Cause
 

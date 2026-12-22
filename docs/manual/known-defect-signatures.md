@@ -847,6 +847,9 @@ The tests of `irontla-036` to `irontla-039` led to 4 more:
 [`tla-rs-023`](../../findings/tla-rs/tla-rs-023.md) need an evaluation error in a part of a set,
 and [`tla-rs-024`](../../findings/tla-rs/tla-rs-024.md) is a label; they have no signature.
 
+The tests of `tlx-028` led to [`irontla-040`](../../findings/irontla/irontla-040.md), which depends on the
+configured `PROPERTY` and on an evaluation error in a part of it; it has no signature.
+
 ## Background
 
 [ADR 0006](../decisions/0006-known-defect-signatures.md) records the design and its

@@ -6,7 +6,7 @@ One test per reproduction and variant row of the findings of TLC and the TLC-com
 modules, the configuration, and a `test.yaml` with each checker's exit status and the checkers
 that violate conformance with TLC. `checkers.yaml` holds the revisions the results come from.
 
-The 1,235 tests take about 150,000 tokens. To see their state, do not read them; run
+The 1,244 tests take about 151,000 tokens. To see their state, do not read them; run
 
 ```sh
 python3 script/regression.py --summary                 # about 3,000 tokens
