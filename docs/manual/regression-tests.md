@@ -99,6 +99,34 @@ default 4), `--timeout S` (default 120 s, unless `test.yaml` sets `timeout`) and
 tests that have the same inputs. Without TLC among the checkers, a violation is computed
 against TLC's recorded exit status.
 
+### Probing a module
+
+`--probe` runs a module that is not a test, such as a reduced corpus entry or a variant of a
+reproduction, on TLC and the checkers. It records nothing:
+
+```sh
+python3 script/regression.py --probe M.tla                          # with M.cfg beside it
+python3 script/regression.py --probe out/HASH/FuzzInput.tla --config out/HASH/run1.cfg --checker tlx
+```
+
+```text
+tlc         exit 75   reference  Error: Evaluating invariant Inv failed.
+tlx         exit 0    violation
+```
+
+The last column is the first error in the checker's output. Equal exit statuses may still hide
+different errors, so compare it too. A probe runs with the limits, library modules and configuration
+lines of the tests, and with the other modules in the directory of `M.tla`. TLC always runs, as the
+reference.
+
+`--binary NAME=PATH` replaces the executable of a checker, for a probe or for the tests, to try a
+build of its upstream head without staging it in `target/checkers/`. It cannot be combined with
+`--record`:
+
+```sh
+python3 script/regression.py --checker tlx --binary tlx=/path/to/tlx --test 'tlx-*'
+```
+
 ## 5. Updating the records
 
 After a checker's pin changes, rebuild it and record its results:
