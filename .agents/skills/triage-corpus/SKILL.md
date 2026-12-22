@@ -22,7 +22,12 @@ Read `[generic]` and `[workflow]` in the corpus's `config.toml`, and `tools/VERS
 directory can name another checker than the one that ran. Note the commits of TLC, Apalache and the
 checker. The corpus does not record FuzzTLA's commit: ask, or derive it from the date of the corpus.
 
-Then read the section on the checker in [references/checkers.md](references/checkers.md).
+Then read what applies:
+
+- the section on the checker in [references/checkers.md](references/checkers.md);
+- [references/techniques.md](references/techniques.md) if `technique` is `mt` or `gbt`, or the triager
+  reports `REPLAY` or `STATE_COUNT`;
+- [references/timeouts.md](references/timeouts.md) for `TIMEOUT` rows, slow runs and memory kills.
 
 ## 2. Attribute what is known
 

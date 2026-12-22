@@ -57,6 +57,7 @@ other crashes.
 | --- | --- |
 | `Value.toString` called from `FcnLambdaValue.apply`, no `CallStackTool` frame | [tlc-performance-002](../../findings/tlc-performance/tlc-performance-002.md) |
 | The same pair and a `CallStackTool` frame | [tlc-018](../../findings/TLC/tlc-018.md) |
+| `TBGraph.<init>` | [tlc-performance-003](../../findings/tlc-performance/tlc-performance-003.md) |
 
 The campaign report ([manual](campaign-report.md)) uses the same signatures, so
 its triage table lists the timeout classes.
