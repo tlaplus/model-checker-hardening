@@ -126,6 +126,9 @@
 #   found by the third cross-check pass, over the regression tests of irontla-025 to irontla-035.
 #   They depend on the configured PROPERTY and what it folds to, or on an evaluation error in a
 #   part of it.
+# - ttla-027: found with the tests of irontla-013. It depends on the configured PROPERTY and on an
+#   evaluation error. ttla-025, ttla-026 and tlx-026, found with those of irontla-016, need Int or
+#   Nat and are references of infinite-integer-set.
 # - everystate-001 to everystate-004: defects of everystate v0.4.6 on inputs that SANY and TLC
 #   accept, so a corpus that does not run everystate must keep them. everystate-001, UNCHANGED
 #   of an expression with a LET, is a shape that no signature has been measured for yet.
@@ -446,12 +449,15 @@ references = [
   "../findings/manyan/manyan-033.md",
   "../findings/tla-rs/tla-rs-003.md",
   "../findings/TLC/tlc-021.md",
+  "../findings/tlx/tlx-026.md",
   "../findings/ttla/ttla-007.md",
   "../findings/ttla/ttla-021.md",
   "../findings/ttla/ttla-022.md",
+  "../findings/ttla/ttla-025.md",
+  "../findings/ttla/ttla-026.md",
   "../findings/warpspec/warpspec-004.md",
 ]
-description = "TLC cannot enumerate or represent Int and Nat in most positions, Apalache mishandles them in filters, quantifiers, unions, IsFiniteSet and function domains, WarpSpec and tla-rs compare them with finite sets where TLC stops, IronTLA reads them as undefined identifiers when used as values, ttla before v0.11.0 fails on IsFiniteSet of them, Manyan cannot apply a function to them as its argument, everystate cannot apply one to SUBSET Int, IronTLA cannot keep a function or filter over them as a value and reads x \\in Nat in Init and Next as FALSE, IronTLA and ttla keep [Int -> S] in a state, and ttla finds a set in a set that holds Nat without comparing them."
+description = "TLC cannot enumerate or represent Int and Nat in most positions, Apalache mishandles them in filters, quantifiers, unions, IsFiniteSet and function domains, WarpSpec and tla-rs compare them with finite sets where TLC stops, IronTLA reads them as undefined identifiers when used as values, ttla before v0.11.0 fails on IsFiniteSet of them, Manyan cannot apply a function to them as its argument, everystate cannot apply one to SUBSET Int, IronTLA cannot keep a function or filter over them as a value and reads x \\in Nat in Init and Next as FALSE, IronTLA and ttla keep [Int -> S] in a state, ttla finds a set in a set that holds Nat without comparing them and panics on [Int -> {1}] as a bound, and ttla and tlx pass some infinite bounds beside an empty one."
 status = "open"
 match = [
   'Int',

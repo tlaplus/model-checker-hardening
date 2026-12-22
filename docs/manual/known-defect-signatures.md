@@ -820,6 +820,12 @@ The third pass, over the regression tests of `irontla-025` to `irontla-035`, fil
 [`ttla-024`](../../findings/ttla/ttla-024.md). They depend on the configured `PROPERTY`
 and what it folds to, or on an evaluation error in a part of it; they have no signature.
 
+The tests added for the partly fixed IronTLA findings led to 4 more.
+[`ttla-025`](../../findings/ttla/ttla-025.md), [`ttla-026`](../../findings/ttla/ttla-026.md) and
+[`tlx-026`](../../findings/tlx/tlx-026.md), infinite sets as quantifier bounds, are references of
+`infinite-integer-set`. [`ttla-027`](../../findings/ttla/ttla-027.md) depends on the configured
+`PROPERTY` and on an evaluation error; it has no signature.
+
 ## Background
 
 [ADR 0006](../decisions/0006-known-defect-signatures.md) records the design and its

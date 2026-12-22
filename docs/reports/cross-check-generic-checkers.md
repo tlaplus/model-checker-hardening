@@ -13,7 +13,8 @@ exit status.
 
 A second pass on 2026-12-21 ran the regression tests of the findings filed since,
 `manyan-030` to `manyan-036`, on every checker's head and filed 8 more findings (§5).
-A third pass on 2026-12-22 ran the variants of `irontla-025` to `irontla-035` and filed 7 more (§6).
+A third pass on 2026-12-22 ran the variants of `irontla-025` to `irontla-035` and filed 7 more (§6). Tests
+added on the same day for partly fixed IronTLA findings led to 4 more (§6.1).
 
 ## Summary
 
@@ -361,3 +362,31 @@ Not filed:
   possible rejection.
 - **Exit 75 for TLC's 255** on an evaluation error in a liveness property (§3), as ttla gives on
   `irontla-034`.
+
+### 6.1. The tests of the partly fixed IronTLA findings
+
+22 rows cover what IronTLA `v1.0.11` leaves of the findings up to `irontla-024`. Those on which another
+checker differed from TLC were probed on the same heads, and filed 4 findings:
+
+| Finding | Class | Found on |
+| --- | --- | --- |
+| [`ttla-025`](../../findings/ttla/ttla-025.md) | An infinite later bound passes when an earlier bound is empty | `irontla-016` |
+| [`ttla-026`](../../findings/ttla/ttla-026.md) | Panic on `[Int -> {1}]` as a bound | a probe of `irontla-016` |
+| [`ttla-027`](../../findings/ttla/ttla-027.md) | An invariant violation reported before an earlier error in a liveness property | `irontla-013` |
+| [`tlx-026`](../../findings/tlx/tlx-026.md) | `[Int -> {1}]` beside an empty bound passes | a probe of `irontla-016` |
+
+[`ttla-021`](../../findings/ttla/ttla-021.md) and [`ttla-022`](../../findings/ttla/ttla-022.md) have new
+rows, from `irontla-023` and `irontla-024`.
+
+Not filed:
+- **everystate** reports an invariant violated by an initial state before the error in the property,
+  [`everystate-005`](../../findings/everystate/everystate-005.md).
+- **WarpSpec** accepts integers beyond 32 bits unless it runs with `--tlc-ints`, a
+  [documented difference](../../conformance/integer-outside-tlc-range.md#warpspec).
+- **tla-rs** differs as in [`tla-rs-003`](../../findings/tla-rs/tla-rs-003.md),
+  [`tla-rs-004`](../../findings/tla-rs/tla-rs-004.md) and
+  [`tla-rs-009`](../../findings/tla-rs/tla-rs-009.md), and reports an invariant violation before the error
+  in the property (fabracht/tla-rs#435).
+- **Open question.** TLC cannot compare `[a \in {}, b \in Int |-> 1]` with another function, since it counts
+  the elements of `Int`. Manyan, ttla, tlx and tla-rs evaluate the comparison, everystate and WarpSpec stop
+  as TLC does.

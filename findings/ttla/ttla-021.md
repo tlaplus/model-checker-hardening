@@ -74,6 +74,13 @@ Each row replaces `Inv`.
 | `[e \in {Nat, {1}} \|-> TRUE][Nat]` | 0 | 0 |
 | `Nat # {1}` | 75 | 75 |
 | `{Nat, {1}} # {}` | 75 | 75 |
+| `1 \in UNION {Int, {1}}` | 75 | 0 |
+| `-1 \in UNION {Nat, {1}}` | 75 | 151, equal to `FALSE` |
+| `UNION {Int, {1}} = Int` | 75 | 75 |
+
+The last three rows were added on 2026-12-22, with TLC `7c00e6c`, ttla `b0292c2` and FuzzTLA `014eea7d`:
+TLC builds `{Int, {1}}` and stops, and ttla tests the membership in each element of the set without
+building it. The first of them is the regression test `irontla-023-v12`.
 
 ## Expected behavior
 

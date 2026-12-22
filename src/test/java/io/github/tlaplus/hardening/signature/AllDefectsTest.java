@@ -232,6 +232,7 @@ class AllDefectsTest {
             "findings/ttla/ttla-020.md",
             "findings/ttla/ttla-023.md",
             "findings/ttla/ttla-024.md",
+            "findings/ttla/ttla-027.md",
             "findings/warpspec/warpspec-001.md",
             "findings/warpspec/warpspec-002.md",
             "findings/warpspec/warpspec-003.md",
