@@ -1,6 +1,6 @@
 # `ConfigException`
 
-`io.github.tlaplus.hardening.config` · class · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/b564eeb2392495e4d19f8c1532f1cffc107963fe/src/main/java/io/github/tlaplus/hardening/config/ConfigException.java#L4) · module [config](../modules/config.md)
+`io.github.tlaplus.hardening.config` · class · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/f1a0d2684a60bc13a64df5a4479b7aab67c60370/src/main/java/io/github/tlaplus/hardening/config/ConfigException.java#L4) · module [config](../modules/config.md)
 
 Reports invalid contents in a FuzzTLA configuration file.
 

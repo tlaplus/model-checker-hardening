@@ -2699,6 +2699,23 @@ are skipped. <code>irontla-006</code> is the constant formulas of <code>constant
 <code>constant-property-tlc-rejects</code>. <code>irontla-007</code> and <code>irontla-009</code> to <code>irontla-011</code> and
 <code>irontla-014</code> need an evaluation error at run time, and <code>irontla-015</code> a definition of <code>:=</code>,
 which generated modules do not contain.</p>
+<p>Of the eleven findings from corpus117-irontla, found with IronTLA <code>v1.0.1</code> and <code>v1.0.11</code>,
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/irontla/irontla-032.md"><code>irontla-032</code></a>, a function or set filter over <code>Int</code> or
+<code>Nat</code> used as a value, and <a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/irontla/irontla-035.md"><code>irontla-035</code></a>, <code>x \in Nat</code> in
+<code>Init</code> or <code>Next</code>, are references of <code>infinite-integer-set</code>. The others,
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/irontla/irontla-025.md"><code>irontla-025</code></a> to
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/irontla/irontla-031.md"><code>irontla-031</code></a>,
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/irontla/irontla-033.md"><code>irontla-033</code></a> and
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/irontla/irontla-034.md"><code>irontla-034</code></a>, have no signature: <code>irontla-025</code> to
+<code>irontla-028</code> and <code>irontla-033</code> depend on the configured property, and <code>irontla-029</code> to
+<code>irontla-031</code> and <code>irontla-034</code> need an evaluation error at run time.</p>
+<p>Running <code>v1.0.11</code> on the entries where <code>v1.0.1</code> agrees with TLC led to 4 more.
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/irontla/irontla-036.md"><code>irontla-036</code></a>, a product, record set or function set with
+an infinite part, is a reference of <code>infinite-integer-set</code>.
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/irontla/irontla-037.md"><code>irontla-037</code></a> needs an evaluation error at run time,
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/irontla/irontla-038.md"><code>irontla-038</code></a> depends on the variables that an action
+assigns, and <a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/irontla/irontla-039.md"><code>irontla-039</code></a> is a label, and labels are
+skipped; they have no signature.</p>
 <h3 id="79-ttla">7.9. ttla<a class="headerlink" href="#79-ttla" title="Permanent link">&para;</a></h3>
 <p>Of the findings from corpus105-ttla, found with ttla <code>a4fd43b</code>,
 <a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/ttla/ttla-007.md"><code>ttla-007</code></a>, <code>IsFiniteSet</code> of <code>Nat</code> or <code>Int</code>, is a reference
@@ -2751,6 +2768,24 @@ references of the <code>infinite-integer-set</code> signature. <a href="https://
 depends on the configured <code>PROPERTY</code>, and <a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/irontla/irontla-023.md"><code>irontla-023</code></a>,
 <a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/tla-rs/tla-rs-020.md"><code>tla-rs-020</code></a> and <a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/tlx/tlx-025.md"><code>tlx-025</code></a>
 on values of different kinds that meet at run time; they have no signature.</p>
+<p>The third pass, over the regression tests of <code>irontla-025</code> to <code>irontla-035</code>, filed 7 more:
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/everystate/everystate-015.md"><code>everystate-015</code></a>,
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/everystate/everystate-016.md"><code>everystate-016</code></a>,
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/warpspec/warpspec-018.md"><code>warpspec-018</code></a>,
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/tla-rs/tla-rs-021.md"><code>tla-rs-021</code></a>,
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/tla-rs/tla-rs-022.md"><code>tla-rs-022</code></a>,
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/ttla/ttla-023.md"><code>ttla-023</code></a> and
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/ttla/ttla-024.md"><code>ttla-024</code></a>. They depend on the configured <code>PROPERTY</code>
+and what it folds to, or on an evaluation error in a part of it; they have no signature.</p>
+<p>The tests added for the partly fixed IronTLA findings led to 4 more.
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/ttla/ttla-025.md"><code>ttla-025</code></a>, <a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/ttla/ttla-026.md"><code>ttla-026</code></a> and
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/tlx/tlx-026.md"><code>tlx-026</code></a>, infinite sets as quantifier bounds, are references of
+<code>infinite-integer-set</code>. <a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/ttla/ttla-027.md"><code>ttla-027</code></a> depends on the configured
+<code>PROPERTY</code> and on an evaluation error; it has no signature.</p>
+<p>The tests of <code>irontla-036</code> to <code>irontla-039</code> led to 4 more:
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/ttla/ttla-028.md"><code>ttla-028</code></a>, <a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/tlx/tlx-027.md"><code>tlx-027</code></a> and
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/tla-rs/tla-rs-023.md"><code>tla-rs-023</code></a> need an evaluation error in a part of a set,
+and <a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/tla-rs/tla-rs-024.md"><code>tla-rs-024</code></a> is a label; they have no signature.</p>
 <h2 id="background">Background<a class="headerlink" href="#background" title="Permanent link">&para;</a></h2>
 <p><a href="https://github.com/tlaplus/model-checker-hardening/blob/main/docs/decisions/0006-known-defect-signatures.md">ADR 0006</a> records the design and its
 rationale.</p>

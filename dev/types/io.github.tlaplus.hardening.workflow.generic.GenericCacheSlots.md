@@ -1,6 +1,6 @@
 # `GenericCacheSlots`
 
-`io.github.tlaplus.hardening.workflow.generic` · class · store · [source](https://github.com/tlaplus/model-checker-hardening/blob/b564eeb2392495e4d19f8c1532f1cffc107963fe/src/main/java/io/github/tlaplus/hardening/workflow/generic/GenericCacheSlots.java#L24) · module [workflow](../modules/workflow.md)
+`io.github.tlaplus.hardening.workflow.generic` · class · store · [source](https://github.com/tlaplus/model-checker-hardening/blob/f1a0d2684a60bc13a64df5a4479b7aab67c60370/src/main/java/io/github/tlaplus/hardening/workflow/generic/GenericCacheSlots.java#L24) · module [workflow](../modules/workflow.md)
 
 The persistent directories that `{cache}` names: `&lt;root&gt;/slot-&lt;k&gt;`, each used by one invocation at a time and kept between invocations and runs.
 

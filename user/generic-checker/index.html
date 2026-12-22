@@ -1839,7 +1839,8 @@ and the printer's <code>UNCHANGED (&lt;&lt;x&gt;&gt;)</code> and <code>[]([Next]
 entries agrees with TLC on about four entries in five.</p>
 <p>IronTLA follows TLC's exit statuses and statistics line, so <code>generic/irontla.toml</code> keeps
 <code>errors = "exact"</code> and the state-count agreement. It sets <code>apalache = false</code>, because
-IronTLA rejects the definition <code>__x := __e</code> in the bundled <code>Apalache.tla</code>. It passes
+IronTLA before <code>v1.0.8</code> rejects the definition <code>__x := __e</code> in the bundled <code>Apalache.tla</code>; no corpus
+has tested its Apalache operators since. It passes
 <code>--no-aot</code> and <code>--no-gpu</code>: by default a search past 4096 states compiles itself with the
 <code>llc</code> on <code>PATH</code>, or silently stays interpreted without one, and a host with a Vulkan GPU may
 move it there, so the code under test would depend on the host. In a pbt corpus of 200
