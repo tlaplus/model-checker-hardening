@@ -3,6 +3,6 @@ variant: v4
 description: LET y == x IN FALSE
 module: LabelledFalse
 config: LabelledFalse.cfg
-also: [manyan-025-v5]
+also: [manyan-025-v5, irontla-028-repro]
 exit: {tlc: 151, everystate: 151, irontla: 0, manyan: 151, tla-rs: 1, tlx: 151, ttla: 151, warpspec: 13}
 violations: [irontla, warpspec]

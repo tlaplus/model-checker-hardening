@@ -1,0 +1,7 @@
+finding: irontla-026
+variant: v5
+description: Prop == Q, Q == [](x < 1)
+module: SafetyConjunct
+config: SafetyConjunct.cfg
+exit: {tlc: 12, everystate: 12, irontla: 0, manyan: 12, tla-rs: 1, tlx: 12, ttla: 12, warpspec: 12}
+violations: [irontla]

@@ -1,0 +1,7 @@
+finding: irontla-033
+variant: repro
+description: The reproduction of irontla-033
+module: ActionPropertyFirst
+config: ActionPropertyFirst.cfg
+exit: {tlc: 12, everystate: 12, irontla: 13, manyan: 12, tla-rs: 1, tlx: 12, ttla: 12, warpspec: 12}
+violations: [irontla]

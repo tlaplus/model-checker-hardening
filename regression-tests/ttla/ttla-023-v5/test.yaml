@@ -1,0 +1,7 @@
+finding: ttla-023
+variant: v5
+description: Next == x < 2 /\ x' = <<1>>[x + 1], Prop == IF TRUE THEN TRUE ELSE <>(x = 1)
+module: ConstantConditionTautology
+config: ConstantConditionTautology.cfg
+exit: {tlc: 77, everystate: 77, irontla: 75, manyan: 77, tla-rs: 1, tlx: 77, ttla: 75, warpspec: 77}
+violations: [irontla, ttla]

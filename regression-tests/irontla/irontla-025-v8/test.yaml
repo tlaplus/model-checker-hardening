@@ -1,0 +1,7 @@
+finding: irontla-025
+variant: v8
+description: Prop == SF_x(x < 2 /\ x' = x + 1)
+module: ImplicitStuttering
+config: ImplicitStuttering.cfg
+exit: {tlc: 13, everystate: 13, irontla: 0, manyan: 13, tla-rs: 1, tlx: 13, ttla: 13, warpspec: 13}
+violations: [irontla]

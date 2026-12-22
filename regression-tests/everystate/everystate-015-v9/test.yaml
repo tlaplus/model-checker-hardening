@@ -1,0 +1,8 @@
+finding: everystate-015
+variant: v9
+description: Prop == IF x = 1 THEN <>(x = 1) ELSE FALSE
+module: ConstantFalseTableau
+config: ConstantFalseTableau.cfg
+also: [warpspec-018-v10, tla-rs-021-v3]
+exit: {tlc: 12, everystate: 12, irontla: 0, manyan: 12, tla-rs: 1, tlx: 12, ttla: 13, warpspec: 12}
+violations: [irontla, ttla]
