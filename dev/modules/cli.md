@@ -49,6 +49,8 @@ classDiagram
 | [ApalacheOnlySettings](../types/io.github.tlaplus.hardening.cli.ApalacheOnlySettings.md) | class | other | Settings that `fuzztla init` writes only for a corpus that checks with Apalache (ADR 0029 §3), found in a corpus that does not. |
 | [CommandDiagnostic](../types/io.github.tlaplus.hardening.cli.CommandDiagnostic.md) | class | other | Formats command failures without coupling diagnostics to picocli. |
 | [DecodedInputRenderer](../types/io.github.tlaplus.hardening.cli.DecodedInputRenderer.md) | class | other | Renders a decoded input independently of picocli command wiring. |
+| [EntryExport](../types/io.github.tlaplus.hardening.cli.EntryExport.md) | class | other | Writes corpus entries as the files TLC checks, all in one JVM: per entry a directory named after the entry's file, with the module and one configuration per TLC invocation, `run1.cfg`, `run2.cfg` and so on. |
+| [EntryName](../types/io.github.tlaplus.hardening.cli.EntryName.md) | class | other | Names derived from the file of a corpus entry. |
 | [EnvelopeReport](../types/io.github.tlaplus.hardening.cli.EnvelopeReport.md) | class | other | Renders a decoded corpus envelope and its expression as plain text. |
 | [**ExportDbCommand** ★](../types/io.github.tlaplus.hardening.cli.ExportDbCommand.md) | class | entry point | `fuzztla export-db`: exports a corpus with `CorpusExport` (ADR 0009). |
 | [**FuzzTlaCommand** ★](../types/io.github.tlaplus.hardening.cli.FuzzTlaCommand.md) | class | entry point | The root `fuzztla` command: registers the subcommands and runs one command line. |
@@ -85,10 +87,10 @@ classDiagram
 
 ## Decisions
 
-- [ADR 0009: Corpus database](https://github.com/tlaplus/model-checker-hardening/blob/e7a6da784715585b4a81833d4f2771ffecc42719/docs/decisions/0009-corpus-database.md)
-- [ADR 0016: Metamorphic testing](https://github.com/tlaplus/model-checker-hardening/blob/e7a6da784715585b4a81833d4f2771ffecc42719/docs/decisions/0016-metamorphic-testing.md)
-- [ADR 0020: Campaign report](https://github.com/tlaplus/model-checker-hardening/blob/e7a6da784715585b4a81833d4f2771ffecc42719/docs/decisions/0020-campaign-report.md)
-- [ADR 0025: Self-contained corpora, chosen at `init`](https://github.com/tlaplus/model-checker-hardening/blob/e7a6da784715585b4a81833d4f2771ffecc42719/docs/decisions/0025-self-contained-corpora.md)
-- [ADR 0026: Reproducible runs: seeds chosen at `init`, `run --continue`](https://github.com/tlaplus/model-checker-hardening/blob/e7a6da784715585b4a81833d4f2771ffecc42719/docs/decisions/0026-reproducible-runs.md)
-- [ADR 0029: Apalache in temporal metamorphic testing](https://github.com/tlaplus/model-checker-hardening/blob/e7a6da784715585b4a81833d4f2771ffecc42719/docs/decisions/0029-apalache-temporal-metamorphic-testing.md)
-- [ADR 0032: Earlier TLC and Apalache builds](https://github.com/tlaplus/model-checker-hardening/blob/e7a6da784715585b4a81833d4f2771ffecc42719/docs/decisions/0032-earlier-checker-builds.md)
+- [ADR 0009: Corpus database](https://github.com/tlaplus/model-checker-hardening/blob/b564eeb2392495e4d19f8c1532f1cffc107963fe/docs/decisions/0009-corpus-database.md)
+- [ADR 0016: Metamorphic testing](https://github.com/tlaplus/model-checker-hardening/blob/b564eeb2392495e4d19f8c1532f1cffc107963fe/docs/decisions/0016-metamorphic-testing.md)
+- [ADR 0020: Campaign report](https://github.com/tlaplus/model-checker-hardening/blob/b564eeb2392495e4d19f8c1532f1cffc107963fe/docs/decisions/0020-campaign-report.md)
+- [ADR 0025: Self-contained corpora, chosen at `init`](https://github.com/tlaplus/model-checker-hardening/blob/b564eeb2392495e4d19f8c1532f1cffc107963fe/docs/decisions/0025-self-contained-corpora.md)
+- [ADR 0026: Reproducible runs: seeds chosen at `init`, `run --continue`](https://github.com/tlaplus/model-checker-hardening/blob/b564eeb2392495e4d19f8c1532f1cffc107963fe/docs/decisions/0026-reproducible-runs.md)
+- [ADR 0029: Apalache in temporal metamorphic testing](https://github.com/tlaplus/model-checker-hardening/blob/b564eeb2392495e4d19f8c1532f1cffc107963fe/docs/decisions/0029-apalache-temporal-metamorphic-testing.md)
+- [ADR 0032: Earlier TLC and Apalache builds](https://github.com/tlaplus/model-checker-hardening/blob/b564eeb2392495e4d19f8c1532f1cffc107963fe/docs/decisions/0032-earlier-checker-builds.md)

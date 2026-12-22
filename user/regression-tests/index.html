@@ -1290,6 +1290,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="4. Running">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#probing-a-module" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Probing a module
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1425,6 +1442,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="4. Running">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#probing-a-module" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Probing a module
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1544,6 +1578,24 @@ default 4), <code>--timeout S</code> (default 120 s, unless <code>test.yaml</cod
 <code>--memory-limit MB</code> (default 8192, through <code>systemd-run</code>; 0 lifts it). <code>--duplicates</code> lists the
 tests that have the same inputs. Without TLC among the checkers, a violation is computed
 against TLC's recorded exit status.</p>
+<h3 id="probing-a-module">Probing a module<a class="headerlink" href="#probing-a-module" title="Permanent link">&para;</a></h3>
+<p><code>--probe</code> runs a module that is not a test, such as a reduced corpus entry or a variant of a
+reproduction, on TLC and the checkers. It records nothing:</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>script/regression.py<span class="w"> </span>--probe<span class="w"> </span>M.tla<span class="w">                          </span><span class="c1"># with M.cfg beside it</span>
+python3<span class="w"> </span>script/regression.py<span class="w"> </span>--probe<span class="w"> </span>out/HASH/FuzzInput.tla<span class="w"> </span>--config<span class="w"> </span>out/HASH/run1.cfg<span class="w"> </span>--checker<span class="w"> </span>tlx
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>tlc         exit 75   reference  Error: Evaluating invariant Inv failed.
+tlx         exit 0    violation
+</code></pre></div>
+<p>The last column is the first error in the checker's output. Equal exit statuses may still hide
+different errors, so compare it too. A probe runs with the limits, library modules and configuration
+lines of the tests, and with the other modules in the directory of <code>M.tla</code>. TLC always runs, as the
+reference.</p>
+<p><code>--binary NAME=PATH</code> replaces the executable of a checker, for a probe or for the tests, to try a
+build of its upstream head without staging it in <code>target/checkers/</code>. It cannot be combined with
+<code>--record</code>:</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>script/regression.py<span class="w"> </span>--checker<span class="w"> </span>tlx<span class="w"> </span>--binary<span class="w"> </span><span class="nv">tlx</span><span class="o">=</span>/path/to/tlx<span class="w"> </span>--test<span class="w"> </span><span class="s1">'tlx-*'</span>
+</code></pre></div>
 <h2 id="5-updating-the-records">5. Updating the records<a class="headerlink" href="#5-updating-the-records" title="Permanent link">&para;</a></h2>
 <p>After a checker's pin changes, rebuild it and record its results:</p>
 <div class="highlight"><pre><span></span><code>make<span class="w"> </span>tlx-build

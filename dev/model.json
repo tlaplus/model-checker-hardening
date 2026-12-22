@@ -1,7 +1,7 @@
 {
   "source" : {
     "repository" : "https://github.com/tlaplus/model-checker-hardening",
-    "commit" : "e7a6da784715585b4a81833d4f2771ffecc42719"
+    "commit" : "b564eeb2392495e4d19f8c1532f1cffc107963fe"
   },
   "decisions" : [ {
     "number" : "0001",
@@ -446,6 +446,26 @@
     "line" : 30,
     "adrs" : [ ]
   }, {
+    "name" : "io.github.tlaplus.hardening.cli.EntryExport",
+    "packageName" : "io.github.tlaplus.hardening.cli",
+    "kind" : "CLASS",
+    "role" : null,
+    "key" : false,
+    "summary" : "Writes corpus entries as the files TLC checks, all in one JVM: per entry a directory named after the entry's file, with the module and one configuration per TLC invocation, `run1.cfg`, `run2.cfg` and so on.",
+    "path" : "src/main/java/io/github/tlaplus/hardening/cli/EntryExport.java",
+    "line" : 21,
+    "adrs" : [ ]
+  }, {
+    "name" : "io.github.tlaplus.hardening.cli.EntryName",
+    "packageName" : "io.github.tlaplus.hardening.cli",
+    "kind" : "CLASS",
+    "role" : null,
+    "key" : false,
+    "summary" : "Names derived from the file of a corpus entry.",
+    "path" : "src/main/java/io/github/tlaplus/hardening/cli/EntryName.java",
+    "line" : 6,
+    "adrs" : [ ]
+  }, {
     "name" : "io.github.tlaplus.hardening.cli.EnvelopeReport",
     "packageName" : "io.github.tlaplus.hardening.cli",
     "kind" : "CLASS",
@@ -553,7 +573,7 @@
     "key" : true,
     "summary" : "`fuzztla print`: decodes a payload or corpus envelope and renders it, with the known defects it matches.",
     "path" : "src/main/java/io/github/tlaplus/hardening/cli/PrintCommand.java",
-    "line" : 38,
+    "line" : 39,
     "adrs" : [ ]
   }, {
     "name" : "io.github.tlaplus.hardening.cli.ProgressChanges",
@@ -4801,6 +4821,58 @@
     "to" : "io.github.tlaplus.hardening.workflow.worker.CheckRequest",
     "kind" : "USES"
   }, {
+    "from" : "io.github.tlaplus.hardening.cli.EntryExport",
+    "to" : "io.github.tlaplus.hardening.cli.EntryName",
+    "kind" : "DEPENDS"
+  }, {
+    "from" : "io.github.tlaplus.hardening.cli.EntryExport",
+    "to" : "io.github.tlaplus.hardening.config.FuzzTlaConfig",
+    "kind" : "USES"
+  }, {
+    "from" : "io.github.tlaplus.hardening.cli.EntryExport",
+    "to" : "io.github.tlaplus.hardening.config.WorkflowConfig",
+    "kind" : "DEPENDS"
+  }, {
+    "from" : "io.github.tlaplus.hardening.cli.EntryExport",
+    "to" : "io.github.tlaplus.hardening.corpus.CorpusInput",
+    "kind" : "DEPENDS"
+  }, {
+    "from" : "io.github.tlaplus.hardening.cli.EntryExport",
+    "to" : "io.github.tlaplus.hardening.corpus.CorpusInputCodec",
+    "kind" : "DEPENDS"
+  }, {
+    "from" : "io.github.tlaplus.hardening.cli.EntryExport",
+    "to" : "io.github.tlaplus.hardening.corpus.Technique",
+    "kind" : "DEPENDS"
+  }, {
+    "from" : "io.github.tlaplus.hardening.cli.EntryExport",
+    "to" : "io.github.tlaplus.hardening.workflow.WorkflowException",
+    "kind" : "DEPENDS"
+  }, {
+    "from" : "io.github.tlaplus.hardening.cli.EntryExport",
+    "to" : "io.github.tlaplus.hardening.workflow.spec.FuzzInputModule",
+    "kind" : "DEPENDS"
+  }, {
+    "from" : "io.github.tlaplus.hardening.cli.EntryExport",
+    "to" : "io.github.tlaplus.hardening.workflow.spec.SpecArtifact",
+    "kind" : "DEPENDS"
+  }, {
+    "from" : "io.github.tlaplus.hardening.cli.EntryExport",
+    "to" : "io.github.tlaplus.hardening.workflow.spec.SpecDecoders",
+    "kind" : "DEPENDS"
+  }, {
+    "from" : "io.github.tlaplus.hardening.cli.EntryExport",
+    "to" : "io.github.tlaplus.hardening.workflow.spec.SpecText",
+    "kind" : "DEPENDS"
+  }, {
+    "from" : "io.github.tlaplus.hardening.cli.EntryExport",
+    "to" : "io.github.tlaplus.hardening.workflow.tlc.TlcConfiguration",
+    "kind" : "DEPENDS"
+  }, {
+    "from" : "io.github.tlaplus.hardening.cli.EntryExport",
+    "to" : "io.github.tlaplus.hardening.workflow.worker.CheckRequest",
+    "kind" : "DEPENDS"
+  }, {
     "from" : "io.github.tlaplus.hardening.cli.EnvelopeReport",
     "to" : "io.github.tlaplus.hardening.checker.CheckerFailure",
     "kind" : "DEPENDS"
@@ -5131,6 +5203,10 @@
   }, {
     "from" : "io.github.tlaplus.hardening.cli.PrintCommand",
     "to" : "io.github.tlaplus.hardening.cli.DecodedInputRenderer",
+    "kind" : "DEPENDS"
+  }, {
+    "from" : "io.github.tlaplus.hardening.cli.PrintCommand",
+    "to" : "io.github.tlaplus.hardening.cli.EntryExport",
     "kind" : "DEPENDS"
   }, {
     "from" : "io.github.tlaplus.hardening.cli.PrintCommand",
@@ -5575,6 +5651,10 @@
   }, {
     "from" : "io.github.tlaplus.hardening.cli.ShrinkCommand",
     "to" : "io.github.tlaplus.hardening.cli.CommandDiagnostic",
+    "kind" : "DEPENDS"
+  }, {
+    "from" : "io.github.tlaplus.hardening.cli.ShrinkCommand",
+    "to" : "io.github.tlaplus.hardening.cli.EntryName",
     "kind" : "DEPENDS"
   }, {
     "from" : "io.github.tlaplus.hardening.cli.ShrinkCommand",
@@ -15080,7 +15160,7 @@
   }, {
     "from" : "cli",
     "to" : "corpus",
-    "typePairs" : 61,
+    "typePairs" : 64,
     "allowed" : true,
     "implied" : true,
     "exampleFrom" : "io.github.tlaplus.hardening.cli.ApalacheOnlySettings",
@@ -15088,7 +15168,7 @@
   }, {
     "from" : "cli",
     "to" : "config",
-    "typePairs" : 42,
+    "typePairs" : 44,
     "allowed" : true,
     "implied" : true,
     "exampleFrom" : "io.github.tlaplus.hardening.cli.ApalacheOnlySettings",
@@ -15104,7 +15184,7 @@
   }, {
     "from" : "cli",
     "to" : "workflow",
-    "typePairs" : 42,
+    "typePairs" : 49,
     "allowed" : true,
     "implied" : false,
     "exampleFrom" : "io.github.tlaplus.hardening.cli.DecodedInputRenderer",
