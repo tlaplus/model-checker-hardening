@@ -4,5 +4,5 @@ description: F(n) == LET f[k \in 0..n] == k IN f[n], x = F(IF 2 \in DOMAIN [u \i
   1] THEN 0 ELSE 1)
 module: LetFunDomain
 config: LetFunDomain.cfg
-exit: {tlc: 0, everystate: 0, irontla: 0, manyan: 0, tla-rs: 0, tlx: 75, ttla: 0, warpspec: 75}
-violations: [tlx, warpspec]
+exit: {tlc: 0, everystate: 0, irontla: 0, manyan: 0, tla-rs: 0, tlx: 0, ttla: 0, warpspec: 75}
+violations: [warpspec]

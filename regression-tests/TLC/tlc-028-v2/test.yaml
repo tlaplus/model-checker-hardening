@@ -4,5 +4,5 @@ description: 'lbl :: ([](x >= 0) /\ FALSE)'
 module: LabelledFalse
 config: LabelledFalse.cfg
 also: [manyan-025-v2]
-exit: {tlc: 12, everystate: 151, irontla: 151, manyan: 12, tla-rs: 1, tlx: 151, ttla: 12, warpspec: 12}
-violations: [everystate, irontla, tlx]
+exit: {tlc: 12, everystate: 151, irontla: 151, manyan: 12, tla-rs: 1, tlx: 12, ttla: 12, warpspec: 12}
+violations: [everystate, irontla]

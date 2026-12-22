@@ -3,5 +3,5 @@ variant: repro
 description: The reproduction of tla-rs-022
 module: ConjunctError
 config: ConjunctError.cfg
-exit: {tlc: 255, everystate: 255, irontla: 13, manyan: 255, tla-rs: 1, tlx: 150, ttla: 75, warpspec: 255}
+exit: {tlc: 255, everystate: 255, irontla: 13, manyan: 255, tla-rs: 1, tlx: 75, ttla: 75, warpspec: 255}
 violations: [irontla, tlx, ttla]

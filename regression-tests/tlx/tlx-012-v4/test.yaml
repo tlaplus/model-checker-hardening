@@ -3,5 +3,5 @@ variant: v4
 description: x \in {}, <>((CASE FALSE -> FALSE) <=> (x = 0))
 module: ConstantOperand
 config: ConstantOperand.cfg
-exit: {tlc: 0, everystate: 0, irontla: 0, manyan: 255, tla-rs: 1, tlx: 150, ttla: 0, warpspec: 0}
-violations: [manyan, tla-rs, tlx]
+exit: {tlc: 0, everystate: 0, irontla: 0, manyan: 255, tla-rs: 1, tlx: 0, ttla: 0, warpspec: 0}
+violations: [manyan, tla-rs]
