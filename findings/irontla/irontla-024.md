@@ -76,6 +76,16 @@ Each row replaces `Init`.
 | `x = {[Int -> {3}]}` | 75 | 0 | |
 | `x = <<[Nat -> {1}]>>` | 75 | 0 | |
 
+### Left on v1.0.11
+
+These variants still differ on `7895464e`; both columns give the exit status.
+
+| Definitions | TLC | IronTLA |
+| --- | --- | --- |
+| `Init == x = Int` | 75 | 0 |
+| `Init == x = {Int}` | 75 | 0 |
+| `Init == x = <<Int>>` | 75 | 0 |
+
 ## Expected behavior
 
 IronTLA should report the fingerprint error and exit 75, as TLC does.

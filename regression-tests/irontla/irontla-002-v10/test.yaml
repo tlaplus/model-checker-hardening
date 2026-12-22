@@ -1,0 +1,7 @@
+finding: irontla-002
+variant: v10
+description: Prop == IF TRUE THEN x = 1 /\ [](x < 9) ELSE TRUE
+module: StatePredProp
+config: StatePredProp.cfg
+exit: {tlc: 12, everystate: 12, irontla: 75, manyan: 12, tla-rs: 1, tlx: 12, ttla: 12, warpspec: 12}
+violations: [irontla]

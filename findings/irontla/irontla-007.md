@@ -71,6 +71,14 @@ Each row replaces `Inv`, with `Init == x = 0`.
 | `5 % 0 = 0` | 75 | 76, "Division by zero" |
 | `10 \div 0 = 0` | 75 | 76, "Division by zero" |
 
+### Left on v1.0.11
+
+These variants still differ on `7895464e`; both columns give the exit status.
+
+| Definitions | TLC | IronTLA |
+| --- | --- | --- |
+| `Inv == x < 3000000000` | 255 | 0 |
+
 ## Expected behavior
 
 IronTLA should report `0^0` and a negative exponent as evaluation errors, and stop on integers

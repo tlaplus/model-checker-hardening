@@ -90,6 +90,15 @@ Each row replaces `Next`, or `Inv` where stated; the reproduction is the first.
 IronTLA's limit is `maxSetSize`, by default TLC's 1,000,000, which the 2^20 subsets of 20 elements
 exceed. TLC applies it to the sets it builds, not to an `\E` bound it enumerates.
 
+### Left on v1.0.11
+
+These variants still differ on `7895464e`; both columns give the exit status.
+
+| Definitions | TLC | IronTLA |
+| --- | --- | --- |
+| `Next == \E s \in SUBSET (IF x THEN 1..20 ELSE {}), q \in {1} : s = {} /\ x' = FALSE` | 12 | 75 |
+| `Next == \E q \in {1}, s \in SUBSET (IF x THEN 1..20 ELSE {}) : s = {} /\ x' = FALSE` | 12 | 75 |
+
 ## Expected behavior
 
 IronTLA should enumerate the subsets of an `\E` bound one at a time, as TLC does, whose `maxSetSize`

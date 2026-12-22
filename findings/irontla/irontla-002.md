@@ -69,6 +69,15 @@ reports "Property Prop is violated by the initial state:" with `x = 0`, and exit
 | `[](<<TRUE>>[x])` | 75, index 0 out of bounds | 76, "Function applied off-dom" |
 | `x = 0` | 0 | 0 |
 
+### Left on v1.0.11
+
+These variants still differ on `7895464e`; both columns give the exit status.
+
+| Definitions | TLC | IronTLA |
+| --- | --- | --- |
+| `Prop == \A q \in {1} : x = q /\ [](x < 9)` | 13 | 0 |
+| `Prop == IF TRUE THEN x = 1 /\ [](x < 9) ELSE TRUE` | 12 | 75 |
+
 ## Expected behavior
 
 IronTLA should evaluate the state-level part of a property on every initial state, report a

@@ -77,6 +77,16 @@ the properties.
 | `Prop == []TRUE /\ FALSE` | 151, "The spec is trivially false because FALSE is false." | 0 |
 | `Prop == \A q \in {} : []FALSE` | 77, tautology | 0 |
 
+### Left on v1.0.11
+
+These variants still differ on `7895464e`; both columns give the exit status.
+
+| Definitions | TLC | IronTLA |
+| --- | --- | --- |
+| `Prop == FALSE => [](x < 1)` | 77 | 0 |
+| `Prop == <>(x > 5) \/ TRUE` | 77 | 75 |
+| `Prop == [](x > 5) => TRUE` | 77 | 75 |
+
 ## Expected behavior
 
 IronTLA should reject these formulas before the search with TLC's messages and exit statuses,

@@ -97,6 +97,14 @@ Each row replaces `Inv`. IronTLA's result is that of `0f5c53f`.
 | `{1} \in {Nat, {1}}` | 75 | 0 |
 | `[e \in {Nat, {1}} \|-> x = 0][{1}]` | 75 | 0 |
 
+### Left on v1.0.11
+
+These variants still differ on `7895464e`; both columns give the exit status.
+
+| Definitions | TLC | IronTLA |
+| --- | --- | --- |
+| `Inv == 1 \in UNION {Int, {1}}` | 75 | 0 |
+
 ## Expected behavior
 
 IronTLA should report the comparison error and exit 75, as TLC does.

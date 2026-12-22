@@ -87,6 +87,16 @@ The rows of `tla-rs-009`; each replaces `Inv`, the reproduction is the first.
 
 The last row writes the nesting explicitly, and there TLC does not evaluate `T` either.
 
+### Left on v1.0.11
+
+These variants still differ on `7895464e`; both columns give the exit status.
+
+| Definitions | TLC | IronTLA |
+| --- | --- | --- |
+| `Inv == \A a \in {}, b \in Int : TRUE` | 75 | 0 |
+| `Inv == \A a \in {}, b \in 5 : TRUE` | 75 | 0 |
+| `Inv == { a + b : a \in {}, b \in Int } = {}` | 75 | 0 |
+
 ## Expected behavior
 
 IronTLA should evaluate every bound before it enumerates any, as TLC does.

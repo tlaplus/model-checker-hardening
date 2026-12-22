@@ -70,6 +70,15 @@ Each row replaces `Prop`, or drops `INVARIANT Inv` where it says so.
 | `<>(<<TRUE>>[x])` | 255, index 0 out of bounds | 12, `Inv` violated |
 | `<<TRUE>>[x] ~> FALSE`, without `INVARIANT Inv` | 255, index 0 out of bounds | 75, "Function applied off-dom" |
 
+### Left on v1.0.11
+
+These variants still differ on `7895464e`; both columns give the exit status.
+
+| Definitions | TLC | IronTLA |
+| --- | --- | --- |
+| `Inv == x < 0`, `Prop == <>(<<TRUE>>[x])` | 255 | 12 |
+| `Inv == x < 2`, `Prop == (x = 0) ~> (<<1>>[x + 1] = 2)` | 255 | 12 |
+
 ## Expected behavior
 
 IronTLA should report the first error or violation that TLC reports. Evaluating the state

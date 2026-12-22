@@ -1,0 +1,7 @@
+finding: irontla-013
+variant: v4
+description: Inv == x < 0, Prop == <>(<<TRUE>>[x])
+module: LivenessAfterSearch
+config: LivenessAfterSearch.cfg
+exit: {tlc: 255, everystate: 12, irontla: 12, manyan: 255, tla-rs: 1, tlx: 255, ttla: 75, warpspec: 255}
+violations: [everystate, irontla, ttla]

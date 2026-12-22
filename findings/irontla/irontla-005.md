@@ -78,6 +78,16 @@ Each row replaces `Prop`.
 | `<>([](x = 2))` | 0 | 0 |
 | `[]<>(x = 2)` | 0 | 0 |
 
+### Left on v1.0.11
+
+These variants still differ on `7895464e`; both columns give the exit status.
+
+| Definitions | TLC | IronTLA |
+| --- | --- | --- |
+| `Prop == ~([](x < 5))` | 13 | 75 |
+| `Prop == <>(x = 1) ~> x = 2` | 0 | 75 |
+| `Prop == x = 1 ~> [](x > 0)` | 0 | 75 |
+
 ## Expected behavior
 
 IronTLA should check every property that TLC checks, for example by translating the negated

@@ -80,6 +80,15 @@ The rows of `tla-rs-006`; each replaces `Prop`, the reproduction is the first.
 TLC's 255 in the fourth row is its evaluation of `Q`, which `x = 5` would need; the last row folds
 to `FALSE ~> FALSE`.
 
+### Left on v1.0.11
+
+These variants still differ on `7895464e`; both columns give the exit status.
+
+| Definitions | TLC | IronTLA |
+| --- | --- | --- |
+| `Prop == (1 = 2) ~> (<<TRUE>>[x] = TRUE)` | 0 | 75 |
+| `Prop == [a \|-> FALSE].a ~> (<<TRUE>>[x] = TRUE)` | 0 | 75 |
+
 ## Expected behavior
 
 IronTLA should not evaluate the consequent of `FALSE ~> Q`, as TLC does not.
