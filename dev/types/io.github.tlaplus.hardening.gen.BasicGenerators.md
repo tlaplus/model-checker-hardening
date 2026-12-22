@@ -1,6 +1,6 @@
 # `BasicGenerators`
 
-`io.github.tlaplus.hardening.gen` · class · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/f1a0d2684a60bc13a64df5a4479b7aab67c60370/src/main/java/io/github/tlaplus/hardening/gen/BasicGenerators.java#L12) · module [gen](../modules/gen.md)
+`io.github.tlaplus.hardening.gen` · class · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/53997db13868cf6e810563d81e117a0030b1cb6f/src/main/java/io/github/tlaplus/hardening/gen/BasicGenerators.java#L12) · module [gen](../modules/gen.md)
 
 Factory methods for basic generators that compose through a shared `Draw`.
 

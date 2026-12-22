@@ -2651,9 +2651,16 @@ property that TLC reduces to a constant <code>FALSE</code> through an operator o
 anchored to <code>Prop</code>. <code>tlx-012</code>, <code>tlx-013</code>, <code>tlx-014</code> and <code>tlx-017</code> need a value that fails or an
 invariant that fails at run time. <code>tlx-015</code> and <code>tlx-016</code> depend on the nesting of recursive
 definitions under <code>ApaFoldSet</code> and on the cost of constants in <code>Next</code>, which no pattern measures.
+tlx <code>97da948</code> fixes all of them but <code>tlx-014</code>, which it fixes in part.
 The TLC findings of the same campaign have no signature either:
 <a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/TLC/tlc-027.md"><code>tlc-027</code></a> needs a definition of an instantiated module named like
 a state variable, and <a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/TLC/tlc-028.md"><code>tlc-028</code></a> a label, which signatures skip.</p>
+<p>Of the findings of corpus118-tlx, found with tlx 0.3.1 and <code>97da948</code>,
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/tlx/tlx-030.md"><code>tlx-030</code></a> is a reference of <code>integer-literal-outside-tlc-range</code>.
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/tlx/tlx-028.md"><code>tlx-028</code></a>, <a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/tlx/tlx-029.md"><code>tlx-029</code></a> and
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/tlx/tlx-031.md"><code>tlx-031</code></a> have no signature: the first two depend on the configured
+<code>PROPERTY</code> and on an evaluation error in a part of it, and <code>tlx-031</code> on the number of values of a
+constant bound.</p>
 <h3 id="77-tla-rs">7.7. tla-rs<a class="headerlink" href="#77-tla-rs" title="Permanent link">&para;</a></h3>
 <p>Of the findings from corpus104-tls-rs, found with tla-rs <code>3d9db21</code> and still in <code>8713e0b</code>,
 <a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/tla-rs/tla-rs-003.md"><code>tla-rs-003</code></a>, a comparison of <code>Int</code> or <code>Nat</code> with a
@@ -2786,6 +2793,8 @@ and what it folds to, or on an evaluation error in a part of it; they have no si
 <a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/ttla/ttla-028.md"><code>ttla-028</code></a>, <a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/tlx/tlx-027.md"><code>tlx-027</code></a> and
 <a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/tla-rs/tla-rs-023.md"><code>tla-rs-023</code></a> need an evaluation error in a part of a set,
 and <a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/tla-rs/tla-rs-024.md"><code>tla-rs-024</code></a> is a label; they have no signature.</p>
+<p>The tests of <code>tlx-028</code> led to <a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/irontla/irontla-040.md"><code>irontla-040</code></a>, which depends on the
+configured <code>PROPERTY</code> and on an evaluation error in a part of it; it has no signature.</p>
 <h2 id="background">Background<a class="headerlink" href="#background" title="Permanent link">&para;</a></h2>
 <p><a href="https://github.com/tlaplus/model-checker-hardening/blob/main/docs/decisions/0006-known-defect-signatures.md">ADR 0006</a> records the design and its
 rationale.</p>
