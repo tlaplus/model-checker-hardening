@@ -1,0 +1,7 @@
+finding: ttla-025
+variant: v6
+description: 'Inv == \A a \in {}, b \in Int \cup {1} : TRUE'
+module: InfiniteLaterBound
+config: InfiniteLaterBound.cfg
+exit: {tlc: 75, everystate: 75, irontla: 0, manyan: 0, tla-rs: 0, tlx: 75, ttla: 0, warpspec: 75}
+violations: [irontla, manyan, tla-rs, ttla]
