@@ -13,6 +13,7 @@ exit status.
 
 A second pass on 2026-12-21 ran the regression tests of the findings filed since,
 `manyan-030` to `manyan-036`, on every checker's head and filed 8 more findings (§5).
+A third pass on 2026-12-22 ran the variants of `irontla-025` to `irontla-035` and filed 7 more (§6).
 
 ## Summary
 
@@ -323,3 +324,40 @@ Two fixes upstream show in the same runs: IronTLA's head evaluates `Nat` and `In
 [`irontla-008`](../../findings/irontla/irontla-008.md) gives TLC's result on all its rows but
 v4, and WarpSpec's head gives TLC's exit status on the five tests of `manyan-034`, where `67b6b00`
 exited 1.
+
+## 6. Third pass: irontla-025 to irontla-035
+
+On 2026-12-22 the variant rows of the findings from [corpus117-irontla](corpus117-irontla-pbt.md),
+`irontla-025` to `irontla-035`, ran on every other checker at the head of its main branch: Manyan `1350e66`
+(after `v0.33.1`), tlx `c02c98c` (after `v0.3.3`), ttla `b0292c2` (after `v0.16.0`), everystate `06b376b`
+(after `v0.4.13`), tla-rs `c225326` and WarpSpec `d7af49c`, built with the `make <checker>-build` targets
+on aarch64 Linux. The reference is TLC `7c00e6c`; FuzzTLA is `e7a6da78`. Each class that differed was
+probed with small modules on every checker. The pass filed 7 findings:
+
+| Finding | Class | Found on |
+| --- | --- | --- |
+| [`everystate-015`](../../findings/everystate/everystate-015.md) | A property that folds to `FALSE`, checked only after the search: exit 13 for TLC's 12, and an error in `Next` hides the violation | `irontla-026` |
+| [`warpspec-018`](../../findings/warpspec/warpspec-018.md) | The same; a regression after `67b6b00` | `irontla-026`, `irontla-028` |
+| [`tla-rs-021`](../../findings/tla-rs/tla-rs-021.md) | Any safety property checked with the tableau: exit 13 for 12 | `irontla-026` |
+| [`ttla-023`](../../findings/ttla/ttla-023.md) | A tautology that a constant `IF` condition selects is checked | `irontla-027` |
+| [`everystate-016`](../../findings/everystate/everystate-016.md) | A verdict despite an evaluation error in a fairness condition | `irontla-034` |
+| [`ttla-024`](../../findings/ttla/ttla-024.md) | A verdict despite an evaluation error in a part of the property | `irontla-034` |
+| [`tla-rs-022`](../../findings/tla-rs/tla-rs-022.md) | The violation of a conjunct reported before an error in a later one | a probe of `irontla-034` |
+
+Manyan gives TLC's result on every row, and tlx on all but one, where it exits 75 for TLC's 255. No other
+checker has the defects of `irontla-025`, `irontla-032` or `irontla-033`.
+
+Not filed:
+- **Known findings.** everystate passes on the `DOMAIN` rows of `irontla-030`
+  ([`everystate-007`](../../findings/everystate/everystate-007.md)) and rejects the labelled constant of
+  `irontla-028` ([`everystate-013`](../../findings/everystate/everystate-013.md)). ttla exits 13 for 12 on
+  `IF FALSE THEN <>FALSE ELSE FALSE` ([`ttla-020`](../../findings/ttla/ttla-020.md)). tla-rs checks constant
+  `FALSE` properties ([`tla-rs-019`](../../findings/tla-rs/tla-rs-019.md)) and bounds `Int` and `Nat`
+  ([`tla-rs-003`](../../findings/tla-rs/tla-rs-003.md)), which explains its results on `irontla-035`.
+- **Known upstream.** tla-rs fails on a constant invariant without an initial state (fabracht/tla-rs#424),
+  checks tautologies (fabracht/tla-rs#439) and stops at the first true disjunct of a guard
+  (fabracht/tla-rs#342).
+- **WarpSpec on tautologies.** It refuses `FALSE => [](x < 1)` with "unsupported" and exit 1, naming TLC's
+  possible rejection.
+- **Exit 75 for TLC's 255** on an evaluation error in a liveness property (§3), as ttla gives on
+  `irontla-034`.
