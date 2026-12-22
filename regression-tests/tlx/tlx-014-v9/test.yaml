@@ -1,0 +1,7 @@
+finding: tlx-014
+variant: v9
+description: Mk(i, v) == [t \in {i} |-> v], x = Mk(1, V)
+module: DeferredVariant
+config: DeferredVariant.cfg
+exit: {tlc: 75, everystate: 0, irontla: 75, manyan: 75, tla-rs: 1, tlx: 75, ttla: 75, warpspec: 75}
+violations: [everystate]

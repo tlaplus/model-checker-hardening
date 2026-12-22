@@ -686,9 +686,17 @@ property that TLC reduces to a constant `FALSE` through an operator or a quantif
 anchored to `Prop`. `tlx-012`, `tlx-013`, `tlx-014` and `tlx-017` need a value that fails or an
 invariant that fails at run time. `tlx-015` and `tlx-016` depend on the nesting of recursive
 definitions under `ApaFoldSet` and on the cost of constants in `Next`, which no pattern measures.
+tlx `97da948` fixes all of them but `tlx-014`, which it fixes in part.
 The TLC findings of the same campaign have no signature either:
 [`tlc-027`](../../findings/TLC/tlc-027.md) needs a definition of an instantiated module named like
 a state variable, and [`tlc-028`](../../findings/TLC/tlc-028.md) a label, which signatures skip.
+
+Of the findings of corpus118-tlx, found with tlx 0.3.1 and `97da948`,
+[`tlx-030`](../../findings/tlx/tlx-030.md) is a reference of `integer-literal-outside-tlc-range`.
+[`tlx-028`](../../findings/tlx/tlx-028.md), [`tlx-029`](../../findings/tlx/tlx-029.md) and
+[`tlx-031`](../../findings/tlx/tlx-031.md) have no signature: the first two depend on the configured
+`PROPERTY` and on an evaluation error in a part of it, and `tlx-031` on the number of values of a
+constant bound.
 
 ### 7.7. tla-rs
 

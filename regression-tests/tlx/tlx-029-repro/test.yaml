@@ -1,0 +1,7 @@
+finding: tlx-029
+variant: repro
+description: The reproduction of tlx-029
+module: FairSubscript
+config: FairSubscript.cfg
+exit: {tlc: 0, everystate: 0, irontla: 0, manyan: 0, tla-rs: 1, tlx: 255, ttla: 0, warpspec: 255}
+violations: [tla-rs, tlx, warpspec]

@@ -1,0 +1,7 @@
+finding: tlx-029
+variant: v6
+description: Spec == Init /\ [][Next]_x /\ WF_Bad(FALSE), Prop == <>(x = 2)
+module: FairSubscript
+config: FairSubscript.cfg
+exit: {tlc: 13, everystate: 13, irontla: 0, manyan: 13, tla-rs: 1, tlx: 255, ttla: 13, warpspec: 255}
+violations: [irontla, tlx, warpspec]

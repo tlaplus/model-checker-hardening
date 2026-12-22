@@ -33,7 +33,7 @@ Findings per tool on 2026-12-22:
 | [IronTLA](./findings/irontla/) | 31 | 8 |
 | [Manyan](./findings/manyan/) | 8 | 33 |
 | [tla-rs](./findings/tla-rs/) | 24 | 0 |
-| [tlx](./findings/tlx/) | 17 | 10 |
+| [tlx](./findings/tlx/) | 21 | 10 |
 | [ttla](./findings/ttla/) | 9 | 19 |
 | [WarpSpec](./findings/warpspec/) | 10 | 8 |
 
