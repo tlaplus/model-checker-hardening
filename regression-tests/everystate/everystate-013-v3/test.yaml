@@ -3,5 +3,5 @@ variant: v3
 description: 'lbl :: (LET y == x IN FALSE)'
 module: LabelledFalse
 config: LabelledFalse.cfg
-exit: {tlc: 13, everystate: 151, irontla: 13, manyan: 13, tla-rs: 1, tlx: 151, ttla: 13, warpspec: 13}
-violations: [everystate, tlx]
+exit: {tlc: 13, everystate: 151, irontla: 13, manyan: 13, tla-rs: 1, tlx: 13, ttla: 13, warpspec: 13}
+violations: [everystate]

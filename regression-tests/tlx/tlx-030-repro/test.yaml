@@ -1,0 +1,7 @@
+finding: tlx-030
+variant: repro
+description: The reproduction of tlx-030
+module: LiteralOrder
+config: LiteralOrder.cfg
+exit: {tlc: 255, everystate: 255, irontla: 151, manyan: 255, tla-rs: 1, tlx: 150, ttla: 255, warpspec: 151}
+violations: [irontla, tlx, warpspec]

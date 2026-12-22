@@ -95,14 +95,21 @@ Each row replaces `Prop`, with `Init == x \in {0, 1}` and `Next == x < 3 /\ x' =
 | `<>[]FALSE ~> (<<1>>[x + 2] = 1)` | 75 | 0 |
 | `[]FALSE ~> (<<1>>[x + 2] = 1)` | 0 | 0 |
 | `<>[](x = 5) ~> (<<1>>[x + 2] = 1)` | 75 | 255 |
-
 | `[][]C`, `C == Len(<<1, 2, 3>>) = 2` | 12 | 13 |
+| `(P ~> FALSE) ~> Q`, `P == Head(<<>>) = x`, `Q == x >= 0` | 0 | 255 |
+| `[](P => <>FALSE) ~> Q`, with the same `P` and `Q` | 0 | 255 |
+| `(P ~> (x = 7)) ~> Q`, with the same `P` and `Q` | 0 | 0 |
 
-In the three rows before the last, `Next == x < 2 /\ x' = x + 1`. On the first of them TLC reports the
+In the ninth to eleventh and in the last three rows, `Next == x < 2 /\ x' = x + 1`. On the ninth TLC reports the
 out-of-bounds index on the initial state `x = 0` and "TLC was unable to fingerprint"; everystate
-never evaluates the index. The third of them is [`everystate-005`](everystate-005.md). In the
-last row, a constant-false formula under `[][]` that SANY does not see as constant, the statuses
+never evaluates the index. The eleventh is [`everystate-005`](everystate-005.md). In the
+twelfth, a constant-false formula under `[][]` that SANY does not see as constant, the statuses
 are swapped: TLC exits 12 and everystate 13.
+
+The last three rows are the nested leads-to of corpus107-everystate, below: everystate evaluates `P` of
+`P ~> FALSE` although `Q` always holds. They were run on `06b376b` (mattzcarey/everystate
+`06b376ba87b4ccd73447d396be4a7e992dc52296`, `v0.4.13`, the head of `main` on 2026-12-22) against TLC
+`7c00e6c`, FuzzTLA `f5dff289`.
 
 With `INVARIANT Inv` and `Inv == x < 3` added to the second row, both exit 12, but for different
 errors: TLC reports `Inv` violated in `x = 3`, and everystate reports `Prop` violated in the

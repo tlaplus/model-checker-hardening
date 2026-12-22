@@ -15,6 +15,7 @@ A second pass on 2026-12-21 ran the regression tests of the findings filed since
 `manyan-030` to `manyan-036`, on every checker's head and filed 8 more findings (§5).
 A third pass on 2026-12-22 ran the variants of `irontla-025` to `irontla-035` and filed 7 more (§6). Tests
 added on the same day for partly fixed IronTLA findings led to 4 more (§6.1), and those of `irontla-036` to `irontla-039` to another 4 (§6.2).
+A fourth pass on the same day ran the tests of `tlx-028` to `tlx-031` and filed 1 more (§7).
 
 ## Summary
 
@@ -404,3 +405,41 @@ Not filed:
 Not filed: tla-rs does not parse operator parameters in `LET` (fabracht/tla-rs#423) and takes `FALSE` in
 `WF_FALSE(A)` for a variable (fabracht/tla-rs#429). No other checker has the defects of `irontla-036`,
 `irontla-038` or `irontla-039`.
+
+## 7. Fourth pass: tlx-028 to tlx-031
+
+On 2026-12-22 the 28 tests of the findings from [corpus118-tlx](corpus118-tlx-pbt.md), `tlx-028` to
+`tlx-031`, and the three new rows of `tlx-014` ran on every other checker at the head of its main branch: Manyan
+`a73046b` (0.33.2), ttla `b0292c2` (0.16.0), everystate `06b376b` (0.4.13), tla-rs `ae43c25`, WarpSpec
+`fb30fd0` and IronTLA `7895464` (`v1.0.11`), on aarch64 Linux. WarpSpec ran with `--cpu`, also with
+`--tlc-ints` and with `--cpu-backend jit`. The reference is TLC `7c00e6c`; FuzzTLA is `f5dff289`. Classes that
+differed were probed with about 80 more modules. The pass filed one finding and extended two:
+
+| Finding | Class | Found on |
+| --- | --- | --- |
+| [`irontla-040`](../../findings/irontla/irontla-040.md), new | State predicates of a nested temporal property that TLC never needs are evaluated | `tlx-028` |
+| [`everystate-008`](../../findings/everystate/everystate-008.md), rows 13 to 15 | `P` of `(P ~> FALSE) ~> Q` is evaluated, but not with another false formula for `FALSE` | `tlx-028` |
+| [`tla-rs-011`](../../findings/tla-rs/tla-rs-011.md), rows 11 and 12 | The antecedent is evaluated although the consequent always holds | `tlx-028` |
+
+Manyan gives TLC's result on every row. No other checker has the defect of `tlx-031`.
+
+Not filed:
+- **Fixed upstream.** WarpSpec's head gives TLC's result on `tlx-029`, which fixes
+  [`warpspec-015`](../../findings/warpspec/warpspec-015.md); the pinned `67b6b00` has the defect.
+- **Known findings.** On `tlx-029`, tla-rs fails by [`tla-rs-008`](../../findings/tla-rs/tla-rs-008.md), and
+  IronTLA by [`irontla-005`](../../findings/irontla/irontla-005.md),
+  [`irontla-025`](../../findings/irontla/irontla-025.md) and
+  [`irontla-034`](../../findings/irontla/irontla-034.md). `irontla-005` also covers `<>P ~> Q` of `tlx-028`.
+  everystate passes the three rows of `tlx-014` by
+  [`everystate-007`](../../findings/everystate/everystate-007.md). In a probe, ttla passes `Q \/ <>P` without
+  the error in `P`, [`ttla-024`](../../findings/ttla/ttla-024.md).
+- **Integers beyond 32 bits.** On `tlx-030`, IronTLA and tla-rs accept the literal
+  ([`irontla-007`](../../findings/irontla/irontla-007.md), [`tla-rs-004`](../../findings/tla-rs/tla-rs-004.md)).
+  WarpSpec follows TLC with `--tlc-ints`, the
+  [documented difference](../../conformance/integer-outside-tlc-range.md#warpspec).
+- **Exit 75 for TLC's 255** on an evaluation error in a liveness property (§3), as ttla gives on three rows.
+- **WarpSpec's compiled pipeline** refuses temporal properties, the constant bounds of `tlx-031` (already
+  with 4,000 values) and some variants with "unsupported", exit 1. Its only wrong verdicts are on integers
+  beyond 32 bits, as above.
+- **ttla on large constant bounds.** It takes 22 s for `\E p \in 1..1000000` in `Next`, where TLC takes 0.6 s.
+  The time grows linearly, unlike that of `tlx-031`.

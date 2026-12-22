@@ -1,0 +1,7 @@
+finding: irontla-040
+variant: v9
+description: Prop == ((x = 1) ~> (x = 7)) ~> Q
+module: UnneededPredicate
+config: UnneededPredicate.cfg
+exit: {tlc: 0, everystate: 0, irontla: 0, manyan: 0, tla-rs: 0, tlx: 0, ttla: 0, warpspec: 0}
+violations: []

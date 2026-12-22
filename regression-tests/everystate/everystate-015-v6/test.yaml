@@ -4,5 +4,5 @@ description: 'Prop == L :: ([](x >= 0) /\ x = 1)'
 module: ConstantFalseTableau
 config: ConstantFalseTableau.cfg
 also: [tla-rs-021-v5]
-exit: {tlc: 12, everystate: 13, irontla: 13, manyan: 12, tla-rs: 1, tlx: 13, ttla: 12, warpspec: 12}
-violations: [everystate, irontla, tlx]
+exit: {tlc: 12, everystate: 13, irontla: 13, manyan: 12, tla-rs: 1, tlx: 12, ttla: 12, warpspec: 12}
+violations: [everystate, irontla]

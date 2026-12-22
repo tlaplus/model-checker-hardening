@@ -3,5 +3,5 @@ variant: repro
 description: The reproduction of tlx-013
 module: UnionInit
 config: UnionInit.cfg
-exit: {tlc: 75, everystate: 75, irontla: 75, manyan: 75, tla-rs: 1, tlx: 12, ttla: 75, warpspec: 75}
-violations: [tlx]
+exit: {tlc: 75, everystate: 75, irontla: 75, manyan: 75, tla-rs: 1, tlx: 75, ttla: 75, warpspec: 75}
+violations: []

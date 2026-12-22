@@ -4,5 +4,5 @@ description: The reproduction of tla-rs-011
 module: BoxLeads
 config: BoxLeads.cfg
 also: [tla-rs-011-v1, tlx-018-v2]
-exit: {tlc: 0, everystate: 0, irontla: 75, manyan: 0, tla-rs: 1, tlx: 255, ttla: 0, warpspec: 0}
-violations: [irontla, tla-rs, tlx]
+exit: {tlc: 0, everystate: 0, irontla: 75, manyan: 0, tla-rs: 1, tlx: 0, ttla: 0, warpspec: 0}
+violations: [irontla, tla-rs]

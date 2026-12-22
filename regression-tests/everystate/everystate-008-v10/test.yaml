@@ -3,5 +3,5 @@ variant: v10
 description: '[]FALSE ~> (<<1>>[x + 2] = 1)'
 module: LeadsToFalse
 config: LeadsToFalse.cfg
-exit: {tlc: 0, everystate: 0, irontla: 75, manyan: 0, tla-rs: 1, tlx: 255, ttla: 0, warpspec: 0}
-violations: [irontla, tla-rs, tlx]
+exit: {tlc: 0, everystate: 0, irontla: 75, manyan: 0, tla-rs: 1, tlx: 0, ttla: 0, warpspec: 0}
+violations: [irontla, tla-rs]

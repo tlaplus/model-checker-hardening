@@ -1,0 +1,7 @@
+finding: tlx-028
+variant: v2
+description: 'Prop == (\A q \in {1, 2} : <>P ~> Q) ~> Q'
+module: LargeTableau
+config: LargeTableau.cfg
+exit: {tlc: 0, everystate: 0, irontla: 75, manyan: 0, tla-rs: 1, tlx: 0, ttla: 0, warpspec: 0}
+violations: [irontla, tla-rs]

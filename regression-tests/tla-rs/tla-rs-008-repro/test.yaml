@@ -4,5 +4,5 @@ description: The reproduction of tla-rs-008
 module: WfSub
 config: WfSub.cfg
 also: [tla-rs-008-v1]
-exit: {tlc: 0, everystate: 0, irontla: 0, manyan: 0, tla-rs: 1, tlx: 0, ttla: 0, warpspec: 255}
-violations: [tla-rs, warpspec]
+exit: {tlc: 0, everystate: 0, irontla: 0, manyan: 0, tla-rs: 1, tlx: 255, ttla: 0, warpspec: 255}
+violations: [tla-rs, tlx, warpspec]

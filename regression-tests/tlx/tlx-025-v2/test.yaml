@@ -3,5 +3,5 @@ variant: v2
 description: <<1>> = [A |-> 1]
 module: TupleRecord
 config: TupleRecord.cfg
-exit: {tlc: 75, everystate: 75, irontla: 75, manyan: 75, tla-rs: 1, tlx: 150, ttla: 151, warpspec: 75}
-violations: [tlx, ttla]
+exit: {tlc: 75, everystate: 75, irontla: 75, manyan: 75, tla-rs: 1, tlx: 75, ttla: 151, warpspec: 75}
+violations: [ttla]

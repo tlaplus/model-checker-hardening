@@ -23,6 +23,11 @@ Observed with WarpSpec 0.5.0 (praveenperera/warpspec `22207ce566c6d890d528d105a4
 (`0.63.0`, `67b8ec69`) is not involved. FuzzTLA `b5e72e3a`. No praveenperera/warpspec issue covers
 it on 2026-12-18.
 
+Fixed on WarpSpec `fb30fd0` (praveenperera/warpspec `fb30fd08c211481ac9d4b4309ad3cf9142ba50ee`, the head of
+`master` on 2026-12-22): the regression tests of this finding, of `tla-rs-008` and of
+[`tlx-029`](../tlx/tlx-029.md) give TLC's exit status. The finding stays open until `checkers/warpspec`
+pins a version with the fix. FuzzTLA `f5dff289`.
+
 ## Reproduction
 
 `WfSub.tla`:

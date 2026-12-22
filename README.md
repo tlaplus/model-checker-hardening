@@ -30,10 +30,10 @@ Findings per tool on 2026-12-22:
 | [SANY](./findings/SANY/) | 2 | 2 |
 | [Apalache](./findings/) (`apalache-*`) | 40 | 17 |
 | [everystate](./findings/everystate/) | 12 | 4 |
-| [IronTLA](./findings/irontla/) | 31 | 8 |
+| [IronTLA](./findings/irontla/) | 32 | 8 |
 | [Manyan](./findings/manyan/) | 8 | 33 |
 | [tla-rs](./findings/tla-rs/) | 24 | 0 |
-| [tlx](./findings/tlx/) | 17 | 10 |
+| [tlx](./findings/tlx/) | 7 | 24 |
 | [ttla](./findings/ttla/) | 9 | 19 |
 | [WarpSpec](./findings/warpspec/) | 10 | 8 |
 
