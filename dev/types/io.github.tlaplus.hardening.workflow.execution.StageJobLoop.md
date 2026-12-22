@@ -1,6 +1,6 @@
 # `StageJobLoop`
 
-`io.github.tlaplus.hardening.workflow.execution` · class · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/2fed24303f57b4ae069a871d61c35b71cd6497c2/src/main/java/io/github/tlaplus/hardening/workflow/execution/StageJobLoop.java#L15) · module [workflow](../modules/workflow.md)
+`io.github.tlaplus.hardening.workflow.execution` · class · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/6028dac8b929dc8451732520e23df3e86d74a82c/src/main/java/io/github/tlaplus/hardening/workflow/execution/StageJobLoop.java#L15) · module [workflow](../modules/workflow.md)
 
 Claims queued items on behalf of one stage worker under the shared CPU budget.
 

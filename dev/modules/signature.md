@@ -59,5 +59,5 @@ classDiagram
 
 ## Decisions
 
-- [ADR 0006: Known-defect signatures](https://github.com/tlaplus/model-checker-hardening/blob/2fed24303f57b4ae069a871d61c35b71cd6497c2/docs/decisions/0006-known-defect-signatures.md)
-- [ADR 0028: Temporal properties that read the state](https://github.com/tlaplus/model-checker-hardening/blob/2fed24303f57b4ae069a871d61c35b71cd6497c2/docs/decisions/0028-temporal-property-quality.md)
+- [ADR 0006: Known-defect signatures](https://github.com/tlaplus/model-checker-hardening/blob/6028dac8b929dc8451732520e23df3e86d74a82c/docs/decisions/0006-known-defect-signatures.md)
+- [ADR 0028: Temporal properties that read the state](https://github.com/tlaplus/model-checker-hardening/blob/6028dac8b929dc8451732520e23df3e86d74a82c/docs/decisions/0028-temporal-property-quality.md)

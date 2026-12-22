@@ -1,6 +1,6 @@
 # `GenericLibraryModules`
 
-`io.github.tlaplus.hardening.workflow.generic` · class · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/2fed24303f57b4ae069a871d61c35b71cd6497c2/src/main/java/io/github/tlaplus/hardening/workflow/generic/GenericLibraryModules.java#L16) · module [workflow](../modules/workflow.md)
+`io.github.tlaplus.hardening.workflow.generic` · class · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/6028dac8b929dc8451732520e23df3e86d74a82c/src/main/java/io/github/tlaplus/hardening/workflow/generic/GenericLibraryModules.java#L16) · module [workflow](../modules/workflow.md)
 
 The TLA+ modules of the operator library's classpath, which a generated module instantiates through an instance- or diff-linked operator.
 

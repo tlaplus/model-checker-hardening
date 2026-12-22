@@ -2566,7 +2566,17 @@ code reaches through <code>SUBSET</code>, one of the <code>powerset</code> signa
 Neither has <a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/manyan/manyan-036.md"><code>manyan-036</code></a>, Manyan's memory blowup on a
 strong-fairness subscript that applies an instantiated recursive operator twice: it needs the
 configured <code>PROPERTY</code>, and a pattern on <code>SF</code> with library calls in its subscript would quarantine
-most fairness conditions of a corpus with a library.</p>
+most fairness conditions of a corpus with a library.
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/manyan/manyan-037.md"><code>manyan-037</code></a> to
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/manyan/manyan-041.md"><code>manyan-041</code></a>, found in corpus116-irontla, which ran Manyan
+<code>v0.30.1</code>, have none. <code>manyan-037</code>, <code>manyan-040</code> and <code>manyan-041</code> are exit statuses of evaluation
+errors at run time, <code>manyan-038</code> a property conjunct that an operator defines as a constant <code>FALSE</code>,
+which cannot be anchored to <code>Prop</code>, and <code>manyan-039</code> an error at run time inside a nested set.
+<code>v0.32.0</code> fixes <code>manyan-041</code>; the others reproduce on <code>8f16d2d</code> (0.33.0). The TLC findings of the
+same campaign have none either: <a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/TLC/tlc-029.md"><code>tlc-029</code></a>, the exit status when
+<code>Next</code> and then the liveness check fail on one state, and
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/TLC/tlc-030.md"><code>tlc-030</code></a>, a standard-module error in the domain of a property
+<code>\A q \in S : P</code>. Both depend on run-time values and on the configured <code>PROPERTY</code>.</p>
 <h3 id="74-everystate">7.4. everystate<a class="headerlink" href="#74-everystate" title="Permanent link">&para;</a></h3>
 <p><a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/everystate/everystate-001.md"><code>everystate-001</code></a> to
 <a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/everystate/everystate-004.md"><code>everystate-004</code></a>, found with everystate
