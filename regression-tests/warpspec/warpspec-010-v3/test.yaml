@@ -3,5 +3,5 @@ variant: v3
 description: x = 0, {(1 :> 1)} = {}
 module: ConstFalseFun
 config: ConstFalseFun.cfg
-exit: {tlc: 150, everystate: 150, irontla: 12, manyan: 150, tla-rs: 1, tlx: 150, ttla: 150, warpspec: 150}
-violations: [irontla]
+exit: {tlc: 150, everystate: 150, irontla: 151, manyan: 150, tla-rs: 1, tlx: 150, ttla: 150, warpspec: 150}
+violations: []

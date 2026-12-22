@@ -3,5 +3,5 @@ variant: v5
 description: 'Prop == \A q \in {1 \div 0} : q = 0'
 module: QuantifierDomain
 config: QuantifierDomain.cfg
-exit: {tlc: 255, everystate: 75, irontla: 0, manyan: 75, tla-rs: 1, tlx: 75, ttla: 75, warpspec: 75}
+exit: {tlc: 255, everystate: 75, irontla: 75, manyan: 75, tla-rs: 1, tlx: 75, ttla: 75, warpspec: 75}
 violations: [everystate, irontla, manyan, tlx, ttla, warpspec]

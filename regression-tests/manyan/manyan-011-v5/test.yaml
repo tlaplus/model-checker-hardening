@@ -3,5 +3,5 @@ variant: v5
 description: P == ENABLED ApaFoldSet(F, x' = x, {1})
 module: OpArgPrime
 config: OpArgPrime.cfg
-exit: {tlc: 0, everystate: 0, irontla: 150, manyan: 0, tla-rs: 1, tlx: 0, ttla: 0, warpspec: 0}
+exit: {tlc: 0, everystate: 0, irontla: 75, manyan: 0, tla-rs: 1, tlx: 0, ttla: 0, warpspec: 0}
 violations: [irontla, tla-rs]

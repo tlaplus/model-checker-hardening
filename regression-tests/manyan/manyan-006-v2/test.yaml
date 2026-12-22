@@ -3,5 +3,5 @@ variant: v2
 description: '(CHOOSE f \in {[b \in {TRUE} |-> [r \in {1, 2} |-> 0]][TRUE]} \cup {<<0>>} : FALSE) = 0'
 module: UnionAbort
 config: UnionAbort.cfg
-exit: {tlc: 75, everystate: 75, irontla: 76, manyan: 75, tla-rs: 1, tlx: 75, ttla: 75, warpspec: 75}
+exit: {tlc: 75, everystate: 75, irontla: 75, manyan: 75, tla-rs: 1, tlx: 75, ttla: 75, warpspec: 75}
 violations: []

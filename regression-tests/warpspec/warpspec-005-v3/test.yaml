@@ -3,5 +3,5 @@ variant: v3
 description: 'Init == x = 0, Next == x'' \in {1, 2}, Inv == IF x = 1 THEN <<1>>[2] = 1 ELSE x # 2'
 module: ErrorFirst
 config: ErrorFirst.cfg
-exit: {tlc: 76, everystate: 76, irontla: 76, manyan: 76, tla-rs: 1, tlx: 76, ttla: 76, warpspec: 76}
+exit: {tlc: 76, everystate: 76, irontla: 75, manyan: 76, tla-rs: 1, tlx: 76, ttla: 76, warpspec: 76}
 violations: []

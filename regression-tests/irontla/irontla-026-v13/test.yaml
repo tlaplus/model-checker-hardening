@@ -4,5 +4,5 @@ description: Prop == []([](x < 1))
 module: SafetyConjunct
 config: SafetyConjunct.cfg
 also: [everystate-015-v10, tla-rs-021-repro]
-exit: {tlc: 12, everystate: 12, irontla: 75, manyan: 12, tla-rs: 1, tlx: 12, ttla: 12, warpspec: 12}
+exit: {tlc: 12, everystate: 12, irontla: 0, manyan: 12, tla-rs: 1, tlx: 12, ttla: 12, warpspec: 12}
 violations: [irontla]

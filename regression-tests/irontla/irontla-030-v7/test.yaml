@@ -3,5 +3,5 @@ variant: v7
 description: Init == x = <<<<1>>[2], 1>>[2], Next == UNCHANGED x
 module: SelectedElement
 config: SelectedElement.cfg
-exit: {tlc: 75, everystate: 75, irontla: 75, manyan: 75, tla-rs: 1, tlx: 75, ttla: 75, warpspec: 75}
-violations: []
+exit: {tlc: 75, everystate: 75, irontla: 0, manyan: 75, tla-rs: 1, tlx: 75, ttla: 75, warpspec: 75}
+violations: [irontla]

@@ -5,5 +5,5 @@ module: SubsetBound
 config: SubsetBound.cfg
 also: [irontla-020-repro, irontla-020-v1, tla-rs-017-repro, tla-rs-017-v1, tlx-022-repro, tlx-022-v1,
   ttla-017-repro]
-exit: {tlc: 12, everystate: 12, irontla: 75, manyan: 12, tla-rs: 1, tlx: 137, ttla: 12, warpspec: 12}
-violations: [irontla, tlx]
+exit: {tlc: 12, everystate: 12, irontla: 12, manyan: 12, tla-rs: 1, tlx: 137, ttla: 12, warpspec: 12}
+violations: [tlx]

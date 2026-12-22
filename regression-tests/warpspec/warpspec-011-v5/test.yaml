@@ -3,5 +3,5 @@ variant: v5
 description: 'x = 0, <<DOMAIN [a \in {1} |-> CHOOSE b \in {a} : FALSE]>>[1] = {1}'
 module: DomainInTuple
 config: DomainInTuple.cfg
-exit: {tlc: 0, everystate: 0, irontla: 76, manyan: 0, tla-rs: 0, tlx: 0, ttla: 0, warpspec: 75}
-violations: [irontla, warpspec]
+exit: {tlc: 0, everystate: 0, irontla: 0, manyan: 0, tla-rs: 0, tlx: 0, ttla: 0, warpspec: 75}
+violations: [warpspec]
