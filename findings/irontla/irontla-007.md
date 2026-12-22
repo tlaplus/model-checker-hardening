@@ -22,6 +22,10 @@ v0.17.1, 2026-12-09) in corpus105-irontla, as the static x86-64 build of `make i
 OpenJDK 25.0.5.1. Apalache (`0.63.0`, `67b8ec69`) is not involved. FuzzTLA `91a90292`. No issue
 of miolini/irontla covers it on 2026-12-11.
 
+Partly fixed in [`v1.0.11`](https://github.com/miolini/irontla/releases/tag/v1.0.11) (`7895464e`),
+checked against TLC `7c00e6c` on 2026-12-22. Arithmetic is checked as in TLC, but integer literals
+beyond 32 bits are still accepted: `x < 3000000000` passes, where TLC exits 255.
+
 ## Reproduction
 
 `ZeroPower.tla`:
@@ -66,6 +70,14 @@ Each row replaces `Inv`, with `Init == x = 0`.
 | `-2147483648 - 1 < 0` | 255, "TLC can't handle a number this big." | 0 |
 | `5 % 0 = 0` | 75 | 76, "Division by zero" |
 | `10 \div 0 = 0` | 75 | 76, "Division by zero" |
+
+### Left on v1.0.11
+
+These variants still differ on `7895464e`; both columns give the exit status.
+
+| Definitions | TLC | IronTLA |
+| --- | --- | --- |
+| `Inv == x < 3000000000` | 255 | 0 |
 
 ## Expected behavior
 

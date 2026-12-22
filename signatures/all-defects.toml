@@ -43,6 +43,8 @@
 # - tlc-performance-003: the time to build the tableau depends on the whole temporal property,
 #   not on one shape in it. [metamorphic] max_rewrite_temporal_operators bounds the rewrites
 #   instead (ADR 0030), and script/triager.py labels the timeouts by their TBGraph frame.
+# - liveness-tableau-node-limit: the size of the tableau depends on the whole temporal property, as for
+#   tlc-performance-003.
 # - vacuous-initial-predicate: both tools pass.
 # - tlc-periodic-liveness-check: which of a violation and an evaluation error TLC reports depends
 #   on how far its search got when its periodic liveness check runs, a matter of wall-clock time.
@@ -117,6 +119,23 @@
 #   on what the initial state makes of it; the other three on values of different kinds meeting at
 #   run time in a comparison or a set, which literals alone rarely show. ttla-021, ttla-022,
 #   irontla-024 and everystate-014 need Int or Nat and are references of infinite-integer-set.
+# - irontla-025 to irontla-031, irontla-033 and irontla-034: defects of IronTLA v1.0.1 and v1.0.11, found in
+#   corpus117-irontla and with the regression suite on v1.0.11. irontla-025 to irontla-028 and
+#   irontla-033 depend on the configured PROPERTY, irontla-029 to irontla-031 and irontla-034 on
+#   an evaluation error at run time. irontla-032 and irontla-035 need Int or Nat and are references
+#   of infinite-integer-set.
+# - everystate-015, everystate-016, warpspec-018, tla-rs-021, tla-rs-022, ttla-023 and ttla-024:
+#   found by the third cross-check pass, over the regression tests of irontla-025 to irontla-035.
+#   They depend on the configured PROPERTY and what it folds to, or on an evaluation error in a
+#   part of it.
+# - ttla-027: found with the tests of irontla-013. It depends on the configured PROPERTY and on an
+#   evaluation error. ttla-025, ttla-026 and tlx-026, found with those of irontla-016, need Int or
+#   Nat and are references of infinite-integer-set.
+# - irontla-037 to irontla-039, ttla-028, tlx-027, tla-rs-023 and tla-rs-024: found by running
+#   IronTLA v1.0.11 on all entries of corpus117-irontla. irontla-037, ttla-028, tlx-027 and
+#   tla-rs-023 need an evaluation error in a part of a set, irontla-038 depends on what an action
+#   assigns, and irontla-039 and tla-rs-024 are labels, which are skipped. irontla-036 needs Int or
+#   Nat and is a reference of infinite-integer-set.
 # - everystate-001 to everystate-004: defects of everystate v0.4.6 on inputs that SANY and TLC
 #   accept, so a corpus that does not run everystate must keep them. everystate-001, UNCHANGED
 #   of an expression with a LET, is a shape that no signature has been measured for yet.
@@ -411,6 +430,7 @@ references = [
   "../conformance/difference-with-infinite-set.md",
   "../conformance/filter-over-infinite-set.md",
   "../conformance/finite-set-containing-infinite-set.md",
+  "../conformance/function-over-empty-product.md",
   "../conformance/function-over-infinite-domain.md",
   "../conformance/function-set-over-infinite-set.md",
   "../conformance/infinite-set-as-membership-element.md",
@@ -432,15 +452,21 @@ references = [
   "../findings/everystate/everystate-014.md",
   "../findings/irontla/irontla-008.md",
   "../findings/irontla/irontla-024.md",
+  "../findings/irontla/irontla-032.md",
+  "../findings/irontla/irontla-035.md",
+  "../findings/irontla/irontla-036.md",
   "../findings/manyan/manyan-033.md",
   "../findings/tla-rs/tla-rs-003.md",
   "../findings/TLC/tlc-021.md",
+  "../findings/tlx/tlx-026.md",
   "../findings/ttla/ttla-007.md",
   "../findings/ttla/ttla-021.md",
   "../findings/ttla/ttla-022.md",
+  "../findings/ttla/ttla-025.md",
+  "../findings/ttla/ttla-026.md",
   "../findings/warpspec/warpspec-004.md",
 ]
-description = "TLC cannot enumerate or represent Int and Nat in most positions, Apalache mishandles them in filters, quantifiers, unions, IsFiniteSet and function domains, WarpSpec and tla-rs compare them with finite sets where TLC stops, IronTLA reads them as undefined identifiers when used as values, ttla before v0.11.0 fails on IsFiniteSet of them, Manyan cannot apply a function to them as its argument, everystate cannot apply one to SUBSET Int, IronTLA and ttla keep [Int -> S] in a state, and ttla finds a set in a set that holds Nat without comparing them."
+description = "TLC cannot enumerate or represent Int and Nat in most positions, Apalache mishandles them in filters, quantifiers, unions, IsFiniteSet and function domains, WarpSpec and tla-rs compare them with finite sets where TLC stops, IronTLA reads them as undefined identifiers when used as values, ttla before v0.11.0 fails on IsFiniteSet of them, Manyan cannot apply a function to them as its argument, everystate cannot apply one to SUBSET Int, IronTLA cannot keep a function or filter over them as a value and reads x \\in Nat in Init and Next as FALSE, IronTLA and ttla keep [Int -> S] in a state, ttla finds a set in a set that holds Nat without comparing them and panics on [Int -> {1}] as a bound, and ttla and tlx pass some infinite bounds beside an empty one."
 status = "open"
 match = [
   'Int',

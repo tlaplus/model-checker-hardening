@@ -3,5 +3,5 @@ variant: v3
 description: Act(a) == x' = x + 1, Next == x < 2 /\ Act(<<1>>[2])
 module: EagerArg
 config: EagerArg.cfg
-exit: {tlc: 0, everystate: 0, irontla: 76, manyan: 0, tla-rs: 1, tlx: 0, ttla: 0, warpspec: 0}
+exit: {tlc: 0, everystate: 0, irontla: 75, manyan: 0, tla-rs: 1, tlx: 0, ttla: 0, warpspec: 0}
 violations: [irontla, tla-rs]

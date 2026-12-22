@@ -22,6 +22,11 @@ reference is TLC `7c00e6c` (tlaplus/tlaplus `7c00e6c4f31e587b17fdd8a9a619ddd150d
 2026-12-16) on OpenJDK 25.0.5.1. Apalache (`0.63.0`, `67b8ec69`) is not involved. FuzzTLA
 `b5e72e3a`. No miolini/irontla issue covers it on 2026-12-18.
 
+Partly fixed in [`v1.0.11`](https://github.com/miolini/irontla/releases/tag/v1.0.11) (`7895464e`),
+checked against TLC `7c00e6c` on 2026-12-22. The later bound is now evaluated, but not checked to
+be an enumerable set: `\A a \in {}, b \in Int : TRUE` and `\A a \in {}, b \in 5 : TRUE` pass,
+where TLC exits 75.
+
 ## Reproduction
 
 `EmptyBound.tla`:
@@ -81,6 +86,16 @@ The rows of `tla-rs-009`; each replaces `Inv`, the reproduction is the first.
 | `\A a \in {} : \A b \in <<1, 2>>[x + 3] : FALSE` | 0 | 0 |
 
 The last row writes the nesting explicitly, and there TLC does not evaluate `T` either.
+
+### Left on v1.0.11
+
+These variants still differ on `7895464e`; both columns give the exit status.
+
+| Definitions | TLC | IronTLA |
+| --- | --- | --- |
+| `Inv == \A a \in {}, b \in Int : TRUE` | 75 | 0 |
+| `Inv == \A a \in {}, b \in 5 : TRUE` | 75 | 0 |
+| `Inv == { a + b : a \in {}, b \in Int } = {}` | 75 | 0 |
 
 ## Expected behavior
 

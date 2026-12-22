@@ -3,5 +3,5 @@ variant: v3
 description: '\A q \in <<{1, 2}, [t \in {1} |-> x]>>[1] : FALSE'
 module: EmptyForall
 config: EmptyForall.cfg
-exit: {tlc: 151, everystate: 13, irontla: 0, manyan: 13, tla-rs: 1, tlx: 13, ttla: 151, warpspec: 13}
+exit: {tlc: 151, everystate: 13, irontla: 13, manyan: 13, tla-rs: 1, tlx: 13, ttla: 151, warpspec: 13}
 violations: [everystate, irontla, manyan, tlx, warpspec]

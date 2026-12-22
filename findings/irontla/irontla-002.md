@@ -21,6 +21,11 @@ v0.17.1, 2026-12-09) in corpus105-irontla, as the static x86-64 build of `make i
 OpenJDK 25.0.5.1. Apalache (`0.63.0`, `67b8ec69`) is not involved. FuzzTLA `91a90292`. No issue
 of miolini/irontla covers it on 2026-12-11.
 
+Partly fixed in [`v1.0.11`](https://github.com/miolini/irontla/releases/tag/v1.0.11) (`7895464e`),
+checked against TLC `7c00e6c` on 2026-12-22. Each row of the regression tests agrees with TLC, but
+the state-level part is still not checked under `\A`: IronTLA passes `\A q \in {1} : x = q /\ [](x
+< 9)` with `x = 0`, where TLC exits 13.
+
 ## Reproduction
 
 `StatePredProp.tla`:
@@ -63,6 +68,15 @@ reports "Property Prop is violated by the initial state:" with `x = 0`, and exit
 | `<<TRUE>>[x] /\ []TRUE` | 75, index 0 out of bounds | 0 |
 | `[](<<TRUE>>[x])` | 75, index 0 out of bounds | 76, "Function applied off-dom" |
 | `x = 0` | 0 | 0 |
+
+### Left on v1.0.11
+
+These variants still differ on `7895464e`; both columns give the exit status.
+
+| Definitions | TLC | IronTLA |
+| --- | --- | --- |
+| `Prop == \A q \in {1} : x = q /\ [](x < 9)` | 13 | 0 |
+| `Prop == IF TRUE THEN x = 1 /\ [](x < 9) ELSE TRUE` | 12 | 75 |
 
 ## Expected behavior
 

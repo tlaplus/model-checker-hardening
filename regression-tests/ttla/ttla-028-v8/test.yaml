@@ -1,0 +1,8 @@
+finding: ttla-028
+variant: v8
+description: 'Inv == {y \in {5} : <<1>>[2] = y} \subseteq {5}'
+module: FilterMembership
+config: FilterMembership.cfg
+also: [tlx-027-v8]
+exit: {tlc: 75, everystate: 75, irontla: 75, manyan: 75, tla-rs: 1, tlx: 75, ttla: 75, warpspec: 75}
+violations: []

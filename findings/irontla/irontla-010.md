@@ -24,6 +24,11 @@ v0.17.1, 2026-12-09) in corpus105-irontla, as the static x86-64 build of `make i
 OpenJDK 25.0.5.1. Apalache (`0.63.0`, `67b8ec69`) is not involved. FuzzTLA `91a90292`. No issue
 of miolini/irontla covers it on 2026-12-11.
 
+Partly fixed in [`v1.0.11`](https://github.com/miolini/irontla/releases/tag/v1.0.11) (`7895464e`),
+checked against TLC `7c00e6c` on 2026-12-22. A disjunction written directly in `Next` now stops at
+the first true disjunct. It is still evaluated whole in `Init`, as in `x = 0 /\ (TRUE \/ <<1>>[2]
+= 1)`, and in a recursive operator used in `Next`, as in the reproduction, both with exit 75.
+
 ## Reproduction
 
 `ActionDisjunction.tla`:

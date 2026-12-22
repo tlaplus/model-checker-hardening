@@ -1,0 +1,7 @@
+finding: irontla-026
+variant: v10
+description: Prop == IF FALSE THEN [](x < 9) ELSE [](x < 1)
+module: SafetyConjunct
+config: SafetyConjunct.cfg
+exit: {tlc: 12, everystate: 12, irontla: 13, manyan: 12, tla-rs: 1, tlx: 12, ttla: 12, warpspec: 12}
+violations: [irontla]

@@ -1,5 +1,5 @@
 ---
-state: open
+state: closed
 labels: [irontla]
 ---
 
@@ -22,6 +22,13 @@ v0.17.1, 2026-12-09) in corpus105-irontla, as the static x86-64 build of `make i
 `308bdb6` (tlaplus/tlaplus `308bdb6df1b3f4e3cea97d274c9624d41c70d884`, tla2tools 2026-12-11) on
 OpenJDK 25.0.5.1. Apalache (`0.63.0`, `67b8ec69`) is not involved. FuzzTLA `91a90292`. No issue
 of miolini/irontla covers it on 2026-12-11.
+
+Fixed in [IronTLA v1.0.8](https://github.com/miolini/irontla/releases/tag/v1.0.8), by
+[`b836b25e`](https://github.com/miolini/irontla/commit/b836b25eebeebee893f2a669bc1c823c5232aa40)
+and
+[`d7998f6e`](https://github.com/miolini/irontla/commit/d7998f6ed80097f032b11e2c27bd7d43d40934b8),
+and verified on [`v1.0.11`](https://github.com/miolini/irontla/releases/tag/v1.0.11) (`7895464e`)
+on 2026-12-22: every reproduction and variant gives the exit status of TLC `7c00e6c`.
 
 ## Reproduction
 

@@ -27,6 +27,11 @@ reference is TLC `7c00e6c` (tlaplus/tlaplus `7c00e6c4f31e587b17fdd8a9a619ddd150d
 2026-12-16) on OpenJDK 25.0.5.1. Apalache (`0.63.0`, `67b8ec69`) is not involved. FuzzTLA
 `b5e72e3a`. No miolini/irontla issue covers it on 2026-12-18.
 
+Partly fixed in [`v1.0.11`](https://github.com/miolini/irontla/releases/tag/v1.0.11) (`7895464e`),
+checked against TLC `7c00e6c` on 2026-12-22. `DOMAIN [i \in {1} |-> <<>>[x]]` now passes where TLC
+exits 75 ([`irontla-030`](irontla-030.md)), and three of the rows that TLC passes still stop with
+exit 75.
+
 ## Reproduction
 
 `LazyConstructor.tla`:

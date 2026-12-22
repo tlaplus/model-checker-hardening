@@ -1,0 +1,7 @@
+finding: irontla-038
+variant: v6
+description: Next == x < 3 /\ x' = x + 1 /\ y' = y, Prop == WF_y(y < 1 /\ y' = y + 1)
+module: UnassignedInFairness
+config: UnassignedInFairness.cfg
+exit: {tlc: 13, everystate: 13, irontla: 0, manyan: 13, tla-rs: 1, tlx: 13, ttla: 13, warpspec: 13}
+violations: [irontla]

@@ -1,0 +1,8 @@
+finding: irontla-026
+variant: v14
+description: 'Prop == L :: ([]([]FALSE))'
+module: SafetyConjunct
+config: SafetyConjunct.cfg
+also: [everystate-015-v5, warpspec-018-v11]
+exit: {tlc: 12, everystate: 13, irontla: 0, manyan: 12, tla-rs: 1, tlx: 12, ttla: 12, warpspec: 12}
+violations: [everystate, irontla]

@@ -1,0 +1,7 @@
+finding: irontla-031
+variant: v5
+description: Next == (x = 0 \/ <<1>>[2] = 1) /\ x' = x + 1 /\ x = 7
+module: GuardDisjunction
+config: GuardDisjunction.cfg
+exit: {tlc: 75, everystate: 75, irontla: 0, manyan: 75, tla-rs: 0, tlx: 75, ttla: 75, warpspec: 75}
+violations: [irontla, tla-rs]

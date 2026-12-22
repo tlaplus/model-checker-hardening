@@ -3,5 +3,5 @@ variant: v5
 description: '[](IF VariantFilter("A", {Variant("A", x), 1})[1] THEN TRUE ELSE TRUE)'
 module: VariantSegv
 config: VariantSegv.cfg
-exit: {tlc: 75, everystate: 75, irontla: 76, manyan: 75, tla-rs: 1, tlx: 75, ttla: 75, warpspec: 1}
+exit: {tlc: 75, everystate: 75, irontla: 75, manyan: 75, tla-rs: 1, tlx: 75, ttla: 75, warpspec: 1}
 violations: [warpspec]

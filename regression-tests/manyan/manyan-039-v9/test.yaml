@@ -3,5 +3,5 @@ variant: v9
 description: Inv == Fold([a |-> TRUE], {{F}}).a
 module: FoldApplied
 config: FoldApplied.cfg
-exit: {tlc: 75, everystate: 75, irontla: 76, manyan: 75, tla-rs: 1, tlx: 75, ttla: 0, warpspec: 75}
+exit: {tlc: 75, everystate: 75, irontla: 75, manyan: 75, tla-rs: 1, tlx: 75, ttla: 0, warpspec: 75}
 violations: [ttla]

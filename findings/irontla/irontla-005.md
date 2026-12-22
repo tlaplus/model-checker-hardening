@@ -21,6 +21,10 @@ v0.17.1, 2026-12-09) in corpus105-irontla, as the static x86-64 build of `make i
 OpenJDK 25.0.5.1. Apalache (`0.63.0`, `67b8ec69`) is not involved. FuzzTLA `91a90292`. No issue
 of miolini/irontla covers it on 2026-12-11.
 
+Partly fixed in [`v1.0.11`](https://github.com/miolini/irontla/releases/tag/v1.0.11) (`7895464e`),
+checked against TLC `7c00e6c` on 2026-12-22. The forms listed here are checked, but others still
+stop with "unsupported node", such as `~([]P)`, `<>P ~> Q` and `P ~> []Q`.
+
 ## Reproduction
 
 `NestedTemporal.tla`:
@@ -74,6 +78,16 @@ Each row replaces `Prop`.
 | `<>([](x = 2))` | 0 | 0 |
 | `[]<>(x = 2)` | 0 | 0 |
 
+### Left on v1.0.11
+
+These variants still differ on `7895464e`; both columns give the exit status.
+
+| Definitions | TLC | IronTLA |
+| --- | --- | --- |
+| `Prop == ~([](x < 5))` | 13 | 75 |
+| `Prop == <>(x = 1) ~> x = 2` | 0 | 75 |
+| `Prop == x = 1 ~> [](x > 0)` | 0 | 75 |
+
 ## Expected behavior
 
 IronTLA should check every property that TLC checks, for example by translating the negated
@@ -85,3 +99,7 @@ form.
 In corpus105-irontla, 402 of the 4,397 aggregator deviations stop IronTLA with "unsupported
 node": TLC found a counterexample on 253 and passed on 149, such as `1af8a240`,
 `Prop == []([](\E q3 \in { TRUE, FALSE }: q3)) ~> FALSE`. 174 more occur where TLC crashed.
+
+On `v1.0.11`, 1,398 entries of corpus117-irontla on which `v1.0.1` agreed with TLC stop with this
+error, such as `4c5b9d13`. TLC reports a violated property on 1,395 of them. `v1.0.1` reported a
+violation too, but a false one of the invariant in all 42 that were rerun without the property.

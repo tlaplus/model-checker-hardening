@@ -3,7 +3,7 @@ state: open
 labels: [ttla]
 ---
 
-# ttla keeps a set that holds `[Int -> {3}]` in a state, which TLC cannot fingerprint
+# ttla keeps a set that holds an infinite set, such as `[Int -> {3}]` or `Int`, in a state, which TLC cannot fingerprint
 
 ## Summary
 
@@ -71,6 +71,16 @@ Each row replaces `Init`.
 | `x = {[Int -> {3}]}` | 75 | 0 |
 | `x = [Int -> {3}]` | 75 | 75, "Attempted to compute the fingerprint of the non-enumerable" set |
 | `x = <<[Nat -> {1}]>>` | 75 | 75 |
+| `x = {Int}` | 75 | 0 |
+| `x = {{Int}}` | 75 | 0 |
+| `x = {Int, Nat}` | 75 | 0 |
+| `x = {Seq({1})}`, with `Sequences` | 75 | 0 |
+| `x = {STRING}` | 75 | 0 |
+| `x = Int` | 75 | 75 |
+| `x = <<{Int}>>` | 75 | 75 |
+
+The rows from `x = {Int}` on were added on 2026-12-22, with TLC `7c00e6c`, ttla `b0292c2` and FuzzTLA
+`014eea7d`. `x = {Int}` is the regression test `irontla-024-v5`. In `Next`, `x' = {Int}` is reported.
 
 ## Expected behavior
 

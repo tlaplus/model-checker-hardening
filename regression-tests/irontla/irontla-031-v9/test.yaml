@@ -1,0 +1,7 @@
+finding: irontla-031
+variant: v9
+description: Next == x < 2 /\ (IF TRUE \/ <<1>>[2] = 1 THEN x' = x + 1 ELSE FALSE)
+module: GuardDisjunction
+config: GuardDisjunction.cfg
+exit: {tlc: 0, everystate: 0, irontla: 0, manyan: 0, tla-rs: 0, tlx: 0, ttla: 0, warpspec: 0}
+violations: []

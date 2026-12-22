@@ -1,0 +1,7 @@
+finding: irontla-034
+variant: v11
+description: Prop == <>(<<1>>[2] = 1)
+module: ActionErrorInLiveness
+config: ActionErrorInLiveness.cfg
+exit: {tlc: 255, everystate: 255, irontla: 75, manyan: 255, tla-rs: 1, tlx: 150, ttla: 75, warpspec: 255}
+violations: [irontla, tlx, ttla]

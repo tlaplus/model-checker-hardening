@@ -3,5 +3,5 @@ variant: v10
 description: Init == x \in {<<>>, <<1>>}, Inv == Len(Tail(x)) = 0
 module: ConstantTail
 config: ConstantTail.cfg
-exit: {tlc: 75, everystate: 75, irontla: 76, manyan: 75, tla-rs: 1, tlx: 75, ttla: 75, warpspec: 75}
+exit: {tlc: 75, everystate: 75, irontla: 75, manyan: 75, tla-rs: 1, tlx: 75, ttla: 75, warpspec: 75}
 violations: []

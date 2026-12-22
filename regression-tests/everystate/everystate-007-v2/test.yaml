@@ -3,5 +3,5 @@ variant: v2
 description: LET g == [i \in {1} |-> f["ZH"]] IN DOMAIN g = {1}
 module: LazyConstructor
 config: LazyConstructor.cfg
-exit: {tlc: 75, everystate: 0, irontla: 76, manyan: 75, tla-rs: 0, tlx: 75, ttla: 75, warpspec: 75}
+exit: {tlc: 75, everystate: 0, irontla: 75, manyan: 75, tla-rs: 0, tlx: 75, ttla: 75, warpspec: 75}
 violations: [everystate, tla-rs]

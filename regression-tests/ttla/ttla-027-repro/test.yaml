@@ -1,0 +1,7 @@
+finding: ttla-027
+variant: repro
+description: The reproduction of ttla-027
+module: ErrorBeforeViolation
+config: ErrorBeforeViolation.cfg
+exit: {tlc: 255, everystate: 12, irontla: 75, manyan: 255, tla-rs: 1, tlx: 255, ttla: 12, warpspec: 255}
+violations: [everystate, irontla, ttla]

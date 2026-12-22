@@ -1,0 +1,8 @@
+finding: irontla-034
+variant: v8
+description: Prop == <>[][x' = x]_(<<1>>[2])
+module: ActionErrorInLiveness
+config: ActionErrorInLiveness.cfg
+also: [ttla-024-repro]
+exit: {tlc: 255, everystate: 0, irontla: 0, manyan: 255, tla-rs: 1, tlx: 255, ttla: 0, warpspec: 255}
+violations: [everystate, irontla, ttla]

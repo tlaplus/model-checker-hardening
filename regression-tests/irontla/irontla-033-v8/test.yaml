@@ -1,0 +1,7 @@
+finding: irontla-033
+variant: v8
+description: Inv == x < 2, Prop == [][x' < 1]_x
+module: ActionPropertyFirst
+config: ActionPropertyFirst.cfg
+exit: {tlc: 13, everystate: 13, irontla: 13, manyan: 13, tla-rs: 1, tlx: 13, ttla: 13, warpspec: 13}
+violations: []

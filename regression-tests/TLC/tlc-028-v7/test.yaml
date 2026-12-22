@@ -4,5 +4,5 @@ description: 'lbl :: Never(x)'
 module: LabelledFalse
 config: LabelledFalse.cfg
 also: [manyan-025-v4, tlx-021-v4]
-exit: {tlc: 13, everystate: 151, irontla: 0, manyan: 13, tla-rs: 1, tlx: 13, ttla: 13, warpspec: 13}
-violations: [everystate, irontla]
+exit: {tlc: 13, everystate: 151, irontla: 13, manyan: 13, tla-rs: 1, tlx: 13, ttla: 13, warpspec: 13}
+violations: [everystate]

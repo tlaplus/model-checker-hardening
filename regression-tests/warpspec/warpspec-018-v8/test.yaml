@@ -1,0 +1,7 @@
+finding: warpspec-018
+variant: v8
+description: 'Next == x < 2 /\ x'' = <<1>>[x + 1], Prop == L :: ([](x >= 0) /\ FALSE)'
+module: ConstantFalseTableau
+config: ConstantFalseTableau.cfg
+exit: {tlc: 12, everystate: 151, irontla: 151, manyan: 12, tla-rs: 1, tlx: 151, ttla: 12, warpspec: 12}
+violations: [everystate, irontla, tlx]

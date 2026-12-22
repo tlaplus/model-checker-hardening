@@ -22,20 +22,20 @@ The project uses Apalache's Java façade for its TLA+ intermediate representatio
   and record where a checker deviates from TLC
   ([ADR 0036](docs/decisions/0036-regression-tests.md)).
 
-Findings per tool on 2026-12-21:
+Findings per tool on 2026-12-22:
 
 | Tool | Open | Closed |
 | --- | ---: | ---: |
 | [TLC](./findings/TLC/) (with [performance](./findings/tlc-performance/)) | 27 | 6 |
 | [SANY](./findings/SANY/) | 2 | 2 |
 | [Apalache](./findings/) (`apalache-*`) | 40 | 17 |
-| [everystate](./findings/everystate/) | 10 | 4 |
-| [IronTLA](./findings/irontla/) | 24 | 0 |
+| [everystate](./findings/everystate/) | 12 | 4 |
+| [IronTLA](./findings/irontla/) | 31 | 8 |
 | [Manyan](./findings/manyan/) | 8 | 33 |
-| [tla-rs](./findings/tla-rs/) | 20 | 0 |
-| [tlx](./findings/tlx/) | 15 | 10 |
-| [ttla](./findings/ttla/) | 3 | 19 |
-| [WarpSpec](./findings/warpspec/) | 9 | 8 |
+| [tla-rs](./findings/tla-rs/) | 24 | 0 |
+| [tlx](./findings/tlx/) | 17 | 10 |
+| [ttla](./findings/ttla/) | 9 | 19 |
+| [WarpSpec](./findings/warpspec/) | 10 | 8 |
 
 ## Documentation
 

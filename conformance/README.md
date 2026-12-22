@@ -1875,6 +1875,17 @@ gives TLC's result on `ttla-001`, `ttla-007` and `ttla-009` and on the state-lev
 cases of `ttla-002`: 134 of the 437 deviations above now agree with TLC. The instantiated-module
 case of `ttla-002`, `ttla-003` to `ttla-006`, `ttla-008` and `ttla-010` remain.
 
+## Cross-check of the generic checkers
+
+The [cross-check](../docs/reports/cross-check-generic-checkers.md) runs each generic checker's
+findings on the others. It and the regression tests add two conformance documents, from
+hand-written modules:
+
+| TLC | Generic checkers | Short title | Assessment |
+|---|---|---|---|
+| 🔴 Fail | 🟢 Pass: Manyan, ttla, tlx, tla-rs, IronTLA; 🔴 Fail: everystate, WarpSpec | [Function with an empty bound and an infinite one](function-over-empty-product.md) | TLC representation limit |
+| 🟢 Pass | 🟢 Pass: Manyan, ttla, tlx, everystate, tla-rs; 🔴 Fail: WarpSpec, IronTLA | [Liveness tableau larger than WarpSpec's node limit](liveness-tableau-node-limit.md) | WarpSpec implementation limit |
+
 ## Reproducing a corpus entry
 
 `fuzztla print` renders an entry with the generator settings it is given, so

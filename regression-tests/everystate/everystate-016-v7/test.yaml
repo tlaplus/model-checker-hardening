@@ -1,0 +1,7 @@
+finding: everystate-016
+variant: v7
+description: Prop == WF_x(<<1>>[2] = 1 /\ x' = x + 1)
+module: FairnessError
+config: FairnessError.cfg
+exit: {tlc: 255, everystate: 255, irontla: 0, manyan: 255, tla-rs: 1, tlx: 255, ttla: 75, warpspec: 255}
+violations: [irontla, ttla]

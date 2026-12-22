@@ -1,0 +1,7 @@
+finding: tla-rs-024
+variant: repro
+description: The reproduction of tla-rs-024
+module: LabelledTemporalLet
+config: LabelledTemporalLet.cfg
+exit: {tlc: 13, everystate: 13, irontla: 75, manyan: 13, tla-rs: 1, tlx: 13, ttla: 13, warpspec: 13}
+violations: [irontla]

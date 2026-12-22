@@ -21,6 +21,10 @@ reference is TLC `7c00e6c` (tlaplus/tlaplus `7c00e6c4f31e587b17fdd8a9a619ddd150d
 2026-12-16) on OpenJDK 25.0.5.1. Apalache (`0.63.0`, `67b8ec69`) is not involved. FuzzTLA
 `b5e72e3a`. No miolini/irontla issue covers it on 2026-12-18.
 
+Partly fixed in [`v1.0.11`](https://github.com/miolini/irontla/releases/tag/v1.0.11) (`7895464e`),
+checked against TLC `7c00e6c` on 2026-12-22. Only the literal `FALSE` is recognized: `(1 = 2) ~>
+(<<TRUE>>[x] = TRUE)` still stops with exit 75, where TLC passes.
+
 ## Reproduction
 
 `FalseLeadsTo.tla`:
@@ -75,6 +79,15 @@ The rows of `tla-rs-006`; each replaces `Prop`, the reproduction is the first.
 
 TLC's 255 in the fourth row is its evaluation of `Q`, which `x = 5` would need; the last row folds
 to `FALSE ~> FALSE`.
+
+### Left on v1.0.11
+
+These variants still differ on `7895464e`; both columns give the exit status.
+
+| Definitions | TLC | IronTLA |
+| --- | --- | --- |
+| `Prop == (1 = 2) ~> (<<TRUE>>[x] = TRUE)` | 0 | 75 |
+| `Prop == [a \|-> FALSE].a ~> (<<TRUE>>[x] = TRUE)` | 0 | 75 |
 
 ## Expected behavior
 

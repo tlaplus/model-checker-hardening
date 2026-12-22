@@ -20,6 +20,10 @@ miolini/irontla issue covers it on 2026-12-21. The reference is TLC `7c00e6c` (t
 `7c00e6c4f31e587b17fdd8a9a619ddd150d2bd6e`, tla2tools 2026-12-16) on OpenJDK 25.0.5.1. Apalache
 (`0.63.0`, `67b8ec69`) is not involved. FuzzTLA `cdcbc467`.
 
+Partly fixed in [`v1.0.11`](https://github.com/miolini/irontla/releases/tag/v1.0.11) (`7895464e`),
+checked against TLC `7c00e6c` on 2026-12-22. `[Int -> {3}]` is rejected as in TLC, but `x = Int`,
+`x = {Int}` and `x = <<Int>>` are still kept in the state, where TLC exits 75.
+
 ## Reproduction
 
 `FcnSetState.tla`:
@@ -72,6 +76,16 @@ Each row replaces `Init`.
 | `x = {[Int -> {3}]}` | 75 | 0 | |
 | `x = <<[Nat -> {1}]>>` | 75 | 0 | |
 
+### Left on v1.0.11
+
+These variants still differ on `7895464e`; both columns give the exit status.
+
+| Definitions | TLC | IronTLA |
+| --- | --- | --- |
+| `Init == x = Int` | 75 | 0 |
+| `Init == x = {Int}` | 75 | 0 |
+| `Init == x = <<Int>>` | 75 | 0 |
+
 ## Expected behavior
 
 IronTLA should report the fingerprint error and exit 75, as TLC does.
@@ -81,3 +95,6 @@ IronTLA should report the fingerprint error and exit 75, as TLC does.
 Found by running the regression tests of `manyan-031` on IronTLA, in the second pass of the
 [cross-check](../../docs/reports/cross-check-generic-checkers.md#5-second-pass-manyan-030-to-manyan-036):
 all 7 tests of `manyan-031` pass in IronTLA's head, where TLC exits 75.
+
+In corpus117-irontla, 83 entries keep `Int` or `Nat` in a state on `v1.0.11`, where TLC stops, such as
+`e44a193d`.

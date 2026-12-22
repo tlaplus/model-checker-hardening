@@ -1,0 +1,8 @@
+finding: everystate-016
+variant: v6
+description: Prop == <>(x = 0), Spec == Init /\ [][Next]_x /\ WF_x(<<1>>[x + 1] = 1 /\ x' = x + 1)
+module: FairnessError
+config: FairnessError.cfg
+also: [ttla-024-v7]
+exit: {tlc: 255, everystate: 0, irontla: 0, manyan: 255, tla-rs: 1, tlx: 255, ttla: 0, warpspec: 255}
+violations: [everystate, irontla, ttla]

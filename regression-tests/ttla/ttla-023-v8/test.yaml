@@ -1,0 +1,7 @@
+finding: ttla-023
+variant: v8
+description: 'Prop == IF TRUE THEN x = 0 \/ x # 0 ELSE <>(x = 1)'
+module: ConstantConditionTautology
+config: ConstantConditionTautology.cfg
+exit: {tlc: 0, everystate: 0, irontla: 0, manyan: 0, tla-rs: 0, tlx: 0, ttla: 0, warpspec: 0}
+violations: []

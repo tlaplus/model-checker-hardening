@@ -24,6 +24,11 @@ v0.17.1, 2026-12-09) in corpus105-irontla, as the static x86-64 build of `make i
 OpenJDK 25.0.5.1. Apalache (`0.63.0`, `67b8ec69`) is not involved. FuzzTLA `91a90292`. No issue
 of miolini/irontla covers it on 2026-12-11.
 
+Partly fixed in [`v1.0.11`](https://github.com/miolini/irontla/releases/tag/v1.0.11) (`7895464e`),
+checked against TLC `7c00e6c` on 2026-12-22. Constant `FALSE` invariants and properties are
+rejected as in TLC, but not every tautology: `FALSE => [](x < 1)` passes, and `<>(x > 5) \/ TRUE`
+stops with "unsupported node", exit 75, where TLC exits 77.
+
 ## Reproduction
 
 `ConstFalseInv.tla`:
@@ -71,6 +76,16 @@ the properties.
 | `Prop == FALSE` | 151, equal to `FALSE` | 0 |
 | `Prop == []TRUE /\ FALSE` | 151, "The spec is trivially false because FALSE is false." | 0 |
 | `Prop == \A q \in {} : []FALSE` | 77, tautology | 0 |
+
+### Left on v1.0.11
+
+These variants still differ on `7895464e`; both columns give the exit status.
+
+| Definitions | TLC | IronTLA |
+| --- | --- | --- |
+| `Prop == FALSE => [](x < 1)` | 77 | 0 |
+| `Prop == <>(x > 5) \/ TRUE` | 77 | 75 |
+| `Prop == [](x > 5) => TRUE` | 77 | 75 |
 
 ## Expected behavior
 

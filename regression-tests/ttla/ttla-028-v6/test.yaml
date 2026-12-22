@@ -1,0 +1,8 @@
+finding: ttla-028
+variant: v6
+description: 'Init == x \in {0} /\ x \notin {y \in {5} : <<1>>[2] = y}'
+module: FilterMembership
+config: FilterMembership.cfg
+also: [tlx-027-v6]
+exit: {tlc: 75, everystate: 75, irontla: 0, manyan: 75, tla-rs: 1, tlx: 0, ttla: 0, warpspec: 75}
+violations: [irontla, tlx, ttla]

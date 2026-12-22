@@ -3,5 +3,5 @@ variant: v7
 description: 'x < 3 /\ x'' = x + 1, IF x = 1 THEN <<1>>[2] = 1 ELSE TRUE, L :: [](x = 0)'
 module: LabeledBox
 config: LabeledBox.cfg
-exit: {tlc: 76, everystate: 76, irontla: 76, manyan: 76, tla-rs: 1, tlx: 76, ttla: 76, warpspec: 76}
+exit: {tlc: 76, everystate: 76, irontla: 75, manyan: 76, tla-rs: 1, tlx: 76, ttla: 76, warpspec: 76}
 violations: []

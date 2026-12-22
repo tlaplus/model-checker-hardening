@@ -210,7 +210,8 @@ entries agrees with TLC on about four entries in five.
 
 IronTLA follows TLC's exit statuses and statistics line, so `generic/irontla.toml` keeps
 `errors = "exact"` and the state-count agreement. It sets `apalache = false`, because
-IronTLA rejects the definition `__x := __e` in the bundled `Apalache.tla`. It passes
+IronTLA before `v1.0.8` rejects the definition `__x := __e` in the bundled `Apalache.tla`; no corpus
+has tested its Apalache operators since. It passes
 `--no-aot` and `--no-gpu`: by default a search past 4096 states compiles itself with the
 `llc` on `PATH`, or silently stays interpreted without one, and a host with a Vulkan GPU may
 move it there, so the code under test would depend on the host. In a pbt corpus of 200
