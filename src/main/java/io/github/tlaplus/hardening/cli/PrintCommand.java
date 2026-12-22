@@ -22,6 +22,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
+import java.util.Optional;
 import java.util.concurrent.Callable;
 import picocli.CommandLine.ArgGroup;
 import picocli.CommandLine.Command;
@@ -64,16 +65,27 @@ final class PrintCommand implements Callable<Integer> {
                     + " input. Repeatable; relative to the current directory.")
     private List<Path> knownDefects = List.of();
 
-    @Parameters(index = "0", paramLabel = "FILE", description = "CBOR corpus input.")
-    private Path input;
+    @Option(
+            names = "--output-dir",
+            paramLabel = "DIR",
+            description = "Write the module and TLC's configurations of every FILE to a directory"
+                    + " of its own below DIR. Needs --corpus.")
+    private Path outputDirectory;
+
+    @Parameters(
+            arity = "1..*",
+            paramLabel = "FILE",
+            description = "CBOR corpus input; several only with --output-dir. @LIST reads the"
+                    + " arguments from the file LIST.")
+    private List<Path> inputs;
 
     @Spec private CommandSpec spec;
 
     @Override
     public Integer call() {
-        if (!knownDefects.isEmpty() && outputMode != null) {
-            spec.commandLine().getErr().printf(
-                    "fuzztla: --known-defects cannot be combined with an output mode%n");
+        var misuse = misuse();
+        if (misuse.isPresent()) {
+            spec.commandLine().getErr().printf("fuzztla: %s%n", misuse.get());
             return CommandLine.ExitCode.USAGE;
         }
         final KnownDefectDatabase database;
@@ -95,7 +107,39 @@ final class PrintCommand implements Callable<Integer> {
                 return CommandLine.ExitCode.SOFTWARE;
             }
         }
+        return outputDirectory == null ? print(config, database, inputs.getFirst()) : export(config);
+    }
 
+    /** What is wrong with the combination of options, if anything. */
+    private Optional<String> misuse() {
+        if (!knownDefects.isEmpty() && outputMode != null) {
+            return Optional.of("--known-defects cannot be combined with an output mode");
+        }
+        if (outputDirectory == null) {
+            return inputs.size() > 1
+                    ? Optional.of("several files need --output-dir") : Optional.empty();
+        }
+        if (!knownDefects.isEmpty() || outputMode != null) {
+            return Optional.of("--output-dir cannot be combined with --known-defects or an output mode");
+        }
+        return corpus == null ? Optional.of("--output-dir needs --corpus") : Optional.empty();
+    }
+
+    private int export(FuzzTlaConfig config) {
+        var err = spec.commandLine().getErr();
+        try (var shutdown = RunShutdownHook.install()) {
+            var failures = EntryExport.export(config, inputs, outputDirectory,
+                    (entry, failure) -> CommandDiagnostic.print(err, "cannot export", entry, failure));
+            spec.commandLine().getOut().printf("fuzztla: wrote %d of %d entries to '%s'%n",
+                    inputs.size() - failures, inputs.size(), outputDirectory);
+            return failures == 0 ? CommandLine.ExitCode.OK : CommandLine.ExitCode.SOFTWARE;
+        } catch (WorkflowException | RuntimeException exception) {
+            CommandDiagnostic.print(err, "cannot decode the entries of", corpus, exception);
+            return CommandLine.ExitCode.SOFTWARE;
+        }
+    }
+
+    private int print(FuzzTlaConfig config, KnownDefectDatabase database, Path input) {
         final byte[] encoded;
         try {
             encoded = Files.readAllBytes(input);

@@ -952,6 +952,47 @@ class MainTest {
         assertTrue(result.err().contains("cannot read corpus"));
     }
 
+    /** One JVM writes every entry; a broken one is reported and does not stop the others. */
+    @Test
+    void exportsSeveralEntriesOfACorpus(@TempDir Path directory) throws Exception {
+        var corpus = initializeSmallCorpus(directory, 1, 16);
+        var encoded = CorpusInputCodec.encode(new CorpusInput(InputKind.EXPRESSION, new byte[0]));
+        var first = Files.write(directory.resolve("first.cbor"), encoded);
+        var broken = Files.write(directory.resolve("broken.cbor"), new byte[] {1});
+        var last = Files.write(directory.resolve("last.cbor"), encoded);
+        var output = directory.resolve("out");
+        var list = Files.writeString(directory.resolve("list.txt"),
+                String.join(System.lineSeparator(), first.toString(), broken.toString(), last.toString()));
+
+        var result = execute("print", "--corpus=" + corpus, "--output-dir=" + output, "@" + list);
+        var single = execute("print", "--corpus=" + corpus, "--spec", first.toString());
+
+        assertEquals(CommandLine.ExitCode.SOFTWARE, result.exitCode());
+        assertTrue(result.err().contains("cannot export '" + broken + "'"), result.err());
+        assertTrue(result.out().contains("wrote 2 of 3 entries"), result.out());
+        for (var name : List.of("first", "last")) {
+            var entry = output.resolve(name);
+            assertEquals(single.out().stripTrailing(),
+                    Files.readString(entry.resolve("FuzzInput.tla")).stripTrailing());
+            assertTrue(Files.readString(entry.resolve("run1.cfg")).contains("INVARIANT"));
+            assertFalse(Files.exists(entry.resolve("run2.cfg")));
+        }
+        assertFalse(Files.exists(output.resolve("broken")));
+    }
+
+    @Test
+    void rejectsPrintExportsWithoutACorpusOrWithAnOutputMode(@TempDir Path directory) {
+        var output = "--output-dir=" + directory.resolve("out");
+
+        var withoutCorpus = execute("print", output, "entry.cbor");
+        var withMode = execute("print", output, "--corpus=" + directory, "--envelope", "entry.cbor");
+
+        assertEquals(CommandLine.ExitCode.USAGE, withoutCorpus.exitCode());
+        assertTrue(withoutCorpus.err().contains("--output-dir needs --corpus"));
+        assertEquals(CommandLine.ExitCode.USAGE, withMode.exitCode());
+        assertTrue(withMode.err().contains("--output-dir cannot be combined"));
+    }
+
     @Test
     void rejectsExtraPrintArguments(@TempDir Path directory) throws Exception {
         var input = directory.resolve("input.cbor");
@@ -960,7 +1001,7 @@ class MainTest {
         var result = execute("print", input.toString(), "extra");
 
         assertEquals(CommandLine.ExitCode.USAGE, result.exitCode());
-        assertTrue(result.err().contains("Unmatched argument"));
+        assertTrue(result.err().contains("several files need --output-dir"));
     }
 
     private Path initializeSmallCorpus(Path directory, int entries, int maximumInputBytes)

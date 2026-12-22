@@ -21,7 +21,7 @@ import tempfile
 import tomllib
 import zipfile
 from concurrent.futures import ThreadPoolExecutor
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 
 try:
@@ -47,6 +47,8 @@ TLC_CLASSPATH = ("target/tla2tools.jar", "target/mailapi.jar", "target/gson.jar"
 # Exit statuses that FuzzTLA's failure classes treat as one: an evaluation error (TLC exits 76
 # for one in an invariant) and a parse or semantic error.
 SAME_CLASS = {76: 75, 151: 150}
+ERROR_LINE = re.compile(r"\berror|violat|unsupported|panic|exception", re.I)
+NO_ERROR_LINE = re.compile(r"no errors?\b|\b0 errors", re.I)
 
 
 class RegressionError(Exception):
@@ -237,26 +239,78 @@ def missing_config_lines(config: str, lines: tuple[str, ...]) -> list[str]:
     return [line for line in lines if line.split() and line.split()[0] not in sections]
 
 
-def run(checker: Checker, test: RegressionTest, timeout: int, limit_mb: int) -> int:
-    """Runs one test on one checker in a fresh directory and returns its exit status."""
+@dataclass(frozen=True)
+class CheckerInput:
+    """What a run checks: the files to copy into its directory, the module and the configuration."""
+
+    sources: tuple[Path, ...]
+    module: str
+    config: str
+
+
+@dataclass(frozen=True)
+class Limits:
+    """The time limit of a run in seconds and its memory limit in MB, 0 for none."""
+
+    timeout: int
+    memory_mb: int
+
+
+def execute(checker: Checker, checked: CheckerInput, limits: Limits, keep_output: bool = False) -> tuple[int, str]:
+    """Runs a checker in a fresh directory; returns its exit status and, if kept, its output."""
     with tempfile.TemporaryDirectory(prefix="regression.") as tmp:
         workdir = Path(tmp)
-        for source in LIBRARY_MODULES:
+        for source in (*LIBRARY_MODULES, *checked.sources):
             shutil.copy(source, workdir)
-        for source in test.path.iterdir():
-            if source.name != TEST_FILE:
-                shutil.copy(source, workdir)
-        config = workdir / test.data["config"]
+        config = workdir / checked.config
         extra = missing_config_lines(config.read_text(), checker.config_lines)
         if extra:
             config.write_text(config.read_text().rstrip("\n") + "\n" + "\n".join(extra) + "\n")
-        command = memory_wrapper(limit_mb) + checker.command(test.data["module"], config.name, workdir)
-        try:
-            completed = subprocess.run(command, cwd=workdir, stdout=subprocess.DEVNULL,
-                                       stderr=subprocess.DEVNULL, timeout=test.data.get("timeout", timeout))
-        except subprocess.TimeoutExpired:
-            return TIMEOUT_EXIT
-        return completed.returncode if completed.returncode >= 0 else 128 - completed.returncode
+        command = memory_wrapper(limits.memory_mb) + checker.command(checked.module, config.name, workdir)
+        # A file rather than a pipe: a child that outlives a timeout would keep a pipe open.
+        with tempfile.TemporaryFile() as output:
+            sink = output if keep_output else subprocess.DEVNULL
+            try:
+                code = subprocess.run(command, cwd=workdir, stdout=sink, stderr=sink,
+                                      timeout=limits.timeout).returncode
+            except subprocess.TimeoutExpired:
+                code = TIMEOUT_EXIT
+            output.seek(0)
+            text = output.read().decode(errors="replace")
+        return (code if code >= 0 else 128 - code), text
+
+
+def run(checker: Checker, test: RegressionTest, timeout: int, limit_mb: int) -> int:
+    """Runs one test on one checker and returns its exit status."""
+    sources = tuple(source for source in test.path.iterdir() if source.name != TEST_FILE)
+    checked = CheckerInput(sources, test.data["module"], test.data["config"])
+    return execute(checker, checked, Limits(test.data.get("timeout", timeout), limit_mb))[0]
+
+
+def first_error(output: str) -> str:
+    """The first line of a checker's output that reports an error or a violation, with the next line
+    when it only announces one."""
+    lines = [line.strip() for line in output.splitlines() if line.strip()]
+    for index, line in enumerate(lines):
+        if ERROR_LINE.search(line) and not NO_ERROR_LINE.search(line):
+            following = lines[index + 1:index + 2] if line.endswith(":") else []
+            return " ".join([line, *following])
+    return ""
+
+
+def probe(module: Path, config: Path, checkers: list[Checker], limits: Limits) -> list[str]:
+    """Runs a module outside the suite, with the modules beside it, on TLC and the checkers. One line
+    per checker: the exit status, the comparison with TLC, and the first error it reports."""
+    sources = (*module.parent.glob("*.tla"), config)
+    checked = CheckerInput(sources, module.stem, config.name)
+    lines, reference = [], None
+    for checker in sorted(checkers, key=lambda c: c.name != REFERENCE):
+        code, output = execute(checker, checked, limits, keep_output=True)
+        if checker.name == REFERENCE:
+            reference = code
+        lines.append(f"{checker.name:11} exit {code:<4} {verdict(checker, result_entry(checker, code, reference)):10}"
+                     f" {first_error(output)[:200]}".rstrip())
+    return lines
 
 
 def result_entry(checker: Checker, code: int, reference: int | None) -> dict:
@@ -325,6 +379,14 @@ def summary(tests: list[RegressionTest], checkers: list[str], patterns: list[str
     return lines
 
 
+def verdict(checker: Checker, entry: dict) -> str:
+    if checker.name == REFERENCE:
+        return "reference"
+    if "violation" not in entry:
+        return "unknown"
+    return "violation" if entry["violation"] else "conforms"
+
+
 def status(entry: dict, before: dict | None) -> str:
     if before is None:
         return "new"
@@ -337,6 +399,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--checker", action="append", default=[],
                         help="checker to run (tlc or a preset name in generic/); repeatable; default: all available")
     parser.add_argument("--test", action="append", default=[], help="test name or glob, such as 'tlx-018-*'; repeatable")
+    parser.add_argument("--probe", type=Path, metavar="M.tla",
+                        help="run this module, outside the suite, on TLC and the checkers, and record nothing")
+    parser.add_argument("--config", type=Path, metavar="M.cfg",
+                        help="the configuration for --probe (default: the module's name with .cfg)")
+    parser.add_argument("--binary", action="append", default=[], metavar="NAME=PATH",
+                        help="run this executable for a checker, such as a build of its upstream head; repeatable")
     parser.add_argument("--record", action="store_true", help="write the results into each test.yaml")
     parser.add_argument("--jobs", type=int, default=4, help="tests run in parallel (default 4)")
     parser.add_argument("--timeout", type=int, default=120, help="seconds per run unless test.yaml sets one (default 120)")
@@ -363,6 +431,16 @@ def main(argv: list[str] | None = None) -> int:
         for c in checkers.values():
             print(f"{c.name:12} {'available' if c.available() else 'missing':10} {c.revision()}")
         return 0
+    if args.binary and args.record:
+        print("regression: --binary runs builds other than the staged ones, whose results are not recorded",
+              file=sys.stderr)
+        return 2
+    for name, _, path in (binary.partition("=") for binary in args.binary):
+        if name == REFERENCE or name not in checkers or not path:
+            print(f"regression: --binary needs NAME=PATH with a checker of generic/, not '{name}={path}'",
+                  file=sys.stderr)
+            return 2
+        checkers[name] = replace(checkers[name], executable=Path(path).resolve(), version_file=None)
     unknown = [n for n in args.checker if n not in checkers]
     if unknown:
         print(f"regression: unknown checker {', '.join(unknown)}; choose from {', '.join(checkers)}", file=sys.stderr)
@@ -372,6 +450,15 @@ def main(argv: list[str] | None = None) -> int:
     if missing:
         print(f"regression: not built: {', '.join(missing)} (see docs/manual/regression-tests.md)", file=sys.stderr)
         return 2
+    if args.probe:
+        config = args.config or args.probe.with_suffix(".cfg")
+        absent = [str(path) for path in (args.probe, config) if not path.is_file()]
+        if absent:
+            print(f"regression: no such file: {', '.join(absent)}", file=sys.stderr)
+            return 2
+        reference = [] if any(c.name == REFERENCE for c in selected) else [checkers[REFERENCE]]
+        print("\n".join(probe(args.probe, config, reference + selected, Limits(args.timeout, args.memory_limit))))
+        return 0
     tests = discover(args.test)
     revisions = load_revisions()
     with ThreadPoolExecutor(max_workers=max(1, args.jobs)) as pool:
@@ -379,10 +466,9 @@ def main(argv: list[str] | None = None) -> int:
     changed = 0
     for rows in results:
         for test, checker, entry, before in rows:
-            verdict = "reference" if checker.name == REFERENCE else ("violation" if entry.get("violation") else "conforms")
             state = status(entry, before)
             changed += state != "same"
-            print(f"{test.name:32} {checker.name:11} exit {entry['exit']:<4} {verdict:10} {state}")
+            print(f"{test.name:32} {checker.name:11} exit {entry['exit']:<4} {verdict(checker, entry):10} {state}")
             if args.record:
                 test.record(checker.name, entry)
         if args.record and rows:

@@ -76,7 +76,7 @@ final class ShrinkCommand implements Callable<Integer> {
                         + "no rule is at fault: a checker evaluates two copies of the base differently; wrote nothing%n");
                 return CommandLine.ExitCode.OK;
             }
-            var destination = output != null ? output : Path.of(stem(input) + "-shrunk.cbor");
+            var destination = output != null ? output : Path.of(EntryName.stem(input) + "-shrunk.cbor");
             Files.write(destination, CorpusInputCodec.encode(new CorpusInput(entry.kind(), result.input())));
             spec.commandLine().getOut().printf("fuzztla: cleared %d rewrite bits in %d checks; wrote '%s'%n",
                     result.cleared(), result.checks(), destination);
@@ -90,10 +90,5 @@ final class ShrinkCommand implements Callable<Integer> {
             CommandDiagnostic.print(spec.commandLine().getErr(), "cannot shrink", input, exception);
             return CommandLine.ExitCode.SOFTWARE;
         }
-    }
-
-    private static String stem(Path path) {
-        var name = path.getFileName().toString();
-        return name.endsWith(".cbor") ? name.substring(0, name.length() - ".cbor".length()) : name;
     }
 }

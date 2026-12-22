@@ -69,6 +69,53 @@ class OutcomeTest(unittest.TestCase):
         self.assertTrue(status(entry, {"exit": 75, "violation": True}).startswith("changed"))
 
 
+class ProbeTest(unittest.TestCase):
+    """Checkers here are shell scripts that see the files of their run directory."""
+
+    def checker(self, root: Path, name: str, script: str, **options) -> Checker:
+        path = root / name
+        path.write_text("#!/bin/sh\n" + script)
+        path.chmod(0o755)
+        return Checker(name, path, ("{module}", "{config}"), **options)
+
+    def probe(self, root: Path, checkers: list[Checker], timeout: int = 20) -> list[str]:
+        (root / "M.tla").write_text("---- MODULE M ----\n====\n")
+        (root / "N.tla").write_text("---- MODULE N ----\n====\n")
+        (root / "run1.cfg").write_text("INIT Init\n")
+        return regression.probe(root / "M.tla", root / "run1.cfg", checkers, regression.Limits(timeout, 0))
+
+    def test_a_probe_compares_with_tlc_and_shows_the_first_error(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            lines = self.probe(root, [
+                self.checker(root, "tool", "echo 'No error has been found.'\n"),
+                self.checker(root, "tlc", "echo 'Error: Evaluating Inv failed:'; echo 'the reason'; exit 75\n")])
+        self.assertEqual(["tlc", "exit", "75", "reference"], lines[0].split()[:4])
+        self.assertTrue(lines[0].endswith("Error: Evaluating Inv failed: the reason"), lines[0])
+        self.assertEqual("tool        exit 0    violation", lines[1])
+
+    def test_a_probe_gets_the_modules_beside_it_and_the_configuration_lines(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            script = 'test -f N.tla && test -f Variants.tla && test "$2" = run1.cfg && grep -q FALSE "$2"\n'
+            lines = self.probe(root, [self.checker(root, "tlc", "exit 0\n"),
+                                      self.checker(root, "tool", script, config_lines=("CHECK_DEADLOCK FALSE",))])
+            self.assertEqual("INIT Init\n", (root / "run1.cfg").read_text())
+        self.assertIn("exit 0    conforms", lines[1])
+
+    def test_a_run_past_the_time_limit_exits_124(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            lines = self.probe(root, [self.checker(root, "tlc", "exec sleep 30\n")], timeout=1)
+        self.assertIn("exit 124", lines[0])
+
+    def test_another_binary_is_never_recorded(self):
+        with mock.patch.object(sys, "stderr"):
+            self.assertEqual(2, regression.main(["--binary", "tlx=/x", "--record"]))
+            self.assertEqual(2, regression.main(["--binary", "tlc=/x"]))
+            self.assertEqual(2, regression.main(["--binary", "tlx"]))
+
+
 class DiscoveryTest(unittest.TestCase):
     def test_tests_are_found_by_name_pattern_and_saved_in_place(self):
         with tempfile.TemporaryDirectory() as tmp:

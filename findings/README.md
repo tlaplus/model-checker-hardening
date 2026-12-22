@@ -59,6 +59,49 @@ Describe the expected result.
 Describe the affected users or automated workflows and the severity.
 ````
 
+## Checklist for a new finding
+
+**Finding or conformance.** A checker that claims to follow TLC gets a finding for every deviation it
+could avoid, also where TLC's side is a restriction or an evaluation order. A document in
+[`conformance/`](../conformance/) records the rest: a result that TLA+ leaves open, such as the witness
+of `CHOOSE`; a limit that the tool states clearly without giving a verdict; and an expected difference
+between Apalache and TLC.
+
+**Known already.** Search `findings/`, `conformance/` and the issues of the tool. Cite an upstream issue
+instead of filing its defect again.
+
+**Content.**
+
+- Give the commits of FuzzTLA, TLC, Apalache and the generic checker involved.
+- Every exit status and message comes from a run. Show the smallest module that has the defect, inline.
+- Put variants into a `### Variants` table: which small changes keep the defect and which remove it.
+- Name a corpus entry by the first 8 characters of its hash. Do not link to files of a corpus, which is
+  not kept.
+- File a defect that upstream has fixed since with `state: closed`, the fixing commit and a
+  `## Resolution` section.
+
+**Other files to change.**
+
+- [`signatures/all-defects.toml`](../signatures/all-defects.toml): a signature that references the
+  document, with a case in `AllDefectsTest.newCases`. If no pattern can describe the defect, add the
+  document to `AllDefectsTest.UNCOVERED` and the reason to the header of the database.
+- [Known-defect signatures](../docs/manual/known-defect-signatures.md#7-shipped-database): the new
+  signature.
+- [`regression-tests/`](../docs/manual/regression-tests.md#6-adding-a-test): a test for the
+  reproduction and each variant row, for TLC, SANY and the TLC-compatible checkers.
+- The table of findings in the main [`README.md`](../README.md), or the tables of
+  [`conformance/README.md`](../conformance/README.md).
+
+**Checks before a commit.**
+
+```sh
+mvn --offline -q test -Dtest=AllDefectsTest
+node .github/scripts/sync-findings.cjs
+python3 -m unittest discover -s script -p 'test_*.py'
+```
+
+## Synchronization
+
 The synchronization workflow runs after relevant changes reach `main`. It also
 supports manual dispatch. It creates or updates issues, applies the `finding`
 label and the tool labels declared in the finding, and closes issues whose
