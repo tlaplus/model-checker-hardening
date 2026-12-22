@@ -1,0 +1,7 @@
+finding: tla-rs-023
+variant: v6
+description: Inv == <<1>> \notin [{1} -> {<<1>>[2]}]
+module: RecordSetMembership
+config: RecordSetMembership.cfg
+exit: {tlc: 75, everystate: 75, irontla: 75, manyan: 75, tla-rs: 1, tlx: 75, ttla: 75, warpspec: 75}
+violations: []

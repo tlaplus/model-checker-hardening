@@ -1,0 +1,7 @@
+finding: irontla-037
+variant: v14
+description: Inv == x \notin 5..<<1>>[2]
+module: MembershipError
+config: MembershipError.cfg
+exit: {tlc: 75, everystate: 75, irontla: 75, manyan: 75, tla-rs: 1, tlx: 75, ttla: 75, warpspec: 75}
+violations: []

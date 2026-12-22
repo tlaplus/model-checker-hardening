@@ -1,0 +1,7 @@
+finding: irontla-036
+variant: v4
+description: Inv == IsFiniteSet({} \X Int)
+module: InfiniteProduct
+config: InfiniteProduct.cfg
+exit: {tlc: 150, everystate: 150, irontla: 75, manyan: 150, tla-rs: 1, tlx: 150, ttla: 150, warpspec: 150}
+violations: [irontla]

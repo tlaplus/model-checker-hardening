@@ -1,0 +1,7 @@
+finding: irontla-039
+variant: v7
+description: 'Init == x \in (LET F(a) == {0} IN L :: F(1))'
+module: LabelledLetOperator
+config: LabelledLetOperator.cfg
+exit: {tlc: 0, everystate: 0, irontla: 75, manyan: 0, tla-rs: 0, tlx: 0, ttla: 0, warpspec: 0}
+violations: [irontla]

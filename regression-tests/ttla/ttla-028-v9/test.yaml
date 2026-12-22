@@ -1,0 +1,8 @@
+finding: ttla-028
+variant: v9
+description: 'Inv == x \notin {y \in Nat : y > 3 /\ <<1>>[2] = y}'
+module: FilterMembership
+config: FilterMembership.cfg
+also: [tlx-027-v9]
+exit: {tlc: 0, everystate: 0, irontla: 0, manyan: 0, tla-rs: 1, tlx: 0, ttla: 0, warpspec: 0}
+violations: [tla-rs]
