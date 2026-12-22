@@ -387,6 +387,7 @@ Not filed:
   [`tla-rs-004`](../../findings/tla-rs/tla-rs-004.md) and
   [`tla-rs-009`](../../findings/tla-rs/tla-rs-009.md), and reports an invariant violation before the error
   in the property (fabracht/tla-rs#435).
-- **Open question.** TLC cannot compare `[a \in {}, b \in Int |-> 1]` with another function, since it counts
-  the elements of `Int`. Manyan, ttla, tlx and tla-rs evaluate the comparison, everystate and WarpSpec stop
-  as TLC does.
+- **A limit of TLC.** TLC cannot compare `[a \in {}, b \in Int |-> 1]` with another function, although its
+  domain is empty. Manyan, ttla, tlx, tla-rs and IronTLA evaluate the comparison, everystate and WarpSpec
+  stop as TLC does; see
+  [function-over-empty-product](../../conformance/function-over-empty-product.md).

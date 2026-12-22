@@ -423,6 +423,7 @@ references = [
   "../conformance/difference-with-infinite-set.md",
   "../conformance/filter-over-infinite-set.md",
   "../conformance/finite-set-containing-infinite-set.md",
+  "../conformance/function-over-empty-product.md",
   "../conformance/function-over-infinite-domain.md",
   "../conformance/function-set-over-infinite-set.md",
   "../conformance/infinite-set-as-membership-element.md",
