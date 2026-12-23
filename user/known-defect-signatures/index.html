@@ -2651,7 +2651,7 @@ property that TLC reduces to a constant <code>FALSE</code> through an operator o
 anchored to <code>Prop</code>. <code>tlx-012</code>, <code>tlx-013</code>, <code>tlx-014</code> and <code>tlx-017</code> need a value that fails or an
 invariant that fails at run time. <code>tlx-015</code> and <code>tlx-016</code> depend on the nesting of recursive
 definitions under <code>ApaFoldSet</code> and on the cost of constants in <code>Next</code>, which no pattern measures.
-tlx <code>97da948</code> fixes all of them but <code>tlx-014</code>, which it fixes in part.
+tlx <code>97da948</code> fixes all of them but <code>tlx-014</code>, which it fixes in part and <code>a435a84</code> completely.
 The TLC findings of the same campaign have no signature either:
 <a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/TLC/tlc-027.md"><code>tlc-027</code></a> needs a definition of an instantiated module named like
 a state variable, and <a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/TLC/tlc-028.md"><code>tlc-028</code></a> a label, which signatures skip.</p>
@@ -2795,6 +2795,25 @@ and what it folds to, or on an evaluation error in a part of it; they have no si
 and <a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/tla-rs/tla-rs-024.md"><code>tla-rs-024</code></a> is a label; they have no signature.</p>
 <p>The tests of <code>tlx-028</code> led to <a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/irontla/irontla-040.md"><code>irontla-040</code></a>, which depends on the
 configured <code>PROPERTY</code> and on an evaluation error in a part of it; it has no signature.</p>
+<p>The fifth cross-check pass, on the versions pinned on 2026-12-23, led to 20 more:
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/everystate/everystate-017.md"><code>everystate-017</code></a> to <code>everystate-019</code>,
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/irontla/irontla-041.md"><code>irontla-041</code></a> to <code>irontla-046</code>,
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/manyan/manyan-042.md"><code>manyan-042</code></a> to <code>manyan-044</code>,
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/tla-rs/tla-rs-025.md"><code>tla-rs-025</code></a>, <a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/tlx/tlx-032.md"><code>tlx-032</code></a>,
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/tlx/tlx-033.md"><code>tlx-033</code></a> and <a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/ttla/ttla-029.md"><code>ttla-029</code></a> to <code>ttla-033</code>.
+None has a signature. Three need an <code>ASSUME</code> that SANY rejects, so no corpus holds it. The others depend on
+an evaluation error, on what an action or a primed definition assigns, or on the configured <code>PROPERTY</code>;
+<code>EXCEPT</code> on a function constructor (<code>irontla-045</code>) and a comparison of a tuple with a record (<code>ttla-031</code>) are
+shapes that have not been measured. The database header gives the reason for each.</p>
+<p>The sixth pass, on the upstream heads later on 2026-12-23, led to
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/ttla/ttla-034.md"><code>ttla-034</code></a> to <code>ttla-036</code>. None has a signature: the first depends
+on the configured <code>PROPERTY</code> and on an evaluation error in a pruned predicate, the second on the
+run-time kinds of union operands, and the third on the cost of a recursive constant bound. The pass
+also widened <code>ttla-025</code> to later bounds whose evaluation fails; its <code>infinite-integer-set</code> reference
+continues to cover the non-enumerable-bound cases. Recording the suite after moving ttla to <code>v0.17.0</code>
+closed <code>ttla-020</code> to <code>ttla-024</code>, <code>ttla-026</code>, <code>ttla-027</code>, <code>ttla-028</code> and <code>ttla-033</code>. The remaining
+status-only rows of <code>ttla-020</code>, <code>ttla-024</code> and <code>ttla-027</code> are TLC's 255 versus ttla's 75 for the same
+error, not separately filed defects.</p>
 <h2 id="background">Background<a class="headerlink" href="#background" title="Permanent link">&para;</a></h2>
 <p><a href="https://github.com/tlaplus/model-checker-hardening/blob/main/docs/decisions/0006-known-defect-signatures.md">ADR 0006</a> records the design and its
 rationale.</p>

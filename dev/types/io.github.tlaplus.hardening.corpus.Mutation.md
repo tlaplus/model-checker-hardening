@@ -1,6 +1,6 @@
 # `Mutation`
 
-`io.github.tlaplus.hardening.corpus` · record · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/6197d213a7aa954aa4053ee5e942b171c77ade7c/src/main/java/io/github/tlaplus/hardening/corpus/Mutation.java#L12) · module [corpus](../modules/corpus.md)
+`io.github.tlaplus.hardening.corpus` · record · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/b7b4710c2845a71f77811d1d93a983f79db15e33/src/main/java/io/github/tlaplus/hardening/corpus/Mutation.java#L12) · module [corpus](../modules/corpus.md)
 
 How a mutated input was derived: the digest of the parent it was mutated from and the operators applied to the parent, in order.
 

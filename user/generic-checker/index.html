@@ -1644,7 +1644,7 @@ and weekly. A new checker gets a submodule in <code>.gitmodules</code> and an en
 </tr>
 <tr>
 <td><code>generic/tla-rs.toml</code></td>
-<td>tla-rs with TLC, by exit status alone</td>
+<td>tla-rs with TLC, without state counts</td>
 </tr>
 <tr>
 <td><code>generic/warpspec.toml</code></td>
@@ -1706,7 +1706,7 @@ take the checker's revision from <code>tools/VERSION</code>. Without
   worker. In thread mode, use <code>{workers}</code> to match the scheduler's CPU reservation.</li>
 <li><strong><code>errors</code></strong> is <code>"exact"</code> when omitted: the exit statuses mean what they mean to the
   compatibility's checker. <code>"nonzero"</code> is for a tool with exit statuses of its own, such
-  as tla-rs, which exits 0 or 1. With it, FuzzTLA compares only whether the tool exits 0:
+  as tla-rs up to <code>74717cf</code>, which exits 0 or 1. With it, FuzzTLA compares only whether the tool exits 0:
   any error matches a counterexample or a failure of another checker. A fatal signal,
   such as status 139 for SIGSEGV, is still a crash. <code>gbt</code> corpora reject <code>"nonzero"</code>,
   because their oracle compares counterexamples
@@ -1886,8 +1886,8 @@ prepare phase, <code>check --build-only</code>, and keeps the GPU to one run at 
 left after TLC.
 Install a compatible NVIDIA driver. WarpSpec emits PTX directly; for a model that direct
 PTX declines, it needs NVRTC, which <code>check --install-nvrtc</code> downloads into the cache. Follow
-the <a href="https://github.com/praveenperera/warpspec/blob/67b6b00dcc2d50fd059a29d8ca277471787706e9/docs/cli.md">pinned upstream instructions</a>.
-The GPU preset has not been run with <code>67b6b00d</code>. The host-memory limit covers the invocation's
+the <a href="https://github.com/praveenperera/warpspec/blob/fef03c780c096c6319190effdb05e58911f00e65/docs/cli.md">pinned upstream instructions</a>.
+The GPU preset has not been run with <code>fef03c78</code>. The host-memory limit covers the invocation's
 processes, including compilation; it does not limit device memory. WarpSpec's table
 and frontier options control device allocations.</p>
 <p>The GPU preset sets <code>properties = false</code>. Every checker in that corpus receives
