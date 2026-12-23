@@ -3,5 +3,5 @@ variant: repro
 description: The reproduction of tlc-027
 module: NameClash
 config: NameClash.cfg
-exit: {tlc: 12, everystate: 151, irontla: 12, manyan: 12, tla-rs: 1, tlx: 150, ttla: 12, warpspec: 151}
+exit: {tlc: 12, everystate: 151, irontla: 12, manyan: 12, tla-rs: 12, tlx: 150, ttla: 12, warpspec: 151}
 violations: [everystate, tlx, warpspec]

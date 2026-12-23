@@ -3,5 +3,5 @@ variant: v7
 description: Inv == x < 2, Prop == WF_Bad(FALSE)
 module: FairSubscript
 config: FairSubscript.cfg
-exit: {tlc: 12, everystate: 12, irontla: 12, manyan: 12, tla-rs: 1, tlx: 255, ttla: 12, warpspec: 255}
-violations: [tlx, warpspec]
+exit: {tlc: 12, everystate: 12, irontla: 12, manyan: 12, tla-rs: 12, tlx: 255, ttla: 12, warpspec: 12}
+violations: [tlx]

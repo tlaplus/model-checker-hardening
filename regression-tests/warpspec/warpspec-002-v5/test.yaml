@@ -4,5 +4,5 @@ description: x = <<1, 2>>, x' = Append(x, 3), Len(x) <= 3
 module: TupleLength
 config: TupleLength.cfg
 also: [warpspec-002-v17]
-exit: {tlc: 12, everystate: 12, irontla: 12, manyan: 12, tla-rs: 1, tlx: 12, ttla: 12, warpspec: 12}
+exit: {tlc: 12, everystate: 12, irontla: 12, manyan: 12, tla-rs: 12, tlx: 12, ttla: 12, warpspec: 12}
 violations: []

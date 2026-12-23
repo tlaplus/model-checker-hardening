@@ -4,5 +4,5 @@ description: The reproduction of tlx-012
 module: ConstantOperand
 config: ConstantOperand.cfg
 also: [tlx-012-v1]
-exit: {tlc: 0, everystate: 0, irontla: 0, manyan: 255, tla-rs: 1, tlx: 0, ttla: 0, warpspec: 0}
-violations: [manyan, tla-rs]
+exit: {tlc: 0, everystate: 0, irontla: 0, manyan: 0, tla-rs: 255, tlx: 0, ttla: 0, warpspec: 0}
+violations: [tla-rs]

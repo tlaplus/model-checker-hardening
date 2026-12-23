@@ -3,5 +3,5 @@ variant: v2
 description: Inv == <<1>>[x + 1] = 1, Prop == [][x' = x]_x
 module: ActionPropertyFirst
 config: ActionPropertyFirst.cfg
-exit: {tlc: 76, everystate: 76, irontla: 13, manyan: 76, tla-rs: 1, tlx: 76, ttla: 76, warpspec: 76}
-violations: [irontla]
+exit: {tlc: 76, everystate: 76, irontla: 75, manyan: 76, tla-rs: 76, tlx: 76, ttla: 76, warpspec: 76}
+violations: []

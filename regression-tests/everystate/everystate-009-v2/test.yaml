@@ -3,5 +3,5 @@ variant: v2
 description: <<1, UNION {{1}, Nat}>>[1] = 1
 module: UnionOrder
 config: UnionOrder.cfg
-exit: {tlc: 0, everystate: 75, irontla: 0, manyan: 0, tla-rs: 0, tlx: 0, ttla: 0, warpspec: 0}
-violations: [everystate]
+exit: {tlc: 0, everystate: 0, irontla: 75, manyan: 0, tla-rs: 0, tlx: 0, ttla: 0, warpspec: 0}
+violations: [irontla]

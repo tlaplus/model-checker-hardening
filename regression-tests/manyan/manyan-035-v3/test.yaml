@@ -4,5 +4,5 @@ description: '(\A s \in SUBSET (1 .. 17) : TRUE) /\ x'' = CHOOSE n \in {} : TRUE
 module: ForallThenError
 config: ForallThenError.cfg
 timeout: 60
-exit: {tlc: 255, everystate: 75, irontla: 75, manyan: 139, tla-rs: 1, tlx: 75, ttla: 75, warpspec: 1}
-violations: [everystate, irontla, manyan, tlx, ttla, warpspec]
+exit: {tlc: 255, everystate: 75, irontla: 75, manyan: 75, tla-rs: 75, tlx: 75, ttla: 75, warpspec: 1}
+violations: [everystate, irontla, manyan, tla-rs, tlx, ttla, warpspec]

@@ -3,5 +3,5 @@ variant: v4
 description: x = 0 /\ y = IF ENABLED (x' = 1) THEN TRUE ELSE FALSE
 module: EnabledInit
 config: EnabledInit.cfg
-exit: {tlc: 0, everystate: 0, irontla: 0, manyan: 0, tla-rs: 1, tlx: 0, ttla: 0, warpspec: 0}
+exit: {tlc: 0, everystate: 0, irontla: 0, manyan: 0, tla-rs: 75, tlx: 0, ttla: 0, warpspec: 0}
 violations: [tla-rs]

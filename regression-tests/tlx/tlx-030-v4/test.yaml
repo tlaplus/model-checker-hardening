@@ -3,5 +3,5 @@ variant: v4
 description: Big == 2147483648, Prop == <>(Head(<<>>) = 1)
 module: LiteralOrder
 config: LiteralOrder.cfg
-exit: {tlc: 255, everystate: 255, irontla: 75, manyan: 255, tla-rs: 1, tlx: 75, ttla: 255, warpspec: 255}
-violations: [irontla, tlx]
+exit: {tlc: 255, everystate: 255, irontla: 75, manyan: 255, tla-rs: 255, tlx: 255, ttla: 255, warpspec: 255}
+violations: [irontla]

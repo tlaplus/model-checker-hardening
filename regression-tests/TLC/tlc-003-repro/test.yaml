@@ -3,5 +3,5 @@ variant: repro
 description: The reproduction of tlc-003
 module: UnionString
 config: UnionString.cfg
-exit: {tlc: 255, everystate: 75, irontla: 75, manyan: 255, tla-rs: 1, tlx: 75, ttla: 75, warpspec: 255}
-violations: [everystate, irontla, tlx, ttla]
+exit: {tlc: 255, everystate: 75, irontla: 75, manyan: 255, tla-rs: 0, tlx: 75, ttla: 75, warpspec: 255}
+violations: [everystate, irontla, tla-rs, tlx, ttla]

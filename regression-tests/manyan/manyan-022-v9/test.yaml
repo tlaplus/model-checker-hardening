@@ -4,5 +4,5 @@ description: —, x = Len(VariantGetOrElse("A", Variant("B", CASE FALSE -> <<1>>
 module: LetFunDomain
 config: LetFunDomain.cfg
 also: [tla-rs-015-v7, ttla-018-v7, warpspec-016-v7]
-exit: {tlc: 75, everystate: 0, irontla: 75, manyan: 75, tla-rs: 1, tlx: 75, ttla: 75, warpspec: 75}
-violations: [everystate]
+exit: {tlc: 75, everystate: 75, irontla: 75, manyan: 75, tla-rs: 75, tlx: 75, ttla: 75, warpspec: 75}
+violations: []

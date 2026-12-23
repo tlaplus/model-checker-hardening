@@ -4,5 +4,5 @@ description: Prop == [](P => <>FALSE) ~> Q
 module: UnneededPredicate
 config: UnneededPredicate.cfg
 also: [everystate-008-v14]
-exit: {tlc: 0, everystate: 255, irontla: 75, manyan: 0, tla-rs: 1, tlx: 0, ttla: 0, warpspec: 0}
-violations: [everystate, irontla, tla-rs]
+exit: {tlc: 0, everystate: 0, irontla: 0, manyan: 0, tla-rs: 255, tlx: 0, ttla: 0, warpspec: 0}
+violations: [tla-rs]

@@ -4,5 +4,5 @@ description: IF x = 1 THEN <>(x > 0 /\ <<>>[x] = 1) ELSE FALSE
 module: IfProp
 config: IfProp.cfg
 also: [ttla-020-v2]
-exit: {tlc: 12, everystate: 12, irontla: 75, manyan: 12, tla-rs: 1, tlx: 255, ttla: 13, warpspec: 12}
-violations: [irontla, tlx, ttla]
+exit: {tlc: 12, everystate: 12, irontla: 12, manyan: 12, tla-rs: 255, tlx: 255, ttla: 13, warpspec: 1}
+violations: [tla-rs, tlx, ttla, warpspec]

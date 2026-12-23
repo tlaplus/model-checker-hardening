@@ -4,5 +4,5 @@ description: The reproduction of tlx-021
 module: LabelledFalse
 config: LabelledFalse.cfg
 also: [tlx-021-v1]
-exit: {tlc: 13, everystate: 151, irontla: 151, manyan: 13, tla-rs: 1, tlx: 13, ttla: 13, warpspec: 13}
-violations: [everystate, irontla]
+exit: {tlc: 13, everystate: 13, irontla: 12, manyan: 13, tla-rs: 13, tlx: 13, ttla: 13, warpspec: 13}
+violations: [irontla]

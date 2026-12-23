@@ -3,5 +3,5 @@ variant: v6
 description: Prop == WF_x(1)
 module: FairnessSubscript
 config: FairnessSubscript.cfg
-exit: {tlc: 255, everystate: 75, irontla: 75, manyan: 75, tla-rs: 1, tlx: 75, ttla: 75, warpspec: 255}
-violations: [everystate, irontla, manyan, tlx, ttla]
+exit: {tlc: 255, everystate: 75, irontla: 75, manyan: 75, tla-rs: 75, tlx: 75, ttla: 75, warpspec: 255}
+violations: [everystate, irontla, manyan, tla-rs, tlx, ttla]

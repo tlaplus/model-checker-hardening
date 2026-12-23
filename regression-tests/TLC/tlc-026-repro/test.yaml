@@ -3,5 +3,5 @@ variant: repro
 description: The reproduction of tlc-026
 module: InitReplay
 config: InitReplay.cfg
-exit: {tlc: 255, everystate: 255, irontla: 75, manyan: 255, tla-rs: 1, tlx: 255, ttla: 75, warpspec: 255}
+exit: {tlc: 255, everystate: 255, irontla: 75, manyan: 255, tla-rs: 255, tlx: 255, ttla: 75, warpspec: 255}
 violations: [irontla, ttla]

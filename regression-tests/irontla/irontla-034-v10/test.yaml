@@ -4,5 +4,5 @@ description: Prop == []<><<x' = <<1>>[x + 1]>>_x
 module: ActionErrorInLiveness
 config: ActionErrorInLiveness.cfg
 also: [ttla-024-v6]
-exit: {tlc: 255, everystate: 255, irontla: 13, manyan: 255, tla-rs: 1, tlx: 255, ttla: 13, warpspec: 255}
+exit: {tlc: 255, everystate: 255, irontla: 75, manyan: 255, tla-rs: 255, tlx: 255, ttla: 13, warpspec: 255}
 violations: [irontla, ttla]

@@ -3,5 +3,5 @@ variant: v4
 description: '\A q \in {1, 2} : FALSE'
 module: EmptyForall
 config: EmptyForall.cfg
-exit: {tlc: 151, everystate: 151, irontla: 151, manyan: 151, tla-rs: 1, tlx: 151, ttla: 151, warpspec: 151}
-violations: []
+exit: {tlc: 151, everystate: 151, irontla: 151, manyan: 151, tla-rs: 13, tlx: 151, ttla: 151, warpspec: 151}
+violations: [tla-rs]

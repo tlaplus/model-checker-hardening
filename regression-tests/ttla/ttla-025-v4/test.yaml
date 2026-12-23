@@ -3,5 +3,5 @@ variant: v4
 description: 'Inv == \A a \in {}, b \in SUBSET Int : TRUE'
 module: InfiniteLaterBound
 config: InfiniteLaterBound.cfg
-exit: {tlc: 75, everystate: 75, irontla: 75, manyan: 0, tla-rs: 0, tlx: 75, ttla: 0, warpspec: 75}
-violations: [manyan, tla-rs, ttla]
+exit: {tlc: 75, everystate: 75, irontla: 75, manyan: 75, tla-rs: 0, tlx: 75, ttla: 0, warpspec: 75}
+violations: [tla-rs, ttla]

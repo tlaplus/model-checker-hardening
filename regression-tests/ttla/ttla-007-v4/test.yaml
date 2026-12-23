@@ -3,5 +3,5 @@ variant: v4
 description: ~IsFiniteSet(Seq({1}))
 module: InfiniteFinite
 config: InfiniteFinite.cfg
-exit: {tlc: 0, everystate: 0, irontla: 75, manyan: 0, tla-rs: 1, tlx: 0, ttla: 0, warpspec: 0}
-violations: [irontla, tla-rs]
+exit: {tlc: 0, everystate: 0, irontla: 0, manyan: 0, tla-rs: 0, tlx: 0, ttla: 0, warpspec: 0}
+violations: []

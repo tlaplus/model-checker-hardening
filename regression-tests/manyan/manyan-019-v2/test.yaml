@@ -4,5 +4,5 @@ description: x' = [r \in {1} |-> Tail(<<>>)]
 module: NextLazy
 config: NextLazy.cfg
 also: [tlx-020-v2]
-exit: {tlc: 75, everystate: 75, irontla: 75, manyan: 75, tla-rs: 1, tlx: 75, ttla: 75, warpspec: 1}
-violations: [warpspec]
+exit: {tlc: 75, everystate: 75, irontla: 75, manyan: 75, tla-rs: 75, tlx: 75, ttla: 75, warpspec: 75}
+violations: []

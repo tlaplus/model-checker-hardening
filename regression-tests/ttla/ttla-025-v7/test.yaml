@@ -3,5 +3,5 @@ variant: v7
 description: 'Next == x < 2 /\ (\A a \in {}, b \in Int : TRUE) /\ x'' = x + 1'
 module: InfiniteLaterBound
 config: InfiniteLaterBound.cfg
-exit: {tlc: 75, everystate: 75, irontla: 0, manyan: 0, tla-rs: 0, tlx: 75, ttla: 0, warpspec: 75}
-violations: [irontla, manyan, tla-rs, ttla]
+exit: {tlc: 75, everystate: 75, irontla: 75, manyan: 75, tla-rs: 0, tlx: 75, ttla: 0, warpspec: 75}
+violations: [tla-rs, ttla]

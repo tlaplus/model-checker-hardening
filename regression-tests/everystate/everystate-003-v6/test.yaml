@@ -3,5 +3,5 @@ variant: v6
 description: b' = FALSE, <>[][CASE b -> FALSE]_b
 module: AngleStutter
 config: AngleStutter.cfg
-exit: {tlc: 255, everystate: 255, irontla: 13, manyan: 255, tla-rs: 0, tlx: 255, ttla: 75, warpspec: 255}
+exit: {tlc: 255, everystate: 255, irontla: 75, manyan: 255, tla-rs: 0, tlx: 255, ttla: 75, warpspec: 255}
 violations: [irontla, tla-rs, ttla]

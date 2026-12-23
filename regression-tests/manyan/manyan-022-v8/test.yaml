@@ -4,5 +4,5 @@ description: LenAt(s) == LET r[t \in {1}] == Len(s) IN r[1], x = LenAt(VariantGe
   CASE FALSE -> <<1>>), <<1, 2, 3>>))
 module: LetFunDomain
 config: LetFunDomain.cfg
-exit: {tlc: 75, everystate: 0, irontla: 75, manyan: 75, tla-rs: 1, tlx: 75, ttla: 75, warpspec: 75}
-violations: [everystate]
+exit: {tlc: 75, everystate: 75, irontla: 75, manyan: 75, tla-rs: 75, tlx: 75, ttla: 75, warpspec: 75}
+violations: []

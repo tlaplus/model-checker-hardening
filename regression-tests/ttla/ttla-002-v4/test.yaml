@@ -3,5 +3,5 @@ variant: v4
 description: Init == x \in {}, Prop == IF 1 = 1 THEN FALSE ELSE x
 module: FoldedProperty
 config: FoldedProperty.cfg
-exit: {tlc: 0, everystate: 0, irontla: 0, manyan: 0, tla-rs: 1, tlx: 0, ttla: 0, warpspec: 0}
+exit: {tlc: 0, everystate: 0, irontla: 0, manyan: 0, tla-rs: 255, tlx: 0, ttla: 0, warpspec: 0}
 violations: [tla-rs]

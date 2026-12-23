@@ -3,5 +3,5 @@ variant: v4
 description: Prop == <>(x = 0) \/ <>(<<1>>[x + 1] = 7)
 module: LivenessError
 config: LivenessError.cfg
-exit: {tlc: 255, everystate: 255, irontla: 75, manyan: 255, tla-rs: 1, tlx: 255, ttla: 0, warpspec: 255}
+exit: {tlc: 255, everystate: 255, irontla: 75, manyan: 255, tla-rs: 255, tlx: 255, ttla: 0, warpspec: 255}
 violations: [irontla, ttla]

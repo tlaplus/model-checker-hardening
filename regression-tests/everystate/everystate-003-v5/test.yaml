@@ -4,5 +4,5 @@ description: b' = ~b, <>~<>(<<CASE b -> FALSE>>_b)
 module: AngleStutter
 config: AngleStutter.cfg
 also: [tlx-019-v4, ttla-019-v4]
-exit: {tlc: 255, everystate: 255, irontla: 75, manyan: 255, tla-rs: 1, tlx: 255, ttla: 75, warpspec: 255}
+exit: {tlc: 255, everystate: 255, irontla: 75, manyan: 255, tla-rs: 255, tlx: 255, ttla: 75, warpspec: 255}
 violations: [irontla, ttla]

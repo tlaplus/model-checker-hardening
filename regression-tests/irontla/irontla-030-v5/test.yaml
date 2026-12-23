@@ -3,5 +3,5 @@ variant: v5
 description: Inv == DOMAIN [y \in {1} |-> <<1>>[x]] = {1}
 module: SelectedElement
 config: SelectedElement.cfg
-exit: {tlc: 75, everystate: 0, irontla: 0, manyan: 75, tla-rs: 0, tlx: 75, ttla: 75, warpspec: 75}
-violations: [everystate, irontla, tla-rs]
+exit: {tlc: 75, everystate: 75, irontla: 75, manyan: 75, tla-rs: 75, tlx: 75, ttla: 75, warpspec: 75}
+violations: []
