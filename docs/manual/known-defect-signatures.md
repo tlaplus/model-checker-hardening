@@ -861,6 +861,16 @@ an evaluation error, on what an action or a primed definition assigns, or on the
 `EXCEPT` on a function constructor (`irontla-045`) and a comparison of a tuple with a record (`ttla-031`) are
 shapes that have not been measured. The database header gives the reason for each.
 
+The sixth pass, on the upstream heads later on 2026-12-23, led to
+[`ttla-034`](../../findings/ttla/ttla-034.md) to `ttla-036`. None has a signature: the first depends
+on the configured `PROPERTY` and on an evaluation error in a pruned predicate, the second on the
+run-time kinds of union operands, and the third on the cost of a recursive constant bound. The pass
+also widened `ttla-025` to later bounds whose evaluation fails; its `infinite-integer-set` reference
+continues to cover the non-enumerable-bound cases. Recording the suite after moving ttla to `v0.17.0`
+closed `ttla-020` to `ttla-024`, `ttla-026`, `ttla-027`, `ttla-028` and `ttla-033`. The remaining
+status-only rows of `ttla-020`, `ttla-024` and `ttla-027` are TLC's 255 versus ttla's 75 for the same
+error, not separately filed defects.
+
 ## Background
 
 [ADR 0006](../decisions/0006-known-defect-signatures.md) records the design and its

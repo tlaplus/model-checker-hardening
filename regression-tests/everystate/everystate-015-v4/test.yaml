@@ -4,5 +4,5 @@ description: Prop == IF TRUE THEN FALSE ELSE <>(x = 1)
 module: ConstantFalseTableau
 config: ConstantFalseTableau.cfg
 also: [warpspec-018-v4]
-exit: {tlc: 12, everystate: 12, irontla: 12, manyan: 12, tla-rs: 13, tlx: 12, ttla: 13, warpspec: 12}
-violations: [tla-rs, ttla]
+exit: {tlc: 12, everystate: 12, irontla: 12, manyan: 12, tla-rs: 13, tlx: 12, ttla: 12, warpspec: 12}
+violations: [tla-rs]

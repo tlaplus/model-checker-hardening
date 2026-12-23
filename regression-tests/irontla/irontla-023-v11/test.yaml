@@ -3,5 +3,5 @@ variant: v11
 description: '[e \in {Nat, {1}} |-> x = 0][{1}]'
 module: Incomparable
 config: Incomparable.cfg
-exit: {tlc: 75, everystate: 75, irontla: 75, manyan: 75, tla-rs: 0, tlx: 75, ttla: 0, warpspec: 75}
-violations: [tla-rs, ttla]
+exit: {tlc: 75, everystate: 75, irontla: 75, manyan: 75, tla-rs: 0, tlx: 75, ttla: 75, warpspec: 75}
+violations: [tla-rs]

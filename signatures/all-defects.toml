@@ -150,6 +150,10 @@
 #   a function constructor and ttla-031 a comparison of a tuple with a record, shapes that no signature
 #   has been measured for yet. manyan-043 filters a function set with an empty range, whose range is
 #   often empty only at run time. The others depend on an evaluation error, or on the configured PROPERTY.
+# - ttla-034 to ttla-036: found by the sixth cross-check pass, on ttla v0.17.0. ttla-034 depends on
+#   the configured PROPERTY and on an evaluation error in a part that TLC prunes. ttla-035 depends on
+#   the run-time kinds of the operands of UNION and union, and ttla-036 on the cost of evaluating a
+#   recursive constant bound. No signature expresses those conditions.
 # - everystate-001 to everystate-004: defects of everystate v0.4.6 on inputs that SANY and TLC
 #   accept, so a corpus that does not run everystate must keep them. everystate-001, UNCHANGED
 #   of an expression with a LET, is a shape that no signature has been measured for yet.

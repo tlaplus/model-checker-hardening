@@ -3,6 +3,6 @@ variant: v9
 description: 'Prop == (\E q \in {} : x = q) ~> (x = 5)'
 module: EmptyExists
 config: EmptyExists.cfg
-also: [manyan-044-v9, tlx-033-v9]
+also: [manyan-044-v9, tlx-033-v9, ttla-034-v9]
 exit: {tlc: 0, everystate: 0, irontla: 0, manyan: 0, tla-rs: 0, tlx: 0, ttla: 0, warpspec: 0}
 violations: []

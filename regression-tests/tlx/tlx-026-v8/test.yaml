@@ -3,5 +3,5 @@ variant: v8
 description: 'Inv == \A b \in [Int -> {1}], a \in {} : TRUE'
 module: EmptyBoundFcnSet
 config: EmptyBoundFcnSet.cfg
-exit: {tlc: 75, everystate: 75, irontla: 75, manyan: 75, tla-rs: 0, tlx: 75, ttla: 134, warpspec: 75}
-violations: [tla-rs, ttla]
+exit: {tlc: 75, everystate: 75, irontla: 75, manyan: 75, tla-rs: 0, tlx: 75, ttla: 75, warpspec: 75}
+violations: [tla-rs]

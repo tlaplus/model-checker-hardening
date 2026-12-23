@@ -3,5 +3,5 @@ variant: v3
 description: Inv == Fold([i \in {1} |-> TRUE], {{F}})[1]
 module: FoldApplied
 config: FoldApplied.cfg
-exit: {tlc: 75, everystate: 75, irontla: 75, manyan: 0, tla-rs: 75, tlx: 75, ttla: 0, warpspec: 75}
-violations: [manyan, ttla]
+exit: {tlc: 75, everystate: 75, irontla: 75, manyan: 0, tla-rs: 75, tlx: 75, ttla: 75, warpspec: 75}
+violations: [manyan]

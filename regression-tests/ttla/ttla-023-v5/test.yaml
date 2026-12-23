@@ -3,5 +3,5 @@ variant: v5
 description: Next == x < 2 /\ x' = <<1>>[x + 1], Prop == IF TRUE THEN TRUE ELSE <>(x = 1)
 module: ConstantConditionTautology
 config: ConstantConditionTautology.cfg
-exit: {tlc: 77, everystate: 77, irontla: 77, manyan: 77, tla-rs: 75, tlx: 77, ttla: 75, warpspec: 1}
-violations: [tla-rs, ttla, warpspec]
+exit: {tlc: 77, everystate: 77, irontla: 77, manyan: 77, tla-rs: 75, tlx: 77, ttla: 77, warpspec: 1}
+violations: [tla-rs, warpspec]

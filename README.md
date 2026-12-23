@@ -34,7 +34,7 @@ Findings per tool on 2026-12-23:
 | [Manyan](./findings/manyan/) | 4 | 40 |
 | [tla-rs](./findings/tla-rs/) | 23 | 2 |
 | [tlx](./findings/tlx/) | 3 | 30 |
-| [ttla](./findings/ttla/) | 14 | 19 |
+| [ttla](./findings/ttla/) | 8 | 28 |
 | [WarpSpec](./findings/warpspec/) | 0 | 18 |
 
 ## Documentation

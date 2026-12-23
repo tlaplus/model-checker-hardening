@@ -3,5 +3,5 @@ variant: v3
 description: x = {[Int -> {3}]}
 module: SingletonFcnSet
 config: SingletonFcnSet.cfg
-exit: {tlc: 75, everystate: 75, irontla: 75, manyan: 75, tla-rs: 75, tlx: 75, ttla: 0, warpspec: 75}
-violations: [ttla]
+exit: {tlc: 75, everystate: 75, irontla: 75, manyan: 75, tla-rs: 75, tlx: 75, ttla: 75, warpspec: 75}
+violations: []

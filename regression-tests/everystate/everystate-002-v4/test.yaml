@@ -3,5 +3,5 @@ variant: v4
 description: '[](x > x) ~> (Head(<<>>) = x)'
 module: EagerLeads
 config: EagerLeads.cfg
-exit: {tlc: 0, everystate: 0, irontla: 0, manyan: 0, tla-rs: 255, tlx: 0, ttla: 0, warpspec: 0}
-violations: [tla-rs]
+exit: {tlc: 0, everystate: 0, irontla: 0, manyan: 0, tla-rs: 255, tlx: 0, ttla: 75, warpspec: 0}
+violations: [tla-rs, ttla]

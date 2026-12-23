@@ -3,5 +3,6 @@ variant: v2
 description: 'x = CHOOSE y \in {1} : FALSE, \E p \in Pow(1..22) : x'' = 1'
 module: SplitBound
 config: SplitBound.cfg
+also: [ttla-036-v2]
 exit: {tlc: 75, everystate: 75, irontla: 75, manyan: 75, tla-rs: 75, tlx: 75, ttla: 75, warpspec: 75}
 violations: []

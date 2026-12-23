@@ -17,6 +17,8 @@ A third pass on 2026-12-22 ran the variants of `irontla-025` to `irontla-035` an
 added on the same day for partly fixed IronTLA findings led to 4 more (§6.1), and those of `irontla-036` to `irontla-039` to another 4 (§6.2).
 A fourth pass on the same day ran the tests of `tlx-028` to `tlx-031` and filed 1 more (§7).
 A fifth pass on 2026-12-23 ran the whole suite on the newly pinned versions, closed 46 findings and filed 20 more (§8).
+A sixth pass later that day ran the whole suite on the upstream heads that had moved since those pins and filed 3 more (§9).
+Moving the ttla pin to that head then closed 9 findings (§9.1).
 
 ## Summary
 
@@ -509,3 +511,61 @@ Not filed:
 - **Memory.** Manyan needs more than 2.5 GB for a recursive function applied to its own result in `[]<>P` and for
   the subsets of a set of 24 elements in an invariant; TLC runs within that limit. With 8 GB, Manyan gives TLC's
   result.
+
+## 9. Sixth pass: the upstream heads after the fifth pass
+
+Later on 2026-12-23, the heads of four checkers had moved since the pins of §8. The full set of 1,404 tests ran on
+Manyan `b59595d63b810e1b8d863405500f68fb08923f5e` (`v0.35.0`), tlx
+`8fc69a6ea15edfbcd20c46d628e9528b24255f8c`, ttla
+`a88c51798672a8cd686c47cfecefb45d43195422` (`v0.17.0`) and WarpSpec
+`10f31f9012bd5f652ec8a48195c59ccf6cdc75aa`, built with the `make <checker>-build` targets on aarch64 Linux. The
+runs used `script/regression.py --binary`, two test workers and an 8 GB memory limit per invocation, without
+`--record`. The other heads were unchanged from §8: everystate `2ac4793`, IronTLA `0716ce1` and tla-rs `527d764`.
+The reference is TLC `7c00e6c`; FuzzTLA is `6c35221ec24cb6b6d1355b8535e6be4e82087d0c`.
+
+There were 22 changed results on Manyan and 136 on ttla, and none on tlx or WarpSpec. Every changed ttla result was
+probed to read its message, including where the new status agreed with TLC. The pass filed 3 findings:
+
+| Finding | Class | Found on |
+| --- | --- | --- |
+| [`ttla-034`](../../findings/ttla/ttla-034.md) | A temporal predicate that TLC prunes is evaluated; a regression that also affects the shapes of `ttla-011` and `tlx-028` | `everystate-019` |
+| [`ttla-035`](../../findings/ttla/ttla-035.md) | `UNION` is built where TLC defers it and deferred where TLC builds it; binary union also skips a comparison | `everystate-009`, `irontla-044`, `tla-rs-020` |
+| [`ttla-036`](../../findings/ttla/ttla-036.md) | An expensive constant bound in `Next` is evaluated although `Init` is empty, in all three storage tiers | `tlx-016` |
+
+[`ttla-025`](../../findings/ttla/ttla-025.md) gained five rows: `v0.17.0` skips later bounds whose evaluation fails,
+including a set map, an action disjunct and `[Int -> {1}]`, when an earlier bound is empty. This widens the existing
+finding rather than making a new one. The new findings and rows link to the existing tests through `also`; the
+recorded exits remain those of the pinned `v0.15.0`, as required for a run with `--binary`.
+
+Not filed:
+- **Fixed in Manyan `v0.35.0`.** All 22 changes agree with TLC. They include the remaining rows of `manyan-037`,
+  `manyan-038` and `manyan-039`, the shared rows of `tlx-032`, and two exit statuses of `tlc-029`. The pin and the
+  finding states are unchanged.
+- **Fixed in ttla `v0.17.0`.** Sixty-three changes agree with TLC. They include the constant-`IF` tautologies of
+  `ttla-023`, all recorded panics of `ttla-026`, the recursive-application rows of `ttla-033`, and rows of
+  `ttla-020`, `ttla-021`, `ttla-025` and `ttla-028`. At the cross-check stage, partly fixed findings stayed open
+  against the then pinned version; the subsequent pin update is §9.1.
+- **Known findings and TLC's statuses.** The remaining changed violations belong to `ttla-024`, `ttla-025`,
+  `ttla-027` or the three new findings. Exit 75 for TLC's 255 on the same evaluation error is not filed separately
+  (§3).
+- **No new tlx or WarpSpec difference.** Their heads gave the recorded result on every test. The unchanged heads of
+  everystate, IronTLA and tla-rs retain the fifth-pass results.
+
+### 9.1. Recording the ttla `v0.17.0` pin
+
+The submodule `checkers/ttla` moved from `0af9205e88dd87715ff86aa307853bd237204952` to
+`a88c51798672a8cd686c47cfecefb45d43195422` (`v0.17.0`). After `make ttla-build`, all 1,404 tests ran
+with `--checker ttla --record`, two workers and an 8 GB limit per invocation. The 136 changes above
+were recorded; the 47 new violations are the regressions filed as `ttla-034` to `ttla-036` or the
+added rows of `ttla-025`. The physical test count stays 1,404 because the new rows use `also` links.
+
+The pass closed 9 findings after rerunning their variants and 17 additional related probes:
+
+| Findings | Fixing commit | Remaining difference |
+| --- | --- | --- |
+| `ttla-020`, `ttla-021`, `ttla-022`, `ttla-023`, `ttla-024`, `ttla-027`, `ttla-028` | `7f8ce2546de512361d8ea470790918fdf609d9f5` | `ttla-020`, `ttla-024` and `ttla-027` report the required error with exit 75 where TLC exits 255 (`tlc-010`); the others agree exactly |
+| `ttla-026`, `ttla-033` | `b69dbff30f46affd58efabab06f59cda05942783`, isolated by reverse bisection | none |
+
+`ttla-025` stays open: three earlier rows and five new rows still skip a later bound. `ttla-029` to
+`ttla-032` are unchanged, and `ttla-034` to `ttla-036` record the new regressions. No command-line
+options or generic preset settings changed.

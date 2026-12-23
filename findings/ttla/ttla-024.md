@@ -1,5 +1,5 @@
 ---
-state: open
+state: closed
 labels: [ttla]
 ---
 
@@ -20,7 +20,7 @@ closed, was about the order of such an error and an invariant violation.
 
 Observed with ttla `b0292c2` (voiys/tiger-tla `b0292c241a3d16e2aad0083da78f7b712c27a5a7`, after
 `v0.16.0`, the head of `main` on 2026-12-21) and `v0.15.0`
-(`0af9205e88dd87715ff86aa307853bd237204952`), the version that `checkers/ttla` pins, built with
+(`0af9205e88dd87715ff86aa307853bd237204952`), the version that `checkers/ttla` then pinned, built with
 `make ttla-build` on aarch64 Linux. The reference is TLC `7c00e6c` (tlaplus/tlaplus
 `7c00e6c4f31e587b17fdd8a9a619ddd150d2bd6e`, tla2tools 2026-12-16) on OpenJDK 25.0.5.1. Apalache
 (`0.63.0`, `67b8ec69`) is not involved. FuzzTLA `e7a6da78`.
@@ -90,3 +90,12 @@ liveness graph and report an error.
 ## Impact
 
 ttla reports success, or a violation, for a property that is undefined on a reachable state.
+
+## Resolution
+
+ttla fixed this in [`7f8ce25`](https://github.com/voiys/tiger-tla/commit/7f8ce2546de512361d8ea470790918fdf609d9f5),
+released in `v0.17.0` (`a88c51798672a8cd686c47cfecefb45d43195422`). Rechecked on 2026-12-23
+against TLC `7c00e6c` with FuzzTLA `6c35221ec24cb6b6d1355b8535e6be4e82087d0c`: every variant now
+reports the evaluation error instead of a verdict. TLC exits 255 and ttla 75 on these rows, the
+known status difference of [`tlc-010`](../TLC/tlc-010.md). The additional `tla-rs-022-v3` and
+`tlx-006-v4` probes also report the error. `checkers/ttla` now pins the fixed version.

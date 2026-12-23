@@ -16,8 +16,8 @@ If the two are elements of one set, ttla reports the error. [`tlx-025`](../tlx/t
 same defect of tlx.
 
 Observed with ttla `v0.15.0` (voiys/tiger-tla `0af9205e88dd87715ff86aa307853bd237204952`), the
-version that `checkers/ttla` pins, built with `make ttla-build` on aarch64 Linux. Later versions
-were not run. No voiys/tiger-tla issue found on 2026-12-23 covers it. The reference is TLC
+version that `checkers/ttla` then pinned, built with `make ttla-build` on aarch64 Linux. It also
+reproduces on `v0.17.0` (`a88c51798672a8cd686c47cfecefb45d43195422`), which is now pinned. No voiys/tiger-tla issue found on 2026-12-23 covers it. The reference is TLC
 `7c00e6c` (tlaplus/tlaplus `7c00e6c4f31e587b17fdd8a9a619ddd150d2bd6e`, tla2tools 2026-12-16) on
 OpenJDK 25.0.5.1. Apalache (`0.63.0`, `67b8ec69`) is not involved. FuzzTLA `53997db1`.
 

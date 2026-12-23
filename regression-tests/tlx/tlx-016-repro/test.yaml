@@ -3,6 +3,6 @@ variant: repro
 description: The reproduction of tlx-016
 module: SplitBound
 config: SplitBound.cfg
-also: [tlx-016-v1]
-exit: {tlc: 0, everystate: 0, irontla: 0, manyan: 0, tla-rs: 255, tlx: 0, ttla: 0, warpspec: 0}
-violations: [tla-rs]
+also: [tlx-016-v1, ttla-036-repro]
+exit: {tlc: 0, everystate: 0, irontla: 0, manyan: 0, tla-rs: 255, tlx: 0, ttla: 124, warpspec: 0}
+violations: [tla-rs, ttla]
