@@ -1,5 +1,5 @@
 ---
-state: open
+state: closed
 labels: [warpspec]
 ---
 
@@ -113,3 +113,14 @@ arm (36), `Head(<<>>)` (18), an application outside the domain (28), `Int` compa
 bound1`. On the CPU, `auto` agrees with TLC on 138 of them; `jit` reproduces all 145. A
 specification with no initial state verifies nothing, so the defect affects a verdict rather
 than a check; it matters to tools, such as FuzzTLA, that compare verdicts with TLC's.
+
+## Resolution
+
+WarpSpec fixed this between `22207ce` and `c10fd51`; the commit was not determined.
+`checkers/warpspec` pins `fef03c7` (praveenperera/warpspec
+`fef03c780c096c6319190effdb05e58911f00e65`).
+
+Rechecked on 2026-12-23 with `fef03c7`, built by `make warpspec-build` on aarch64 Linux, against
+TLC `7c00e6c` (tlaplus/tlaplus `7c00e6c4f31e587b17fdd8a9a619ddd150d2bd6e`, tla2tools 2026-12-16):
+the reproduction and every variant row give TLC's exit status. So do three further models without
+an initial state. FuzzTLA `53997db1`.

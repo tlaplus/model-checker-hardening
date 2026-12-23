@@ -79,6 +79,22 @@ These variants still differ on `7895464e`; both columns give the exit status.
 | --- | --- | --- |
 | `Inv == x < 3000000000` | 255 | 0 |
 
+### Rows at `v1.1.1`
+
+Checked on 2026-12-23 with `v1.1.1` (miolini/irontla `0716ce1ec873aeba45a3f3e9fe0b286ecebd6146`),
+the static x86-64 build of `make irontla-build` run on aarch64 Linux, against TLC `7c00e6c`;
+FuzzTLA `53997db1`. `v1.1.0` rejects the integers and operations above; the exit status in two rows
+is 75 where TLC's parser exits 255. The literal `-2147483648`, whose digits exceed 32 bits before
+the minus sign applies, is still accepted:
+
+| Definitions | TLC | IronTLA `v1.0.11` | IronTLA `v1.1.1` |
+| --- | --- | --- | --- |
+| `Inv == -2147483648 < x` | 255 | 0 | 0 |
+
+The rows are the regression tests `irontla-007-v10`. They use `EXTENDS Integers, Sequences,
+FiniteSets`, and `Init == x = 0`, `Next == x < 2 /\ x' = x + 1` and `Spec == Init /\ [][Next]_x`
+where a row does not define them.
+
 ## Expected behavior
 
 IronTLA should report `0^0` and a negative exponent as evaluation errors, and stop on integers

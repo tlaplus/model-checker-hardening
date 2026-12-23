@@ -1,5 +1,5 @@
 ---
-state: open
+state: closed
 labels: [warpspec]
 ---
 
@@ -88,3 +88,16 @@ WarpSpec should accept `[]WF_v(A)` as TLC does.
 Found by running the reproductions of the other generic checkers' findings on WarpSpec ([cross-check
 report](../../docs/reports/cross-check-generic-checkers.md)). The reproductions of `manyan-009` and
 `tlx-017` fail on WarpSpec.
+
+## Resolution
+
+WarpSpec fixed this in
+[`14802565`](https://github.com/praveenperera/warpspec/commit/1480256539dd3b3075f781117671b5ea2ca69707),
+"Match TLC temporal property expansion, weak fairness, and level errors", judged by the commit
+message. `checkers/warpspec` pins `fef03c7` (praveenperera/warpspec
+`fef03c780c096c6319190effdb05e58911f00e65`).
+
+Rechecked on 2026-12-23 with `fef03c7`, built by `make warpspec-build` on aarch64 Linux, against
+TLC `7c00e6c` (tlaplus/tlaplus `7c00e6c4f31e587b17fdd8a9a619ddd150d2bd6e`, tla2tools 2026-12-16):
+the reproduction and every variant row give TLC's exit status. So do six further formulas, such as
+`[]SF_v(A)`, `<>WF_v(A)` and `[]WF_v(A)` under `\A` and `=>`. FuzzTLA `53997db1`.

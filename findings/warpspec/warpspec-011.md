@@ -1,5 +1,5 @@
 ---
-state: open
+state: closed
 labels: [warpspec]
 ---
 
@@ -104,3 +104,16 @@ is `var0 = {FunIncrementAllFun([[t \in {"1", "2", "3"} |-> 1] EXCEPT ![<<IF \A q
 [arg \in {<<>>} |-> e] : FALSE THEN "" ELSE "">>[1]] = 1])} /\ ...`, where `e` fails on a
 `CHOOSE` without a witness. The pattern needs an undefined constructor body under `DOMAIN`, so it
 is rare in hand-written specifications.
+
+## Resolution
+
+WarpSpec fixed this between `67b6b00` and `22207ce`; the commit was not determined.
+`checkers/warpspec` pins `fef03c7` (praveenperera/warpspec
+`fef03c780c096c6319190effdb05e58911f00e65`).
+
+Rechecked on 2026-12-23 with `fef03c7`, built by `make warpspec-build` on aarch64 Linux, against
+TLC `7c00e6c` (tlaplus/tlaplus `7c00e6c4f31e587b17fdd8a9a619ddd150d2bd6e`, tla2tools 2026-12-16):
+the reproduction and all rows but the last give TLC's exit status. So do four further contexts,
+such as a set, a record field and `Cardinality`. In the last row, `x = <<F>>[1]`, WarpSpec refuses
+the model with "unsupported", exit 1, instead of reporting the error; it gives no verdict. FuzzTLA
+`53997db1`.

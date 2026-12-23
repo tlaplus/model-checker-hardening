@@ -1,0 +1,7 @@
+finding: tla-rs-006
+variant: v11
+description: 'Prop == (\E q \in {1} : FALSE) ~> (Head(<<>>) = x)'
+module: Remaining
+config: Remaining.cfg
+exit: {tlc: 0, everystate: 0, irontla: 0, manyan: 0, tla-rs: 255, tlx: 0, ttla: 0, warpspec: 0}
+violations: [tla-rs]

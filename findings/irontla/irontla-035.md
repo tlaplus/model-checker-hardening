@@ -1,5 +1,5 @@
 ---
-state: open
+state: closed
 labels: [irontla]
 ---
 
@@ -98,3 +98,15 @@ overridden in the configuration, is a common mistake, and the empty state graph 
 the statistics. In corpus117-irontla, 3 entries show it on `v1.0.11`, `02febadb`, `b8cf1168` and
 `c86c3f40`; TLC reports the error on them once a property that it cannot handle is removed. 310 more,
 such as `4d1eebfd`, stop on `v1.0.1` as in TLC and give a verdict on `v1.0.11`.
+
+## Resolution
+
+IronTLA fixed this in
+[`bc0a9d4a`](https://github.com/miolini/irontla/commit/bc0a9d4a1ca0e1f5fc7af59b77eddff3ec4ba4f3),
+released as `v1.1.0`. `v1.0.11` fails the tests of this finding and `v1.1.0` passes them.
+`checkers/irontla` pins `v1.1.1` (miolini/irontla `0716ce1ec873aeba45a3f3e9fe0b286ecebd6146`).
+
+Rechecked on 2026-12-23 with `v1.1.1`, the static x86-64 build of `make irontla-build` run on
+aarch64 Linux, against TLC `7c00e6c` (tlaplus/tlaplus `7c00e6c4f31e587b17fdd8a9a619ddd150d2bd6e`,
+tla2tools 2026-12-16): the reproduction and every variant row give TLC's exit status. So do seven
+further sets, such as `Seq({1})`, `STRING` and `Nat \X {1}`. FuzzTLA `53997db1`.

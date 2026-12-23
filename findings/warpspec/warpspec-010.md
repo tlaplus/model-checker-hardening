@@ -1,5 +1,5 @@
 ---
-state: open
+state: closed
 labels: [warpspec]
 ---
 
@@ -112,3 +112,14 @@ operator it applies (3), such as `17d71610`, `Inv == {{f1}, {f2}, {f3}} /= {{f1}
 with `fk == [indexedArg \in {k} |-> k]`. TLC's rejection is documented in
 [constant-false-invariant](../../conformance/constant-false-invariant.md); WarpSpec follows it
 since `3ba4f18` except for these sets.
+
+## Resolution
+
+WarpSpec fixed this between `22207ce` and `c10fd51`; the commit was not determined.
+`checkers/warpspec` pins `fef03c7` (praveenperera/warpspec
+`fef03c780c096c6319190effdb05e58911f00e65`).
+
+Rechecked on 2026-12-23 with `fef03c7`, built by `make warpspec-build` on aarch64 Linux, against
+TLC `7c00e6c` (tlaplus/tlaplus `7c00e6c4f31e587b17fdd8a9a619ddd150d2bd6e`, tla2tools 2026-12-16):
+the reproduction and every variant row give TLC's exit status. So do six further constant formulas,
+such as `Cardinality({[i \in {1} |-> 1]}) = 2`. FuzzTLA `53997db1`.

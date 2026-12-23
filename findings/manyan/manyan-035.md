@@ -1,5 +1,5 @@
 ---
-state: open
+state: closed
 labels: [manyan]
 ---
 
@@ -110,3 +110,17 @@ Not met in a corpus. Found while building the module of
 [tlc-periodic-liveness-check](../../conformance/tlc-periodic-liveness-check.md), whose first
 draft slowed each step with `\A s \in SUBSET (x + 1 .. x + 19) : Cardinality(s) >= 0` before
 an action that fails.
+
+## Resolution
+
+Manyan fixed this in
+[`d89f3d31`](https://github.com/soasme/manyan/commit/d89f3d319552d3ea216bc864bd045b8dcea83e04),
+"The generator's own recursion past the stack is TLC's StackOverflowError with the behavior, not a
+crash", released in `v0.33.1`. Its parent `30db473` crashes on the reproduction. TLC itself
+overflows its stack on the rows with a large `\A` and exits 255. Where Manyan has enough stack, it
+reports the error of the conjunct, exit 75; otherwise it reports the overflow as TLC does.
+`checkers/manyan` pins `v0.34.0` (soasme/manyan `81f8aeaf296bb0081879da60eaa384fcaee1913e`).
+
+Rechecked on 2026-12-23 with `v0.34.0`, built by `make manyan-build` on aarch64 Linux, against TLC
+`7c00e6c` (tlaplus/tlaplus `7c00e6c4f31e587b17fdd8a9a619ddd150d2bd6e`, tla2tools 2026-12-16):
+Manyan no longer crashes on the reproduction and the variant rows. FuzzTLA `53997db1`.

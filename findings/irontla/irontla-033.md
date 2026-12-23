@@ -1,5 +1,5 @@
 ---
-state: open
+state: closed
 labels: [irontla]
 ---
 
@@ -92,3 +92,16 @@ Both tools report an error, but a different one, and the exit status is that of 
 error. In corpus117-irontla, 4 entries exit 75 where TLC reports the invariant, `1eb813cf`,
 `6643289a`, `a4a2aa87` and `e2ab46f6`. The entries with 13 for 12 do not count as deviations,
 because the campaign compares both as a counterexample.
+
+## Resolution
+
+IronTLA fixed this in
+[`bc0a9d4a`](https://github.com/miolini/irontla/commit/bc0a9d4a1ca0e1f5fc7af59b77eddff3ec4ba4f3),
+released as `v1.1.0`. `v1.0.11` fails the tests of this finding and `v1.1.0` passes them.
+`checkers/irontla` pins `v1.1.1` (miolini/irontla `0716ce1ec873aeba45a3f3e9fe0b286ecebd6146`).
+
+Rechecked on 2026-12-23 with `v1.1.1`, the static x86-64 build of `make irontla-build` run on
+aarch64 Linux, against TLC `7c00e6c` (tlaplus/tlaplus `7c00e6c4f31e587b17fdd8a9a619ddd150d2bd6e`,
+tla2tools 2026-12-16): the reproduction and every variant row give TLC's exit status. So do three
+further properties that are violated or undefined on the step to a state that violates the
+invariant. FuzzTLA `53997db1`.

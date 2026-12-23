@@ -1,5 +1,5 @@
 ---
-state: open
+state: closed
 labels: [irontla]
 ---
 
@@ -116,3 +116,16 @@ pass of the [cross-check](../../docs/reports/cross-check-generic-checkers.md#5-s
 `manyan-032-v9`, `manyan-033-v11` and `manyan-034-v4`, each of which makes TLC compare values of
 different kinds. Row v4 of `irontla-008`, `{n \in Nat : n < 0} = {}`, on which TLC exits 75, also
 passes in IronTLA's head.
+
+## Resolution
+
+IronTLA fixed this in
+[`0716ce1e`](https://github.com/miolini/irontla/commit/0716ce1ec873aeba45a3f3e9fe0b286ecebd6146),
+released as `v1.1.1`. `v1.1.0` still fails tests of this finding and `v1.1.1` passes them.
+`checkers/irontla` pins `v1.1.1` (miolini/irontla `0716ce1ec873aeba45a3f3e9fe0b286ecebd6146`).
+
+Rechecked on 2026-12-23 with `v1.1.1`, the static x86-64 build of `make irontla-build` run on
+aarch64 Linux, against TLC `7c00e6c` (tlaplus/tlaplus `7c00e6c4f31e587b17fdd8a9a619ddd150d2bd6e`,
+tla2tools 2026-12-16): the reproduction and every variant row give TLC's exit status. So do 15
+further comparisons, such as `{<<1>>, 1}`, `STRING # {"a"}` and `"a" \notin {1}`. IronTLA now also
+makes comparisons that TLC never needs, [`irontla-044`](irontla-044.md). FuzzTLA `53997db1`.

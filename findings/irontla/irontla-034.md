@@ -87,6 +87,22 @@ Each row gives the definitions that differ from the module above. The rows are t
 | `Prop == <>(x = 0)`, `Spec == Init /\ [][Next]_x /\ WF_x(<<1>>[2] = 1 /\ x' = x + 1)` | 255 | 0 | 0 |
 | `Prop == <>(x = 9)`, `Spec == Init /\ [][Next]_x /\ WF_x(<<1>>[2] = 1 /\ x' = x + 1)` | 255 | 13, violated | 13, violated |
 
+### Rows at `v1.1.1`
+
+Checked on 2026-12-23 with `v1.1.1` (miolini/irontla `0716ce1ec873aeba45a3f3e9fe0b286ecebd6146`),
+the static x86-64 build of `make irontla-build` run on aarch64 Linux, against TLC `7c00e6c`;
+FuzzTLA `53997db1`. `v1.1.0` and `v1.1.1` report the errors of the rows above, with exit 75 for
+TLC's 255. These rows still give a verdict:
+
+| Definitions | TLC | IronTLA `v1.0.11` | IronTLA `v1.1.1` |
+| --- | --- | --- | --- |
+| `Prop == []<><<FALSE>>_(<<1>>[x + 1])` | 255 | 13 | 13 |
+| `Spec == Init /\ [][Next]_x /\ SF_x(<<1, 2>>[x + 1] = 1 /\ x' = x + 1)`, `Prop == <>(x = 0)` | 255 | 0 | 0 |
+
+The rows are the regression tests `irontla-034-v15` to `irontla-034-v16`. They use `EXTENDS
+Integers, Sequences, FiniteSets`, and `Init == x = 0`, `Next == x < 2 /\ x' = x + 1` and `Spec ==
+Init /\ [][Next]_x` where a row does not define them.
+
 ## Expected behavior
 
 IronTLA should stop with a nonzero exit status for an evaluation error, such as 75, and give no

@@ -81,6 +81,21 @@ Each row gives the definitions that differ from the module above. The rows are t
 | `Next == x < 2 /\ (\E q \in {1, 2} : <<1>>[q] = 1) /\ x' = x + 1` | 75, error | 75, error | 75, error |
 | `Next == x < 2 /\ (IF TRUE \/ <<1>>[2] = 1 THEN x' = x + 1 ELSE FALSE)` | 0 | 0 | 0 |
 
+### Rows at `v1.1.1`
+
+Checked on 2026-12-23 with `v1.1.1` (miolini/irontla `0716ce1ec873aeba45a3f3e9fe0b286ecebd6146`),
+the static x86-64 build of `make irontla-build` run on aarch64 Linux, against TLC `7c00e6c`;
+FuzzTLA `53997db1`. `v1.1.0` gives TLC's result on the rows above. A disjunction that a `LET` binds
+still stops at the first true disjunct:
+
+| Definitions | TLC | IronTLA `v1.0.11` | IronTLA `v1.1.1` |
+| --- | --- | --- | --- |
+| `Next == x < 2 /\ (LET g == x < 5 \/ <<1>>[2] = 1 IN g) /\ x' = x + 1` | 75 | 0 | 0 |
+
+The rows are the regression tests `irontla-031-v10`. They use `EXTENDS Integers, Sequences,
+FiniteSets`, and `Init == x = 0`, `Next == x < 2 /\ x' = x + 1` and `Spec == Init /\ [][Next]_x`
+where a row does not define them.
+
 ## Expected behavior
 
 IronTLA should evaluate every disjunct of a guard, and stop at the first true one only after all

@@ -88,6 +88,25 @@ Each row gives the definitions that differ from the module above. The rows are t
 | `Next == x < 2 /\ ((\E p \in {} \X Int : x' = 5) \/ x' = x + 1)` | 0 | 75, error | 75, error |
 | `Init == x = {} \X Int`, `Next == UNCHANGED x` | 0 | 75, error | 75, error |
 
+### Rows at `v1.1.1`
+
+Checked on 2026-12-23 with `v1.1.1` (miolini/irontla `0716ce1ec873aeba45a3f3e9fe0b286ecebd6146`),
+the static x86-64 build of `make irontla-build` run on aarch64 Linux, against TLC `7c00e6c`;
+FuzzTLA `53997db1`. `v1.1.0` gives TLC's result on the rows above, except that it accepts `{} \X
+Int \subseteq ...` where SANY rejects the precedence. As elements of a set or as the argument of a
+function, such sets are still enumerated:
+
+| Definitions | TLC | IronTLA `v1.0.11` | IronTLA `v1.1.1` |
+| --- | --- | --- | --- |
+| `Inv == [e \in {SUBSET Int} \|-> TRUE][SUBSET Int]` | 0 | 75 | 75 |
+| `Inv == [e \in {Seq({1})} \|-> TRUE][Seq({1})]` | 0 | 75 | 75 |
+| `Inv == [e \in {{Nat}} \|-> TRUE][{Nat}]` | 0 | 0 | 75 |
+| `Inv == SUBSET Int \in {SUBSET Int}` | 0 | 75 | 75 |
+
+The rows are the regression tests `irontla-036-v17` to `irontla-036-v20`. They use `EXTENDS
+Integers, Sequences, FiniteSets`, and `Init == x = 0`, `Next == x < 2 /\ x' = x + 1` and `Spec ==
+Init /\ [][Next]_x` where a row does not define them.
+
 ## Expected behavior
 
 IronTLA should represent these sets by their parts, and enumerate them only if TLC does.

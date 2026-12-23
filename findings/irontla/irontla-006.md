@@ -1,5 +1,5 @@
 ---
-state: open
+state: closed
 labels: [irontla]
 ---
 
@@ -99,3 +99,16 @@ this way: on 2,103 IronTLA reports a violation and on 214 it passes. An example 
 `Inv == var0`, with `Prop == FALSE`. These are the largest class of the campaign; the triager
 labels them with [constant-false-invariant](../../conformance/constant-false-invariant.md) and
 [constant-property-tlc-rejects](../../conformance/constant-property-tlc-rejects.md).
+
+## Resolution
+
+IronTLA fixed this in
+[`0716ce1e`](https://github.com/miolini/irontla/commit/0716ce1ec873aeba45a3f3e9fe0b286ecebd6146),
+released as `v1.1.1`. `v1.1.0` still fails tests of this finding and `v1.1.1` passes them.
+`checkers/irontla` pins `v1.1.1` (miolini/irontla `0716ce1ec873aeba45a3f3e9fe0b286ecebd6146`).
+
+Rechecked on 2026-12-23 with `v1.1.1`, the static x86-64 build of `make irontla-build` run on
+aarch64 Linux, against TLC `7c00e6c` (tlaplus/tlaplus `7c00e6c4f31e587b17fdd8a9a619ddd150d2bd6e`,
+tla2tools 2026-12-16): the reproduction and every variant row give TLC's exit status. So do five
+further invariants and properties, such as `x # x /\ FALSE` and `\A i \in {1} : FALSE`. FuzzTLA
+`53997db1`.

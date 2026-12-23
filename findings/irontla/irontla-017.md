@@ -89,6 +89,23 @@ These variants still differ on `7895464e`; both columns give the exit status.
 | `Prop == (1 = 2) ~> (<<TRUE>>[x] = TRUE)` | 0 | 75 |
 | `Prop == [a \|-> FALSE].a ~> (<<TRUE>>[x] = TRUE)` | 0 | 75 |
 
+### Rows at `v1.1.1`
+
+Checked on 2026-12-23 with `v1.1.1` (miolini/irontla `0716ce1ec873aeba45a3f3e9fe0b286ecebd6146`),
+the static x86-64 build of `make irontla-build` run on aarch64 Linux, against TLC `7c00e6c`;
+FuzzTLA `53997db1`. `v1.1.0` gives TLC's result on `FALSE ~> Q`. Rows 2 and 5 above still exit 75,
+and so do formulas that TLC reduces to `FALSE`:
+
+| Definitions | TLC | IronTLA `v1.0.11` | IronTLA `v1.1.1` |
+| --- | --- | --- | --- |
+| `Prop == (\E q \in {} : x = q) ~> (Head(<<>>) = x)` | 0 | 75 | 75 |
+| `Prop == (\E q \in {} : <>(x = q)) ~> (Head(<<>>) = x)` | 0 | 75 | 75 |
+| `Prop == (IF 1 = 2 THEN x = 1 ELSE FALSE) ~> (Head(<<>>) = x)` | 0 | 75 | 75 |
+
+The rows are the regression tests `irontla-017-v8` to `irontla-017-v10`. They use `EXTENDS
+Integers, Sequences, FiniteSets`, and `Init == x = 0`, `Next == x < 2 /\ x' = x + 1` and `Spec ==
+Init /\ [][Next]_x` where a row does not define them.
+
 ## Expected behavior
 
 IronTLA should not evaluate the consequent of `FALSE ~> Q`, as TLC does not.

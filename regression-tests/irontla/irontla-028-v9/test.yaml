@@ -1,0 +1,7 @@
+finding: irontla-028
+variant: v9
+description: Prop == IF x = 0 THEN FALSE ELSE FALSE
+module: Remaining
+config: Remaining.cfg
+exit: {tlc: 13, everystate: 13, irontla: 12, manyan: 13, tla-rs: 13, tlx: 13, ttla: 13, warpspec: 13}
+violations: [irontla]

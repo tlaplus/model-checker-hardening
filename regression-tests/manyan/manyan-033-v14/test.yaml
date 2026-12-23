@@ -1,0 +1,7 @@
+finding: manyan-033
+variant: v14
+description: Inv == SUBSET Int \in DOMAIN [e \in {SUBSET Int} |-> TRUE]
+module: Remaining
+config: Remaining.cfg
+exit: {tlc: 0, everystate: 0, irontla: 75, manyan: 75, tla-rs: 0, tlx: 0, ttla: 0, warpspec: 0}
+violations: [irontla, manyan]

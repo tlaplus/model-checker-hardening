@@ -1,0 +1,7 @@
+finding: irontla-018
+variant: v8
+description: Inv == [i \in {1} |-> [j \in {1, 2} |-> <<1>>[j]]][1][1] = 1
+module: Remaining
+config: Remaining.cfg
+exit: {tlc: 0, everystate: 0, irontla: 75, manyan: 0, tla-rs: 75, tlx: 0, ttla: 0, warpspec: 0}
+violations: [irontla, tla-rs]

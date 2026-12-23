@@ -1,5 +1,5 @@
 ---
-state: open
+state: closed
 labels: [irontla]
 ---
 
@@ -101,3 +101,15 @@ IronTLA should classify a labelled `[]P` as TLC does and check it as a temporal 
 
 Found by running the reproductions of the other generic checkers' findings on IronTLA ([cross-check
 report](../../docs/reports/cross-check-generic-checkers.md)).
+
+## Resolution
+
+IronTLA fixed this in
+[`0716ce1e`](https://github.com/miolini/irontla/commit/0716ce1ec873aeba45a3f3e9fe0b286ecebd6146),
+released as `v1.1.1`. `v1.1.0` still fails tests of this finding and `v1.1.1` passes them.
+`checkers/irontla` pins `v1.1.1` (miolini/irontla `0716ce1ec873aeba45a3f3e9fe0b286ecebd6146`).
+
+Rechecked on 2026-12-23 with `v1.1.1`, the static x86-64 build of `make irontla-build` run on
+aarch64 Linux, against TLC `7c00e6c` (tlaplus/tlaplus `7c00e6c4f31e587b17fdd8a9a619ddd150d2bd6e`,
+tla2tools 2026-12-16): the reproduction and every variant row give TLC's exit status. So do five
+further labels, such as one with a parameter and one behind a definition. FuzzTLA `53997db1`.

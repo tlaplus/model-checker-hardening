@@ -1,0 +1,7 @@
+finding: irontla-026
+variant: v18
+description: Prop == (x = 0) => [](x < 2)
+module: Remaining
+config: Remaining.cfg
+exit: {tlc: 12, everystate: 12, irontla: 13, manyan: 12, tla-rs: 13, tlx: 12, ttla: 12, warpspec: 12}
+violations: [irontla, tla-rs]

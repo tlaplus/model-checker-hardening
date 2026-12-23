@@ -1,0 +1,11 @@
+---- MODULE Remaining ----
+EXTENDS Integers, Sequences, FiniteSets
+VARIABLE x
+L(p) == x
+Op(P(_)) == FALSE
+Op2(P(_)) == Op(P)
+Init == x = 0
+Next == x < 2 /\ x' = x + 1
+Spec == Init /\ [][Next]_x
+Prop == Op2(L) ~> WF_x(x' = x)
+====

@@ -1,5 +1,5 @@
 ---
-state: open
+state: closed
 labels: [everystate]
 ---
 
@@ -85,3 +85,16 @@ and return the value of the body.
 Found by running the regression tests of `manyan-033` on everystate, in the second pass of the
 [cross-check](../../docs/reports/cross-check-generic-checkers.md#5-second-pass-manyan-030-to-manyan-036):
 `manyan-033-v4`.
+
+## Resolution
+
+everystate fixed this in
+[`b0a4442c`](https://github.com/mattzcarey/everystate/commit/b0a4442c2a1cfc7f985b10fb4ee913abb42f393e),
+"Evaluate temporal properties, function constructors and UNION as TLC does", released in `v0.4.14`.
+Its parent `06b376b` fails tests of this finding. `checkers/everystate` pins `v0.4.14`
+(mattzcarey/everystate `2ac4793c49a5c90adf77b3951b0ef61733040488`).
+
+Rechecked on 2026-12-23 with `v0.4.14`, built by `make everystate-build` on aarch64 Linux, against
+TLC `7c00e6c` (tlaplus/tlaplus `7c00e6c4f31e587b17fdd8a9a619ddd150d2bd6e`, tla2tools 2026-12-16):
+the reproduction and every variant row give TLC's exit status. So do 11 further sets, such as `[Int
+-> {1}]`, `Seq({1})` and `STRING`. FuzzTLA `53997db1`.
