@@ -1,5 +1,5 @@
 ---
-state: open
+state: closed
 labels: [manyan]
 ---
 
@@ -37,6 +37,12 @@ reproduction and the other set-map variants (rows 2 and 5). It still exits 0 whe
 on the quantified invariant and action variants in rows 3, 4 and 6. With `-strict`, the
 reproduction still exits 0 by design. This finding tracks the remaining differences in default
 mode. FuzzTLA `dc9eaed8d`; Apalache 0.63.0 (`67b8ec69`) was not run.
+
+Fixed in [Manyan v0.33.1](https://github.com/soasme/manyan/releases/tag/v0.33.1), by
+[`30db473f`](https://github.com/soasme/manyan/commit/30db473ff6ec62ba5ee3459834377421670ed2e1) (soasme/manyan#595): an action's `\E` and `\A`, compiled, evaluate every bound's set before binding.
+Rechecked on 2026-12-24 with Manyan [v0.35.0](https://github.com/soasme/manyan/releases/tag/v0.35.0)
+(`64f3b834`, the linux x86_64 release): every row of the regression tests of this finding gives
+TLC's exit status.
 
 ## Reproduction
 

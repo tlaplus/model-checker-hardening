@@ -1,5 +1,5 @@
 ---
-state: open
+state: closed
 labels: [manyan]
 ---
 
@@ -30,6 +30,12 @@ the version that `checkers/manyan` pins, and on soasme/manyan
 soasme/manyan issue covers it on 2026-12-21. The reference is TLC `7c00e6c` (tlaplus/tlaplus
 `7c00e6c4f31e587b17fdd8a9a619ddd150d2bd6e`, tla2tools 2026-12-16) on OpenJDK 25.0.5.1. Apalache
 (`0.63.0`, `67b8ec69`) is not involved. FuzzTLA `1c287b17`.
+
+Fixed in [Manyan v0.33.1](https://github.com/soasme/manyan/releases/tag/v0.33.1), by
+[`b3e17740`](https://github.com/soasme/manyan/commit/b3e17740971bc176c01bab4106de054f877d3c2e) (soasme/manyan#644): under a prime, an argument read from the state is kept for the rest of the evaluation.
+Rechecked on 2026-12-24 with Manyan [v0.35.0](https://github.com/soasme/manyan/releases/tag/v0.35.0)
+(`64f3b834`, the linux x86_64 release): every row of the regression tests of this finding gives
+TLC's exit status.
 
 ## Reproduction
 
