@@ -56,12 +56,6 @@ import java.util.function.Function;
 @ArchRole(Role.ADAPTER)
 @Key
 public final class GenericCheckerBackend implements ToolBackend {
-    /**
-     * The bundled modules a generated module extends and a compatible tool may lack: Manyan resolves
-     * neither (ADR 0033, probe P1). Integers is left to the tool.
-     */
-    static final List<String> BUNDLED_MODULES = List.of("Apalache.tla", "Variants.tla");
-
     /** The modules a tool without the Apalache capability gets no {@code EXTENDS} of (ADR 0033 §8). */
     static final List<String> APALACHE_MODULES = List.of("Apalache", "Variants");
 
@@ -257,15 +251,7 @@ public final class GenericCheckerBackend implements ToolBackend {
                         + String.join("\n", checker.configLines()) + (checker.configLines().isEmpty() ? "" : "\n"),
                 StandardCharsets.UTF_8);
         if (checker.capabilities().apalache()) {
-            for (var name : BUNDLED_MODULES) {
-                try (var resource = GenericCheckerBackend.class.getClassLoader()
-                        .getResourceAsStream(StandardModuleResources.PREFIX + name)) {
-                    if (resource == null) {
-                        throw new IOException("missing standard module: " + StandardModuleResources.PREFIX + name);
-                    }
-                    Files.copy(resource, invocation.directory().resolve(name));
-                }
-            }
+            StandardModuleResources.copyApalacheModules(invocation.directory());
         }
         if (!ir) {
             libraryModules.copyInto(invocation.directory(), scratchDirectory);
