@@ -1,0 +1,7 @@
+finding: ttla-032
+variant: v9
+description: Inv == <<[i \in {1} |-> <<1>>[2]], 5>>[2] = 5
+module: RecordField
+config: RecordField.cfg
+exit: {tlc: 0, everystate: 0, irontla: 0, manyan: 0, tla-rs: 75, tlx: 0, ttla: 0, warpspec: 0}
+violations: [tla-rs]

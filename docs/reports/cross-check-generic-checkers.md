@@ -16,6 +16,7 @@ A second pass on 2026-12-21 ran the regression tests of the findings filed since
 A third pass on 2026-12-22 ran the variants of `irontla-025` to `irontla-035` and filed 7 more (§6). Tests
 added on the same day for partly fixed IronTLA findings led to 4 more (§6.1), and those of `irontla-036` to `irontla-039` to another 4 (§6.2).
 A fourth pass on the same day ran the tests of `tlx-028` to `tlx-031` and filed 1 more (§7).
+A fifth pass on 2026-12-23 ran the whole suite on the newly pinned versions, closed 46 findings and filed 20 more (§8).
 
 ## Summary
 
@@ -443,3 +444,68 @@ Not filed:
   beyond 32 bits, as above.
 - **ttla on large constant bounds.** It takes 22 s for `\E p \in 1..1000000` in `Next`, where TLC takes 0.6 s.
   The time grows linearly, unlike that of `tlx-031`.
+
+## 8. Fifth pass: the versions pinned on 2026-12-23
+
+On 2026-12-23 the submodules `checkers/*` moved to the latest upstream versions, and the whole regression
+suite ran on them: Manyan `v0.34.0` (`81f8aea`), everystate `v0.4.14` (`2ac4793`), IronTLA `v1.1.1`
+(`0716ce1`), tla-rs `527d764`, tlx `a435a84` (after `v0.3.3`) and WarpSpec `fef03c7`. ttla stayed at `v0.15.0`
+(`0af9205`), and its later versions were not run: `43fae51`, part of `v0.16.0`, replaces the MIT license with
+the MITNC-1.0 license, which excludes Claude. The earlier passes ran `b0292c2`, which is under the new license. The
+reference is TLC `7c00e6c`; FuzzTLA is `53997db1`.
+
+The new versions fix 46 findings: 11 of everystate, 13 of IronTLA, 4 of Manyan, 2 of tla-rs, 6 of tlx and 10 of
+WarpSpec, which has none open. A finding was closed only if its tests pass, and for all but four also variants that
+it does not list; the pass ran about 700 small modules. They kept 13 IronTLA findings, `everystate-012` and
+`manyan-033` open that pass all their earlier tests, and each of those has new rows. IronTLA's `v1.1.1` names this suite as
+its test corpus, so its results on the recorded rows say little about other inputs.
+
+The inputs were all 1,244 tests, run on every checker, and the same variants, run on most of them. The pass filed 20 findings:
+
+| Finding | Class | Found on |
+| --- | --- | --- |
+| [`everystate-017`](../../findings/everystate/everystate-017.md), [`irontla-041`](../../findings/irontla/irontla-041.md), [`ttla-029`](../../findings/ttla/ttla-029.md) | An `ASSUME` that is not constant-level is evaluated instead of rejected | a probe of `irontla-029` |
+| [`everystate-018`](../../findings/everystate/everystate-018.md) | The value of a variant is not evaluated when a function constructor reads it through a parameter | a probe of `tlx-014` |
+| [`everystate-019`](../../findings/everystate/everystate-019.md), [`manyan-044`](../../findings/manyan/manyan-044.md), [`tlx-033`](../../findings/tlx/tlx-033.md) | `Q` of `(\E q \in {} : P) ~> Q` is evaluated | a probe of `irontla-017` |
+| [`irontla-042`](../../findings/irontla/irontla-042.md), [`manyan-042`](../../findings/manyan/manyan-042.md), [`tla-rs-025`](../../findings/tla-rs/tla-rs-025.md) | A fairness condition whose subscript reads an unassigned variable gets a verdict | a probe of `irontla-038` |
+| [`irontla-043`](../../findings/irontla/irontla-043.md) | Parts of a fairness condition that TLC never needs are evaluated; a regression | `tla-rs-007`, `tla-rs-008`, `tlx-029`, `warpspec-015` |
+| [`irontla-044`](../../findings/irontla/irontla-044.md) | Incomparable elements of an unneeded set are compared; a regression | `everystate-009`, `manyan-033` |
+| [`irontla-045`](../../findings/irontla/irontla-045.md) | `EXCEPT` on a function constructor is rejected; a regression | `manyan-004`, `manyan-033` |
+| [`irontla-046`](../../findings/irontla/irontla-046.md) | `Y' = e` with `Y == x` does not assign `x'` | a probe of `irontla-021` |
+| [`manyan-043`](../../findings/manyan/manyan-043.md) | A filter over `[Nat -> {}]` cannot be evaluated | a probe of `tla-rs-014` |
+| [`tlx-032`](../../findings/tlx/tlx-032.md), [`ttla-033`](../../findings/ttla/ttla-033.md) | An error in an argument of a recursive operator is missed when its result is applied at once | `manyan-039` |
+| [`ttla-030`](../../findings/ttla/ttla-030.md) | `I(x)' = e` with `I(a) == a` assigns `x'` | a probe of `irontla-022` |
+| [`ttla-031`](../../findings/ttla/ttla-031.md) | A tuple compared with a record as unequal | `tlx-025` |
+| [`ttla-032`](../../findings/ttla/ttla-032.md) | A function constructor in an unselected record field is not evaluated | a probe of `irontla-018` |
+
+New rows also extend [`tla-rs-006`](../../findings/tla-rs/tla-rs-006.md) (the class of `everystate-019`), [`manyan-033`](../../findings/manyan/manyan-033.md) (`SUBSET Int` in the
+domain of a function), [`manyan-038`](../../findings/manyan/manyan-038.md) (a label) and [`irontla-002`](../../findings/irontla/irontla-002.md) (a state-level `\A` is not checked, a
+regression).
+
+tla-rs now exits with TLC's statuses, so `generic/tla-rs.toml` no longer sets `errors = "nonzero"`. The suite
+compares its statuses exactly, which makes 205 differences visible that were hidden before. Common ones are 13 for 12
+([`tla-rs-021`](../../findings/tla-rs/tla-rs-021.md)), 13 or 12 for 151 ([`tla-rs-019`](../../findings/tla-rs/tla-rs-019.md)) and 75 for 255 (§3).
+
+Not filed:
+- **Temporal formulas that TLC cannot check.** tlx and tla-rs check `<>WF_v(A)`, `[]SF_v(A)`, `<><<A>>_v`,
+  `P ~> []<><<A>>_v` and similar forms, and everystate `<>WF_v(A)` and `[]<>[][A]_v`, for which TLC exits 255 with
+  "must be of forms". This is a [limit of TLC](../../conformance/tlc-temporal-formula-limits.md).
+- **Ill-typed sets.** TLC evaluates `{} \subseteq 5` and `{} \in SUBSET 5` to `TRUE`; Manyan follows it on the
+  first; IronTLA, ttla, tla-rs and everystate report that 5 is not a set. FuzzTLA generates typed modules only.
+- **`[Int -> {1}] \in DOMAIN [e \in {[Int -> {1}]} |-> TRUE]`.** TLC and WarpSpec exit 75 and the others but IronTLA
+  and Manyan evaluate it to `TRUE`, which is right.
+- **Known upstream.** tla-rs does not assign `x'` from `(LET y == x IN y)'` (fabracht/tla-rs#554), accepts
+  `UNCHANGED I(x)` (fabracht/tla-rs#556), evaluates a non-constant `ASSUME` (fabracht/tla-rs#328), stops at the
+  first true disjunct of a guard (fabracht/tla-rs#342), fails without initial states (fabracht/tla-rs#424) and
+  evaluates constant invariants (fabracht/tla-rs#438).
+- **Known findings.** ttla differs by [`ttla-020`](../../findings/ttla/ttla-020.md) to [`ttla-028`](../../findings/ttla/ttla-028.md) on many of the new variants. tla-rs differs by
+  [`tla-rs-003`](../../findings/tla-rs/tla-rs-003.md), [`tla-rs-008`](../../findings/tla-rs/tla-rs-008.md), [`tla-rs-009`](../../findings/tla-rs/tla-rs-009.md), [`tla-rs-010`](../../findings/tla-rs/tla-rs-010.md) and [`tla-rs-020`](../../findings/tla-rs/tla-rs-020.md), and tlx by
+  [`tlx-029`](../../findings/tlx/tlx-029.md).
+- **WarpSpec's refusals.** It exits 1 with "unsupported" for properties that fold to `TRUE`, for fairness with an
+  unassigned variable, and for a liveness step after a violation of a safety part, which now
+  includes the reproduction of the closed [`warpspec-007`](../../findings/warpspec/warpspec-007.md). Its compiled pipeline refuses all
+  temporal properties and most evaluation errors. Neither gave a wrong verdict on the variants.
+- **Exit 75 for TLC's 255** on the same error (§3), as ttla and IronTLA give in liveness properties.
+- **Memory.** Manyan needs more than 2.5 GB for a recursive function applied to its own result in `[]<>P` and for
+  the subsets of a set of 24 elements in an invariant; TLC runs within that limit. With 8 GB, Manyan gives TLC's
+  result.

@@ -1,0 +1,7 @@
+finding: irontla-043
+variant: v6
+description: Inv == ~ENABLED <<FALSE>>_(<<10>>[2])
+module: UnneededFairness
+config: UnneededFairness.cfg
+exit: {tlc: 0, everystate: 0, irontla: 75, manyan: 0, tla-rs: 75, tlx: 0, ttla: 0, warpspec: 0}
+violations: [irontla, tla-rs]

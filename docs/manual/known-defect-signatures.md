@@ -686,7 +686,7 @@ property that TLC reduces to a constant `FALSE` through an operator or a quantif
 anchored to `Prop`. `tlx-012`, `tlx-013`, `tlx-014` and `tlx-017` need a value that fails or an
 invariant that fails at run time. `tlx-015` and `tlx-016` depend on the nesting of recursive
 definitions under `ApaFoldSet` and on the cost of constants in `Next`, which no pattern measures.
-tlx `97da948` fixes all of them but `tlx-014`, which it fixes in part.
+tlx `97da948` fixes all of them but `tlx-014`, which it fixes in part and `a435a84` completely.
 The TLC findings of the same campaign have no signature either:
 [`tlc-027`](../../findings/TLC/tlc-027.md) needs a definition of an instantiated module named like
 a state variable, and [`tlc-028`](../../findings/TLC/tlc-028.md) a label, which signatures skip.
@@ -849,6 +849,17 @@ and [`tla-rs-024`](../../findings/tla-rs/tla-rs-024.md) is a label; they have no
 
 The tests of `tlx-028` led to [`irontla-040`](../../findings/irontla/irontla-040.md), which depends on the
 configured `PROPERTY` and on an evaluation error in a part of it; it has no signature.
+
+The fifth cross-check pass, on the versions pinned on 2026-12-23, led to 20 more:
+[`everystate-017`](../../findings/everystate/everystate-017.md) to `everystate-019`,
+[`irontla-041`](../../findings/irontla/irontla-041.md) to `irontla-046`,
+[`manyan-042`](../../findings/manyan/manyan-042.md) to `manyan-044`,
+[`tla-rs-025`](../../findings/tla-rs/tla-rs-025.md), [`tlx-032`](../../findings/tlx/tlx-032.md),
+[`tlx-033`](../../findings/tlx/tlx-033.md) and [`ttla-029`](../../findings/ttla/ttla-029.md) to `ttla-033`.
+None has a signature. Three need an `ASSUME` that SANY rejects, so no corpus holds it. The others depend on
+an evaluation error, on what an action or a primed definition assigns, or on the configured `PROPERTY`;
+`EXCEPT` on a function constructor (`irontla-045`) and a comparison of a tuple with a record (`ttla-031`) are
+shapes that have not been measured. The database header gives the reason for each.
 
 ## Background
 

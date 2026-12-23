@@ -1,0 +1,8 @@
+finding: irontla-042
+variant: v2
+description: Prop == WF_<<x, y>>(x < 2 /\ x' = x + 1)
+module: UnassignedSubscript
+config: UnassignedSubscript.cfg
+also: [manyan-042-v2, tla-rs-025-v7]
+exit: {tlc: 255, everystate: 255, irontla: 13, manyan: 13, tla-rs: 255, tlx: 255, ttla: 75, warpspec: 1}
+violations: [irontla, manyan, ttla, warpspec]

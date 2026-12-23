@@ -1,0 +1,7 @@
+finding: tla-rs-025
+variant: v6
+description: Spec == Init /\ [][Next]_<<x, y>> /\ WF_y(x < 2 /\ x' = x + 1), Prop == <>(x = 2)
+module: UnassignedSubscript
+config: UnassignedSubscript.cfg
+exit: {tlc: 255, everystate: 255, irontla: 75, manyan: 255, tla-rs: 255, tlx: 255, ttla: 75, warpspec: 1}
+violations: [irontla, ttla, warpspec]

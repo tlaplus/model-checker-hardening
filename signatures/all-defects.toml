@@ -142,6 +142,14 @@
 #   constant \E bound in Next, which depends on the number of its values, as tlx-016.
 # - irontla-040: found with the tests of tlx-028. It depends on the configured PROPERTY and on an
 #   evaluation error in a part of it, as tlx-018.
+# - everystate-017 to everystate-019, irontla-041 to irontla-046, manyan-042 to manyan-044, tla-rs-025,
+#   tlx-032, tlx-033 and ttla-029 to ttla-033: found by the fifth cross-check pass. The ASSUME findings
+#   (everystate-017, irontla-041, ttla-029) need an assumption that is not constant-level, which SANY
+#   rejects before a corpus stores it. irontla-042, manyan-042 and tla-rs-025 depend on what an action
+#   assigns; irontla-046 and ttla-030 on what a primed definition reduces to. irontla-045 is EXCEPT on
+#   a function constructor and ttla-031 a comparison of a tuple with a record, shapes that no signature
+#   has been measured for yet. manyan-043 filters a function set with an empty range, whose range is
+#   often empty only at run time. The others depend on an evaluation error, or on the configured PROPERTY.
 # - everystate-001 to everystate-004: defects of everystate v0.4.6 on inputs that SANY and TLC
 #   accept, so a corpus that does not run everystate must keep them. everystate-001, UNCHANGED
 #   of an expression with a LET, is a shape that no signature has been measured for yet.

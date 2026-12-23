@@ -1,0 +1,7 @@
+finding: manyan-042
+variant: v8
+description: Inv == ENABLED <<x' = x + 1>>_<<x, y>>
+module: UnassignedSubscript
+config: UnassignedSubscript.cfg
+exit: {tlc: 75, everystate: 75, irontla: 75, manyan: 0, tla-rs: 75, tlx: 75, ttla: 75, warpspec: 75}
+violations: [manyan]

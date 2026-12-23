@@ -1,0 +1,7 @@
+finding: irontla-043
+variant: v8
+description: Spec == Init /\ [][Next]_x /\ WF_(Head(<<>>))(FALSE), Prop == <>(x = 2)
+module: UnneededFairness
+config: UnneededFairness.cfg
+exit: {tlc: 13, everystate: 13, irontla: 75, manyan: 13, tla-rs: 255, tlx: 255, ttla: 13, warpspec: 13}
+violations: [irontla, tla-rs, tlx]
