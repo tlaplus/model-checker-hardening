@@ -144,8 +144,45 @@ counterexamples, 9,000 errors and 3,000 rejections.
 - **Kind of violation.** On 400 of the counterexamples TLC was rerun: both tools report the same kind of
   violation, 252 of an invariant and 148 of a property.
 
+## 4. Selected entries on other checkers
+
+On 2026-12-23 a random sample of 2,500 of the 5,789 entries of `04quality-pass`, and 2,500 of
+`04quality-fail`, was run on the pinned Manyan, tlx, ttla and everystate. TLC and tlx `v0.3.1` agree on all of
+them. 6 selected and 3 rejected entries deviate.
+
+- **Manyan `v0.31.0`** exits 151 on 3 selected entries, `9f9c45e5`, `bb665533` and `16d434fb`, with "In
+  evaluation, the identifier step is either undefined or not an operator", where TLC reports a violated
+  property. This is [soasme/manyan#132](https://github.com/soasme/manyan/issues/132), a regression in
+  `v0.31.0`, so no finding was filed. A `RECURSIVE` operator, such as the folds of the module `Apalache`, is
+  applied to an operator argument that reads a variable, under a temporal operator:
+
+  ```tla
+  ---- MODULE RecursiveOperatorArgument ----
+  EXTENDS Integers
+  VARIABLE x
+  RECURSIVE G(_, _)
+  G(Op(_), n) == IF n = 0 THEN TRUE ELSE Op(n) /\ G(Op, n - 1)
+  Below(n) == x < 3
+  Init == x = 0
+  Next == x' = (x + 1) % 3
+  Spec == Init /\ [][Next]_x
+  Prop == <>[]G(Below, 1)
+  ====
+  ```
+
+  With `SPECIFICATION Spec` and `PROPERTY Prop`, TLC and the other pinned checkers exit 0 and Manyan
+  exits 151. It also fails with `[][]`, `[]<>` and `~>`, and with a `LAMBDA`. It agrees with TLC if `G` is not
+  recursive, if it takes `x` as a value, if its body reads `x` itself, or if the property is `[]G(Below, 1)`.
+  `v0.30.1` (`2b31769`) exits 0. Fixed upstream by `34e56838`, released in `v0.32.0`: its parent `66c5ab61`
+  exits 151 and `34e56838` exits 0. `v0.34.0` (`81f8aeaf`) agrees with TLC on the 3 entries.
+- **tlx `97da948`** exits 255 on 3 selected entries, `65dce17f`, `2d1fcc99` and `1aa206be`, where TLC passes.
+  They have the shape of `tlx-029`, an undefined subscript of `WF_v(A)`, and were not reduced.
+- **The 3 rejected entries**, `0983cfa1` (everystate), `0a7e06d4` (ttla) and `05762e37` (tlx), were not
+  examined.
+
 ## Follow-ups
 
+- **Move the pin of Manyan** to `v0.32.0` or later, which fixes soasme/manyan#132 (§4).
 - **Run a campaign with `97da948`**, to test the fixes at scale.
 - **Report the new findings upstream.** `tlx-029` is a one-commit regression, and `tlx-028` a limit in code
   of the same week.
