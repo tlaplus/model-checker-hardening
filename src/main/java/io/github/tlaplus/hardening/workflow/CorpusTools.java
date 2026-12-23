@@ -2,17 +2,21 @@ package io.github.tlaplus.hardening.workflow;
 
 import io.github.tlaplus.hardening.config.FuzzTlaConfig;
 import io.github.tlaplus.hardening.config.ToolJar;
+import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import java.util.jar.JarFile;
 
 /**
  * The tool JARs a corpus runs (ADR 0025 §3): those of its {@code [tools]} table, or the ones staged
  * with FuzzTLA for a tool the table leaves out.
  */
 public final class CorpusTools {
+    private static final String REVISION_ATTRIBUTE = "X-Git-Revision";
+
     private CorpusTools() {}
 
     /**
@@ -40,8 +44,27 @@ public final class CorpusTools {
 
     /** Returns the Apalache JAR that checks and types libraries and rules. */
     public static Path apalache(FuzzTlaConfig config) throws WorkflowException {
-        var configured = Objects.requireNonNull(config, "config").tools().jar(ToolJar.APALACHE);
-        return configured.isPresent() ? configured.get() : StagedTools.locate(ToolJar.APALACHE);
+        return jar(config, ToolJar.APALACHE);
+    }
+
+    private static Path jar(FuzzTlaConfig config, ToolJar tool) throws WorkflowException {
+        var configured = Objects.requireNonNull(config, "config").tools().jar(tool);
+        return configured.isPresent() ? configured.get() : StagedTools.locate(tool);
+    }
+
+    /** Returns the git revision of the TLC that checks the corpus, from the manifest of its JAR. */
+    public static String tlcRevision(FuzzTlaConfig config) throws WorkflowException {
+        var jar = jar(config, ToolJar.TLA2TOOLS);
+        try (var file = new JarFile(jar.toFile())) {
+            var manifest = file.getManifest();
+            var revision = manifest == null ? null : manifest.getMainAttributes().getValue(REVISION_ATTRIBUTE);
+            if (revision == null || revision.isBlank()) {
+                throw new WorkflowException("the manifest of " + jar + " names no " + REVISION_ATTRIBUTE);
+            }
+            return revision;
+        } catch (IOException exception) {
+            throw new WorkflowException("cannot read the revision of TLC from " + jar, exception);
+        }
     }
 
     /**

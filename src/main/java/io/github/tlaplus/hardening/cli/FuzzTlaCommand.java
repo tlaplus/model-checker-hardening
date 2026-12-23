@@ -19,7 +19,7 @@ import picocli.CommandLine.Spec;
         mixinStandardHelpOptions = true,
         subcommands = {
                 ExportDbCommand.class, InitCommand.class, PrintCommand.class, ReportCommand.class,
-                RunCommand.class, ShrinkCommand.class},
+                RunCommand.class, ShrinkCommand.class, SuiteCommand.class},
         versionProvider = FuzzTlaCommand.VersionProvider.class)
 public final class FuzzTlaCommand implements Callable<Integer> {
     @Spec private CommandSpec spec;
