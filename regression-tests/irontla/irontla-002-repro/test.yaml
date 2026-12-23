@@ -4,5 +4,5 @@ description: The reproduction of irontla-002
 module: StatePredProp
 config: StatePredProp.cfg
 also: [irontla-002-v1]
-exit: {tlc: 13, everystate: 13, irontla: 13, manyan: 13, tla-rs: 1, tlx: 13, ttla: 13, warpspec: 13}
+exit: {tlc: 13, everystate: 13, irontla: 13, manyan: 13, tla-rs: 13, tlx: 13, ttla: 13, warpspec: 13}
 violations: []

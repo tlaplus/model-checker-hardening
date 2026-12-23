@@ -1,5 +1,5 @@
 ---
-state: open
+state: closed
 labels: [ttla]
 ---
 
@@ -18,7 +18,7 @@ where TLC can, and ttla looks up `{1}` where TLC cannot.
 
 Observed with ttla `b0292c2` (voiys/tiger-tla `b0292c241a3d16e2aad0083da78f7b712c27a5a7`, after
 `v0.16.0`, the head of `main` on 2026-12-21), built with `make ttla-build` on aarch64 Linux, and
-with `v0.15.0` (`0af9205`), the version that `checkers/ttla` pins. No voiys/tiger-tla issue covers
+with `v0.15.0` (`0af9205`), the version that `checkers/ttla` then pinned. No voiys/tiger-tla issue covers
 it on 2026-12-21. The reference is TLC `7c00e6c` (tlaplus/tlaplus
 `7c00e6c4f31e587b17fdd8a9a619ddd150d2bd6e`, tla2tools 2026-12-16) on OpenJDK 25.0.5.1. Apalache
 (`0.63.0`, `67b8ec69`) is not involved. FuzzTLA `cdcbc467`.
@@ -91,3 +91,11 @@ ttla should report the comparison error and exit 75, as it does for `Nat # {1}`.
 Found by running the regression tests of `manyan-033` on ttla, in the second pass of the
 [cross-check](../../docs/reports/cross-check-generic-checkers.md#5-second-pass-manyan-030-to-manyan-036):
 `manyan-033-v11`, `[e \in {Nat, {1}} |-> x = 0][{1}]`.
+
+## Resolution
+
+ttla fixed this in [`7f8ce25`](https://github.com/voiys/tiger-tla/commit/7f8ce2546de512361d8ea470790918fdf609d9f5),
+released in `v0.17.0` (`a88c51798672a8cd686c47cfecefb45d43195422`). Rechecked on 2026-12-23
+against TLC `7c00e6c` with FuzzTLA `6c35221ec24cb6b6d1355b8535e6be4e82087d0c`: the reproduction
+and every variant give TLC's exit status. So do the additional `irontla-023-v11`,
+`irontla-023-v12` and `tla-rs-003-v3` probes. `checkers/ttla` now pins the fixed version.

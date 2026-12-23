@@ -1,5 +1,5 @@
 ---
-state: open
+state: closed
 labels: [warpspec]
 ---
 
@@ -92,3 +92,14 @@ WarpSpec should check a property that folds to `FALSE` on the initial states, as
 
 The exit status marks a safety violation as a liveness violation, and an error in `Next` hides the
 violation. The verdict on a model without errors does not change.
+
+## Resolution
+
+WarpSpec fixed this in
+[`e79f12f7`](https://github.com/praveenperera/warpspec/commit/e79f12f7f23cdbd381beb15a4ef6c6127547d54a),
+"Fold FALSE properties and fix interp parity", judged by the commit message. `checkers/warpspec`
+pins `fef03c7` (praveenperera/warpspec `fef03c780c096c6319190effdb05e58911f00e65`).
+
+Rechecked on 2026-12-23 with `fef03c7`, built by `make warpspec-build` on aarch64 Linux, against
+TLC `7c00e6c` (tlaplus/tlaplus `7c00e6c4f31e587b17fdd8a9a619ddd150d2bd6e`, tla2tools 2026-12-16):
+the reproduction and every variant row give TLC's exit status. FuzzTLA `53997db1`.

@@ -1,5 +1,5 @@
 ---
-state: open
+state: closed
 labels: [irontla]
 ---
 
@@ -98,3 +98,15 @@ all 7 tests of `manyan-031` pass in IronTLA's head, where TLC exits 75.
 
 In corpus117-irontla, 83 entries keep `Int` or `Nat` in a state on `v1.0.11`, where TLC stops, such as
 `e44a193d`.
+
+## Resolution
+
+IronTLA fixed this in
+[`bc0a9d4a`](https://github.com/miolini/irontla/commit/bc0a9d4a1ca0e1f5fc7af59b77eddff3ec4ba4f3),
+released as `v1.1.0`. `v1.0.11` fails the tests of this finding and `v1.1.0` passes them.
+`checkers/irontla` pins `v1.1.1` (miolini/irontla `0716ce1ec873aeba45a3f3e9fe0b286ecebd6146`).
+
+Rechecked on 2026-12-23 with `v1.1.1`, the static x86-64 build of `make irontla-build` run on
+aarch64 Linux, against TLC `7c00e6c` (tlaplus/tlaplus `7c00e6c4f31e587b17fdd8a9a619ddd150d2bd6e`,
+tla2tools 2026-12-16): the reproduction and every variant row give TLC's exit status. So do ten
+further values, such as `{Nat}`, `[a |-> Int]`, `SUBSET Int` and `STRING`. FuzzTLA `53997db1`.

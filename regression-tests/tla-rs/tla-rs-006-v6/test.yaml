@@ -3,5 +3,5 @@ variant: v6
 description: IF FALSE THEN <>(<<TRUE>>[x] = TRUE) ELSE <>(x = 2)
 module: FalseLeadsTo
 config: FalseLeadsTo.cfg
-exit: {tlc: 13, everystate: 13, irontla: 75, manyan: 13, tla-rs: 1, tlx: 13, ttla: 13, warpspec: 13}
-violations: [irontla]
+exit: {tlc: 13, everystate: 13, irontla: 13, manyan: 13, tla-rs: 13, tlx: 13, ttla: 13, warpspec: 13}
+violations: []

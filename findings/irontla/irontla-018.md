@@ -91,6 +91,21 @@ replaces `Inv`; the reproduction is the first.
 In the last two rows TLC evaluates `e` too: the constructor is the direct operand of `DOMAIN`, and
 `Len` of the tuple normalizes it.
 
+### Rows at `v1.1.1`
+
+Checked on 2026-12-23 with `v1.1.1` (miolini/irontla `0716ce1ec873aeba45a3f3e9fe0b286ecebd6146`),
+the static x86-64 build of `make irontla-build` run on aarch64 Linux, against TLC `7c00e6c`;
+FuzzTLA `53997db1`. `v1.1.1` gives TLC's result on the rows above. A function constructor in the
+body of another one is still evaluated:
+
+| Definitions | TLC | IronTLA `v1.0.11` | IronTLA `v1.1.1` |
+| --- | --- | --- | --- |
+| `Inv == [i \in {1} \|-> [j \in {1, 2} \|-> <<1>>[j]]][1][1] = 1` | 0 | 75 | 75 |
+
+The rows are the regression tests `irontla-018-v8`. They use `EXTENDS Integers, Sequences,
+FiniteSets`, and `Init == x = 0`, `Next == x < 2 /\ x' = x + 1` and `Spec == Init /\ [][Next]_x`
+where a row does not define them.
+
 ## Expected behavior
 
 IronTLA should defer the body of a function constructor where TLC does.

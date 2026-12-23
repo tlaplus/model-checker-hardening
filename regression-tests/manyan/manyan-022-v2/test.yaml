@@ -5,5 +5,5 @@ description: —, x = LET r[t \in {Len(VariantGetOrElse("A", Variant("B", CASE F
 module: LetFunDomain
 config: LetFunDomain.cfg
 also: [tla-rs-015-v2, ttla-018-v2, warpspec-016-v2]
-exit: {tlc: 0, everystate: 0, irontla: 0, manyan: 0, tla-rs: 1, tlx: 0, ttla: 0, warpspec: 75}
-violations: [tla-rs, warpspec]
+exit: {tlc: 0, everystate: 0, irontla: 0, manyan: 0, tla-rs: 75, tlx: 0, ttla: 0, warpspec: 0}
+violations: [tla-rs]

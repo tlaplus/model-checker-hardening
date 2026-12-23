@@ -83,6 +83,23 @@ the error on the initial state and exits 255. tla-rs translates
 `IF c THEN A ELSE B` into `(c /\ A) \/ (~c /\ B)` (`src/ltl.rs`) and evaluates every state
 predicate of the result in every state, so a constant `c` does not drop a branch.
 
+### Rows at `527d764`
+
+Checked on 2026-12-23 with `527d764` (fabracht/tla-rs `527d764478527f3fd1d6e083331b664e86a2f49a`),
+built by `make tla-rs-build` on aarch64 Linux, against TLC `7c00e6c`; FuzzTLA `53997db1`. `527d764`
+still differs on the rows above. It also evaluates `Q` when TLC reduces a quantifier or an `IF` to
+`FALSE` ([`everystate-019`](../everystate/everystate-019.md) is the same defect):
+
+| Definitions | TLC | tla-rs |
+| --- | --- | --- |
+| `Prop == (\E q \in {} : x = q) ~> (Head(<<>>) = x)` | 0 | 255 |
+| `Prop == (IF 1 = 2 THEN x = 1 ELSE FALSE) ~> (Head(<<>>) = x)` | 0 | 255 |
+| `Prop == (\E q \in {1} : FALSE) ~> (Head(<<>>) = x)` | 0 | 255 |
+
+The rows are the regression tests `tla-rs-006-v9` to `tla-rs-006-v11`. They use `EXTENDS Integers,
+Sequences, FiniteSets`, and `Init == x = 0`, `Next == x < 2 /\ x' = x + 1` and `Spec == Init /\
+[][Next]_x` where a row does not define them.
+
 ## Expected behavior
 
 tla-rs should not evaluate `Q` of `FALSE ~> Q`, nor the branch of `IF` that a constant

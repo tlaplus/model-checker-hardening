@@ -3,5 +3,5 @@ variant: v2
 description: x = 0, {} \in {Nat, {1}}
 module: NatMember
 config: NatMember.cfg
-exit: {tlc: 75, everystate: 75, irontla: 75, manyan: 75, tla-rs: 1, tlx: 75, ttla: 75, warpspec: 75}
-violations: []
+exit: {tlc: 75, everystate: 75, irontla: 75, manyan: 75, tla-rs: 12, tlx: 75, ttla: 75, warpspec: 75}
+violations: [tla-rs]

@@ -4,5 +4,5 @@ description: DOMAIN (<<[i \in {1} |-> f["ZH"]]>>[1]) = {1}
 module: LazyConstructor
 config: LazyConstructor.cfg
 also: [ttla-006-v4]
-exit: {tlc: 0, everystate: 75, irontla: 75, manyan: 0, tla-rs: 1, tlx: 0, ttla: 0, warpspec: 0}
-violations: [everystate, irontla, tla-rs]
+exit: {tlc: 0, everystate: 0, irontla: 0, manyan: 0, tla-rs: 75, tlx: 0, ttla: 0, warpspec: 0}
+violations: [tla-rs]

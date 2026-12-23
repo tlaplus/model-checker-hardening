@@ -114,3 +114,16 @@ Manyan exits 75 and says that it could not fingerprint the value, as for `f[g]`.
 
 Exit status 255 marks a crash, so the evaluation error looks like a failure of Manyan. The error
 message is the same.
+
+## Resolution
+
+Manyan fixed this in
+[`04467f77`](https://github.com/soasme/manyan/commit/04467f773a7e44d5156def470ae602e69e4597f1),
+"Lazy functions applied to Nat, Int or SUBSET S skip the memo, which hashed the argument", released
+in `v0.33.1`. Its parent `d89f3d3` exits 255 on the reproduction. `checkers/manyan` pins `v0.34.0`
+(soasme/manyan `81f8aeaf296bb0081879da60eaa384fcaee1913e`).
+
+Rechecked on 2026-12-23 with `v0.34.0`, built by `make manyan-build` on aarch64 Linux, against TLC
+`7c00e6c` (tlaplus/tlaplus `7c00e6c4f31e587b17fdd8a9a619ddd150d2bd6e`, tla2tools 2026-12-16): the
+reproduction and every variant row give TLC's exit status. So do eight further arguments, such as
+`Tail(<<>>)`, `1 \div 0` and a record as the result. FuzzTLA `53997db1`.

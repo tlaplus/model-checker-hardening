@@ -32,12 +32,12 @@ description: The reproduction of tlx-006
 module: FalseLeadsTo
 config: FalseLeadsTo.cfg
 also: [irontla-017-repro, irontla-017-v1, tla-rs-006-repro, tla-rs-006-v1, tlx-006-v1]
-exit: {tlc: 0, everystate: 0, irontla: 75, manyan: 0, tla-rs: 1, tlx: 0, ttla: 0, warpspec: 0}
-violations: [irontla, tla-rs]
+exit: {tlc: 0, everystate: 0, irontla: 0, manyan: 0, tla-rs: 255, tlx: 0, ttla: 0, warpspec: 0}
+violations: [tla-rs]
 ```
 
 A checker violates conformance when its exit status differs from TLC's, with 75 and 76, and 150
-and 151, counted as one; a checker whose preset sets `errors = "nonzero"`, tla-rs, is compared on
+and 151, counted as one; a checker whose preset sets `errors = "nonzero"` is compared on
 zero and nonzero only. Exit 124 is a timeout and 137 a kill by the memory limit; both depend on
 the machine and the limits, so a result of 124 or 137 that changes is not by itself a change of
 the checker. `regression-tests/checkers.yaml` records the revision of each checker that the

@@ -110,3 +110,16 @@ In corpus115-manyan, 1 of the 38 Manyan runs killed at the 8,192 MB limit: `cf9a
 `FairnessC` is `SF_v(FALSE)` whose subscript applies `IntFibFun(IntFibFun(IntTriangleFun(step)))`
 of `RecursionTLC` through the instance. The entry was reduced by replacing bracketed groups with
 constants, with Manyan's memory kill as the predicate, then by hand.
+
+## Resolution
+
+Manyan fixed this in
+[`b3e17740`](https://github.com/soasme/manyan/commit/b3e17740971bc176c01bab4106de054f877d3c2e),
+"Under a prime, an argument read from the state is kept for the rest of that prime", released in
+`v0.33.1`. Its parent `04467f7` still runs into the limits. `checkers/manyan` pins `v0.34.0`
+(soasme/manyan `81f8aeaf296bb0081879da60eaa384fcaee1913e`).
+
+Rechecked on 2026-12-23 with `v0.34.0`, built by `make manyan-build` on aarch64 Linux, against TLC
+`7c00e6c` (tlaplus/tlaplus `7c00e6c4f31e587b17fdd8a9a619ddd150d2bd6e`, tla2tools 2026-12-16): the
+reproduction and every variant row give TLC's exit status. So do `WF_v(A)` on a recursive operator
+applied twice, and the application in the action. FuzzTLA `53997db1`.

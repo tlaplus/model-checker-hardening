@@ -1,0 +1,8 @@
+finding: everystate-019
+variant: v5
+description: 'Prop == (\E q \in {} : <>(x = q)) ~> (Head(<<>>) = x)'
+module: EmptyExists
+config: EmptyExists.cfg
+also: [irontla-017-v9, manyan-044-v5, tlx-033-v5, ttla-034-v5]
+exit: {tlc: 0, everystate: 0, irontla: 75, manyan: 0, tla-rs: 255, tlx: 255, ttla: 0, warpspec: 0}
+violations: [irontla, tla-rs, tlx]

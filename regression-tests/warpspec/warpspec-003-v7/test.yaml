@@ -3,5 +3,5 @@ variant: v7
 description: Inv == DOMAIN <<x, [t \in BOOLEAN |-> (1 :> 1)[2]]>>[2] = BOOLEAN
 module: LazyInTuple
 config: LazyInTuple.cfg
-exit: {tlc: 0, everystate: 75, irontla: 75, manyan: 0, tla-rs: 1, tlx: 0, ttla: 0, warpspec: 0}
-violations: [everystate, irontla, tla-rs]
+exit: {tlc: 0, everystate: 0, irontla: 0, manyan: 0, tla-rs: 75, tlx: 0, ttla: 0, warpspec: 0}
+violations: [tla-rs]

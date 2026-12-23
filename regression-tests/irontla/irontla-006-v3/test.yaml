@@ -3,5 +3,5 @@ variant: v3
 description: Inv == FALSE, Init == x = 0 /\ FALSE
 module: ConstFalseInv
 config: ConstFalseInv.cfg
-exit: {tlc: 151, everystate: 151, irontla: 151, manyan: 151, tla-rs: 1, tlx: 150, ttla: 151, warpspec: 151}
-violations: []
+exit: {tlc: 151, everystate: 151, irontla: 151, manyan: 151, tla-rs: 255, tlx: 150, ttla: 151, warpspec: 151}
+violations: [tla-rs]

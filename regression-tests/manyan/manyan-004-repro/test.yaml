@@ -4,5 +4,5 @@ description: The reproduction of manyan-004
 module: ExceptApply
 config: ExceptApply.cfg
 also: [manyan-004-v1]
-exit: {tlc: 0, everystate: 0, irontla: 0, manyan: 0, tla-rs: 1, tlx: 0, ttla: 0, warpspec: 0}
-violations: [tla-rs]
+exit: {tlc: 0, everystate: 0, irontla: 75, manyan: 0, tla-rs: 75, tlx: 0, ttla: 0, warpspec: 0}
+violations: [irontla, tla-rs]

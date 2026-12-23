@@ -1,0 +1,8 @@
+finding: everystate-017
+variant: v5
+description: ASSUME []TRUE
+module: NonconstantAssume
+config: NonconstantAssume.cfg
+also: [irontla-041-v5, ttla-029-v5]
+exit: {tlc: 150, everystate: 10, irontla: 10, manyan: 150, tla-rs: 10, tlx: 150, ttla: 10, warpspec: 150}
+violations: [everystate, irontla, tla-rs, ttla]

@@ -4,5 +4,5 @@ description: The reproduction of manyan-019
 module: NextLazy
 config: NextLazy.cfg
 also: [manyan-019-v1, tlx-020-repro, tlx-020-v1]
-exit: {tlc: 75, everystate: 75, irontla: 75, manyan: 75, tla-rs: 1, tlx: 75, ttla: 75, warpspec: 1}
-violations: [warpspec]
+exit: {tlc: 75, everystate: 75, irontla: 75, manyan: 75, tla-rs: 75, tlx: 75, ttla: 75, warpspec: 75}
+violations: []

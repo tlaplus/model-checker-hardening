@@ -1,0 +1,7 @@
+finding: ttla-030
+variant: v9
+description: I(a) == a + 0, Next == x < 2 /\ I(x)' = x + 1
+module: PrimedParameter
+config: PrimedParameter.cfg
+exit: {tlc: 75, everystate: 75, irontla: 75, manyan: 75, tla-rs: 75, tlx: 75, ttla: 75, warpspec: 75}
+violations: []

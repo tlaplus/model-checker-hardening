@@ -3,5 +3,5 @@ variant: v5
 description: 'Init == x = 0, Next == x = 0 /\ (x'' = 1 \/ x'' = <<1>>[2]), Inv == x # 1'
 module: ErrorFirst
 config: ErrorFirst.cfg
-exit: {tlc: 12, everystate: 12, irontla: 12, manyan: 12, tla-rs: 1, tlx: 12, ttla: 12, warpspec: 12}
-violations: []
+exit: {tlc: 12, everystate: 12, irontla: 12, manyan: 12, tla-rs: 75, tlx: 12, ttla: 12, warpspec: 12}
+violations: [tla-rs]

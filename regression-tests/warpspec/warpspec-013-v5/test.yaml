@@ -3,5 +3,5 @@ variant: v5
 description: TRUE, [](WF_x(x' = x + 1) /\ x >= 0)
 module: BoxWf
 config: BoxWf.cfg
-exit: {tlc: 255, everystate: 13, irontla: 75, manyan: 255, tla-rs: 1, tlx: 13, ttla: 255, warpspec: 255}
-violations: [everystate, irontla, tlx]
+exit: {tlc: 255, everystate: 13, irontla: 75, manyan: 255, tla-rs: 13, tlx: 13, ttla: 255, warpspec: 255}
+violations: [everystate, irontla, tla-rs, tlx]

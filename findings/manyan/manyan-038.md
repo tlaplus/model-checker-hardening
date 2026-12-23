@@ -85,6 +85,20 @@ x = 0
 The rows are the regression tests `manyan-038-*`; the Manyan column is `v0.31.0`,
 `v0.30.1` and `8f16d2d` give the same.
 
+### Rows at `v0.34.0`
+
+Checked on 2026-12-23 with `v0.34.0` (soasme/manyan `81f8aeaf296bb0081879da60eaa384fcaee1913e`),
+built by `make manyan-build` on aarch64 Linux, against TLC `7c00e6c`; FuzzTLA `53997db1`. `v0.34.0`
+still differs on the rows above. A label in the operator gives the same result:
+
+| Definitions | TLC | Manyan |
+| --- | --- | --- |
+| `P == L :: FALSE`, `Prop == [](x >= 0) /\ P` | 151 | 13 |
+
+The rows are the regression tests `manyan-038-v9`. They use `EXTENDS Integers, Sequences,
+FiniteSets`, and `Init == x = 0`, `Next == x < 2 /\ x' = x + 1` and `Spec == Init /\ [][Next]_x`
+where a row does not define them.
+
 ## Expected behavior
 
 Manyan rejects the property before the search and exits 151, as it does for `Prop == Never`.

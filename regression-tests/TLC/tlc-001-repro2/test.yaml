@@ -3,5 +3,5 @@ variant: repro2
 description: The reproduction of tlc-001, module LazyFunctionChoose
 module: LazyFunctionChoose
 config: LazyFunctionChoose.cfg
-exit: {tlc: 255, everystate: 75, irontla: 75, manyan: 255, tla-rs: 1, tlx: 75, ttla: 75, warpspec: 1}
-violations: [everystate, irontla, tlx, ttla, warpspec]
+exit: {tlc: 255, everystate: 75, irontla: 75, manyan: 255, tla-rs: 75, tlx: 75, ttla: 75, warpspec: 1}
+violations: [everystate, irontla, tla-rs, tlx, ttla, warpspec]

@@ -1,5 +1,5 @@
 ---
-state: open
+state: closed
 labels: [warpspec]
 ---
 
@@ -115,3 +115,14 @@ GPU passes with 6 distinct states. Its `Next` is `step < 5 /\ SetAllPositive(UNI
 {IntPow2(...) ^ 1} : var0}, {1, 2, 3}, {1, 2, 3}}) /\ ...`, where `SetAllPositive` is the
 `AllPos` above from the recursion library; the set depends on `var0`, so it is not folded at
 generation. `jit` passes it with 6 distinct states, and `auto` refuses it.
+
+## Resolution
+
+WarpSpec fixed this between `22207ce` and `c10fd51`; the commit was not determined.
+`checkers/warpspec` pins `fef03c7` (praveenperera/warpspec
+`fef03c780c096c6319190effdb05e58911f00e65`).
+
+Rechecked on 2026-12-23 with `fef03c7`, built by `make warpspec-build` on aarch64 Linux, against
+TLC `7c00e6c` (tlaplus/tlaplus `7c00e6c4f31e587b17fdd8a9a619ddd150d2bd6e`, tla2tools 2026-12-16):
+the reproduction and every variant row give TLC's exit status. So do three further operators, one
+of them without recursion. FuzzTLA `53997db1`.

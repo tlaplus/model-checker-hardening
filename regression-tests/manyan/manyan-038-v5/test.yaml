@@ -3,5 +3,5 @@ variant: v5
 description: Prop == 1 < 1 /\ [](x >= 0), Never == 1 < 1
 module: ConstantConjunct
 config: ConstantConjunct.cfg
-exit: {tlc: 13, everystate: 13, irontla: 151, manyan: 13, tla-rs: 1, tlx: 13, ttla: 13, warpspec: 13}
+exit: {tlc: 13, everystate: 13, irontla: 151, manyan: 13, tla-rs: 13, tlx: 13, ttla: 13, warpspec: 13}
 violations: [irontla]

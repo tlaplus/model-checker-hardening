@@ -3,5 +3,5 @@ variant: v3
 description: x < 1, [](WF_x(CASE FALSE -> TRUE))
 module: FairnessFirst
 config: FairnessFirst.cfg
-exit: {tlc: 12, everystate: 12, irontla: 12, manyan: 12, tla-rs: 1, tlx: 12, ttla: 12, warpspec: 255}
-violations: [warpspec]
+exit: {tlc: 12, everystate: 12, irontla: 12, manyan: 12, tla-rs: 12, tlx: 12, ttla: 12, warpspec: 12}
+violations: []

@@ -4,5 +4,5 @@ description: 'Next == x < 2 /\ x \notin {y \in {5} : <<1>>[2] = y} /\ x'' = x + 
 module: FilterMembership
 config: FilterMembership.cfg
 also: [tlx-027-v5]
-exit: {tlc: 75, everystate: 75, irontla: 0, manyan: 75, tla-rs: 1, tlx: 0, ttla: 0, warpspec: 75}
-violations: [irontla, tlx, ttla]
+exit: {tlc: 75, everystate: 75, irontla: 75, manyan: 75, tla-rs: 75, tlx: 75, ttla: 75, warpspec: 75}
+violations: []

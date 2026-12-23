@@ -132,3 +132,16 @@ where the configuration also checks a property (`57de79c5`, `92fa2dce`). Besides
 first bound is written `label :: {}` (`8d28406e`, `2746b696`), `UNION ({})` (`0eb34ed4`),
 `DOMAIN (<<>>)` (`ce9ab9c8`) and `SeqToSet(<<>>)` (`f4069b76`). Replacing it with `{0}` gives
 TLC's error in Manyan `29cd986` on all 41, on the two crashes with the `PROPERTY` removed.
+
+## Resolution
+
+Manyan fixed this in
+[`30db473f`](https://github.com/soasme/manyan/commit/30db473ff6ec62ba5ee3459834377421670ed2e1), "An
+action's \E and \A, compiled, evaluate every bound's set before binding", released in `v0.33.1`.
+The earlier `8ce615e` already passes the tests of this finding. `checkers/manyan` pins `v0.34.0`
+(soasme/manyan `81f8aeaf296bb0081879da60eaa384fcaee1913e`).
+
+Rechecked on 2026-12-23 with `v0.34.0`, built by `make manyan-build` on aarch64 Linux, against TLC
+`7c00e6c` (tlaplus/tlaplus `7c00e6c4f31e587b17fdd8a9a619ddd150d2bd6e`, tla2tools 2026-12-16): the
+reproduction and every variant row give TLC's exit status. So do 11 further empty bounds, such as
+`DOMAIN <<>>`, `UNION {}`, `1..0`, a label and a `LET`. FuzzTLA `53997db1`.

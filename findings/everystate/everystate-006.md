@@ -1,5 +1,5 @@
 ---
-state: open
+state: closed
 labels: [everystate]
 ---
 
@@ -108,3 +108,15 @@ The reproduction above still exits 0 on everystate `v0.4.11` (mattzcarey/everyst
 `7c0442bc8422ff7484bd244442d81718d417c407`, 2026-12-12), and TLC `308bdb6` exits 12.
 corpus107-everystate, which ran `v0.4.7`, has no entry on which both tools passed with different
 state counts. FuzzTLA `b8386c43`.
+
+## Resolution
+
+everystate fixed this in
+[`d8813a3d`](https://github.com/mattzcarey/everystate/commit/d8813a3d77ee39751a7532483241fe3018900c8c),
+"Fix missed states when different values had the same fingerprint", released in `v0.4.13`, judged
+by the commit message. `checkers/everystate` pins `v0.4.14` (mattzcarey/everystate
+`2ac4793c49a5c90adf77b3951b0ef61733040488`).
+
+Rechecked on 2026-12-23 with `v0.4.14`, built by `make everystate-build` on aarch64 Linux, against
+TLC `7c00e6c` (tlaplus/tlaplus `7c00e6c4f31e587b17fdd8a9a619ddd150d2bd6e`, tla2tools 2026-12-16):
+the reproduction and every variant row give TLC's exit status. FuzzTLA `53997db1`.

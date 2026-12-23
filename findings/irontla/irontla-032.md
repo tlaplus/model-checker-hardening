@@ -1,5 +1,5 @@
 ---
-state: open
+state: closed
 labels: [irontla]
 ---
 
@@ -93,3 +93,15 @@ needed.
 `LET f == [y \in Nat |-> e] IN f[3]` and operators that take such a function are ordinary TLA+, and
 IronTLA cannot check them. In corpus117-irontla, 3 entries stop on `v1.0.11` for this reason:
 `a89711a0`, `65718be7` and `7ff1be1d`.
+
+## Resolution
+
+IronTLA fixed this in
+[`bc0a9d4a`](https://github.com/miolini/irontla/commit/bc0a9d4a1ca0e1f5fc7af59b77eddff3ec4ba4f3),
+released as `v1.1.0`. `v1.0.11` fails the tests of this finding and `v1.1.0` passes them.
+`checkers/irontla` pins `v1.1.1` (miolini/irontla `0716ce1ec873aeba45a3f3e9fe0b286ecebd6146`).
+
+Rechecked on 2026-12-23 with `v1.1.1`, the static x86-64 build of `make irontla-build` run on
+aarch64 Linux, against TLC `7c00e6c` (tlaplus/tlaplus `7c00e6c4f31e587b17fdd8a9a619ddd150d2bd6e`,
+tla2tools 2026-12-16): the reproduction and every variant row give TLC's exit status. So do eight
+further functions and filters, such as nested functions over `Nat` and `Int`. FuzzTLA `53997db1`.

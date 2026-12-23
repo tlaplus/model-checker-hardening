@@ -84,6 +84,25 @@ Each row gives the definitions that differ from the module above. The rows are t
 | `Inv == [y \in {1, 2} \|-> <<1>>[y]] # <<>>` | 75, error | 76, error | 75, error |
 | `Inv == LET f == [y \in {1} \|-> <<1>>[2]] IN DOMAIN f = {1}` | 75, error | 76, error | 75, error |
 
+### Rows at `v1.1.1`
+
+Checked on 2026-12-23 with `v1.1.1` (miolini/irontla `0716ce1ec873aeba45a3f3e9fe0b286ecebd6146`),
+the static x86-64 build of `make irontla-build` run on aarch64 Linux, against TLC `7c00e6c`;
+FuzzTLA `53997db1`. `v1.1.0` gives TLC's result on the rows above. A function constructor in an
+unselected field of a record, and one in a set of sets, are not evaluated. Rows 1, 3 and 4 below
+are regressions:
+
+| Definitions | TLC | IronTLA `v1.0.11` | IronTLA `v1.1.1` |
+| --- | --- | --- | --- |
+| `Inv == [a \|-> [i \in {1} \|-> <<1>>[2]], b \|-> 5].b = 5` | 75 | 75 | 0 |
+| `Inv == [a \|-> DOMAIN [i \in {1} \|-> <<1>>[2]], b \|-> 5].b = 5` | 75 | 0 | 0 |
+| `Inv == [a \|-> {[i \in {1} \|-> <<1>>[2]]}, b \|-> 5].b = 5` | 75 | 75 | 0 |
+| `F == [i \in {1} \|-> <<1>>[2]]`, `Inv == Cardinality({{<<F>>}}) = 1` | 75 | 75 | 0 |
+
+The rows are the regression tests `irontla-030-v13` to `irontla-030-v16`. They use `EXTENDS
+Integers, Sequences, FiniteSets`, and `Init == x = 0`, `Next == x < 2 /\ x' = x + 1` and `Spec ==
+Init /\ [][Next]_x` where a row does not define them.
+
 ## Expected behavior
 
 IronTLA should evaluate every element of a tuple constructor, and the body of a constructor under

@@ -1,5 +1,5 @@
 ---
-state: open
+state: closed
 labels: [warpspec]
 ---
 
@@ -91,3 +91,14 @@ WarpSpec should split a property as TLC does and reject a constant `FALSE` part.
 Found by running the reproductions of the other generic checkers' findings on WarpSpec ([cross-check
 report](../../docs/reports/cross-check-generic-checkers.md)). The reproduction of `tlx-011` fails on
 WarpSpec.
+
+## Resolution
+
+WarpSpec fixed this between `22207ce` and `c10fd51`; the commit was not determined.
+`checkers/warpspec` pins `fef03c7` (praveenperera/warpspec
+`fef03c780c096c6319190effdb05e58911f00e65`).
+
+Rechecked on 2026-12-23 with `fef03c7`, built by `make warpspec-build` on aarch64 Linux, against
+TLC `7c00e6c` (tlaplus/tlaplus `7c00e6c4f31e587b17fdd8a9a619ddd150d2bd6e`, tla2tools 2026-12-16):
+the reproduction and every variant row give TLC's exit status. So do five further operators, also
+in a conjunction, a `LET` and under `\A`. FuzzTLA `53997db1`.

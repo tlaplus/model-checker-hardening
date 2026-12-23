@@ -4,5 +4,5 @@ description: VariantTag(<<Variant("T", f["ZH"]), "">>[1]) = "T"
 module: LazyConstructor
 config: LazyConstructor.cfg
 also: [ttla-006-repro, ttla-006-v1]
-exit: {tlc: 0, everystate: 75, irontla: 75, manyan: 0, tla-rs: 1, tlx: 0, ttla: 0, warpspec: 75}
-violations: [everystate, irontla, tla-rs, warpspec]
+exit: {tlc: 0, everystate: 0, irontla: 0, manyan: 0, tla-rs: 75, tlx: 0, ttla: 0, warpspec: 0}
+violations: [tla-rs]

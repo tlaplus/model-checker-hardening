@@ -1,0 +1,7 @@
+finding: everystate-018
+variant: v6
+description: F(v) == VariantTag(v), Inv == F(Variant("B", <<1>>[2])) = "B"
+module: VariantParameter
+config: VariantParameter.cfg
+exit: {tlc: 75, everystate: 75, irontla: 75, manyan: 75, tla-rs: 75, tlx: 75, ttla: 75, warpspec: 75}
+violations: []

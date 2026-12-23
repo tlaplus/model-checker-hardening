@@ -4,5 +4,5 @@ description: Inv == <<>> \notin [{1} -> {<<1>>[2]}]
 module: MembershipError
 config: MembershipError.cfg
 also: [tla-rs-023-v3]
-exit: {tlc: 75, everystate: 75, irontla: 0, manyan: 75, tla-rs: 0, tlx: 75, ttla: 75, warpspec: 75}
-violations: [irontla, tla-rs]
+exit: {tlc: 75, everystate: 75, irontla: 75, manyan: 75, tla-rs: 0, tlx: 75, ttla: 75, warpspec: 75}
+violations: [tla-rs]

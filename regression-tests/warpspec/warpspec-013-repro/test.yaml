@@ -3,5 +3,5 @@ variant: repro
 description: The reproduction of warpspec-013
 module: BoxWf
 config: BoxWf.cfg
-exit: {tlc: 0, everystate: 0, irontla: 75, manyan: 0, tla-rs: 0, tlx: 0, ttla: 0, warpspec: 255}
-violations: [irontla, warpspec]
+exit: {tlc: 0, everystate: 0, irontla: 75, manyan: 0, tla-rs: 0, tlx: 0, ttla: 0, warpspec: 0}
+violations: [irontla]

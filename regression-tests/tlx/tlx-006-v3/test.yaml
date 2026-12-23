@@ -4,5 +4,5 @@ description: '[](FALSE => <>(<<TRUE>>[x] = TRUE))'
 module: FalseLeadsTo
 config: FalseLeadsTo.cfg
 also: [irontla-017-v2, tla-rs-006-v2]
-exit: {tlc: 0, everystate: 0, irontla: 75, manyan: 0, tla-rs: 1, tlx: 0, ttla: 0, warpspec: 0}
+exit: {tlc: 0, everystate: 0, irontla: 75, manyan: 0, tla-rs: 255, tlx: 0, ttla: 0, warpspec: 0}
 violations: [irontla, tla-rs]

@@ -4,5 +4,5 @@ description: The reproduction of irontla-018
 module: LazyConstructor
 config: LazyConstructor.cfg
 also: [irontla-018-v1]
-exit: {tlc: 0, everystate: 75, irontla: 0, manyan: 0, tla-rs: 1, tlx: 0, ttla: 0, warpspec: 0}
-violations: [everystate, tla-rs]
+exit: {tlc: 0, everystate: 0, irontla: 0, manyan: 0, tla-rs: 75, tlx: 0, ttla: 0, warpspec: 0}
+violations: [tla-rs]

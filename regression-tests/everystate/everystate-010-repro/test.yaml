@@ -4,5 +4,5 @@ description: The reproduction of everystate-010
 module: LabeledBox
 config: LabeledBox.cfg
 also: [irontla-019-repro, tla-rs-018-repro, tlx-023-repro]
-exit: {tlc: 75, everystate: 12, irontla: 75, manyan: 75, tla-rs: 1, tlx: 75, ttla: 75, warpspec: 75}
-violations: [everystate]
+exit: {tlc: 75, everystate: 75, irontla: 75, manyan: 75, tla-rs: 12, tlx: 75, ttla: 75, warpspec: 1}
+violations: [tla-rs, warpspec]

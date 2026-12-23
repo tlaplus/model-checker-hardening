@@ -3,5 +3,5 @@ variant: v2
 description: 'x \in {0, 1}, <>(CASE x > 5 -> TRUE), '
 module: PropError
 config: PropError.cfg
-exit: {tlc: 75, everystate: 255, irontla: 75, manyan: 75, tla-rs: 1, tlx: 255, ttla: 75, warpspec: 75}
-violations: [everystate, tlx]
+exit: {tlc: 75, everystate: 75, irontla: 75, manyan: 75, tla-rs: 255, tlx: 255, ttla: 75, warpspec: 75}
+violations: [tla-rs, tlx]

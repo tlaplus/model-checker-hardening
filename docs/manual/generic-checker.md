@@ -57,7 +57,7 @@ A file with a `[generic]` table describes the checker. The repository ships thes
 | --- | --- |
 | `generic/manyan.toml` | Manyan with TLC |
 | `generic/manyan-symbolic.toml` | Manyan's bounded mode with Apalache |
-| `generic/tla-rs.toml` | tla-rs with TLC, by exit status alone |
+| `generic/tla-rs.toml` | tla-rs with TLC, without state counts |
 | `generic/warpspec.toml` | WarpSpec CPU with TLC |
 | `generic/warpspec-gpu.toml` | WarpSpec NVIDIA GPU with TLC, state invariants only |
 | `generic/everystate.toml` | everystate with TLC |
@@ -105,7 +105,7 @@ arguments = ["-workers", "1", "-deadlock", "-config", "{config}", "{module}"]
   worker. In thread mode, use `{workers}` to match the scheduler's CPU reservation.
 - **`errors`** is `"exact"` when omitted: the exit statuses mean what they mean to the
   compatibility's checker. `"nonzero"` is for a tool with exit statuses of its own, such
-  as tla-rs, which exits 0 or 1. With it, FuzzTLA compares only whether the tool exits 0:
+  as tla-rs up to `74717cf`, which exits 0 or 1. With it, FuzzTLA compares only whether the tool exits 0:
   any error matches a counterexample or a failure of another checker. A fatal signal,
   such as status 139 for SIGSEGV, is still a crash. `gbt` corpora reject `"nonzero"`,
   because their oracle compares counterexamples
@@ -268,8 +268,8 @@ prepare phase, `check --build-only`, and keeps the GPU to one run at a time with
 left after TLC.
 Install a compatible NVIDIA driver. WarpSpec emits PTX directly; for a model that direct
 PTX declines, it needs NVRTC, which `check --install-nvrtc` downloads into the cache. Follow
-the [pinned upstream instructions](https://github.com/praveenperera/warpspec/blob/67b6b00dcc2d50fd059a29d8ca277471787706e9/docs/cli.md).
-The GPU preset has not been run with `67b6b00d`. The host-memory limit covers the invocation's
+the [pinned upstream instructions](https://github.com/praveenperera/warpspec/blob/fef03c780c096c6319190effdb05e58911f00e65/docs/cli.md).
+The GPU preset has not been run with `fef03c78`. The host-memory limit covers the invocation's
 processes, including compilation; it does not limit device memory. WarpSpec's table
 and frontier options control device allocations.
 

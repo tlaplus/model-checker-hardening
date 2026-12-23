@@ -78,6 +78,24 @@ These variants still differ on `7895464e`; both columns give the exit status.
 | `Prop == \A q \in {1} : x = q /\ [](x < 9)` | 13 | 0 |
 | `Prop == IF TRUE THEN x = 1 /\ [](x < 9) ELSE TRUE` | 12 | 75 |
 
+### Rows at `v1.1.1`
+
+Checked on 2026-12-23 with `v1.1.1` (miolini/irontla `0716ce1ec873aeba45a3f3e9fe0b286ecebd6146`),
+the static x86-64 build of `make irontla-build` run on aarch64 Linux, against TLC `7c00e6c`;
+FuzzTLA `53997db1`. `v1.1.1` gives TLC's result on the rows above, but does not check a state-level
+`\A`, a regression of `v1.1.1`. In the last row it misses the error in the bound:
+
+| Definitions | TLC | IronTLA `v1.0.11` | IronTLA `v1.1.1` |
+| --- | --- | --- | --- |
+| `Prop == \A q \in {1} : x = q` | 13 | 13 | 0 |
+| `Prop == \A q \in {x} : FALSE` | 13 | 13 | 0 |
+| `Prop == x = 0 /\ (\A q \in {1} : x = q)` | 13 | 13 | 0 |
+| `Prop == \A q \in {Head(<<>>)} : x = q` | 255 | 75 | 0 |
+
+The rows are the regression tests `irontla-002-v11` to `irontla-002-v14`. They use `EXTENDS
+Integers, Sequences, FiniteSets`, and `Init == x = 0`, `Next == x < 2 /\ x' = x + 1` and `Spec ==
+Init /\ [][Next]_x` where a row does not define them.
+
 ## Expected behavior
 
 IronTLA should evaluate the state-level part of a property on every initial state, report a

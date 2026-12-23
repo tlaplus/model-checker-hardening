@@ -3,5 +3,5 @@ variant: v5
 description: <>[][x >= 0]_(1 \div (x - x))
 module: BoxSub
 config: BoxSub.cfg
-exit: {tlc: 0, everystate: 0, irontla: 0, manyan: 0, tla-rs: 1, tlx: 0, ttla: 0, warpspec: 0}
+exit: {tlc: 0, everystate: 0, irontla: 0, manyan: 0, tla-rs: 255, tlx: 0, ttla: 0, warpspec: 0}
 violations: [tla-rs]

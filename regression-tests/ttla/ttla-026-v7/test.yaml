@@ -3,5 +3,5 @@ variant: v7
 description: 'Inv == { b[1] : b \in [Int -> {1}] } = {1}'
 module: InfiniteFcnSetBound
 config: InfiniteFcnSetBound.cfg
-exit: {tlc: 75, everystate: 75, irontla: 75, manyan: 75, tla-rs: 0, tlx: 75, ttla: 134, warpspec: 75}
-violations: [tla-rs, ttla]
+exit: {tlc: 75, everystate: 75, irontla: 75, manyan: 75, tla-rs: 75, tlx: 75, ttla: 75, warpspec: 75}
+violations: []

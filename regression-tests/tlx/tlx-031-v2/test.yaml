@@ -4,5 +4,5 @@ description: 'Next == \E a, b \in 1..200 : x < 2 /\ y'' = 200 * a + b /\ x'' = x
 module: ConstantBound
 config: ConstantBound.cfg
 timeout: 60
-exit: {tlc: 12, everystate: 12, irontla: 12, manyan: 12, tla-rs: 1, tlx: 124, ttla: 12, warpspec: 12}
-violations: [tlx]
+exit: {tlc: 12, everystate: 12, irontla: 12, manyan: 12, tla-rs: 12, tlx: 12, ttla: 12, warpspec: 12}
+violations: []

@@ -4,5 +4,5 @@ description: Len2(s) == Len(s), x = Len2(VariantGetOrElse("A", Variant("B", CASE
   2, 3>>))
 module: DeferredVariant
 config: DeferredVariant.cfg
-exit: {tlc: 75, everystate: 0, irontla: 75, manyan: 75, tla-rs: 1, tlx: 75, ttla: 75, warpspec: 75}
-violations: [everystate]
+exit: {tlc: 75, everystate: 75, irontla: 75, manyan: 75, tla-rs: 75, tlx: 75, ttla: 75, warpspec: 75}
+violations: []

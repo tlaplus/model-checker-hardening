@@ -1,0 +1,8 @@
+finding: everystate-018
+variant: v3
+description: F(v) == [t \in {1} |-> VariantGetOrElse("A", v, 5)][1], Inv == F(Variant("B", <<1>>[2]))
+  = 5
+module: VariantParameter
+config: VariantParameter.cfg
+exit: {tlc: 75, everystate: 0, irontla: 75, manyan: 75, tla-rs: 75, tlx: 75, ttla: 75, warpspec: 75}
+violations: [everystate]

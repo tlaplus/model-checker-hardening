@@ -1,0 +1,7 @@
+finding: manyan-038
+variant: v9
+description: 'P == L :: FALSE, Prop == [](x >= 0) /\ P'
+module: Remaining
+config: Remaining.cfg
+exit: {tlc: 151, everystate: 151, irontla: 12, manyan: 13, tla-rs: 13, tlx: 151, ttla: 151, warpspec: 151}
+violations: [irontla, manyan, tla-rs]

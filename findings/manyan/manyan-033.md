@@ -110,6 +110,23 @@ Each row replaces `Inv`; the property rows name it with `PROPERTY` under `SPECIF
 | `PROPERTY`: `[]([e \in {Nat} \|-> x = 0][Nat])` | 0 | 75 |
 | `PROPERTY`: `<>([e \in {Nat} \|-> x = 0][Nat])` | 0 | 255 |
 
+### Rows at `v0.34.0`
+
+Checked on 2026-12-23 with `v0.34.0` (soasme/manyan `81f8aeaf296bb0081879da60eaa384fcaee1913e`),
+built by `make manyan-build` on aarch64 Linux, against TLC `7c00e6c`; FuzzTLA `53997db1`. `v0.33.1`
+fixes the rows above in
+[`04467f77`](https://github.com/soasme/manyan/commit/04467f773a7e44d5156def470ae602e69e4597f1).
+Asking for the domain of such a function still fails, with an attempt to count the elements of
+`Int`:
+
+| Definitions | TLC | Manyan |
+| --- | --- | --- |
+| `Inv == SUBSET Int \in DOMAIN [e \in {SUBSET Int} \|-> TRUE]` | 0 | 75 |
+
+The rows are the regression tests `manyan-033-v14`. They use `EXTENDS Integers, Sequences,
+FiniteSets`, and `Init == x = 0`, `Next == x < 2 /\ x' = x + 1` and `Spec == Init /\ [][Next]_x`
+where a row does not define them.
+
 ## Expected behavior
 
 Manyan should apply the function as TLC does: find `Nat` in the domain by equality and return

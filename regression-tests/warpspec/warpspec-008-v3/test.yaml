@@ -4,5 +4,5 @@ description: ~(IF 1 = x % x THEN []FALSE ELSE <>FALSE)
 module: FoldedIf
 config: FoldedIf.cfg
 also: [everystate-011-v3]
-exit: {tlc: 255, everystate: 0, irontla: 75, manyan: 255, tla-rs: 1, tlx: 255, ttla: 75, warpspec: 255}
-violations: [everystate, irontla, ttla]
+exit: {tlc: 255, everystate: 255, irontla: 75, manyan: 255, tla-rs: 255, tlx: 255, ttla: 75, warpspec: 255}
+violations: [irontla, ttla]

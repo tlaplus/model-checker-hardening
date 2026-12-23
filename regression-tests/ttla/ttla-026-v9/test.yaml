@@ -3,5 +3,5 @@ variant: v9
 description: 'Next == x < 2 /\ \E b \in [Int -> {1}] : x'' = x + 1'
 module: InfiniteFcnSetBound
 config: InfiniteFcnSetBound.cfg
-exit: {tlc: 75, everystate: 75, irontla: 75, manyan: 75, tla-rs: 0, tlx: 75, ttla: 134, warpspec: 75}
-violations: [tla-rs, ttla]
+exit: {tlc: 75, everystate: 75, irontla: 75, manyan: 75, tla-rs: 0, tlx: 75, ttla: 75, warpspec: 75}
+violations: [tla-rs]

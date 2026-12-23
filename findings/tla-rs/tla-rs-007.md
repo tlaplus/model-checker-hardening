@@ -1,5 +1,5 @@
 ---
-state: open
+state: closed
 labels: [tla-rs]
 ---
 
@@ -83,3 +83,16 @@ In corpus104-tls-rs, 5 entries where TLC passed fail in tla-rs on the fairness o
 specification, with the property `TRUE`, `var0` or `[]var0`: `58071682`,
 `WF_var0((CHOOSE bound3 \in { TRUE, FALSE }: var0))`, `7580e5d6`, `SF_var0(<<TRUE, FALSE>>[step])`,
 `09623dba`, `60e9effd` and `84218692`.
+
+## Resolution
+
+tla-rs fixed this in
+[`df34628a`](https://github.com/fabracht/tla-rs/commit/df34628abaf6cb327d78827a96a5c1de5eadb579),
+"read every temporal conjunct of a specification as TLA+ does". Its parent `70d2082` fails the
+reproduction and rows 2 to 4. `checkers/tla-rs` pins `527d764` (fabracht/tla-rs
+`527d764478527f3fd1d6e083331b664e86a2f49a`).
+
+Rechecked on 2026-12-23 with `527d764`, built by `make tla-rs-build` on aarch64 Linux, against TLC
+`7c00e6c` (tlaplus/tlaplus `7c00e6c4f31e587b17fdd8a9a619ddd150d2bd6e`, tla2tools 2026-12-16): the
+reproduction and every variant row give TLC's exit status. So do `SF_v(A)`, a state-level conjunct
+beside `[]P`, and `[][A]_v` as the property. FuzzTLA `53997db1`.

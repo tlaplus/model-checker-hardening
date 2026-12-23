@@ -1,5 +1,5 @@
 ---
-state: open
+state: closed
 labels: [tla-rs]
 ---
 
@@ -89,3 +89,16 @@ tla-rs should evaluate `[D -> {}]` as the empty set without enumerating `D`, as 
 Found by running the reproductions of the other generic checkers' findings on tla-rs ([cross-check
 report](../../docs/reports/cross-check-generic-checkers.md)). The reproduction of `manyan-020` fails
 on tla-rs.
+
+## Resolution
+
+tla-rs fixed this in
+[`70d2082b`](https://github.com/fabracht/tla-rs/commit/70d2082bd304fef3f67001d900d5f2cbdbdf4028),
+"make set operations on Nat and Int exact". `07c9ed2`, four commits earlier, fails the tests of
+this finding. `checkers/tla-rs` pins `527d764` (fabracht/tla-rs
+`527d764478527f3fd1d6e083331b664e86a2f49a`).
+
+Rechecked on 2026-12-23 with `527d764`, built by `make tla-rs-build` on aarch64 Linux, against TLC
+`7c00e6c` (tlaplus/tlaplus `7c00e6c4f31e587b17fdd8a9a619ddd150d2bd6e`, tla2tools 2026-12-16): the
+reproduction and every variant row give TLC's exit status. So do eight further function sets, such
+as `[Nat \X Nat -> {}]`, `[Seq({1}) -> {}]` and a filter over one. FuzzTLA `53997db1`.

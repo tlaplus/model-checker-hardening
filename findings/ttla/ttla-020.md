@@ -1,5 +1,5 @@
 ---
-state: open
+state: closed
 labels: [ttla]
 ---
 
@@ -25,7 +25,7 @@ was the case of `[][]P`.
 
 Observed with ttla `b0292c2` (voiys/tiger-tla `b0292c241a3d16e2aad0083da78f7b712c27a5a7`, after
 `v0.16.0`, the head of `main` on 2026-12-21), built with `make ttla-build` on aarch64 Linux, and
-with `v0.15.0` (`0af9205`), the version that `checkers/ttla` pins. No voiys/tiger-tla issue covers
+with `v0.15.0` (`0af9205`), the version that `checkers/ttla` then pinned. No voiys/tiger-tla issue covers
 it on 2026-12-21. The reference is TLC `7c00e6c` (tlaplus/tlaplus
 `7c00e6c4f31e587b17fdd8a9a619ddd150d2bd6e`, tla2tools 2026-12-16) on OpenJDK 25.0.5.1. Apalache
 (`0.63.0`, `67b8ec69`) is not involved. FuzzTLA `cdcbc467`.
@@ -114,3 +114,13 @@ successors, and report the violation with a counterexample of one state and exit
 
 Found by running the regression tests of `manyan-030` on ttla, in the second pass of the
 [cross-check](../../docs/reports/cross-check-generic-checkers.md#5-second-pass-manyan-030-to-manyan-036).
+
+## Resolution
+
+ttla fixed this in [`7f8ce25`](https://github.com/voiys/tiger-tla/commit/7f8ce2546de512361d8ea470790918fdf609d9f5),
+"fix(liveness,eval,gpu-lower): fix hardening findings #647/#648/#649/#684/#685/#688", released in
+`v0.17.0` (`a88c51798672a8cd686c47cfecefb45d43195422`). Rechecked on 2026-12-23 against TLC
+`7c00e6c` with FuzzTLA `6c35221ec24cb6b6d1355b8535e6be4e82087d0c`: every variant gives TLC's
+result, except that the last evaluation-error row exits 75 for TLC's 255 with the same error; that
+status is [`tlc-010`](../TLC/tlc-010.md), not this finding. The additional `everystate-015-v3` and
+`everystate-015-v7` probes also exit 12 as TLC does. `checkers/ttla` now pins the fixed version.

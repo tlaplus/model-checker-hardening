@@ -4,5 +4,5 @@ description: Prop == []<>(x = 5) /\ <>(<<1>>[x + 1] = 7)
 module: ConjunctError
 config: ConjunctError.cfg
 also: [ttla-024-v5]
-exit: {tlc: 255, everystate: 255, irontla: 13, manyan: 255, tla-rs: 1, tlx: 255, ttla: 13, warpspec: 255}
-violations: [irontla, ttla]
+exit: {tlc: 255, everystate: 255, irontla: 75, manyan: 255, tla-rs: 13, tlx: 255, ttla: 75, warpspec: 255}
+violations: [irontla, tla-rs, ttla]

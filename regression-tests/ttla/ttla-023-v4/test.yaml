@@ -3,5 +3,5 @@ variant: v4
 description: Prop == (IF TRUE THEN TRUE ELSE <>(x = 1)) \/ [](x = 1)
 module: ConstantConditionTautology
 config: ConstantConditionTautology.cfg
-exit: {tlc: 77, everystate: 77, irontla: 75, manyan: 77, tla-rs: 0, tlx: 77, ttla: 0, warpspec: 77}
-violations: [irontla, tla-rs, ttla]
+exit: {tlc: 77, everystate: 77, irontla: 77, manyan: 77, tla-rs: 0, tlx: 77, ttla: 77, warpspec: 1}
+violations: [tla-rs, warpspec]

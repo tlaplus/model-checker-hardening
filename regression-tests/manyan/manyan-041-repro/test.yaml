@@ -3,5 +3,5 @@ variant: repro
 description: The reproduction of manyan-041
 module: ErrorAfterSuccessor
 config: ErrorAfterSuccessor.cfg
-exit: {tlc: 255, everystate: 255, irontla: 75, manyan: 75, tla-rs: 1, tlx: 255, ttla: 75, warpspec: 255}
-violations: [irontla, manyan, ttla]
+exit: {tlc: 255, everystate: 255, irontla: 75, manyan: 255, tla-rs: 75, tlx: 255, ttla: 75, warpspec: 255}
+violations: [irontla, tla-rs, ttla]

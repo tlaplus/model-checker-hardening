@@ -3,5 +3,5 @@ variant: repro
 description: The reproduction of sany-001
 module: FuzzInput
 config: FuzzInput.cfg
-exit: {tlc: 150, everystate: 75, irontla: 75, manyan: 150, tla-rs: 1, tlx: 150, ttla: 75, warpspec: 150}
-violations: [everystate, irontla, ttla]
+exit: {tlc: 150, everystate: 75, irontla: 75, manyan: 150, tla-rs: 75, tlx: 150, ttla: 75, warpspec: 150}
+violations: [everystate, irontla, tla-rs, ttla]

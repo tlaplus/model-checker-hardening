@@ -3,5 +3,5 @@ variant: v2
 description: The reproduction without an initial state
 module: QuantifierDomain
 config: QuantifierDomain.cfg
-exit: {tlc: 255, everystate: 0, irontla: 75, manyan: 0, tla-rs: 1, tlx: 0, ttla: 0, warpspec: 0}
-violations: [everystate, irontla, manyan, tlx, ttla, warpspec]
+exit: {tlc: 255, everystate: 0, irontla: 0, manyan: 0, tla-rs: 255, tlx: 0, ttla: 0, warpspec: 255}
+violations: [everystate, irontla, manyan, tlx, ttla]

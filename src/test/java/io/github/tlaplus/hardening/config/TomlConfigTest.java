@@ -338,7 +338,7 @@ class TomlConfigTest {
         assertEquals(GenericCompatibility.APALACHE,
                 TomlConfig.readGeneric(examples.resolve("manyan-symbolic.toml")).compatibility());
         assertEquals(GenericCapabilities.FULL, manyan.capabilities());
-        assertEquals(new GenericCapabilities(GenericErrors.NONZERO, true, false),
+        assertEquals(new GenericCapabilities(GenericErrors.EXACT, true, false),
                 TomlConfig.readGeneric(examples.resolve("tla-rs.toml")).capabilities());
 
         var extra = Files.writeString(directory.resolve("extra.toml"),

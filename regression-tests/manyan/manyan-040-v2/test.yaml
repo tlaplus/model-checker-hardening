@@ -3,5 +3,5 @@ variant: v2
 description: Next == x' = F[[i \in {1} |-> Head(<<>>)]][1]
 module: ChainedApplication
 config: ChainedApplication.cfg
-exit: {tlc: 255, everystate: 75, irontla: 75, manyan: 255, tla-rs: 1, tlx: 75, ttla: 75, warpspec: 1}
-violations: [everystate, irontla, tlx, ttla, warpspec]
+exit: {tlc: 255, everystate: 75, irontla: 75, manyan: 255, tla-rs: 75, tlx: 75, ttla: 75, warpspec: 255}
+violations: [everystate, irontla, tla-rs, tlx, ttla]

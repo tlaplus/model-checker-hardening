@@ -1,0 +1,9 @@
+finding: irontla-042
+variant: v7
+description: Spec == Init /\ [][Next]_<<x, y>> /\ WF_<<x, y>>(x < 2 /\ x' = x + 1 /\ UNCHANGED y), Prop
+  == <>(x = 2)
+module: UnassignedSubscript
+config: UnassignedSubscript.cfg
+also: [manyan-042-v7]
+exit: {tlc: 0, everystate: 0, irontla: 0, manyan: 0, tla-rs: 0, tlx: 0, ttla: 0, warpspec: 0}
+violations: []

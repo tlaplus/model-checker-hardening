@@ -76,6 +76,27 @@ Each row replaces `Prop`; `LC(p) == 1` does not read a variable. The reproductio
 | `FALSE ~> []<><<x' # x>>_x` | 0 | 0 |
 | `Op(L) ~> []<>(x = 1)` | 0 | 0 |
 
+### Rows at `v0.4.14`
+
+Checked on 2026-12-23 with `v0.4.14` (mattzcarey/everystate
+`2ac4793c49a5c90adf77b3951b0ef61733040488`), built by `make everystate-build` on aarch64 Linux,
+against TLC `7c00e6c`; FuzzTLA `53997db1`. `v0.4.14` fixes the rows above in
+[`b0a4442c`](https://github.com/mattzcarey/everystate/commit/b0a4442c2a1cfc7f985b10fb4ee913abb42f393e).
+An operator that passes the ignored argument to another operator, or mentions it in an unused `LET`
+definition, still takes the level of the argument. These rows remain:
+
+| Definitions | TLC | everystate |
+| --- | --- | --- |
+| `L(p) == x`, `Op(P(_)) == FALSE`, `Op2(P(_)) == Op(P)`, `Prop == Op2(L) ~> []<><<x' # x>>_x` | 0 | 255 |
+| `L(p) == x`, `Op(P(_)) == LET Q(z) == P(z) IN FALSE`, `Prop == Op(L) ~> []<><<x' # x>>_x` | 0 | 255 |
+| `L(p) == x`, `Op(P(_)) == LET Q == P(1) IN FALSE`, `Prop == Op(L) ~> []<><<x' # x>>_x` | 0 | 255 |
+| `L(p) == x`, `Op(P(_)) == FALSE`, `Op2(P(_)) == Op(P)`, `Prop == Op2(L) ~> WF_x(x' = x)` | 0 | 255 |
+| `L(p) == x`, `Op(P(_)) == FALSE`, `Op2(P(_)) == Op(LAMBDA p : P(p))`, `Prop == Op2(L) ~> []<><<x' # x>>_x` | 0 | 255 |
+
+The rows are the regression tests `everystate-012-v7` to `everystate-012-v11`. They use `EXTENDS
+Integers, Sequences, FiniteSets`, and `Init == x = 0`, `Next == x < 2 /\ x' = x + 1` and `Spec ==
+Init /\ [][Next]_x` where a row does not define them.
+
 ## Expected behavior
 
 everystate should compute the level of an application from the operator body, as TLC does, and check

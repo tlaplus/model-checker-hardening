@@ -1,0 +1,9 @@
+finding: tlx-032
+variant: v4
+description: 'RECURSIVE R(_, _), R(v, S) == IF S = {} THEN v ELSE R(v, S \ {CHOOSE y \in S : TRUE}), F
+  == [i \in {1} |-> <<1>>[2]], Inv == R(<<TRUE>>, {<<F>>})[1]'
+module: RecursiveApplied
+config: RecursiveApplied.cfg
+also: [ttla-033-v4]
+exit: {tlc: 75, everystate: 75, irontla: 75, manyan: 0, tla-rs: 75, tlx: 0, ttla: 75, warpspec: 75}
+violations: [manyan, tlx]

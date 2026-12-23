@@ -1,0 +1,7 @@
+finding: irontla-039
+variant: v15
+description: 'Prop == LET F(a) == [](x < a) IN L :: F(9)'
+module: Remaining
+config: Remaining.cfg
+exit: {tlc: 0, everystate: 0, irontla: 75, manyan: 0, tla-rs: 75, tlx: 0, ttla: 0, warpspec: 0}
+violations: [irontla, tla-rs]

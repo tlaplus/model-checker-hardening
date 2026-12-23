@@ -1,0 +1,8 @@
+finding: everystate-012
+variant: v11
+description: 'L(p) == x, Op(P(_)) == FALSE, Op2(P(_)) == Op(LAMBDA p : P(p)), Prop == Op2(L) ~> []<><<x''
+  # x>>_x'
+module: Remaining
+config: Remaining.cfg
+exit: {tlc: 0, everystate: 255, irontla: 0, manyan: 0, tla-rs: 0, tlx: 0, ttla: 0, warpspec: 0}
+violations: [everystate]

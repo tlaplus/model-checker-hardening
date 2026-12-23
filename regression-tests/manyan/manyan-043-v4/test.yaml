@@ -1,0 +1,7 @@
+finding: manyan-043
+variant: v4
+description: 'Inv == \A f \in {g \in [Nat -> {}] : TRUE} : FALSE'
+module: FilterEmptyFunctionSet
+config: FilterEmptyFunctionSet.cfg
+exit: {tlc: 0, everystate: 0, irontla: 0, manyan: 75, tla-rs: 0, tlx: 0, ttla: 0, warpspec: 0}
+violations: [manyan]

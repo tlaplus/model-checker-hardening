@@ -3,5 +3,5 @@ variant: v11
 description: Next == x' \in Nat, Inv == x < 5
 module: InfiniteInit
 config: InfiniteInit.cfg
-exit: {tlc: 75, everystate: 75, irontla: 0, manyan: 75, tla-rs: 1, tlx: 75, ttla: 75, warpspec: 75}
-violations: [irontla]
+exit: {tlc: 75, everystate: 75, irontla: 75, manyan: 75, tla-rs: 12, tlx: 75, ttla: 75, warpspec: 75}
+violations: [tla-rs]

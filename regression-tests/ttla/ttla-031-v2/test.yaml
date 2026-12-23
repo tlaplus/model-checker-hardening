@@ -1,0 +1,7 @@
+finding: ttla-031
+variant: v2
+description: Inv == <<1>> = [a |-> 1]
+module: TupleAndRecord
+config: TupleAndRecord.cfg
+exit: {tlc: 75, everystate: 75, irontla: 75, manyan: 75, tla-rs: 75, tlx: 75, ttla: 151, warpspec: 75}
+violations: [ttla]
