@@ -1,5 +1,5 @@
 ---
-state: open
+state: closed
 labels: [manyan]
 ---
 
@@ -29,6 +29,12 @@ It reproduces on `v0.31.0` (`0d4916a`) and on `8f16d2d` (0.33.0, the head of `ma
 2026-12-21). The reference is TLC `7c00e6c` (tlaplus/tlaplus
 `7c00e6c4f31e587b17fdd8a9a619ddd150d2bd6e`, tla2tools 2026-12-16) on OpenJDK 25.0.5.1. Apalache
 (`0.63.0`, `67b8ec69`) is not involved. FuzzTLA `2fed2430`.
+
+Fixed in [Manyan v0.35.0](https://github.com/soasme/manyan/releases/tag/v0.35.0), by
+[`51ddec17`](https://github.com/soasme/manyan/commit/51ddec175c8369627042bc70560d555310906773) (soasme/manyan#675): a lazy function compared with itself is computed, as TLC computes it.
+Rechecked on 2026-12-24 with Manyan [v0.35.0](https://github.com/soasme/manyan/releases/tag/v0.35.0)
+(`64f3b834`, the linux x86_64 release): every row of the regression tests of this finding gives
+TLC's exit status.
 
 ## Reproduction
 
