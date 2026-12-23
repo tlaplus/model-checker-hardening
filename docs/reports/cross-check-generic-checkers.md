@@ -19,6 +19,7 @@ A fourth pass on the same day ran the tests of `tlx-028` to `tlx-031` and filed 
 A fifth pass on 2026-12-23 ran the whole suite on the newly pinned versions, closed 46 findings and filed 20 more (§8).
 A sixth pass later that day ran the whole suite on the upstream heads that had moved since those pins and filed 3 more (§9).
 Moving the ttla pin to that head then closed 9 findings (§9.1).
+A seventh pass after rebasing on the Manyan `v0.35.0` pin ran the three heads that had moved again and filed no new findings (§10).
 
 ## Summary
 
@@ -569,3 +570,33 @@ The pass closed 9 findings after rerunning their variants and 17 additional rela
 `ttla-025` stays open: three earlier rows and five new rows still skip a later bound. `ttla-029` to
 `ttla-032` are unchanged, and `ttla-034` to `ttla-036` record the new regressions. No command-line
 options or generic preset settings changed.
+
+## 10. Seventh pass: after the Manyan `v0.35.0` rebase
+
+The branch was rebased onto `6197d213a7aa954aa4053ee5e942b171c77ade7c`, whose Manyan pin is
+`64f3b834288e3c04a8230fe976a78216c0642b0e` (`v0.35.0`) and which closes `manyan-027`, `manyan-033`
+and `manyan-036` to `manyan-040`. The pin commit leaves the recorded Manyan results at their earlier
+revision; this branch's records use `81f8aea` from §8, so the fixes remain visible as changes in a
+head run.
+
+All 1,404 tests ran on the three heads that had moved since §9: Manyan
+`774ad930d543a1784b93ddb615484304006c0acd`, tlx
+`07961859f0e8ffa5874ae519af69f55e92f55472` and WarpSpec
+`d138fce19714b6b0952a2b59e4e818d6f5a6eab5`, built with the `make <checker>-build` targets on
+aarch64 Linux. The runs used two test workers, an 8 GB limit per invocation and `--binary` without
+`--record`. ttla's head remained `a88c517`, whose full suite §9.1 recorded. everystate `2ac4793`,
+IronTLA `0716ce1` and tla-rs `527d764` were unchanged too. The reference is TLC `7c00e6c`; FuzzTLA
+is `9badb7e398e76c7d961e9a8684af4b5d85313594`.
+
+There were 40 changed results, all toward TLC, and no new findings:
+
+| Checker | Changed results | Attribution |
+| --- | ---: | --- |
+| Manyan | 22 | The fixes already released in the `v0.35.0` pin: the remaining rows of `manyan-037` to `manyan-039`, shared `tlx-032` rows and two `tlc-029` statuses. The commits after the pin add documentation and a merge. |
+| tlx | 17 | `0796185`, "fix(live,runtime,eval,compile): short-circuit PEM check trees", fixes `tlx-029` and its shared rows in `irontla-043`, `manyan-016`, `tla-rs-008` and `warpspec-015`. |
+| WarpSpec | 1 | `tlc-027-repro` now reports the same initial-state invariant violation as TLC, exit 12, instead of rejecting a constant invariant. |
+
+Every changed tlx and WarpSpec result was probed; the messages as well as the statuses agree where
+both tools report a violation. No difference remains to attribute to a new defect. `tlx-029` stays
+open against the pinned `a435a84` until the pin moves; the Manyan resolutions were already made on
+main, and `tlc-027` is a TLC finding rather than an open WarpSpec finding.
