@@ -2,9 +2,13 @@
 
 **Authors:** Igor Konnov and Claude
 
-**Status:** Proposed
+**Status:** Phase 1 of the [plan](#plan) is implemented: `fuzztla suite` over a finished corpus. The pass
+in `fuzztla run`, the `[suite]` table and merging are proposed.
 
 **Date:** 2026-12-23
+
+**Implementation.** Branch `igor/quality-gate`, package `workflow.suite`. On the 45,187 entries of the
+[simulation](#evidence), the command selects the same 2,140 tests.
 
 ## Context
 
@@ -79,7 +83,7 @@ The suite is the directory `99tests/` of the corpus:
 
 ```text
 99tests/
-  suite.yaml              versions of the format, FuzzTLA and TLC; witnesses; number of tests
+  suite.yaml              versions of the format, FuzzTLA and TLC; corpus; witnesses; counts
   lib/                    Apalache.tla, Variants.tla
   <first 12 digits of the digest>/
     FuzzInput.tla
@@ -88,24 +92,26 @@ The suite is the directory `99tests/` of the corpus:
 ```
 
 ```yaml
-expected: {verdict: fail, error: spec_eval, phase: init, message: Attempted to apply Head to the empty sequence.}
-why: Smallest test where TLC reports "Attempted to apply Head to the empty sequence" in an initial state
+expected: {verdict: fail, error: spec_eval, message: "Attempted to apply Head to the empty sequence."}
+why: "Smallest test on which TLC reports \"Attempted to apply Head to the empty sequence\" before the first step; and 18 more"
 reasons:
-  - {error: Attempted to apply Head to the empty sequence, phase: init}
-  - {error: Attempted to apply Head to the empty sequence, phase: init, construct: CASE}
-size: {nodes: 64, bytes: 210}
-origin: {digest: ..., corpus: corpus118-tlx, generation: 12, parent: ..., root: ...}
+  - {error: spec_eval, message: Attempted to apply Head to the empty sequence, phase: init}
+  - {error: spec_eval, message: Attempted to apply Head to the empty sequence, phase: init, construct: AND}
+  # and 17 more
+size: {nodes: 59, bytes: 8}
+origin: {corpus: corpus118-tlx, digest: ..., generation: 65, parent: ..., root: ...}
 ```
 
 `expected` holds the verdict, the number of distinct states of a pass, the length of a counterexample,
-and the class and message of an error. `why` is a sentence made from the first reason, and `reasons`
+and the class and message of an error. The message is the line of at most 80 characters that the corpus
+records. `root` is the oldest ancestor that the corpus names. `why` is a sentence made from the first reason, and `reasons`
 is the complete list. The digest finds the entry in its corpus while that exists; nothing else in the
 suite needs FuzzTLA or the corpus.
 
 **Deviation from the architecture.** One directory replaces the proposed `99tests-pass`,
 `99tests-fail` and `99tests-crash`. Those sort tests by the agreement of two checkers, which means
-nothing to a third one. The expected verdict is a field instead. The implementing change updates the
-figure and §1.1 of the architecture document.
+nothing to a third one. The expected verdict is a field instead. The figure and §1.1 of the architecture
+document show the new directory.
 
 ### 5. When the pass runs
 
@@ -145,6 +151,8 @@ We simulated the rule on 45,187 entries of corpus118-tlx: all of `04quality-pass
 - **Families.** The tests come from 1,046 ancestors, and the largest family has 419 tests.
 - **Growth.** 5,000, 10,000, 20,000 and 45,187 candidates give 1,149, 1,430, 1,755 and 2,140 tests. The suite
   grows slowly and does not stop growing.
+- **The whole corpus.** `fuzztla suite` selects 3,075 tests from all 242,273 candidates: 874 passes, 810
+  counterexamples and 1,391 errors. It takes 107 s and 1.7 GB of memory on 8 cores.
 - **Merging.** Splitting the candidates in two, selecting from each part and merging by the recorded reasons
   gave the suite of the whole, for one and for three witnesses.
 
@@ -178,9 +186,11 @@ We simulated the rule on 45,187 entries of corpus118-tlx: all of `04quality-pass
   3 s for 1,000 entries.
 - `mt`, `gbt` and replayed entries are left out: their modules encode an oracle of FuzzTLA. Suites of
   different versions of TLC do not merge, since their expected results may differ.
+- A corpus whose modules instantiate libraries of `generator.classpath` is refused: the suite would have to
+  carry them.
 
 ## Plan
 
-1. The selection and `fuzztla suite` over finished corpora.
+1. The selection and `fuzztla suite` over a finished corpus. *Implemented.*
 2. The pass in `fuzztla run`.
 3. Merging of suites, and a section on the suite in the campaign report: pairs, errors and their tests.

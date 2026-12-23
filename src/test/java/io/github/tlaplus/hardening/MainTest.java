@@ -213,6 +213,36 @@ class MainTest {
     }
 
     @Test
+    void selectsASuiteIntoTheCorpusOnceWithoutForce(@TempDir Path directory) {
+        var corpus = directory.resolve("corpus");
+        assertEquals(CommandLine.ExitCode.OK, execute("init", "--how=pbt", "--corpus=" + corpus).exitCode());
+
+        var result = execute("suite", "--corpus=" + corpus);
+
+        assertEquals(CommandLine.ExitCode.OK, result.exitCode(), result.err());
+        assertTrue(result.out().contains("wrote 0 tests for 0 features"), result.out());
+        assertTrue(Files.isRegularFile(corpus.resolve("99tests/suite.yaml")));
+        var refused = execute("suite", "--corpus=" + corpus);
+        assertEquals(CommandLine.ExitCode.SOFTWARE, refused.exitCode());
+        assertTrue(refused.err().contains("already exists"), refused.err());
+        assertEquals(CommandLine.ExitCode.OK, execute("suite", "--corpus=" + corpus, "--force").exitCode());
+        assertEquals(CommandLine.ExitCode.USAGE,
+                execute("suite", "--corpus=" + corpus, "--witnesses=0").exitCode());
+    }
+
+    @Test
+    void refusesASuiteOfAMetamorphicCorpus(@TempDir Path directory) {
+        var corpus = directory.resolve("corpus");
+        assertEquals(CommandLine.ExitCode.OK, execute("init", "--how=mt", "--corpus=" + corpus).exitCode());
+
+        var result = execute("suite", "--corpus=" + corpus);
+
+        assertEquals(CommandLine.ExitCode.SOFTWARE, result.exitCode());
+        assertTrue(result.err().contains("technique = \"pbt\""), result.err());
+        assertFalse(Files.exists(corpus.resolve("99tests")));
+    }
+
+    @Test
     void rejectsArgumentsToInit() {
         var result = execute("init", "--how=pbt", "project");
 

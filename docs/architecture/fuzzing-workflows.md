@@ -11,8 +11,9 @@ cargofuzz).
 
 The input-generation, parser, TLC, Apalache, conformance-aggregator and
 quality-gate stages described below are implemented, and so is the mutator,
-as a candidate source of the input stage. The final test-suite stages remain
-proposals. [ADR 0001][] records the stage and worker execution model.
+as a candidate source of the input stage. [ADR 0037][] records the test suite:
+`fuzztla suite` selects it from a finished corpus, and its selection during a run
+remains a proposal. [ADR 0001][] records the stage and worker execution model.
 [ADR 0002][] records the property-based input admission policy. [ADR 0005][]
 records the separate model-checker counterexample verdict. [ADR 0006][] records
 the known-defect admission filter. [ADR 0008][] records the exploration metrics
@@ -235,9 +236,7 @@ flowchart LR
 
     subgraph test_suite["Final test suite"]
         direction LR
-        tests_pass["99tests-pass"]
-        tests_fail["99tests-fail"]
-        tests_crash["99tests-crash"]
+        tests["99tests"]
     end
 
     inp --> parse
@@ -277,14 +276,20 @@ flowchart LR
     quality_pass --> mutator
     mutator --> inp
     conformance -. "replay (optional, ADR 0034)" .-> inp
-    quality_pass --> tests_pass
-    aggregator_fail --> tests_fail
-    parse_crash --> tests_crash
-    tlc_crash --> tests_crash
-    apalache_crash --> tests_crash
-    tlcn_crash --> tests_crash
-    generic_crash --> tests_crash
+    quality_pass -. "copies" .-> tests
+    quality_fail -. "copies" .-> tests
+    aggregator_fail -. "copies" .-> tests
+    tlc_fail -. "copies" .-> tests
+    tlc_pass -. "copies" .-> tests
+    tlc_counterexample -. "copies" .-> tests
 ```
+
+**Test suite.** `fuzztla suite` copies tests from a finished `pbt` corpus into `99tests/`
+([ADR 0037][], [manual](../manual/test-suite.md)). Unlike the stages, `workflow.suite` moves no
+entry and records no verdict. A candidate is a module with a verdict from TLC other than a crash, in
+whichever directory the comparison with the other checkers put it. The suite keeps the smallest
+candidate for each feature, an outcome of TLC with constructs of the evaluated code, so it depends
+only on TLC and can test any checker.
 
 ### 1.2. Custom-operator preparation
 
@@ -869,6 +874,7 @@ The metadata depends on the stage. The minimal set of fields is:
 [ADR 0023]: ../decisions/0023-graph-based-testing.md
 [ADR 0033]: ../decisions/0033-generic-checker.md
 [ADR 0034]: ../decisions/0034-counterexample-replay.md
+[ADR 0037]: ../decisions/0037-test-suite.md
 [ADR 0024]: ../decisions/0024-graph-action-coverage.md
 [ADR 0025]: ../decisions/0025-self-contained-corpora.md
 [ADR 0027]: ../decisions/0027-temporal-metamorphic-testing.md
