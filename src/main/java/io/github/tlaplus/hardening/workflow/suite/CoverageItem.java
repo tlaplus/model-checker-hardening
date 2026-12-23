@@ -18,26 +18,30 @@ import java.util.Objects;
 import java.util.Set;
 
 /**
- * What a test shows: an outcome of TLC together with constructs of the evaluated code (ADR 0037
- * §2). A feature for which a test is a smallest witness is a reason to have the test in the suite.
+ * What a test covers: an outcome of TLC together with features of the evaluated code, which are the
+ * constructs that it uses (ADR 0037 §2). A test is in the suite for the items it is a smallest
+ * witness of.
  */
 @ArchRole(Role.MODEL)
 @Key
-sealed interface SuiteFeature {
-    /** Orders features by their description; an error comes before its combinations with constructs. */
-    Comparator<SuiteFeature> ORDER = Comparator.comparing(SuiteFeature::describe);
+sealed interface CoverageItem {
+    /** The field that lists the features of an item; empty for an error alone. */
+    String FEATURES = "features";
 
-    /** Completes the sentence "Smallest ...", differently for every feature. */
+    /** Orders items by their description; an error comes before its combinations with features. */
+    Comparator<CoverageItem> ORDER = Comparator.comparing(CoverageItem::describe);
+
+    /** Completes the sentence "Smallest ...", differently for every item. */
     String describe();
 
-    /** Returns the fields that represent this feature in {@code test.yaml}. */
+    /** Returns the fields that represent this item in {@code test.yaml}. */
     Map<String, Object> fields();
 
-    /** Two constructs in a module that TLC explored, with the verdict it reached. */
-    record Pair(CorpusVerdict verdict, String first, String second) implements SuiteFeature {
+    /** Two features of a module that TLC explored, with the verdict it reached. */
+    record Pair(CorpusVerdict verdict, String first, String second) implements CoverageItem {
         public Pair {
             Objects.requireNonNull(verdict, "verdict");
-            Preconditions.require(first.compareTo(second) < 0, "the constructs of a pair must be distinct and sorted");
+            Preconditions.require(first.compareTo(second) < 0, "the features of a pair must be distinct and sorted");
         }
 
         @Override
@@ -48,30 +52,30 @@ sealed interface SuiteFeature {
 
         @Override
         public Map<String, Object> fields() {
-            return ordered("verdict", verdict.encodedName(), "pair", List.of(first, second));
+            return ordered("verdict", verdict.encodedName(), FEATURES, List.of(first, second));
         }
     }
 
-    /** A construct in a module that violates its invariant or property in an initial state. */
-    record InitialViolation(String construct) implements SuiteFeature {
+    /** A feature of a module that violates its invariant or property in an initial state. */
+    record InitialViolation(String feature) implements CoverageItem {
         public InitialViolation {
-            Objects.requireNonNull(construct, "construct");
+            Objects.requireNonNull(feature, "feature");
         }
 
         @Override
         public String describe() {
-            return "test with a violation in an initial state that uses " + construct;
+            return "test with a violation in an initial state that uses " + feature;
         }
 
         @Override
         public Map<String, Object> fields() {
             return ordered("verdict", CorpusVerdict.COUNTEREXAMPLE.encodedName(),
-                    "phase", ExplorationPhase.INIT.encodedName(), "construct", construct);
+                    "phase", ExplorationPhase.INIT.encodedName(), FEATURES, List.of(feature));
         }
     }
 
     /** An error of TLC. */
-    record Failure(ErrorKind error) implements SuiteFeature {
+    record Failure(ErrorKind error) implements CoverageItem {
         public Failure {
             Objects.requireNonNull(error, "error");
         }
@@ -84,58 +88,58 @@ sealed interface SuiteFeature {
         @Override
         public Map<String, Object> fields() {
             return ordered("error", error.code().symbol(), "message", error.message(),
-                    "phase", error.phase().encodedName());
+                    "phase", error.phase().encodedName(), FEATURES, List.of());
         }
     }
 
-    /** An error of TLC on a module with a construct, which need not be the cause of the error. */
-    record FailureWith(ErrorKind error, String construct) implements SuiteFeature {
+    /** An error of TLC on a module with a feature, which need not be the cause of the error. */
+    record FailureWith(ErrorKind error, String feature) implements CoverageItem {
         public FailureWith {
             Objects.requireNonNull(error, "error");
-            Objects.requireNonNull(construct, "construct");
+            Objects.requireNonNull(feature, "feature");
         }
 
         @Override
         public String describe() {
-            return new Failure(error).describe() + ", and that uses " + construct;
+            return new Failure(error).describe() + ", and that uses " + feature;
         }
 
         @Override
         public Map<String, Object> fields() {
             var fields = new LinkedHashMap<>(new Failure(error).fields());
-            fields.put("construct", construct);
+            fields.put(FEATURES, List.of(feature));
             return fields;
         }
     }
 
     /**
-     * Returns the features of a module that TLC judged as {@code tlc}. It has none if TLC crashed or
+     * Returns what a module covers that TLC judged as {@code tlc}: nothing if TLC crashed or
      * recorded no metrics, or if it explored no change of the data, so such a module is never
      * selected.
      */
-    static Set<SuiteFeature> of(StageRecord tlc, ExprCounts counts) {
+    static Set<CoverageItem> of(StageRecord tlc, ExprCounts counts) {
         var metrics = tlc.metrics();
         var phase = metrics.flatMap(measured -> measured.phase());
         if (tlc.verdict() == CorpusVerdict.CRASH || phase.isEmpty()) {
             return Set.of();
         }
-        var constructs = List.copyOf(counts.exprs().keySet());
-        var features = new HashSet<SuiteFeature>();
+        var features = List.copyOf(counts.exprs().keySet());
+        var items = new HashSet<CoverageItem>();
         if (tlc.verdict() == CorpusVerdict.FAIL) {
             tlc.failure().map(failure -> ErrorKind.of(failure, phase.get())).ifPresent(error -> {
-                features.add(new Failure(error));
-                constructs.forEach(construct -> features.add(new FailureWith(error, construct)));
+                items.add(new Failure(error));
+                features.forEach(feature -> items.add(new FailureWith(error, feature)));
             });
         } else if (phase.get() == ExplorationPhase.INIT) {
-            constructs.forEach(construct -> features.add(new InitialViolation(construct)));
+            features.forEach(feature -> items.add(new InitialViolation(feature)));
         } else if (metrics.get().count(ExplorationCount.DATA_ACTIONS).orElse(0) > 0) {
-            for (var first = 0; first < constructs.size(); first++) {
-                for (var second = first + 1; second < constructs.size(); second++) {
-                    features.add(new Pair(tlc.verdict(), constructs.get(first), constructs.get(second)));
+            for (var first = 0; first < features.size(); first++) {
+                for (var second = first + 1; second < features.size(); second++) {
+                    items.add(new Pair(tlc.verdict(), features.get(first), features.get(second)));
                 }
             }
         }
-        return features;
+        return items;
     }
 
     /** Returns a map of alternating names and values in the given order. */

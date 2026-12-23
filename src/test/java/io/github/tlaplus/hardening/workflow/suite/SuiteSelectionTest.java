@@ -17,19 +17,19 @@ import java.util.SortedSet;
 import org.junit.jupiter.api.Test;
 
 class SuiteSelectionTest {
-    private static final SuiteFeature A = new SuiteFeature.InitialViolation("A");
-    private static final SuiteFeature B = new SuiteFeature.InitialViolation("B");
+    private static final CoverageItem A = new CoverageItem.InitialViolation("A");
+    private static final CoverageItem B = new CoverageItem.InitialViolation("B");
 
     @Test
-    void keepsTheSmallestTestOfEachFeatureWithItsReasons() {
+    void keepsTheSmallestTestOfEachItemWithItsCoverage() {
         var small = new TestSize(1, 9, "a");
         var large = new TestSize(5, 1, "b");
         var redundant = new TestSize(7, 1, "c");
 
-        var reasons = select(1, Map.of(large, Set.of(A, B), small, Set.of(A), redundant, Set.of(A, B)));
+        var coverage = select(1, Map.of(large, Set.of(A, B), small, Set.of(A), redundant, Set.of(A, B)));
 
-        assertEquals(Map.of(small, Set.of(A), large, Set.of(B)), reasons);
-        assertEquals(List.of(small, large), List.copyOf(reasons.keySet()));
+        assertEquals(Map.of(small, Set.of(A), large, Set.of(B)), coverage);
+        assertEquals(List.of(small, large), List.copyOf(coverage.keySet()));
     }
 
     @Test
@@ -44,7 +44,7 @@ class SuiteSelectionTest {
     }
 
     @Test
-    void aCandidateWithoutFeaturesIsNeverSelected() {
+    void aCandidateThatCoversNothingIsNeverSelected() {
         assertTrue(select(3, Map.of(new TestSize(1, 1, "a"), Set.of())).isEmpty());
     }
 
@@ -60,11 +60,11 @@ class SuiteSelectionTest {
             var selection = new SuiteSelection(witnesses);
             entries.forEach(entry -> selection.offer(entry.getKey(), entry.getValue()));
 
-            assertEquals(expected, selection.reasons());
+            assertEquals(expected, selection.coverage());
         }
     }
 
-    /** ADR 0037 §3: suites merge exactly from their recorded reasons. */
+    /** ADR 0037 §3: suites merge exactly from their recorded coverage. */
     @Test
     void selectingFromTwoSuitesGivesTheSuiteOfAllCandidates() {
         for (var witnesses = 1; witnesses <= 3; witnesses++) {
@@ -76,27 +76,27 @@ class SuiteSelectionTest {
             select(witnesses, left).forEach(merged::offer);
             select(witnesses, right).forEach(merged::offer);
 
-            assertEquals(select(witnesses, all), merged.reasons());
+            assertEquals(select(witnesses, all), merged.coverage());
         }
     }
 
-    private static SortedMap<TestSize, SortedSet<SuiteFeature>> select(
-            int witnesses, Map<TestSize, Set<SuiteFeature>> candidates) {
+    private static SortedMap<TestSize, SortedSet<CoverageItem>> select(
+            int witnesses, Map<TestSize, Set<CoverageItem>> candidates) {
         var selection = new SuiteSelection(witnesses);
         candidates.forEach(selection::offer);
-        return selection.reasons();
+        return selection.coverage();
     }
 
-    private static Map<TestSize, Set<SuiteFeature>> randomCandidates(int seed) {
+    private static Map<TestSize, Set<CoverageItem>> randomCandidates(int seed) {
         var random = new Random(seed);
-        var candidates = new LinkedHashMap<TestSize, Set<SuiteFeature>>();
+        var candidates = new LinkedHashMap<TestSize, Set<CoverageItem>>();
         for (var index = 0; index < 200; index++) {
-            var features = new HashSet<SuiteFeature>();
+            var items = new HashSet<CoverageItem>();
             for (var count = random.nextInt(6); count > 0; count--) {
-                features.add(new SuiteFeature.Pair(
+                items.add(new CoverageItem.Pair(
                         CorpusVerdict.PASS, "A" + random.nextInt(6), "B" + random.nextInt(6)));
             }
-            candidates.put(new TestSize(random.nextInt(20), random.nextInt(3), seed + "-" + index), features);
+            candidates.put(new TestSize(random.nextInt(20), random.nextInt(3), seed + "-" + index), items);
         }
         return candidates;
     }

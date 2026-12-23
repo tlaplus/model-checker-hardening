@@ -29,10 +29,10 @@ final class SuiteSelector {
      *
      * @param tests the selected tests, smallest first
      * @param candidates the distinct entries they were selected from
-     * @param features the features that some candidate has
+     * @param coverageItems the items that some candidate covers
      * @param skipped the entries that could not be read or replayed
      */
-    record Result(List<SelectedTest> tests, int candidates, int features, int skipped) {
+    record Result(List<SelectedTest> tests, int candidates, int coverageItems, int skipped) {
         Result {
             tests = List.copyOf(tests);
         }
@@ -63,7 +63,7 @@ final class SuiteSelector {
                     case Candidate candidate -> {
                         sources.putIfAbsent(candidate.size().digest(), candidate.entry());
                         candidate.parent().ifPresent(parent -> parents.put(candidate.size().digest(), parent));
-                        selection.offer(candidate.size(), candidate.features());
+                        selection.offer(candidate.size(), candidate.coverage());
                     }
                     case Other.UNREADABLE -> skipped++;
                     case Other.NO_CANDIDATE -> { }
@@ -71,9 +71,9 @@ final class SuiteSelector {
             }
         }
         var tests = new ArrayList<SelectedTest>();
-        selection.reasons().forEach((size, reasons) -> tests.add(new SelectedTest(
-                size, reasons, sources.get(size.digest()), root(size.digest(), parents))));
-        return new Result(tests, sources.size(), selection.features(), skipped);
+        selection.coverage().forEach((size, coverage) -> tests.add(new SelectedTest(
+                size, coverage, sources.get(size.digest()), root(size.digest(), parents))));
+        return new Result(tests, sources.size(), selection.items(), skipped);
     }
 
     /** Follows the parents of a mutant as far as the corpus records them. */
@@ -88,7 +88,7 @@ final class SuiteSelector {
     /** What reading one entry gives. */
     private sealed interface Examined {}
 
-    private record Candidate(StoredEntry entry, TestSize size, Set<SuiteFeature> features, Optional<String> parent)
+    private record Candidate(StoredEntry entry, TestSize size, Set<CoverageItem> coverage, Optional<String> parent)
             implements Examined {}
 
     private enum Other implements Examined { NO_CANDIDATE, UNREADABLE }
@@ -103,7 +103,7 @@ final class SuiteSelector {
             var counts = analysis.analyze(envelope.corpusInput()).counts();
             return new Candidate(entry,
                     new TestSize(counts.nodes(), envelope.corpusInput().input().length, entry.digest()),
-                    SuiteFeature.of(tlc.get(), counts),
+                    CoverageItem.of(tlc.get(), counts),
                     envelope.generation().flatMap(metadata -> metadata.mutation()).map(mutation -> mutation.parent()));
         } catch (IOException | CorpusException | RuntimeException | StackOverflowError failure) {
             return Other.UNREADABLE;

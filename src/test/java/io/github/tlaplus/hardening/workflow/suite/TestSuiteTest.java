@@ -62,7 +62,7 @@ class TestSuiteTest {
     }
 
     @Test
-    void writesPassingAndFailingTestsWithTheirReasons() throws Exception {
+    void writesPassingAndFailingTestsWithTheirCoverage() throws Exception {
         var parent = Digests.digest(new byte[] {42});
         var pass = store(CorpusPath.QUALITY_FAIL, InputKind.MODULE, new byte[] {0}, PASS);
         var violation = store(CorpusPath.QUALITY_PASS, InputKind.MODULE, new byte[] {0, 0}, VIOLATION);
@@ -88,8 +88,11 @@ class TestSuiteTest {
                 + " message: Attempted to access index 3 of tuple}\n"
                 + "why: \"Smallest test on which TLC reports \\\"Attempted to access index N of tuple\\\""
                 + " before the first step; and "), failing);
-        assertTrue(failing.contains("\nreasons:\n"
-                + "  - {error: spec_eval, message: Attempted to access index N of tuple, phase: init}\n"), failing);
+        assertTrue(failing.contains("\ncoverage:\n"
+                + "  - {error: spec_eval, message: Attempted to access index N of tuple, phase: init, features: []}\n"), failing);
+        assertTrue(read(pass, "test.yaml").contains("\n  - {verdict: pass, features: ["));
+        assertTrue(read(violation, "test.yaml").contains(
+                "\n  - {verdict: counterexample, phase: init, features: ["));
         assertTrue(failing.endsWith("origin: {corpus: corpus118, digest: " + yaml(error)
                 + ", generation: 4, parent: " + yaml(parent) + ", root: " + yaml(parent) + "}\n"), failing);
         assertEquals("""
@@ -99,9 +102,9 @@ class TestSuiteTest {
                 corpus: corpus118
                 witnesses: 1
                 tests: 3
-                features: %d
+                coverageItems: %d
                 candidates: 3
-                """.formatted(summary.features()), Files.readString(output.resolve("suite.yaml")));
+                """.formatted(summary.coverageItems()), Files.readString(output.resolve("suite.yaml")));
     }
 
     /** ADR 0037 §1: only modules that TLC judged are candidates. */

@@ -220,7 +220,7 @@ class MainTest {
         var result = execute("suite", "--corpus=" + corpus);
 
         assertEquals(CommandLine.ExitCode.OK, result.exitCode(), result.err());
-        assertTrue(result.out().contains("wrote 0 tests for 0 features"), result.out());
+        assertTrue(result.out().contains("wrote 0 tests for 0 coverage items"), result.out());
         assertTrue(Files.isRegularFile(corpus.resolve("99tests/suite.yaml")));
         var refused = execute("suite", "--corpus=" + corpus);
         assertEquals(CommandLine.ExitCode.SOFTWARE, refused.exitCode());

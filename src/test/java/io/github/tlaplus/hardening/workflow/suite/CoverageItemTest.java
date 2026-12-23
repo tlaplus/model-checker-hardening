@@ -18,7 +18,7 @@ import java.util.Set;
 import java.util.TreeMap;
 import org.junit.jupiter.api.Test;
 
-class SuiteFeatureTest {
+class CoverageItemTest {
     private static final Instant TIME = Instant.parse("2026-12-23T10:00:00Z");
     private static final ExprCounts COUNTS =
             new ExprCounts(9, new TreeMap<>(Map.of("C", 1L, "A", 2L, "B", 1L)), new TreeMap<>());
@@ -27,42 +27,42 @@ class SuiteFeatureTest {
     void anExploredModuleShowsItsPairsUnderItsVerdict() {
         for (var verdict : List.of(CorpusVerdict.PASS, CorpusVerdict.COUNTEREXAMPLE)) {
             assertEquals(
-                    Set.of(new SuiteFeature.Pair(verdict, "A", "B"), new SuiteFeature.Pair(verdict, "A", "C"),
-                            new SuiteFeature.Pair(verdict, "B", "C")),
-                    SuiteFeature.of(record(verdict, ExplorationPhase.EXPLORE, 1), COUNTS));
+                    Set.of(new CoverageItem.Pair(verdict, "A", "B"), new CoverageItem.Pair(verdict, "A", "C"),
+                            new CoverageItem.Pair(verdict, "B", "C")),
+                    CoverageItem.of(record(verdict, ExplorationPhase.EXPLORE, 1), COUNTS));
         }
     }
 
     @Test
     void aModuleWhoseDataNeverChangesShowsNothing() {
-        assertEquals(Set.of(), SuiteFeature.of(record(CorpusVerdict.PASS, ExplorationPhase.COMPLETE, 0), COUNTS));
+        assertEquals(Set.of(), CoverageItem.of(record(CorpusVerdict.PASS, ExplorationPhase.COMPLETE, 0), COUNTS));
         assertEquals(Set.of(),
-                SuiteFeature.of(record(CorpusVerdict.COUNTEREXAMPLE, ExplorationPhase.EXPLORE, 0), COUNTS));
+                CoverageItem.of(record(CorpusVerdict.COUNTEREXAMPLE, ExplorationPhase.EXPLORE, 0), COUNTS));
     }
 
     @Test
     void aViolationInAnInitialStateShowsEachConstruct() {
         assertEquals(
-                Set.of(new SuiteFeature.InitialViolation("A"), new SuiteFeature.InitialViolation("B"),
-                        new SuiteFeature.InitialViolation("C")),
-                SuiteFeature.of(record(CorpusVerdict.COUNTEREXAMPLE, ExplorationPhase.INIT, 0), COUNTS));
+                Set.of(new CoverageItem.InitialViolation("A"), new CoverageItem.InitialViolation("B"),
+                        new CoverageItem.InitialViolation("C")),
+                CoverageItem.of(record(CorpusVerdict.COUNTEREXAMPLE, ExplorationPhase.INIT, 0), COUNTS));
     }
 
     @Test
-    void anErrorShowsItselfAndEachConstruct() {
+    void anErrorShowsItselfAndEachFeature() {
         var error = new ErrorKind(CheckerFailureCode.SPEC_EVAL, "Attempted to access index N of tuple",
                 ExplorationPhase.EXPLORE);
 
         assertEquals(
-                Set.of(new SuiteFeature.Failure(error), new SuiteFeature.FailureWith(error, "A"),
-                        new SuiteFeature.FailureWith(error, "B"), new SuiteFeature.FailureWith(error, "C")),
-                SuiteFeature.of(failure("Attempted to access index 12 of tuple"), COUNTS));
+                Set.of(new CoverageItem.Failure(error), new CoverageItem.FailureWith(error, "A"),
+                        new CoverageItem.FailureWith(error, "B"), new CoverageItem.FailureWith(error, "C")),
+                CoverageItem.of(failure("Attempted to access index 12 of tuple"), COUNTS));
     }
 
     @Test
     void aCrashOrARecordWithoutMetricsShowsNothing() {
-        assertEquals(Set.of(), SuiteFeature.of(new StageRecord(CorpusVerdict.CRASH, TIME, TIME), COUNTS));
-        assertEquals(Set.of(), SuiteFeature.of(new StageRecord(CorpusVerdict.PASS, TIME, TIME), COUNTS));
+        assertEquals(Set.of(), CoverageItem.of(new StageRecord(CorpusVerdict.CRASH, TIME, TIME), COUNTS));
+        assertEquals(Set.of(), CoverageItem.of(new StageRecord(CorpusVerdict.PASS, TIME, TIME), COUNTS));
     }
 
     /** Only what the generators choose is abstracted; TLA+'s own names tell errors apart. */
@@ -76,15 +76,15 @@ class SuiteFeatureTest {
         assertEquals("a value of the", message("a value of the…"));
     }
 
-    /** The first reason of a test is the plainest one: an error precedes its combinations. */
+    /** The first item of a test is the plainest one: an error precedes its combinations. */
     @Test
     void anErrorPrecedesItsCombinationsWithConstructs() {
         var error = ErrorKind.of(new CheckerFailure(CheckerFailureCode.PARSE), ExplorationPhase.INIT);
 
-        assertEquals(-1, Integer.signum(SuiteFeature.ORDER.compare(
-                new SuiteFeature.Failure(error), new SuiteFeature.FailureWith(error, "A"))));
+        assertEquals(-1, Integer.signum(CoverageItem.ORDER.compare(
+                new CoverageItem.Failure(error), new CoverageItem.FailureWith(error, "A"))));
         assertEquals("test on which TLC reports an error of kind parse before the first step",
-                new SuiteFeature.Failure(error).describe());
+                new CoverageItem.Failure(error).describe());
     }
 
     private static String message(String detail) {

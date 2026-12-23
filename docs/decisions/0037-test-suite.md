@@ -44,37 +44,38 @@ A candidate is a `pbt` entry of kind `module` with a verdict from TLC other than
 matter whether the other checker agreed, failed or crashed, or what the quality gate decided. The pass
 copies; entries stay where they are.
 
-### 2. Features
+### 2. Coverage
 
-A feature is an outcome of TLC together with constructs of the evaluated code. Constructs are those of
+A test covers *items*. An item is an outcome of TLC together with *features*, the constructs that the
+evaluated code uses. They are those of
 the `expr` table ([ADR 0009](0009-corpus-database.md)), which the report's pairwise coverage uses.
 
-| Outcome of TLC | Features |
+| Outcome of TLC | Coverage items |
 | --- | --- |
-| Pass, or a counterexample after the initial states, where an action changed the data (`dataActions ≥ 1`) | (verdict, *a*, *b*) for each pair of constructs |
-| Counterexample in an initial state | (initial violation, *a*) for each construct |
-| Error | the error, and (error, *a*) for each construct |
+| Pass, or a counterexample after the initial states, where an action changed the data (`dataActions ≥ 1`) | (verdict, *a*, *b*) for each pair of features |
+| Counterexample in an initial state | (initial violation, *a*) for each feature |
+| Error | the error, and (error, *a*) for each feature |
 | Any other: `Init` without states, or only `step` changes | none, so never selected |
 
 An *error* is TLC's failure code, its message without numbers and generated names, and the phase,
 `init` or `explore`.
 
 Pairs count only where TLC explored the module. A run that stops early leaves most of its code
-unevaluated, so its constructs are combined with the outcome alone.
+unevaluated, so its features are combined with the outcome alone.
 
-### 3. The smallest tests of each feature
+### 3. The smallest tests of each coverage item
 
-The suite holds, for each feature, the `witnesses` smallest candidates that have it, by default 1.
+The suite holds, for each item, the `witnesses` smallest candidates that cover it, by default 1.
 Candidates are ordered by the number of evaluated nodes, then input bytes, then digest. A test may be
-the smallest for many features. A test that is the smallest for none is not in the suite.
+the smallest for many items. A test that is the smallest for none is not in the suite.
 
 This rule has the properties we need:
 
-- **It explains itself.** The reasons for a test are the features for which it is a smallest witness.
+- **It explains itself.** The recorded coverage of a test is the items for which it is a smallest witness.
 - **It prefers readable tests.** A large module contains many pairs, but is rarely their smallest witness.
 - **It does not depend on order.** The suite is a function of the set of candidates, so an
   interrupted run can offer an entry twice.
-- **Suites merge exactly.** Selecting from two suites, using only their recorded reasons and sizes,
+- **Suites merge exactly.** Selecting from two suites, using only their recorded coverage and sizes,
   gives the suite of both sets of candidates.
 
 ### 4. The suite is self-contained
@@ -88,15 +89,15 @@ The suite is the directory `99tests/` of the corpus:
   <first 12 digits of the digest>/
     FuzzInput.tla
     FuzzInput.cfg
-    test.yaml             expected result, reasons, origin
+    test.yaml             expected result, coverage, origin
 ```
 
 ```yaml
 expected: {verdict: fail, error: spec_eval, message: "Attempted to apply Head to the empty sequence."}
 why: "Smallest test on which TLC reports \"Attempted to apply Head to the empty sequence\" before the first step; and 18 more"
-reasons:
-  - {error: spec_eval, message: Attempted to apply Head to the empty sequence, phase: init}
-  - {error: spec_eval, message: Attempted to apply Head to the empty sequence, phase: init, construct: AND}
+coverage:
+  - {error: spec_eval, message: Attempted to apply Head to the empty sequence, phase: init, features: []}
+  - {error: spec_eval, message: Attempted to apply Head to the empty sequence, phase: init, features: [AND]}
   # and 17 more
 size: {nodes: 59, bytes: 8}
 origin: {corpus: corpus118-tlx, digest: ..., generation: 65, parent: ..., root: ...}
@@ -104,7 +105,7 @@ origin: {corpus: corpus118-tlx, digest: ..., generation: 65, parent: ..., root: 
 
 `expected` holds the verdict, the number of distinct states of a pass, the length of a counterexample,
 and the class and message of an error. The message is the line of at most 80 characters that the corpus
-records. `root` is the oldest ancestor that the corpus names. `why` is a sentence made from the first reason, and `reasons`
+records. `root` is the oldest ancestor that the corpus names. `why` is a sentence made from the first item, and `coverage`
 is the complete list. The digest finds the entry in its corpus while that exists; nothing else in the
 suite needs FuzzTLA or the corpus.
 
@@ -120,7 +121,7 @@ document show the new directory.
   is deleted. A restart repeats the pass for the last generation, which changes nothing.
 - **On demand**, `fuzztla suite` selects from finished corpora and merges suites.
 
-Both call one selection, a pure function over (size, features), in a new package `workflow.suite`. It
+Both call one selection, a pure function over (size, coverage), in a new package `workflow.suite`. It
 needs no new dependency between the top-level packages. The pass is not a `CorpusStage`: it records no
 verdict and moves no entry.
 
@@ -129,7 +130,7 @@ verdict and moves no entry.
 | Key of `[suite]` | Default | Meaning |
 | --- | ---: | --- |
 | `enabled` | `true` | Whether `run` maintains `99tests/` |
-| `witnesses` | 1 | Tests kept per feature |
+| `witnesses` | 1 | Tests kept per coverage item |
 
 ## Evidence
 
@@ -142,7 +143,7 @@ We simulated the rule on 45,187 entries of corpus118-tlx: all of `04quality-pass
 | 2 | 3,541 | 1,090 | 1,007 | 1,444 | 111 | – |
 | 3 | 4,672 | 1,424 | 1,343 | 1,905 | 116 | – |
 
-- **Size.** The median candidate has 449 nodes. The largest test has 7,996, since some features have only
+- **Size.** The median candidate has 449 nodes. The largest test has 7,996, since some items have only
   large witnesses.
 - **Coverage.** The suite covers what the candidates cover: 2,920 of the 2,926 pairs of the 77 constructs
   in explored modules, and 52 kinds of errors.
@@ -153,7 +154,7 @@ We simulated the rule on 45,187 entries of corpus118-tlx: all of `04quality-pass
   grows slowly and does not stop growing.
 - **The whole corpus.** `fuzztla suite` selects 3,075 tests from all 242,273 candidates: 874 passes, 810
   counterexamples and 1,391 errors. It takes 107 s and 1.7 GB of memory on 8 cores.
-- **Merging.** Splitting the candidates in two, selecting from each part and merging by the recorded reasons
+- **Merging.** Splitting the candidates in two, selecting from each part and merging by the recorded coverage
   gave the suite of the whole, for one and for three witnesses.
 
 ## Alternatives considered
@@ -163,7 +164,7 @@ We simulated the rule on 45,187 entries of corpus118-tlx: all of `04quality-pass
   depends on the whole set, so it cannot be merged or maintained during a run.
 - **Coverage of nested constructs**, the edges of ADR 0013. They relate constructs that interact, while a pair may
   occur in distant code. In the simulation they raised a suite of 1,981 tests to 3,744. They can be
-  added later as another kind of feature.
+  added later as another kind of item.
 - **Selecting by the defects a test finds.** This ties the suite to the checkers at hand. Tests that are known to
   find defects have a home already, [`regression-tests/`](0036-regression-tests.md).
 - **Marking entries on which the checker under test deviated.** The same objection holds. They are ordinary

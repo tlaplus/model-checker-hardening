@@ -57,7 +57,7 @@ final class SuiteCommand implements Callable<Integer> {
             names = "--witnesses",
             defaultValue = "1",
             paramLabel = "N",
-            description = "Tests to keep for each feature (default: ${DEFAULT-VALUE}).")
+            description = "Tests to keep for each coverage item (default: ${DEFAULT-VALUE}).")
     private int witnesses;
 
     @Option(
@@ -89,8 +89,8 @@ final class SuiteCommand implements Callable<Integer> {
                 var summary = suite.write(directory.storedEntries(), destination,
                         new TestSuite.Options(witnesses, maximumCpus), force);
                 spec.commandLine().getOut().printf(
-                        "fuzztla: wrote %d tests for %d features to '%s' (%d candidates, %d entries skipped)%n",
-                        summary.tests(), summary.features(), destination, summary.candidates(), summary.skipped());
+                        "fuzztla: wrote %d tests for %d coverage items to '%s' (%d candidates, %d entries skipped)%n",
+                        summary.tests(), summary.coverageItems(), destination, summary.candidates(), summary.skipped());
             }
             return CommandLine.ExitCode.OK;
         } catch (CancellationException exception) {

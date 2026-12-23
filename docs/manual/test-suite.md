@@ -24,26 +24,27 @@ The suite has passing tests, tests with a counterexample, and tests on which TLC
 
 ## 2. Why a test is there
 
-`test.yaml` gives the expected result and the reasons:
+`test.yaml` gives the expected result and what the test covers:
 
 ```yaml
 expected: {verdict: pass, distinctStates: 7}
 why: "Smallest passing test that combines Apalache!ApaFoldSeqLeft with CHOOSE3; and 6 more"
-reasons:
-  - {verdict: pass, pair: [Apalache!ApaFoldSeqLeft, CHOOSE3]}
-  - {verdict: pass, pair: [Apalache!ApaFoldSeqLeft, LEADS_TO]}
+coverage:
+  - {verdict: pass, features: [Apalache!ApaFoldSeqLeft, CHOOSE3]}
+  - {verdict: pass, features: [Apalache!ApaFoldSeqLeft, LEADS_TO]}
   # and 5 more
 size: {nodes: 64, bytes: 20}
 origin: {corpus: corpus118-tlx, digest: cbc6175d2b84..., generation: 217}
 ```
 
-Every test is the smallest one that shows some *feature*:
+*Features* are the constructs that a module uses, named as in the
+[corpus database](corpus-database.md#27-expr). Each item of `coverage` combines an outcome of TLC with
+features, and the test is the smallest one with this combination:
 
-- **a pair of constructs** in a module that TLC explored, separately for passes and counterexamples;
-- **a construct** in a module that violates its invariant or property in an initial state;
-- **an error** of TLC, alone and with each construct.
-
-Constructs have the names of the [corpus database](corpus-database.md#27-expr).
+- **a pair of features** in a module that TLC explored, separately for passes and counterexamples;
+- **one feature** in a module that violates its invariant or property in an initial state
+  (`phase: init`);
+- **an error** of TLC, alone (`features: []`) and with each feature.
 
 `origin` names the corpus entry, and for a mutant its parent and its oldest known ancestor, the `root`.
 
@@ -58,7 +59,7 @@ fuzztla suite --corpus corpus118-tlx -o my-suite
 | --- | --- | --- |
 | `--corpus DIR` | `corpus` | The corpus. Its technique must be `pbt`, and no run may use it at the time |
 | `-o`, `--output DIR` | `99tests` in the corpus | Where to write the suite |
-| `--witnesses N` | 1 | Tests to keep for each feature. 3 gives about twice as many tests as 1 |
+| `--witnesses N` | 1 | Tests to keep for each coverage item. 3 gives about twice as many tests as 1 |
 | `--force` | | Replace an existing suite. Any other directory is refused |
 | `--max-cpus N` | all | Threads that decode the entries |
 

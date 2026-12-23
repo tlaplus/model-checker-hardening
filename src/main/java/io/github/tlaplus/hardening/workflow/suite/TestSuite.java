@@ -63,7 +63,7 @@ public final class TestSuite {
     /**
      * How to select.
      *
-     * @param witnesses how many of the smallest tests to keep for each feature
+     * @param witnesses how many of the smallest tests to keep for each coverage item
      * @param threads the threads that replay entries concurrently
      */
     public record Options(int witnesses, int threads) {}
@@ -72,11 +72,11 @@ public final class TestSuite {
      * What was written.
      *
      * @param tests the tests of the suite
-     * @param features the features they show
+     * @param coverageItems the items they cover
      * @param candidates the entries they were selected from
      * @param skipped the entries that could not be read or replayed
      */
-    public record Summary(int tests, int features, int candidates, int skipped) {}
+    public record Summary(int tests, int coverageItems, int candidates, int skipped) {}
 
     private final SpecDecoders decoders;
     private final Provenance provenance;
@@ -100,7 +100,7 @@ public final class TestSuite {
         var selected = new SuiteSelector(new EvaluatedExprs(decoders)::analyze, options.threads())
                 .select(entries, options.witnesses());
         var summary = new Summary(
-                selected.tests().size(), selected.features(), selected.candidates(), selected.skipped());
+                selected.tests().size(), selected.coverageItems(), selected.candidates(), selected.skipped());
         Files.createDirectories(destination.getParent());
         var temporary = Files.createTempDirectory(destination.getParent(), "." + destination.getFileName() + "-");
         try {
@@ -159,7 +159,7 @@ public final class TestSuite {
         fields.put("corpus", provenance.corpus());
         fields.put("witnesses", options.witnesses());
         fields.put("tests", summary.tests());
-        fields.put("features", summary.features());
+        fields.put("coverageItems", summary.coverageItems());
         fields.put("candidates", summary.candidates());
         return Yaml.document(fields);
     }

@@ -288,7 +288,7 @@ flowchart LR
 ([ADR 0037][], [manual](../manual/test-suite.md)). Unlike the stages, `workflow.suite` moves no
 entry and records no verdict. A candidate is a module with a verdict from TLC other than a crash, in
 whichever directory the comparison with the other checkers put it. The suite keeps the smallest
-candidate for each feature, an outcome of TLC with constructs of the evaluated code, so it depends
+candidate for each coverage item, an outcome of TLC with constructs of the evaluated code, so it depends
 only on TLC and can test any checker.
 
 ### 1.2. Custom-operator preparation

@@ -24,7 +24,7 @@ final class TestDescription {
         var fields = new LinkedHashMap<String, Object>();
         fields.put("expected", expected(SuiteSelector.verdict(envelope).orElseThrow()));
         fields.put("why", why(test));
-        fields.put("reasons", test.reasons().stream().map(SuiteFeature::fields).toList());
+        fields.put("coverage", test.coverage().stream().map(CoverageItem::fields).toList());
         fields.put("size", size(test.size()));
         fields.put("origin", origin(test, envelope, corpus));
         return Yaml.document(fields);
@@ -51,8 +51,8 @@ final class TestDescription {
     }
 
     private static String why(SelectedTest test) {
-        var others = test.reasons().size() - 1;
-        return "Smallest " + test.reasons().first().describe() + (others == 0 ? "" : "; and " + others + " more");
+        var others = test.coverage().size() - 1;
+        return "Smallest " + test.coverage().first().describe() + (others == 0 ? "" : "; and " + others + " more");
     }
 
     private static Map<String, Object> size(TestSize size) {
