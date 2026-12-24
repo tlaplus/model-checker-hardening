@@ -3,5 +3,5 @@ variant: v4
 description: '[]SF_x(FALSE)'
 module: Wf
 config: Wf.cfg
-exit: {tlc: 255, everystate: 255, irontla: 75, manyan: 255, tla-rs: 0, tlx: 0, ttla: 255, warpspec: 255}
+exit: {tlc: 255, everystate: 255, irontla: 0, manyan: 255, tla-rs: 0, tlx: 0, ttla: 255, warpspec: 255}
 violations: [irontla, tla-rs, tlx]

@@ -3,5 +3,5 @@ variant: v4
 description: Spec == Init /\ [][Next]_x /\ WF_x(<<1>>[x + 1] = 1 /\ x' = x + 1), Prop == [](x >= 0)
 module: UnneededFairness
 config: UnneededFairness.cfg
-exit: {tlc: 0, everystate: 0, irontla: 75, manyan: 0, tla-rs: 0, tlx: 0, ttla: 0, warpspec: 0}
-violations: [irontla]
+exit: {tlc: 0, everystate: 0, irontla: 0, manyan: 0, tla-rs: 0, tlx: 0, ttla: 0, warpspec: 0}
+violations: []

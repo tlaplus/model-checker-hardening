@@ -3,5 +3,5 @@ variant: v4
 description: Inv == IsFiniteSet({} \X Int)
 module: InfiniteProduct
 config: InfiniteProduct.cfg
-exit: {tlc: 150, everystate: 150, irontla: 0, manyan: 150, tla-rs: 150, tlx: 150, ttla: 150, warpspec: 150}
-violations: [irontla]
+exit: {tlc: 150, everystate: 150, irontla: 150, manyan: 150, tla-rs: 150, tlx: 150, ttla: 150, warpspec: 150}
+violations: []

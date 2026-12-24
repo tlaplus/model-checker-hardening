@@ -3,5 +3,5 @@ variant: repro
 description: The reproduction of tlx-028
 module: LargeTableau
 config: LargeTableau.cfg
-exit: {tlc: 0, everystate: 0, irontla: 75, manyan: 0, tla-rs: 255, tlx: 0, ttla: 75, warpspec: 0}
-violations: [irontla, tla-rs, ttla]
+exit: {tlc: 0, everystate: 0, irontla: 0, manyan: 0, tla-rs: 255, tlx: 0, ttla: 75, warpspec: 0}
+violations: [tla-rs, ttla]

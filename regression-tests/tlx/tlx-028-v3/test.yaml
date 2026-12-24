@@ -3,5 +3,5 @@ variant: v3
 description: 'Prop == ((\A q \in {1, 2} : <>P ~> Q) ~> FALSE) ~> Q'
 module: LargeTableau
 config: LargeTableau.cfg
-exit: {tlc: 0, everystate: 0, irontla: 75, manyan: 0, tla-rs: 255, tlx: 0, ttla: 75, warpspec: 0}
-violations: [irontla, tla-rs, ttla]
+exit: {tlc: 0, everystate: 0, irontla: 0, manyan: 0, tla-rs: 255, tlx: 0, ttla: 75, warpspec: 0}
+violations: [tla-rs, ttla]

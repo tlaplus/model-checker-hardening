@@ -3,5 +3,5 @@ variant: v19
 description: Prop == IF x = 0 THEN [](x < 2) ELSE TRUE
 module: Remaining
 config: Remaining.cfg
-exit: {tlc: 12, everystate: 12, irontla: 13, manyan: 12, tla-rs: 13, tlx: 12, ttla: 12, warpspec: 12}
-violations: [irontla, tla-rs]
+exit: {tlc: 12, everystate: 12, irontla: 12, manyan: 12, tla-rs: 13, tlx: 12, ttla: 12, warpspec: 12}
+violations: [tla-rs]

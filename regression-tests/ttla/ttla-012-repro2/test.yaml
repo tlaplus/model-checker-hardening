@@ -3,5 +3,5 @@ variant: repro2
 description: The reproduction of ttla-012, module UnionPanic
 module: UnionPanic
 config: UnionPanic.cfg
-exit: {tlc: 75, everystate: 75, irontla: 77, manyan: 75, tla-rs: 150, tlx: 75, ttla: 75, warpspec: 255}
-violations: [irontla, tla-rs, warpspec]
+exit: {tlc: 75, everystate: 75, irontla: 75, manyan: 75, tla-rs: 150, tlx: 75, ttla: 75, warpspec: 255}
+violations: [tla-rs, warpspec]

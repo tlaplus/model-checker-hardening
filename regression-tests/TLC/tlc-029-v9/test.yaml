@@ -3,5 +3,5 @@ variant: v9
 description: Next fails on a tuple index, Prop == SF_(1 \div x)(FALSE)
 module: NextErrorProperty
 config: NextErrorProperty.cfg
-exit: {tlc: 255, everystate: 75, irontla: 75, manyan: 75, tla-rs: 75, tlx: 75, ttla: 75, warpspec: 255}
-violations: [everystate, irontla, manyan, tla-rs, tlx, ttla]
+exit: {tlc: 255, everystate: 75, irontla: 75, manyan: 255, tla-rs: 75, tlx: 75, ttla: 75, warpspec: 255}
+violations: [everystate, irontla, tla-rs, tlx, ttla]

@@ -3,5 +3,5 @@ variant: repro
 description: The reproduction of tlc-030
 module: QuantifierDomain
 config: QuantifierDomain.cfg
-exit: {tlc: 255, everystate: 75, irontla: 0, manyan: 75, tla-rs: 75, tlx: 75, ttla: 75, warpspec: 255}
+exit: {tlc: 255, everystate: 75, irontla: 75, manyan: 75, tla-rs: 75, tlx: 75, ttla: 75, warpspec: 255}
 violations: [everystate, irontla, manyan, tla-rs, tlx, ttla]

@@ -4,5 +4,5 @@ description: The reproduction of tlx-008
 module: EnabledPrime
 config: EnabledPrime.cfg
 also: [tla-rs-016-repro, tla-rs-016-v1]
-exit: {tlc: 12, everystate: 12, irontla: 75, manyan: 12, tla-rs: 75, tlx: 12, ttla: 12, warpspec: 12}
-violations: [irontla, tla-rs]
+exit: {tlc: 12, everystate: 12, irontla: 12, manyan: 12, tla-rs: 75, tlx: 12, ttla: 12, warpspec: 12}
+violations: [tla-rs]
