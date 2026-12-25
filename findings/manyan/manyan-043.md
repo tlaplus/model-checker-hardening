@@ -85,9 +85,9 @@ come from the constants of a model.
 Fixed in [Manyan v0.35.1](https://github.com/soasme/manyan/releases/tag/v0.35.1), by
 [`0a74e4d2`](https://github.com/soasme/manyan/commit/0a74e4d259abfcc1e95e459fbab71a5e9f27914e): a filter of `[Nat -> {}]` is empty, as in TLC (soasme/manyan#254).
 `v0.35.0` still fails tests of this finding and `v0.35.1` passes them.
-`checkers/manyan` pins `v0.35.2` (soasme/manyan `333a64d45f3a2c372e86f14f5a98c895a7263df7`).
+`checkers/manyan` pins `v0.36.0` (soasme/manyan `fcafa5bfc4cd2254a6963a962f5eb509e3fd2e2f`).
 
-Rechecked on 2026-12-25 with `v0.35.2`, built by `make manyan-build` on x86_64 Linux,
+Rechecked on 2026-12-25 with `v0.36.0`, built by `make manyan-build` on x86_64 Linux,
 against TLC `cc8aa01` (tlaplus/tlaplus `cc8aa015febd8504d74f19b475da489848af9de9`,
 tla2tools 2026-12-24): the reproduction and every variant row give TLC's exit status.
 FuzzTLA `b7b4710c`.
