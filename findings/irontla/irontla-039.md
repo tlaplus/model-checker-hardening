@@ -1,5 +1,5 @@
 ---
-state: open
+state: closed
 labels: [irontla]
 ---
 
@@ -111,3 +111,15 @@ IronTLA rejects a model that TLC checks, without a hint at the cause. In corpus1
 entries stop on `v1.0.11` with such a message and no reason. On 9 of them TLC stops as well, for
 another reason, so the verdicts agree and the defect is hidden; the reduction of `dec38f84` showed
 it.
+
+## Resolution
+
+IronTLA fixed this in
+[`7dd13197`](https://github.com/miolini/irontla/commit/7dd13197c69c60901fd8911d5651b8e6de664d24),
+released as `v1.1.2`. `v1.1.1` still fails tests of this finding and `v1.1.2` passes them.
+`checkers/irontla` pins `v1.3.1` (miolini/irontla `53fe8412fc72f93b763bebebd84693fbb347cb7e`).
+
+Rechecked on 2026-12-25 with `v1.3.1`, the static x86-64 build of `make irontla-build` run on
+x86_64 Linux, against TLC `cc8aa01` (tlaplus/tlaplus `cc8aa015febd8504d74f19b475da489848af9de9`,
+tla2tools 2026-12-24): the reproduction and every variant row give TLC's exit status.
+FuzzTLA `b7b4710c`.

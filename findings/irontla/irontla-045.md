@@ -1,5 +1,5 @@
 ---
-state: open
+state: closed
 labels: [irontla]
 ---
 
@@ -82,3 +82,15 @@ IronTLA should update the function and return the value.
 IronTLA stops on a plain use of `EXCEPT` in well-typed specifications, such as a defined initial
 function that an operator updates. The error message is misleading, because the operand is a
 function.
+
+## Resolution
+
+IronTLA fixed this in
+[`7dd13197`](https://github.com/miolini/irontla/commit/7dd13197c69c60901fd8911d5651b8e6de664d24),
+released as `v1.1.2`. `v1.1.1` still fails tests of this finding and `v1.1.2` passes them.
+`checkers/irontla` pins `v1.3.1` (miolini/irontla `53fe8412fc72f93b763bebebd84693fbb347cb7e`).
+
+Rechecked on 2026-12-25 with `v1.3.1`, the static x86-64 build of `make irontla-build` run on
+x86_64 Linux, against TLC `cc8aa01` (tlaplus/tlaplus `cc8aa015febd8504d74f19b475da489848af9de9`,
+tla2tools 2026-12-24): the reproduction and every variant row give TLC's exit status.
+FuzzTLA `b7b4710c`.
