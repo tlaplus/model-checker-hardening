@@ -1,5 +1,5 @@
 ---
-state: open
+state: closed
 labels: [ttla]
 ---
 
@@ -116,3 +116,13 @@ be enumerated, whether or not an earlier bound is empty.
 ttla passes a model that TLC rejects. The defect is visible only while the earlier bound is empty,
 so the same formula can fail later in the search. The tests of `irontla-016` that were added for
 IronTLA `v1.0.11` showed it.
+
+## Resolution
+
+ttla fixed this in [`c686f9a`](https://github.com/voiys/tiger-tla/commit/c686f9ae1997fd94c9600013b909bb7b8f3e6875),
+"fix(eval,liveness,ir): resolve all 8 open fuzztla ttla issues (#686, #715-#718, #720-#722)".
+`checkers/ttla` now pins `9071acfd7767e59868e933b07d96bef6188b4393`.
+
+Rechecked on 2026-12-25 with `make ttla-build` (Zig 0.17.1 on aarch64 macOS) via
+`script/regression.py` against TLC `7c00e6c` recorded in FuzzTLA `b7b4710c`: the reproduction and
+all 18 variant rows (`ttla-025-*`) give TLC's exit status.

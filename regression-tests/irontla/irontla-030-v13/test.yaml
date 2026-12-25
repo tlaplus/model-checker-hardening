@@ -4,5 +4,5 @@ description: Inv == [a |-> [i \in {1} |-> <<1>>[2]], b |-> 5].b = 5
 module: Remaining
 config: Remaining.cfg
 also: [ttla-032-repro]
-exit: {tlc: 75, everystate: 75, irontla: 75, manyan: 75, tla-rs: 75, tlx: 75, ttla: 0, warpspec: 75}
-violations: [ttla]
+exit: {tlc: 75, everystate: 75, irontla: 75, manyan: 75, tla-rs: 75, tlx: 75, ttla: 75, warpspec: 75}
+violations: []
