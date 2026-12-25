@@ -97,7 +97,7 @@ Fixed in [Manyan v0.35.1](https://github.com/soasme/manyan/releases/tag/v0.35.1)
 [`0a74e4d2`](https://github.com/soasme/manyan/commit/0a74e4d259abfcc1e95e459fbab71a5e9f27914e):
 `ENABLED <<A>>_v` takes the whole subscript tuple, and an unprimed part of it is TLC's error (soasme/manyan#253, soasme/manyan#205).
 `v0.35.0` still fails tests of this finding and `v0.35.1` passes them.
-`checkers/manyan` pins `v0.36.0` (soasme/manyan `fcafa5bfc4cd2254a6963a962f5eb509e3fd2e2f`).
+`checkers/manyan` pins `v0.36.1` (soasme/manyan `62e178829144dfb147485275252ceb448bfbe426`).
 
 Rechecked on 2026-12-25 with `v0.36.0`, built by `make manyan-build` on x86_64 Linux,
 against TLC `cc8aa01` (tlaplus/tlaplus `cc8aa015febd8504d74f19b475da489848af9de9`,
