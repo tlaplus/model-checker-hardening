@@ -22,7 +22,7 @@ The project uses Apalache's Java façade for its TLA+ intermediate representatio
   and record where a checker deviates from TLC
   ([ADR 0036](docs/decisions/0036-regression-tests.md)).
 
-Findings per tool on 2026-12-23:
+Findings per tool on 2026-12-25:
 
 | Tool | Open | Closed |
 | --- | ---: | ---: |
@@ -34,7 +34,7 @@ Findings per tool on 2026-12-23:
 | [Manyan](./findings/manyan/) | 3 | 41 |
 | [tla-rs](./findings/tla-rs/) | 23 | 2 |
 | [tlx](./findings/tlx/) | 3 | 30 |
-| [ttla](./findings/ttla/) | 8 | 28 |
+| [ttla](./findings/ttla/) | 0 | 36 |
 | [WarpSpec](./findings/warpspec/) | 0 | 18 |
 
 ## Documentation

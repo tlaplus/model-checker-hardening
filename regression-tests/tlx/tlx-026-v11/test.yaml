@@ -4,5 +4,5 @@ description: 'Next == x < 2 /\ ((\E a \in {}, b \in [Int -> {1}] : x'' = 5) \/ x
 module: EmptyBoundFcnSet
 config: EmptyBoundFcnSet.cfg
 also: [ttla-025-v18]
-exit: {tlc: 75, everystate: 75, irontla: 75, manyan: 75, tla-rs: 0, tlx: 75, ttla: 0, warpspec: 75}
-violations: [tla-rs, ttla]
+exit: {tlc: 75, everystate: 75, irontla: 75, manyan: 75, tla-rs: 0, tlx: 75, ttla: 75, warpspec: 75}
+violations: [tla-rs]

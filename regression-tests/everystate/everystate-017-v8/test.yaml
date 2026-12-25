@@ -4,5 +4,5 @@ description: ASSUME ENABLED Next
 module: NonconstantAssume
 config: NonconstantAssume.cfg
 also: [irontla-041-v8, ttla-029-v8]
-exit: {tlc: 150, everystate: 150, irontla: 10, manyan: 150, tla-rs: 10, tlx: 150, ttla: 10, warpspec: 150}
-violations: [irontla, tla-rs, ttla]
+exit: {tlc: 150, everystate: 150, irontla: 10, manyan: 150, tla-rs: 10, tlx: 150, ttla: 150, warpspec: 150}
+violations: [irontla, tla-rs]

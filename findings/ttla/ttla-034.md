@@ -1,5 +1,5 @@
 ---
-state: open
+state: closed
 labels: [ttla]
 ---
 
@@ -92,3 +92,14 @@ and evaluate a state predicate only where TLC's tableau needs it.
 ttla reports an evaluation error for a property that TLC checks without one. The regression affects
 both simple constant-folded antecedents and larger nested properties, so a property that held on
 `v0.15.0` can stop the search after upgrading to `v0.17.0`.
+
+## Resolution
+
+ttla fixed this in [`c686f9a`](https://github.com/voiys/tiger-tla/commit/c686f9ae1997fd94c9600013b909bb7b8f3e6875),
+"fix(eval,liveness,ir): resolve all 8 open fuzztla ttla issues (#686, #715-#718, #720-#722)".
+`checkers/ttla` now pins `9071acfd7767e59868e933b07d96bef6188b4393`.
+
+Rechecked on 2026-12-25 with `make ttla-build` (Zig 0.17.1 on aarch64 macOS) via
+`script/regression.py` against TLC `7c00e6c` recorded in FuzzTLA `b7b4710c`: the reproduction and
+all 9 variant rows (`ttla-034-*`) give TLC's exit status, along with the related pruned-predicate
+tests in `everystate-002`, `manyan-017`, `tla-rs-011` and `tlx-028`.
