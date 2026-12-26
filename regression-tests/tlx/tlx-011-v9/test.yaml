@@ -4,5 +4,5 @@ description: '\A q \in {x} : FALSE'
 module: FalseOperator
 config: FalseOperator.cfg
 also: [tla-rs-019-v8]
-exit: {tlc: 13, everystate: 13, irontla: 0, manyan: 13, tla-rs: 13, tlx: 13, ttla: 13, warpspec: 13}
-violations: [irontla]
+exit: {tlc: 13, everystate: 13, irontla: 13, manyan: 13, tla-rs: 13, tlx: 13, ttla: 13, warpspec: 13}
+violations: []

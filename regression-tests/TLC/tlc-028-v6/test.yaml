@@ -4,5 +4,5 @@ description: 'lbl :: FALSE'
 module: LabelledFalse
 config: LabelledFalse.cfg
 also: [manyan-025-v7]
-exit: {tlc: 151, everystate: 151, irontla: 13, manyan: 151, tla-rs: 13, tlx: 151, ttla: 151, warpspec: 151}
-violations: [irontla, tla-rs]
+exit: {tlc: 151, everystate: 151, irontla: 151, manyan: 151, tla-rs: 13, tlx: 151, ttla: 151, warpspec: 151}
+violations: [tla-rs]

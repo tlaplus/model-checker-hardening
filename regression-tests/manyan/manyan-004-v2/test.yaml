@@ -3,5 +3,5 @@ variant: v2
 description: '[[i \in {1, 2} |-> 0] EXCEPT ![x] = 1][1] = 0'
 module: ExceptApply
 config: ExceptApply.cfg
-exit: {tlc: 0, everystate: 0, irontla: 75, manyan: 0, tla-rs: 75, tlx: 0, ttla: 0, warpspec: 0}
-violations: [irontla, tla-rs]
+exit: {tlc: 0, everystate: 0, irontla: 0, manyan: 0, tla-rs: 75, tlx: 0, ttla: 0, warpspec: 0}
+violations: [tla-rs]

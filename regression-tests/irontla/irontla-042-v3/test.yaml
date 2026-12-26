@@ -4,5 +4,5 @@ description: Prop == SF_<<y, x>>(x < 2 /\ x' = x + 1)
 module: UnassignedSubscript
 config: UnassignedSubscript.cfg
 also: [manyan-042-v3]
-exit: {tlc: 255, everystate: 255, irontla: 13, manyan: 255, tla-rs: 255, tlx: 255, ttla: 75, warpspec: 1}
+exit: {tlc: 255, everystate: 255, irontla: 75, manyan: 255, tla-rs: 255, tlx: 255, ttla: 75, warpspec: 1}
 violations: [irontla, ttla, warpspec]

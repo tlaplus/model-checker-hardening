@@ -3,5 +3,5 @@ variant: v11
 description: 'OpU(L) ~> []<><<x'' # x>>_x'
 module: LevelArg
 config: LevelArg.cfg
-exit: {tlc: 255, everystate: 255, irontla: 75, manyan: 255, tla-rs: 0, tlx: 0, ttla: 255, warpspec: 255}
+exit: {tlc: 255, everystate: 255, irontla: 0, manyan: 255, tla-rs: 0, tlx: 0, ttla: 255, warpspec: 255}
 violations: [irontla, tla-rs, tlx]

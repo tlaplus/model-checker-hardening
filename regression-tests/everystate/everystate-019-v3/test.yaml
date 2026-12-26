@@ -4,5 +4,5 @@ description: 'Prop == (\E q \in {1} \ {1} : x = q) ~> (Head(<<>>) = x)'
 module: EmptyExists
 config: EmptyExists.cfg
 also: [manyan-044-v3, tlx-033-v3, ttla-034-v3]
-exit: {tlc: 0, everystate: 255, irontla: 75, manyan: 255, tla-rs: 255, tlx: 255, ttla: 0, warpspec: 0}
-violations: [everystate, irontla, manyan, tla-rs, tlx]
+exit: {tlc: 0, everystate: 255, irontla: 0, manyan: 0, tla-rs: 255, tlx: 255, ttla: 0, warpspec: 0}
+violations: [everystate, tla-rs, tlx]

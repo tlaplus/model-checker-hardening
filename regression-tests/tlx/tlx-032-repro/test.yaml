@@ -4,5 +4,5 @@ description: The reproduction of tlx-032
 module: RecursiveApplied
 config: RecursiveApplied.cfg
 also: [ttla-033-repro]
-exit: {tlc: 75, everystate: 75, irontla: 75, manyan: 0, tla-rs: 75, tlx: 0, ttla: 75, warpspec: 75}
-violations: [manyan, tlx]
+exit: {tlc: 75, everystate: 75, irontla: 75, manyan: 75, tla-rs: 75, tlx: 0, ttla: 75, warpspec: 75}
+violations: [tlx]

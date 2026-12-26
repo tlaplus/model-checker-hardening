@@ -1,5 +1,5 @@
 ---
-state: open
+state: closed
 labels: [irontla]
 ---
 
@@ -113,3 +113,15 @@ IronTLA should evaluate every element of a tuple constructor, and the body of a 
 IronTLA reports success for a specification that TLC rejects as undefined. The regression tests of
 `manyan-012` and `everystate-007`, run on `v1.0.11`, showed it. In corpus117-irontla, 108 entries on
 which TLC stops and `v1.0.11` gives a verdict have the error inside such an expression, as `d8c1d35a`.
+
+## Resolution
+
+IronTLA fixed this in
+[`d40b1de8`](https://github.com/miolini/irontla/commit/d40b1de87aa0e52a0635c88d6cf5744df8da72de),
+released as `v1.1.3`. `v1.1.2` still fails tests of this finding and `v1.1.3` passes them.
+`checkers/irontla` pins `v1.3.1` (miolini/irontla `53fe8412fc72f93b763bebebd84693fbb347cb7e`).
+
+Rechecked on 2026-12-25 with `v1.3.1`, the static x86-64 build of `make irontla-build` run on
+x86_64 Linux, against TLC `cc8aa01` (tlaplus/tlaplus `cc8aa015febd8504d74f19b475da489848af9de9`,
+tla2tools 2026-12-24): the reproduction and every variant row give TLC's exit status.
+FuzzTLA `b7b4710c`.

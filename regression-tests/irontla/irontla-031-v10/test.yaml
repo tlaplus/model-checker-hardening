@@ -3,5 +3,5 @@ variant: v10
 description: Next == x < 2 /\ (LET g == x < 5 \/ <<1>>[2] = 1 IN g) /\ x' = x + 1
 module: Remaining
 config: Remaining.cfg
-exit: {tlc: 75, everystate: 75, irontla: 0, manyan: 75, tla-rs: 0, tlx: 75, ttla: 75, warpspec: 75}
-violations: [irontla, tla-rs]
+exit: {tlc: 75, everystate: 75, irontla: 75, manyan: 75, tla-rs: 0, tlx: 75, ttla: 75, warpspec: 75}
+violations: [tla-rs]

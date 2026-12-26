@@ -3,5 +3,5 @@ variant: repro
 description: The reproduction of tlc-012
 module: FuzzInput
 config: FuzzInput.cfg
-exit: {tlc: 75, everystate: 75, irontla: 0, manyan: 75, tla-rs: 75, tlx: 75, ttla: 75, warpspec: 75}
-violations: [irontla]
+exit: {tlc: 75, everystate: 75, irontla: 75, manyan: 75, tla-rs: 75, tlx: 75, ttla: 75, warpspec: 75}
+violations: []

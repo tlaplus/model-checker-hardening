@@ -3,5 +3,5 @@ variant: v16
 description: Spec == Init /\ [][Next]_x /\ SF_x(<<1, 2>>[x + 1] = 1 /\ x' = x + 1), Prop == <>(x = 0)
 module: Remaining
 config: Remaining.cfg
-exit: {tlc: 255, everystate: 255, irontla: 0, manyan: 255, tla-rs: 255, tlx: 255, ttla: 75, warpspec: 255}
+exit: {tlc: 255, everystate: 255, irontla: 75, manyan: 255, tla-rs: 255, tlx: 255, ttla: 75, warpspec: 255}
 violations: [irontla, ttla]

@@ -3,5 +3,5 @@ variant: v2
 description: Prop == SF_(<<1, 2>>[x])((x \in {})')
 module: FairnessSubscript
 config: FairnessSubscript.cfg
-exit: {tlc: 75, everystate: 75, irontla: 75, manyan: 255, tla-rs: 75, tlx: 75, ttla: 75, warpspec: 255}
-violations: [manyan, warpspec]
+exit: {tlc: 75, everystate: 75, irontla: 75, manyan: 75, tla-rs: 75, tlx: 75, ttla: 75, warpspec: 255}
+violations: [warpspec]

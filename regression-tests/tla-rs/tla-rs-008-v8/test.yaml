@@ -3,5 +3,5 @@ variant: v8
 description: Prop == []<><<FALSE>>_(<<10, 20>>[x + 3])
 module: WfSub
 config: WfSub.cfg
-exit: {tlc: 255, everystate: 255, irontla: 13, manyan: 255, tla-rs: 255, tlx: 255, ttla: 75, warpspec: 255}
+exit: {tlc: 255, everystate: 255, irontla: 75, manyan: 255, tla-rs: 255, tlx: 255, ttla: 75, warpspec: 255}
 violations: [irontla, ttla]

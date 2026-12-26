@@ -4,5 +4,5 @@ description: Prop == WF_<<x, y>>(x' = x + 1)
 module: UnassignedSubscript
 config: UnassignedSubscript.cfg
 also: [manyan-042-v6]
-exit: {tlc: 255, everystate: 255, irontla: 75, manyan: 13, tla-rs: 255, tlx: 255, ttla: 75, warpspec: 1}
-violations: [irontla, manyan, ttla, warpspec]
+exit: {tlc: 255, everystate: 255, irontla: 75, manyan: 255, tla-rs: 255, tlx: 255, ttla: 75, warpspec: 1}
+violations: [irontla, ttla, warpspec]

@@ -4,5 +4,5 @@ description: Spec == Init /\ [][Next]_<<x, y>> /\ WF_<<x, y>>(x' = x + 1), Prop 
 module: UnassignedSubscript
 config: UnassignedSubscript.cfg
 also: [manyan-042-v5, tla-rs-025-v5]
-exit: {tlc: 255, everystate: 255, irontla: 0, manyan: 0, tla-rs: 255, tlx: 255, ttla: 75, warpspec: 1}
-violations: [irontla, manyan, ttla, warpspec]
+exit: {tlc: 255, everystate: 255, irontla: 75, manyan: 255, tla-rs: 255, tlx: 255, ttla: 75, warpspec: 1}
+violations: [irontla, ttla, warpspec]
