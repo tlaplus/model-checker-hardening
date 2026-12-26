@@ -1,6 +1,6 @@
 # `DamagedEntry`
 
-`io.github.tlaplus.hardening.corpus` · record · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/fd75dc482a015d02ac331a22ae6433d2476048e9/src/main/java/io/github/tlaplus/hardening/corpus/DamagedEntry.java#L13) · module [corpus](../modules/corpus.md)
+`io.github.tlaplus.hardening.corpus` · record · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/cbbb3606c0a374b9a14850a7585b0513f6be1612/src/main/java/io/github/tlaplus/hardening/corpus/DamagedEntry.java#L13) · module [corpus](../modules/corpus.md)
 
 A file that `CorpusDirectory.removeDamagedEntries` deleted, and why.
 
